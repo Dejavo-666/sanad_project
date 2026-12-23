@@ -1,0 +1,218 @@
+{
+  "minutes": 18,
+  "recap": "From comparing NFT, Deep Water Culture, and drip substrate systems, you know how crop root structures and outage buffers vary across recirculating and media setups. You also know why clean water, opaque light-blocking tanks, and proper electrical protection keep roots healthy.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "In soil, natural minerals and organic matter cushion small feeding mistakes silently. In soilless hydroponics, water carries every nutrient directly onto bare roots—so two simple readings govern plant health above almost everything else: pH (how acidic or alkaline the solution is) and electrical conductivity (EC, which reflects total dissolved salts). Understanding what both mean conceptually—while leaving concentrated acids to trained staff—turns guesswork into calm, crop-guided care.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What pH and electrical conductivity (EC) tell you in plain terms",
+      "body": "The pH scale measures whether nutrient water feels acidic, neutral, or alkaline. Plants do not care about pH as an abstract number; they care because chemistry controls which dissolved nutrients roots can unlock. When solution drifts too alkaline or too acidic outside a crop's preferred band, iron, calcium, or phosphorus can stay sitting right inside the tank yet lock up chemically so leaves turn yellow and pale—a problem called nutrient lockout.\n\nElectrical conductivity (EC) tracks how strongly nutrient water carries an electric current, which rises directly as total dissolved mineral salts climb. Plain clean water conducts lightly; adding nutrient concentrates raises conductivity steadily. Remember what EC does NOT show: it reveals total salt load, not which individual elements (such as nitrogen versus sodium chloride from salty well water) sit inside the tank. That is why starting with an accredited lab test of your raw source water matters just as much as checking the mixed reservoir daily."
+    },
+    {
+      "type": "diagram",
+      "heading": "How water checks guide soilless decisions without guessing",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "src",
+            "label": "Test raw source water"
+          },
+          {
+            "id": "cal",
+            "label": "Verify meter calibration"
+          },
+          {
+            "id": "read",
+            "label": "Log pH, EC, and temp"
+          },
+          {
+            "id": "table",
+            "label": "Check extension crop table"
+          },
+          {
+            "id": "act",
+            "label": "Qualified adjustment plan"
+          }
+        ],
+        "notes": {
+          "src": "Know baseline salts and alkalinity before mixing.",
+          "cal": "Unverified drifting probes give misleading advice.",
+          "read": "Watch trends over days rather than one blip.",
+          "table": "Match each crop stage to official target bands.",
+          "act": "Keep strong acid handling strictly to trained staff."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Checking a shaded reservoir with calibrated handheld meters",
+      "picture": {
+        "brief": "Close indoor greenhouse view of an adult wearing nitrile gloves and eye protection dipping a clean pocket water-testing probe gently into a covered dark hydroponic reservoir tank, clean waterproof notebook sitting dry nearby, soft natural greenhouse light.",
+        "alt": "Gloved hand taking a routine reservoir check with a handheld meter probe."
+      },
+      "caption": "Regular calm readings from a calibrated probe reveal drifting trends before yellow leaves or burnt tips appear."
+    },
+    {
+      "type": "order",
+      "heading": "Reading crop extension tables and using meters reliably",
+      "items": [
+        "Always check your calibrated meter against fresh calibration buffer solutions according to the instrument manual—a drifting uncalibrated probe quietly ruins whole batches.",
+        "Rinse the probe tip gently with clean low-mineral water before and after dipping, and read mixed reservoir water after gentle circulation clears dead corners.",
+        "Record pH, EC, water temperature, reservoir level, and leaf appearance together inside one dated daily log so slow upward or downward trends stand out clearly.",
+        "Compare those trends against official agricultural extension tables for your specific crop species and growth stage—never rely on one remembered recipe from a different crop or hot season.",
+        "When water needs strong acid or base correction, step back unless formally trained, properly equipped, and working under written site procedures and safety sheets."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view on a clean dry bench inside a shaded greenhouse workroom of a small pocket testing probe resting beside sealed upright calibration solution pouches and a clean rinsing cup of plain water, no writing facing camera.",
+            "alt": "Handheld probe resting beside calibration pouches and plain rinse cup."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close overhead view of an adult hand holding a clean pen above an open plain ruled notebook beside an opaque nutrient tank lid, showing dry neat work area with protective gloves resting nearby.",
+            "alt": "Clean dry station for logging daily pH and EC trend observations."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why trends matter and why strong acids stay with trained staff",
+      "body": "Watch how water level and EC move together—that simple pairing tells you what plants are truly drinking. On scorching bright days, crops absorb plenty of water while leaving salts behind, so reservoir volume falls while EC climbs upward; adding plain top-up water restores balance cleanly. If EC drops while water falls steadily, plants are pulling nutrients actively. If EC shoots up alongside brown slimy roots, plants have stalled and salts are concentrating dangerously.\n\nNever chase single-hour swings by dumping unmeasured bottles into a tank. Above all, recognise that concentrated pH-adjusting acids (such as nitric or phosphoric acid) and strong bases cause severe chemical burns, blind eyes instantly, release dangerous fumes if mixed wrongly, and corrode concrete and pipes. Storing, diluting, pouring, and disposing of strong acids requires full protective gear (chemical splash goggles, acid-resistant gloves, apron, eye-wash station), locked ventilated storage, and trained staff following the exact safety data sheet. Beginners should read meters, log trends, and call their agronomist or trained technician for chemical adjustments."
+    },
+    {
+      "type": "warning",
+      "body": "Concentrated pH-down acids and caustic cleaners cause instant permanent eye injury, deep skin burns, and toxic fumes if poured onto water incorrectly or mixed with chlorine products. Never open, pour, dilute, or mix strong acids without formal training, splash goggles, chemical gloves, an eye-wash station, and the printed safety sheet. Call poison control or emergency medical care immediately after any splash."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking source water first, calibrating meters on schedule, and watching multi-day pH, EC, and water-level trends.",
+        "Comparing readings against official crop-stage extension tables rather than copying fixed guesses online.",
+        "Keeping concentrated acids locked and leaving all strong acid handling to trained, equipped staff."
+      ],
+      "bad": [
+        "Trusting an old dry uncalibrated probe for months and blaming leaf yellowing on poor lighting.",
+        "Pouring extra concentrated fertiliser into a falling hot reservoir where EC is already climbing.",
+        "Opening strong acid jugs bare-handed near faces or mixing acid adjustments with chlorine water."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "pH (acidity)",
+          "original": "Solution pH",
+          "meaning": "A measure of how acidic or alkaline nutrient water is, governing whether dissolved nutrients stay available to roots."
+        },
+        {
+          "term": "Electrical conductivity",
+          "original": "Electrical conductivity (EC)",
+          "meaning": "A measurement reflecting total dissolved mineral salts in water, without identifying which specific ions dominate."
+        },
+        {
+          "term": "Nutrient lockout",
+          "original": "Nutrient lockout",
+          "meaning": "Deficiency symptoms showing on leaves even when nutrients exist in the tank, blocked because pH drifted out of range."
+        },
+        {
+          "term": "Calibration buffer",
+          "original": "Calibration solution",
+          "meaning": "A certified reference liquid used to verify and align handheld pH or EC meters so readings stay truthful."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "pH governs whether roots can absorb dissolved nutrients; EC reflects total dissolved salts—not individual elements.",
+    "Always test raw source water first and calibrate handheld meters regularly using fresh reference solutions.",
+    "Read water level, EC, pH, and root condition together over days, matching official crop-stage extension tables.",
+    "Strong pH acids can blind and burn instantly—keep handling strictly with trained, properly equipped staff and an eye-wash station."
+  ],
+  "exercise": {
+    "title": "Build a safe soilless monitoring log and trend sheet",
+    "steps": [
+      "Create a seven-day paper monitoring grid with columns for date, water level note, pH trend arrow, EC trend arrow, root appearance, and calibration check.",
+      "Write two short scenario notes explaining what rising EC with falling water level means versus falling EC with steady healthy leaves.",
+      "Look up the safe local extension resource name for your favourite hydroponic crop so you know where to check verified stage targets later—do not guess numbers.",
+      "List every piece of protective gear and emergency wash equipment required before a trained specialist handles strong pH-adjusting acid."
+    ],
+    "doneWhen": "You have a seven-day monitoring sheet, two trend interpretations, and a complete acid-safety checklist with zero chemical handling.",
+    "safety": [
+      "This exercise is paper planning and learning only—never open, pour, dilute, or sniff strong pH acids or concentrated stock jugs.",
+      "Always keep eye-wash access, splash goggles, and chemical gloves in place where trained staff handle concentrates.",
+      "Call emergency medical services or poison control immediately after any chemical splash onto skin or eyes."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why can plants develop pale yellow deficiency leaves even when a hydroponic reservoir holds plenty of fertiliser?",
+      "options": [
+        "Drifted pH locks dissolved nutrients out of root uptake",
+        "Dark opaque tanks absorb dissolved iron out of solution",
+        "Moving air stones blow mineral dust straight off leaves",
+        "Low EC readings block roots from drinking plain water"
+      ],
+      "answer": 0,
+      "explanation": "If pH drifts outside a crop's preferred band, nutrients chemically precipitate or become unavailable, triggering deficiency signs called lockout."
+    },
+    {
+      "id": "q2",
+      "question": "What does an electrical conductivity (EC) meter tell a grower—and what important detail does it leave hidden?",
+      "options": [
+        "It lists exact nitrogen levels but hides calcium balance",
+        "It measures water acidity but hides dissolved salt load",
+        "It shows total dissolved salts but hides which ions exist",
+        "It detects root fungus early but hides tank temperature"
+      ],
+      "answer": 2,
+      "explanation": "EC reflects overall mineral concentration only; an EC meter cannot distinguish helpful fertiliser ions from unwanted sodium or chloride."
+    },
+    {
+      "id": "q3",
+      "question": "During a bright hot week, reservoir water level drops fast while the EC reading climbs noticeably higher. What is happening?",
+      "options": [
+        "Plants absorb salts faster than they drink plain water",
+        "Plants drink more water, leaving salts more concentrated",
+        "Calibration drift always pushes readings higher in heat",
+        "Air stones evaporate pure nitrate ions into tank foam"
+      ],
+      "answer": 1,
+      "explanation": "Rapid transpiration removes water faster than minerals, concentrating remaining salts upward and calling for calm fresh top-up water."
+    },
+    {
+      "id": "q4",
+      "question": "Why must handheld pH and EC meters be verified regularly with fresh calibration solutions?",
+      "options": [
+        "Dirty uncalibrated probes drift and mislead tank decisions",
+        "Reference pouches sterilise reservoir tanks before refills",
+        "Calibration resets pump timers after sudden power cuts",
+        "Dipping dry probes builds harmless algae along tank rims"
+      ],
+      "answer": 0,
+      "explanation": "Probes drift naturally over time and storage; unverified readings cause needless over-adjusting that harms healthy roots quickly."
+    },
+    {
+      "id": "q5",
+      "question": "Who should open, dilute, or apply concentrated strong acids when a commercial hydroponic tank requires major pH adjustment?",
+      "options": [
+        "Any greenhouse helper using kitchen gloves beside a hose",
+        "Whoever spots the drifted number first during morning rounds",
+        "Trained staff with full splash gear and safety procedures",
+        "Any worker pouring acid fast while vents stay shut tight"
+      ],
+      "answer": 2,
+      "explanation": "Concentrated acids cause blinding burns and toxic fumes; only trained equipped staff with splash goggles, gloves, and eye-wash access should handle them."
+    }
+  ]
+}

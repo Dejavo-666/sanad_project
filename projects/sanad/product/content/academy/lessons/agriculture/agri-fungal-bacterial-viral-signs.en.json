@@ -1,0 +1,256 @@
+{
+  "minutes": 18,
+  "recap": "From weekly crop scouting and symptom observation, you know how inspecting leaf undersides, new shoots, and stem bases reveals pests, fungal spots, nutrient clues, and sunscald early. Separating broad disease groups builds on that exact visual habit before anyone talks about treatments.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Reaching for a fungicide against a viral mosaic wastes money, leaves bees and crops exposed, and fixes nothing at all. Fungal, bacterial, and viral plant diseases leave noticeably different visual clues—yet weather stress and nutrient problems often imitate them closely. Learning how to sort symptom patterns carefully and send unclear outbreaks to an agricultural lab stops costly misdiagnosis before wrong treatments hit the field.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing fungal, bacterial, and viral visual clues",
+      "body": "Fungi form the largest group of visible crop diseases. Watch for powdery white flour-like dust coating upper leaves (powdery mildew), pale fuzzy grey or purplish growth under leaves (downy mildew or grey mould), dry rounded spots with concentric target rings, and rust-coloured pustules. Fungal spots often spread outward across humid canopies and drop dry papery dead centres.\n\nBacteria cannot form visible fluffy fuzz or target rings like fungi; instead they seep through wet leaves and wounds, creating translucent water-soaked greasy spots often edged by bright yellow haloes or stopped strictly by sharp leaf veins (angular spots). Damaged fruit turns soft and slimy with foul sour odour, and severed wilting stems sometimes ooze pale sticky threads in clear water. Viruses live strictly inside plant cells and spread mainly through sap-sucking insects (whiteflies, aphids, thrips) or dirty blades and hands—producing mottled light-and-dark mosaic patches, stunted twisted curled shoots, ring patterns, and fern-like narrow leaves with zero fuzz or rot."
+    },
+    {
+      "type": "diagram",
+      "heading": "Sorting disease clues before asking a lab for confirmation",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "spot",
+            "label": "Observe leaf and stem clues",
+            "kind": "sensor"
+          },
+          {
+            "id": "fungi",
+            "label": "Fuzz, rings, powdery dust",
+            "kind": "part"
+          },
+          {
+            "id": "bact",
+            "label": "Water-soaked spots or ooze",
+            "kind": "part"
+          },
+          {
+            "id": "virus",
+            "label": "Mottled mosaic or curling",
+            "kind": "part"
+          },
+          {
+            "id": "lab",
+            "label": "Confirm via plant-health lab",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "spot",
+            "to": "fungi",
+            "kind": "signal"
+          },
+          {
+            "from": "spot",
+            "to": "bact",
+            "kind": "signal"
+          },
+          {
+            "from": "spot",
+            "to": "virus",
+            "kind": "signal"
+          },
+          {
+            "from": "fungi",
+            "to": "lab",
+            "kind": "signal"
+          },
+          {
+            "from": "bact",
+            "to": "lab",
+            "kind": "signal"
+          },
+          {
+            "from": "virus",
+            "to": "lab",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "spot": "Check distribution across wet vs dry corners.",
+          "fungi": "Powdery, fuzzy, or target-ring lesions.",
+          "bact": "Greasy vein-bounded spots and soft rot smell.",
+          "virus": "No cure exists; focus on vectors and hygiene.",
+          "lab": "Always verify unclear or severe outbreaks first."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Distinct symptom contrast: powdery fuzz versus viral leaf mosaic",
+      "picture": {
+        "brief": "Close outdoor natural-light photograph of a green squash leaf showing crisp patchy white powdery fungal coating across the upper leaf surface beside healthy green stems, clean garden background, zero hands or insects blocking view.",
+        "alt": "Powdery white fungal coating visible across an affected crop leaf."
+      },
+      "caption": "Visible white powdery or fuzzy surface growth points strongly toward fungal infection rather than a virus or nutrient deficit."
+    },
+    {
+      "type": "order",
+      "heading": "Assessing an unclear outbreak and preparing a lab sample",
+      "items": [
+        "Walk the block calmly from healthy outer plants toward affected patches—never carry sap or soil straight from sick rows back into clean nursery beds.",
+        "Check pattern and distribution first: does damage hit every row evenly (suggesting irrigation, frost, salinity, or spray drift), or spread outward in irregular humid patches from low damp corners?",
+        "Inspect leaf undersides, stem bases, and fruit gently using a simple hand lens, checking for whiteflies or aphids that transmit viruses alongside water-soaked edges or fuzzy spores.",
+        "Photograph early, middle, and whole-plant symptoms in soft shade with clean focus, noting recent weather, overhead wetting, pruning dates, and variety name.",
+        "Seal a freshly picked symptomatic shoot inside a clean bag with a dry paper towel (never sopping wet) and deliver promptly to an accredited plant-health clinic or agronomist before choosing any treatment."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close sunlit outdoor photo of an adult gloved hand holding a small pocket magnifying glass softly above the underside of a green vegetable leaf showing faint angular yellow-edged spots, blurred farm field background.",
+            "alt": "Inspecting leaf spots carefully with a hand lens wearing clean gloves."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close outdoor view on a clean shaded wooden shelf showing gloved adult hands sealing a freshly cut green symptomatic plant shoot wrapped loosely with dry white paper towel inside a clear plastic zip bag for clinic delivery.",
+            "alt": "Clean freshly bagged plant sample prepared for diagnostic lab delivery."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why lab confirmation prevents wasted treatments and wider spread",
+      "body": "Visual sorting sharpens your eye, yet real fields routinely mix diseases with herbicide drift, mite speckling, root rot, and nutrient disorders—and early stages of bacterial and fungal leaf spots look startlingly alike. Spraying a fungicide against a bacterial blight or a virus leaves the crop deteriorating while wasting cash and risking unnecessary chemical residues.\n\nNo field spray cures an infected plant suffering from a virus: management focuses entirely on prompt roguing (pulling infected plants gently into sealed bags), controlling insect vectors with intact netting, and sanitising hands and pruning blades rigorously. Remember that touching wet bacterial or viral leaves and immediately tying healthy tomatoes spreads infection straight down the entire greenhouse row. Always wash hands, disinfect tools, work healthy rows first, and wait for written diagnosis and guidance from an agricultural laboratory or licensed agronomist."
+    },
+    {
+      "type": "warning",
+      "body": "Never guess a chemical treatment or borrow an unlabelled bottle for an unconfirmed outbreak—wrong products harm crops, bees, and consumers without halting bacterial or viral spread. Never compost visibly infected stems or roots, wear clean gloves when handling symptomatic plants, and call an accredited plant-health lab or extension agronomist promptly before taking action."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Sorting visual clues across powdery fungi, greasy bacteria, and mottled virus patterns without guessing cures.",
+        "Walking healthy rows first, wearing gloves, and confirming unclear outbreaks through a plant-health lab.",
+        "Removing confirmed virus-infected plants into sealed bags and blocking insect vectors with intact screens."
+      ],
+      "bad": [
+        "Spraying a general fungicide straight onto curled mottled mosaic leaves assuming every leaf mark is fungal.",
+        "Pruning wet bacterial-blight plants first and walking straight into clean nursery benches with dirty blades.",
+        "Mailing soggy rotting leaves trapped inside warm sealed plastic bags left in sunny vehicles for days."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Water-soaked lesion",
+          "original": "Water-soaked bacterial spot",
+          "meaning": "Translucent dark damp-looking leaf spots often bordered by veins or yellow haloes, typical of bacterial infection."
+        },
+        {
+          "term": "Mosaic pattern",
+          "original": "Viral mosaic mottling",
+          "meaning": "Irregular patchy light-green and dark-green leaf marbling caused by internal plant viruses, never dusty or fuzzy."
+        },
+        {
+          "term": "Insect vector",
+          "original": "Disease vector",
+          "meaning": "Sap-sucking insects such as whiteflies, aphids, or thrips that carry viruses directly from sick to healthy plants."
+        },
+        {
+          "term": "Roguing",
+          "original": "Prompt roguing",
+          "meaning": "Carefully removing and bagging severely virus- or disease-infected plants to stop spread to healthy neighbours."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Fungi typically show powdery dust, fuzzy growth, or concentric target rings; bacteria show greasy water-soaked spots and sour soft rot.",
+    "Viruses show internal mosaic mottling, curling, and stunting with zero fuzz—and no spray can cure an infected plant.",
+    "Check block-wide patterns first to rule out frost, water, salinity, or drift before suspecting contagious disease.",
+    "Work healthy rows first, prepare clean bagged samples with dry paper towel, and confirm unclear outbreaks at a plant-health lab."
+  ],
+  "exercise": {
+    "title": "Build a disease-pattern sorting guide on paper",
+    "steps": [
+      "Fold a clean sheet of paper into four columns: Fungal clues, Bacterial clues, Viral clues, and Non-living stress clues (water, salt, sun, drift).",
+      "Under each column, write three distinct visual signs plus one clean prevention habit (airflow, dry leaves, tool hygiene, vector screens, or water checks).",
+      "Describe in three short sentences why a fungicide fails on mosaic virus and which non-chemical hygiene steps apply once a virus is suspected.",
+      "Write the sample-prep checklist you will follow before bringing a suspicious shoot to an accredited agricultural lab."
+    ],
+    "doneWhen": "You have a neat four-column visual diagnostic card and written lab-submission checklist.",
+    "safety": [
+      "This exercise is paper sorting and gentle gloved observation only—never apply unapproved home sprays or open pesticide containers.",
+      "Wash hands thoroughly and sanitise tools after inspecting any diseased plants, and bag infected debris away from compost.",
+      "Confirm unclear or rapid outbreaks through a licensed agronomist or accredited plant-health laboratory."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A row of squash leaves develops white flour-like powdery dust across upper surfaces after cool humid nights. Which disease group matches best?",
+      "options": [
+        "A fungal infection such as powdery mildew",
+        "A sap-transmitted viral mosaic infection",
+        "A bacterial soft rot oozing sour liquid",
+        "A soil sodium crust rising from drip rims"
+      ],
+      "answer": 0,
+      "explanation": "Powdery white surface coatings, fuzzy underside growth, and concentric dry rings are classic visual indicators of fungal disease."
+    },
+    {
+      "id": "q2",
+      "question": "Green tomato leaves show dark greasy water-soaked spots bounded sharply by small leaf veins, with yellow outer haloes and no fuzzy spores. What does that point toward?",
+      "options": [
+        "Mild midday sunscald from bright cladding",
+        "Typical powdery fungal mildew spreading fast",
+        "A probable bacterial leaf-spot infection",
+        "Simple water scarcity beneath dry drip lines"
+      ],
+      "answer": 2,
+      "explanation": "Translucent water-soaked lesions edged sharply by veins and lacking fuzzy fungal growth strongly suggest bacterial infection."
+    },
+    {
+      "id": "q3",
+      "question": "Young pepper plants show light-and-dark mottled mosaic leaves, curling tips, and severe stunting while whiteflies swarm underneath. Why will a fungicide fail?",
+      "options": [
+        "Whiteflies chew dried fungicide straight off stems",
+        "Viruses live inside cells and cannot be cured by sprays",
+        "Mosaic stains wash off leaves once rain arrives",
+        "Fungicides turn viral rings straight into soft rot"
+      ],
+      "answer": 1,
+      "explanation": "No field spray cures a viral infection; management relies on confirming via a lab, removing infected plants, and controlling insect vectors."
+    },
+    {
+      "id": "q4",
+      "question": "How should a freshly cut suspicious shoot be packed for short delivery to a plant-health diagnostic laboratory?",
+      "options": [
+        "Soaked thoroughly in tap water inside an open glass jar",
+        "Baked dry inside a warm sunny dashboard bag overnight",
+        "Packed loose beside dusty fertiliser scoops in a crate",
+        "Sealed cleanly with dry paper towel and kept shaded cool"
+      ],
+      "answer": 3,
+      "explanation": "Adding free water breeds secondary mould in transit; a dry towel absorbs condensation while shade keeps symptoms fresh for accurate diagnosis."
+    },
+    {
+      "id": "q5",
+      "question": "In what order should you walk through rows when checking a block containing one suspected bacterial-blight corner?",
+      "options": [
+        "Healthy outer rows first, then suspected corner last",
+        "Suspected corner first while blades stay cool and wet",
+        "Back and forth across both areas to compare wet sap",
+        "Walk sick rows barefoot to avoid carrying mud on boots"
+      ],
+      "answer": 0,
+      "explanation": "Moving from clean healthy plants toward infected patches last prevents carrying bacteria on wet clothes, hands, gloves, or blades."
+    }
+  ]
+}

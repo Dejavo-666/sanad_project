@@ -1,0 +1,256 @@
+{
+  "minutes": 18,
+  "recap": "From the farm water storage and pump intake protection lesson, you know how shaded tanks, suspended suction screens, foot valves, and dry pump shelters protect equipment and prevent air pockets. You also know why electrical panels, earth-leakage protection, and deep-well cables belong strictly to licensed electricians and pump technicians.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Buying the wrong farm pump wastes energy every running hour, starves upper blocks during peak summer, or bursts low-lying drip laterals through excess pressure. Choosing between surface centrifugal, submersible, and booster pumps begins with understanding what water lift (head) and flow actually mean—and why manufacturer pump curves govern safe professional sizing instead of rough guesses from a neighbour's farm.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing centrifugal, submersible, and booster pumps in plain terms",
+      "body": "A surface centrifugal pump sits dry beside a tank, cistern rim, or lined pond. An electric motor or approved drive spins a curved impeller that flings water outward, drawing fresh water up through a primed suction pipe and pushing it forward into the main line. It is easy to inspect from outside guards and works well when water sits only a short vertical lift below the pump inlet—check the pump manual for its suction limit, because air leaks and excessive suction height stop it lifting quickly.\n\nA submersible pump stays sealed inside the water itself, most commonly hung deep inside a borehole or deep cistern. Because water surrounds the pump body directly, it pushes upward efficiently from far below ground without needing a foot valve on a long dry suction hose, and water cools the motor quietly. A booster pump is a secondary inline unit added along a pressurised network—for example between a gravity roof tank and a drip filter station—to raise weak pressure enough for sprinklers or pressure-compensating emitters to work evenly. Always check the rating plate and supplier guide rather than assuming a bigger motor fits every pipe."
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching common farm pump families to where water sits",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "id": "r_well",
+              "label": "Deep borehole water",
+              "kind": "source"
+            },
+            {
+              "id": "r_sub",
+              "label": "Submersible pump submerged",
+              "kind": "part"
+            },
+            {
+              "id": "r_out",
+              "label": "Pushes straight upward",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "r_well",
+              "to": "r_sub",
+              "kind": "water"
+            },
+            {
+              "from": "r_sub",
+              "to": "r_out",
+              "kind": "water"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "id": "w_well",
+              "label": "Deep borehole water",
+              "kind": "source"
+            },
+            {
+              "id": "w_surf",
+              "label": "Surface pump high above",
+              "kind": "part"
+            },
+            {
+              "id": "w_fail",
+              "label": "Air bubbles break suction",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "w_well",
+              "to": "w_surf",
+              "kind": "air"
+            },
+            {
+              "from": "w_surf",
+              "to": "w_fail",
+              "kind": "air"
+            }
+          ]
+        },
+        "reason": "Surface pumps cannot pull water reliably from deep wells; submerged units push from below without losing suction prime."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Inspecting a dry surface booster pump assembly beside filters",
+      "picture": {
+        "brief": "Medium outdoor photo of a clean painted metal inline centrifugal booster pump anchored squarely on a raised dry concrete block beside a black manifold and cylindrical irrigation filter under a corrugated shade cover, neat intact coupling guard visible.",
+        "alt": "Inline centrifugal booster pump mounted cleanly on a shaded dry block."
+      },
+      "caption": "Surface and booster pumps sit dry, bolted flat, shaded from midday heat, and accessible for quick visual leak and guard checks."
+    },
+    {
+      "type": "order",
+      "heading": "Gathering information before asking a specialist to size a pump",
+      "items": [
+        "Identify the water source type, lowest dry-season water level, and whether the pump will draw from beside a tank, push from inside a borehole, or boost an existing pipe.",
+        "Measure the total vertical rise from the lowest pumping water level up to the highest field outlet or tank rim—do not guess hill slope by eye.",
+        "Sketch pipe runs, approximate lengths, bends, filter station type, and valves between the pump and the farthest irrigation zone so friction losses stay visible.",
+        "List the irrigation demand of your largest single zone (number of emitters or sprinklers run together and their catalogue requirements) from supplier sheets.",
+        "Hand that clean summary to an irrigation engineer or certified pump supplier so they match your duty point onto a manufacturer pump curve and electrical supply safely."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close outdoor view of a covered farm wellhead with a clean steel casing cap, sealed pipe outlet leading toward a neat irrigation manifold, dry gravel collar around the well pad, and closed weatherproof switch box mounted dry nearby.",
+            "alt": "Clean sealed farm wellhead pad showing submersible discharge pipe layout."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view on a wooden farm table of an adult hand holding a pencil over a neat hand-drawn site map sketching a tank, rising slope arrows, main pipeline path, and valve boxes beside a folded blank notebook, natural shade.",
+            "alt": "Hand-drawn farm layout sketch preparing pipe and slope notes for a pump specialist."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Head, flow, and why pump curves govern safe sizing",
+      "body": "Two linked ideas govern every pump selection: flow (how much water moves during a run) and total dynamic head (the total lifting effort the pump must overcome). Total head combines three real resistances: vertical elevation difference between water surface and highest delivery point, friction drag along pipe walls, bends, filters, and valves, plus the operating pressure required by emitters or sprinklers at the far end.\n\nOn every manufacturer pump curve, head and flow trade off against one another like a seesaw: the higher a pump must lift or push against tight filters and steep hills, the lower the flow it delivers. Picking a unit solely by motor horsepower or pipe thread size ignores that curve completely—leading to dead-heading overheating, tripping breakers, noisy cavitation, or starving the upper orchard. Qualified engineers also verify power supply phase, starting current, cable sizing, dry-run cut-outs, and pressure-relief protection against the manufacturer rating plate and local standards before commissioning."
+    },
+    {
+      "type": "warning",
+      "body": "Never select, wire, or run an irrigation pump by trial and error. Oversized pumps can burst plastic headers and filter bowls under sudden water hammer, while wrong electrical sizing causes overheating fires and fatal shock hazards. Do not adjust closed discharge valves to force flow, run a pump dry, or pull submersible units from deep wells without licensed professionals and lifting gear."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Choosing submersible pumps for deep wells, centrifugal units for shallow surface lifts, and boosters to lift weak inline pressure.",
+        "Recording vertical lift, pipe layout, filter style, and largest single-zone demand for a specialist to plot on a pump curve.",
+        "Verifying electrical supply, protection devices, and pipe ratings with a licensed engineer before start-up."
+      ],
+      "bad": [
+        "Picking a replacement pump purely because its outlet thread matches the old pipe or matches a neighbour's motor.",
+        "Assuming a pump sitting beside a deep dry borehole can pull water up just as easily as from a surface tank.",
+        "Leaving out elevation rise, bends, and filter drag when estimating how hard a pump must work."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Centrifugal pump",
+          "original": "Surface centrifugal pump",
+          "meaning": "A dry-mounted surface pump using a spinning impeller to draw water over a short lift and push it through mainlines."
+        },
+        {
+          "term": "Submersible pump",
+          "original": "Submersible borehole pump",
+          "meaning": "A sealed underwater pump lowered inside a deep well or cistern to push water directly upward without suction priming."
+        },
+        {
+          "term": "Total dynamic head",
+          "original": "Total dynamic head (TDH)",
+          "meaning": "The combined lifting effort of vertical rise, pipe and fitting friction, filter loss, and outlet operating demand."
+        },
+        {
+          "term": "Pump curve",
+          "original": "Manufacturer pump curve",
+          "meaning": "The tested chart from a pump maker showing how delivered flow falls as total head increases and where the pump runs efficiently."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Surface centrifugal pumps suit short lifts beside tanks; submersible pumps push from deep wells; boosters lift weak inline pressure.",
+    "Total dynamic head adds vertical elevation rise, pipe and filter friction, and required emitter operating pressure.",
+    "Flow and head trade off along a manufacturer pump curve—never size a pump by motor name or thread fit alone.",
+    "Hand a complete source, slope, pipe, and zone summary to an irrigation engineer and licensed electrician for safe sizing and wiring."
+  ],
+  "exercise": {
+    "title": "Prepare a pump-sizing brief on paper for a specialist",
+    "steps": [
+      "Choose a real or example farm zone and write down the water source (surface tank, lined pond, or deep borehole) plus its lowest expected dry-season level.",
+      "Sketch the full water route from source through filters and valves to the highest irrigated row, noting approximate rises, sharp bends, and uphill slopes without guessing exact pressures.",
+      "Explain in three short sentences why a manufacturer pump curve beats matching motor size or pipe diameter from memory.",
+      "Note which pump family matches the diagram best conceptually (centrifugal, submersible, or booster) and list the specialist reviews needed before any setup begins."
+    ],
+    "doneWhen": "You have a neat one-page pump-sizing brief ready to hand to an irrigation engineer or certified pump supplier.",
+    "safety": [
+      "This exercise is paper preparation only—never open electrical switchboards, handle live pump cables, or drop tools down open wells.",
+      "Keep wellheads capped and deep tanks securely closed whenever not inspected by authorised technicians.",
+      "Leave all pump wiring, pressure testing, and deep-well lifting strictly to licensed professionals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which pump type is designed to push water upward reliably from deep inside a narrow farm borehole?",
+      "options": [
+        "A sealed submersible pump lowered below water level",
+        "A dry centrifugal pump bolted above the wellhead",
+        "A shallow booster pump placed beside the field valve",
+        "An unprimed trash pump mounted on a hillside tank"
+      ],
+      "answer": 0,
+      "explanation": "A submersible pump operates beneath water level and pushes water upward without losing prime to deep suction limits or air leaks."
+    },
+    {
+      "id": "q2",
+      "question": "Besides vertical elevation rise between water source and highest crop row, what else makes up total dynamic head?",
+      "options": [
+        "Total daily sun hours and soil clay content in the bed",
+        "Total water tank width and thickness of the shade roof",
+        "Pipe friction, fitting bends, filter drag, and outlet need",
+        "Motor frame paint colour and length of the power cord"
+      ],
+      "answer": 2,
+      "explanation": "A pump must overcome elevation rise plus friction along pipes, bends, valves, and filters, along with the operating pressure needed at emitters."
+    },
+    {
+      "id": "q3",
+      "question": "What does a manufacturer pump curve normally show as total head climbs higher on a steeper hillside?",
+      "options": [
+        "Delivered water flow climbs higher to keep pace",
+        "Delivered water flow drops lower against resistance",
+        "Delivered water flow stays identical at all heights",
+        "Suction priming turns automatic inside dry hoses"
+      ],
+      "answer": 1,
+      "explanation": "Head and flow trade off inversely along a pump curve: pushing water higher or through tighter resistance reduces how much flow moves."
+    },
+    {
+      "id": "q4",
+      "question": "A farmer plans to replace a failed pump by buying any motor whose pipe thread matches the old flange and slightly exceeds its size. What risk stands out?",
+      "options": [
+        "Matched threads automatically guarantee balanced emitter flow",
+        "Slightly bigger motors always cool better inside tight sheds",
+        "Plastic valves automatically lower any excess pressure spike",
+        "Mismatch with the curve can burst pipes or overload the motor"
+      ],
+      "answer": 3,
+      "explanation": "Sizing without head, flow, and curve checks risks excessive pressure damaging headers and filters, noisy cavitation, or rapid motor overheating."
+    },
+    {
+      "id": "q5",
+      "question": "When is a small inline booster pump typically selected on a farm irrigation layout?",
+      "options": [
+        "To pull muddy water up from the floor of a deep open well",
+        "To replace filter cartridges inside sandy surface streams",
+        "To raise weak pressure along a gravity-fed tank pipeline",
+        "To mix soluble fertilisers inside a shared drinking line"
+      ],
+      "answer": 2,
+      "explanation": "Booster pumps sit inline on an existing pressurised or gravity line to lift weak head up to what filters, sprinklers, or emitters need."
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "minutes": 17,
+  "recap": "From integrated pest management and farm danger-zone awareness, you know why prevention, sanitation, barriers, and beneficials always come before regulated chemicals—and why pesticides stay locked inside original containers far from water, feed, and homes. You also know mixing, applying, and disposing of them require formal licensing.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "On every registered plant-protection product, the printed label is not advertising—it is a legally binding safety document. Knowing where to locate signal warnings, protective equipment icons, restricted re-entry delays, and pre-harvest waiting periods protects farm workers, neighbours, groundwater, and food buyers from acute poisoning and illegal chemical residues—without ever opening or handling a bottle yourself.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why the original printed label acts as the legal safety rulebook",
+      "body": "National regulators approve every registered pesticide only for the specific crops, pests, sites, and waiting rules printed on its original sealed container. Using a product off-label—for a different vegetable, near unapproved wells, at guessed strengths, or without required gear—breaks the law and creates severe poisoning and residue hazards. Never trust handwritten jars, voice messages, or neighbour shortcuts over the intact factory label.\n\nIf you see a faded torn label, leaking cap, or concentrated chemical poured into a drink bottle, do NOT open, sniff, or pour it out into a drain. Keep children, pets, and livestock back and alert your farm supervisor or local agricultural authority for licensed hazardous-waste handling."
+    },
+    {
+      "type": "order",
+      "heading": "Key safety sections to read on a sample pesticide label (closed/paper)",
+      "items": [
+        "Product name, active ingredient, and mode-of-action group—tells the agronomist what chemical family it belongs to and confirms whether it fits an approved crop-pest plan.",
+        "Signal word and hazard pictograms (such as skull, corrosive, irritant, flammable, or environmental fish/bee warnings) showing immediate toxicity and water/pollinator danger.",
+        "Personal protective equipment (PPE) list specifying exact chemical-resistant gloves, splash goggles, respirator type, boots, and coveralls required for licensed handlers.",
+        "Restricted re-entry interval (REI)—the mandatory waiting time after treatment before anyone without handler protective gear may safely enter the block or greenhouse.",
+        "Pre-harvest interval (PHI), buffer distances from wells and streams, safe locked storage, and first-aid/poison-control emergency instructions."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view beside a locked dry metal farm cabinet showing a plain sealed opaque container upright inside a plastic spill tray, turned sideways with a small clean diamond hazard symbol side blanked of letters, gloved hand resting safely outside cabinet door.",
+            "alt": "Sealed upright container placed on a dry spill tray inside locked storage."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium outdoor photo at the entrance doorway of a clean plastic greenhouse showing a sturdy blank bright warning marker cone placed across a closed latched door handle indicating a restricted wait period, empty dry walkway outside.",
+            "alt": "Closed locked greenhouse entry doorway marked off during a restricted waiting period."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How safety waiting windows protect workers and food buyers",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "lic",
+            "label": "Licensed applicator only"
+          },
+          {
+            "id": "app",
+            "label": "Label-matched treatment"
+          },
+          {
+            "id": "rei",
+            "label": "Re-entry interval (REI)"
+          },
+          {
+            "id": "phi",
+            "label": "Pre-harvest interval (PHI)"
+          },
+          {
+            "id": "safe",
+            "label": "Safe harvest and logs"
+          }
+        ],
+        "notes": {
+          "lic": "Trained, certified, and wearing full label gear.",
+          "app": "Original sealed bottle matched to crop and pest.",
+          "rei": "Block workers out until posted re-entry passes.",
+          "phi": "Hold all picking until residue window clears.",
+          "safe": "Archive exact date, plot, and applicator record."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Separate locked dry chemical storage well away from wells and feed",
+      "picture": {
+        "brief": "Medium exterior photo of a clean sturdy locked grey steel farm storage building door with metal vents mounted on a raised dry concrete slab well away from open water tanks, animal pens, and vegetable beds, bright neat gravel apron.",
+        "alt": "Locked vented dry farm storage room separated from water and livestock."
+      },
+      "caption": "Safe storage stays dry, shaded, vented, locked, clearly separate from homes, wells, food, and livestock feed—never upslope of them."
+    },
+    {
+      "type": "text",
+      "heading": "Why mixing, spraying, and container disposal belong to licensed pros",
+      "body": "Two safety windows confuse beginners most often—and mixing them up harms people. The restricted re-entry interval (REI) protects workers walking, pruning, or weeding inside the treated block; entering early exposes skin and lungs straight to fresh vapours and wet residues. The pre-harvest interval (PHI) protects consumers eating the crop; picking tomatoes or leafy greens early leaves illegal chemical residues on plates. Posting the exact cleared calendar date on the gate stops accidental early entry or picking by weekend helpers.\n\nHandling concentrates, calibrating sprayers, mixing tank loads, applying outdoors during calm winds, triple-rinsing empty jugs into the tank, puncturing containers so no one reuses them for water, and disposing of obsolete stock all require formal certification, licensed applicators, spill kits, and national regulatory compliance. Never dump leftover wash water beside wells, streams, or house drains, never burn chemical jugs, and keep the printed safety data sheet plus emergency poison-control contact posted visibly outside storage."
+    },
+    {
+      "type": "warning",
+      "body": "Pesticides can kill or cause lifelong organ injury through skin contact, inhaled mist, splashed eyes, or swallowed residue—and careless runoff poisons wells and honeybees. Never open, pour, dilute, mix, apply, or dispose of regulated plant-protection products without formal licensing and full label PPE. Always obey posted re-entry and pre-harvest dates, and call poison control immediately after any suspected exposure."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Reading intact factory labels for signal warnings, PPE, REI, PHI, bee/water notes, and emergency steps.",
+        "Keeping products locked upright inside original containers in vented rooms away from water and feed.",
+        "Leaving all mixing, application, calibration, and container disposal strictly to certified licensed applicators."
+      ],
+      "bad": [
+        "Following an unmarked bottle, neighbour mix, or online spray chart instead of the official label.",
+        "Confusing a shorter re-entry window with the longer waiting period required before harvesting food.",
+        "Rinsing sprayers near wells, burning empty plastic jugs, or sending untrained helpers to treat crops."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Signal word",
+          "original": "Label signal word",
+          "meaning": "The prominent hazard term printed on a product label indicating acute poisoning severity and caution level."
+        },
+        {
+          "term": "Re-entry interval",
+          "original": "Restricted re-entry interval (REI)",
+          "meaning": "The mandatory post-treatment wait before unprotected workers may safely enter a treated field or greenhouse."
+        },
+        {
+          "term": "Pre-harvest interval",
+          "original": "Pre-harvest interval (PHI)",
+          "meaning": "The mandatory post-treatment wait before edible crops may legally and safely be picked for food."
+        },
+        {
+          "term": "Safety data sheet",
+          "original": "Safety Data Sheet (SDS)",
+          "meaning": "The official technical sheet detailing chemical hazards, PPE, spill response, storage, and emergency medical steps."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The intact factory label is legally binding—check signal warnings, PPE, REI, PHI, bee/water setbacks, and first-aid instructions.",
+    "REI keeps unprotected workers out after treatment; PHI keeps crops off plates until residues clear—never confuse the two.",
+    "Store regulated products locked, upright, and in original containers away from (never upslope of) wells, homes, food, and animal feed.",
+    "Mixing, spraying, sprayer rinsing, and container disposal belong strictly to trained, licensed applicators complying with national law."
+  ],
+  "exercise": {
+    "title": "Practice reading a blank pesticide-label safety checklist on paper",
+    "steps": [
+      "Draw a clean one-page sample label checklist box on blank paper without touching or opening any real chemical bottle.",
+      "Add five clear shaded sections: active ingredient/crop match, signal warning and pictograms, required protective gear icons, re-entry wait date box, and pre-harvest wait date box.",
+      "Write two short sentences clearly distinguishing whom the re-entry interval protects versus whom the pre-harvest interval protects.",
+      "Add a farm emergency contact box listing poison control, emergency medical services, and the name/role of the certified licensed applicator."
+    ],
+    "doneWhen": "You have a neat paper safety-label reading guide with REI/PHI explanations and emergency contacts.",
+    "safety": [
+      "This exercise is paper reading and planning only—never open, move, smell, mix, dilute, spray, or dispose of any pesticide container.",
+      "Stay completely outside any field or greenhouse closed for a restricted re-entry window until the posted date passes.",
+      "Alert a supervisor or licensed agricultural authority immediately if you spot an unlocked cabinet, leaking drum, or unmarked bottle."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "How does a restricted re-entry interval (REI) differ from a pre-harvest interval (PHI) on a product label?",
+      "options": [
+        "REI guides tank dilution while PHI sets storage temperature",
+        "REI restricts worker entry while PHI delays picking edible food",
+        "REI applies only to beehives while PHI protects irrigation wells",
+        "REI expires before sunrise while PHI runs across wet seasons"
+      ],
+      "answer": 1,
+      "explanation": "REI keeps unprotected workers safely out of treated blocks; PHI waits longer where needed so edible crops stay free of excess residues."
+    },
+    {
+      "id": "q2",
+      "question": "A sealed bottle of concentrated chemical sits in a locked cabinet with its original factory label faded completely blank. What should happen?",
+      "options": [
+        "Sniff cautiously near the cap to recognise the old product",
+        "Ask a neighbour to guess which crop it fits by liquid colour",
+        "Leave it untouched and notify authorities for safe disposal",
+        "Pour it carefully down a dry field ditch far from walkways"
+      ],
+      "answer": 2,
+      "explanation": "Unidentifiable chemicals pose severe poisoning and legal risks; never smell, guess, use, or dump them—route via licensed hazardous-waste authorities."
+    },
+    {
+      "id": "q3",
+      "question": "Who is legally allowed to mix, dilute, apply, and rinse regulated agricultural plant-protection products?",
+      "options": [
+        "A trained certified applicator wearing full label gear",
+        "Any farm helper who read the label summary quickly once",
+        "Any adult family member working inside a closed tunnel",
+        "Anyone working calmly outdoors during cool morning wind"
+      ],
+      "answer": 0,
+      "explanation": "Regulated agrichemicals carry acute poisoning, drift, and groundwater hazards that legally demand certified licensed operators and full PPE."
+    },
+    {
+      "id": "q4",
+      "question": "Why must empty pesticide plastic containers NEVER be reused for hauling drinking water, livestock water, or farm fuel?",
+      "options": [
+        "Empty jugs crack easily once exposed to bright farm sun",
+        "Traces bound in plastic poison people, stock, or crops",
+        "Factory screw caps leak clean water during warm afternoons",
+        "Smooth plastic slows down filling at outdoor gravity tanks"
+      ],
+      "answer": 1,
+      "explanation": "Toxic residues cling permanently inside porous container walls; licensed staff triple-rinse into the sprayer, puncture, and dispose per law."
+    },
+    {
+      "id": "q5",
+      "question": "Where should the printed Safety Data Sheet (SDS) and emergency poison-control contacts sit on a working farm?",
+      "options": [
+        "Folded underneath sealed chemical drums on bottom shelves",
+        "Stored strictly inside a locked tractor glovebox outdoors",
+        "Kept at the local supplier shop twenty miles down the road",
+        "Posted visibly outside the locked storage door for fast reach"
+      ],
+      "answer": 3,
+      "explanation": "During an accidental splash or spill, helpers need immediate access to first-aid and hazard details without entering a contaminated room."
+    }
+  ]
+}

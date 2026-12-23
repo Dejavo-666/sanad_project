@@ -1,0 +1,232 @@
+{
+  "minutes": 18,
+  "recap": "From the soil texture hand test, you know how sandy, loamy, and clay soils behave very differently in infiltration, drainage, and root aeration. From irrigation zoning, you also know why grouping crops with matching root depth and schedules avoids both under-watering and chronic waterlogging.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "In dry and irrigated regions alike, water does not only feed crops—it also brings dissolved salts into the root zone. As plants absorb water and sun evaporates moisture from the bed surface, those salts stay behind and slowly rise until roots struggle to pull water even from damp soil. Recognising salinity clues early and connecting them to slow drainage and accredited lab testing saves yields, soil structure, and irrigation budgets before damage turns irreversible.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading salt crusts, leaf scorch, and slow-draining low spots",
+      "body": "Dissolved salts travel wherever irrigation water ends up evaporating. Look first along raised drip shoulders, the outer dry edge of wetting circles, and low patches beside wheel tracks: powdery white or pale grey crusts that crumble lightly between fingers show salts accumulating on the surface. Beneath a white crust, fine-textured clay soil often stays smeared, dark, or sticky longer than neighbouring beds, leaving shallow puddles long after a normal run stops.\n\nOn living crops, salinity mimics drought stress with extra edge burn. Older lower leaves often turn dull blue-green or yellowish, then develop crisp brown scorched rims starting at the tips and moving inward along the margins, while stems stay stunted even when root depth still feels cool and wet. Always compare the pattern across the block: widespread stunting paired with white surface rings, patchy bare spots in low basins, and soggy slow-draining soil points far more strongly to salinity and poor drainage than to a single pest or broken emitter."
+    },
+    {
+      "type": "image",
+      "heading": "White salt crust forming along the edge of a drip-irrigated ridge",
+      "picture": {
+        "brief": "Close outdoor photograph of a dark dry soil ridge beside a black drip irrigation lateral showing a distinct powdery white salt crust ring outlining the outer edge of the moist wetting zone, healthy green crop leaf edge nearby showing mild brown scorch.",
+        "alt": "White salt crust ring along the dry outer rim of a drip wetting strip."
+      },
+      "caption": "Salts migrate outward with soil water and concentrate right where evaporation stops along the rim of a wetting strip."
+    },
+    {
+      "type": "diagram",
+      "heading": "How irrigation salts accumulate versus flush safely below roots",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            {
+              "id": "r_top",
+              "label": "Clean soil surface",
+              "thickness": "thin"
+            },
+            {
+              "id": "r_root",
+              "label": "Active root zone",
+              "thickness": "medium"
+            },
+            {
+              "id": "r_drain",
+              "label": "Open drainage below",
+              "thickness": "thick"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            {
+              "id": "w_crust",
+              "label": "White salt crust",
+              "thickness": "thin"
+            },
+            {
+              "id": "w_root",
+              "label": "Salty stressed roots",
+              "thickness": "medium"
+            },
+            {
+              "id": "w_pan",
+              "label": "Blocked clay hardpan",
+              "thickness": "thick"
+            }
+          ]
+        },
+        "reason": "Without open downward drainage beneath the roots, extra water cannot carry salts away and instead traps soggy salty water right around the plant."
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Checking a suspected salty or waterlogged block step by step",
+      "items": [
+        "Walk the block after an ordinary irrigation run and mark every low basin where puddles linger or surface crust forms pale rings.",
+        "Dig a narrow inspection pit beside stressed plants to check root-depth moisture, smell for sour waterlogged odour, and feel for a dense compacted layer blocking downward flow.",
+        "Check leaf margins on older leaves and compare affected plants with higher, better-drained rows fed by the exact same valve and emitters.",
+        "Photograph soil crusts, root appearance, and leaf symptoms alongside the water source and recent irrigation history before planning any change.",
+        "Stop guessing home remedies—collect clean soil and water samples for an accredited lab test and review the written report with an agronomist."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view of a hand shovel beside a narrow shallow soil inspection hole in a farm bed showing dark wet compacted clay below lighter crumbly topsoil, stressed small vegetable row in soft background.",
+            "alt": "Shallow soil pit revealing compacted slow-draining clay beneath topsoil."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close natural-light photo of an adult hand holding an older crop leaf with crisp dry brown scorched outer margins beside a normal green leaf from a well-drained row for comparison, farm field background.",
+            "alt": "Older crop leaf with brown scorched salt-stress edges beside a healthy leaf."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why lab soil and water tests guide leaching and crop choice",
+      "body": "Visual signs tell you where trouble lives, not how severe it is or which salts dominate. Salinity includes total dissolved salts, sodium that collapses fine clay pores into slick impermeable mud, chloride or boron toxicities that burn leaves directly, and high bicarbonate that plugs emitters and locks up iron. Dumping heavy extra water blindly to leach salts off a block with a tight hardpan or high water table makes waterlogging worse, wastes scarce water, and pushes salts straight back up as soon as soil dries.\n\nAccredited laboratory reports measure both irrigation water quality and root-zone soil chemistry so an agronomist can match solutions safely. That report shows whether a water source fits sensitive crops or calls for salt-tolerant varieties, whether periodic leaching runs are practical given your soil drainage, and whether soil structure needs organic matter or specific mineral amendments such as gypsum verified by sodium results. Never add strong acids, gypsum piles, or heavy salt-flushing schedules on guesswork alone—consult your local extension service or qualified soil specialist for the correct crop threshold and leaching plan for your exact lab report and climate."
+    },
+    {
+      "type": "warning",
+      "body": "Do not apply unverified soil amendments, heavy leaching water onto poor-drainage clay, or strong acid treatments to chase white crusts. Blind leaching wastes water and can drown roots or send salty runoff into neighbouring wells and fields. Handle any chemical amendment strictly under written agronomist guidance, and leave subsurface drainage excavations to qualified civil or irrigation engineers."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Inspecting root depth, drainage layers, and leaf patterns together before attributing wilt to lack of water.",
+        "Testing both irrigation water and root-zone soil at an accredited lab to guide crop choice and leaching.",
+        "Protecting soil structure with gentle organic matter, mulches that reduce surface evaporation, and working only when dry enough."
+      ],
+      "bad": [
+        "Running longer daily waterings onto soggy crusted beds assuming scorched leaves simply need more moisture.",
+        "Spreading heavy gypsum or chemical water treatments purely because a neighbour used them on a different soil.",
+        "Placing salt-sensitive seedlings straight along the dry evaporation rim of a drip wetting strip."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Soil salinity",
+          "original": "Soil salinity",
+          "meaning": "Excess soluble salts accumulated in the root zone that reduce a plant's ability to absorb water."
+        },
+        {
+          "term": "Salt crust",
+          "original": "Surface salt crust",
+          "meaning": "A pale powdery mineral ring left behind on ridges or wetting edges after irrigation water evaporates."
+        },
+        {
+          "term": "Leaching",
+          "original": "Salt leaching",
+          "meaning": "Applying guided extra water—only where drainage works—to push excess soluble salts safely below the roots."
+        },
+        {
+          "term": "Sodium hazard",
+          "original": "Sodicity / sodium dispersion",
+          "meaning": "High sodium levels that make fine clay particles swell and seal soil pores, causing severe crusting and slow drainage."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Pale crumbly surface crusts, brown scorched leaf edges, and lingering puddles signal salinity or drainage failure—not simple thirst.",
+    "Always inspect beneath the surface for compacted layers, sour waterlogged smell, and root health before lengthening irrigation runs.",
+    "Leaching only removes salts safely when open downward drainage carries salty water below the active root zone.",
+    "Base crop selection, soil amendments, and leaching plans strictly on accredited water and soil laboratory reports reviewed with an agronomist."
+  ],
+  "exercise": {
+    "title": "Map field salinity and slow-drainage clues on paper",
+    "steps": [
+      "Choose a small irrigated bed, orchard strip, or diagrammed farm block and sketch its high ground, low corners, emitter lines, and observed puddle zones.",
+      "Walk gently along the rows after watering (without stepping onto wet clay) and mark any pale surface crusts, slow-draining spots, or scorched lower leaf rims onto your map.",
+      "Compare two zones—one well-drained higher row and one lower wet strip—and write two sentences explaining why adding extra water alone fails without open drainage.",
+      "Draft a short list of questions to bring with clean lab samples to an agronomist or local agricultural extension office."
+    ],
+    "doneWhen": "You have a simple field map marking drainage and salt clues plus a written list of questions for accredited soil and water testing.",
+    "safety": [
+      "Wear sturdy boots and wash hands thoroughly after handling unknown farm soils or crusts, as salts and runoff may irritate skin or eyes.",
+      "Avoid digging near buried pipes, irrigation cables, or overhead utility poles—check site maps first.",
+      "Do not pour acids or unverified chemical cleaners onto soil patches or inside irrigation lines."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Older lower leaves show dry brown scorched margins and pale powdery rings outline a wet drip bed. What is the likeliest explanation?",
+      "options": [
+        "Excess dissolved salts rising around the roots and edge",
+        "Deep shade from neighbouring rows stopping midday drying",
+        "Mild cool-night chilling slowing early morning leaf opening",
+        "Too much fresh compost mulch releasing rapid nitrogen gas"
+      ],
+      "answer": 0,
+      "explanation": "Powdery pale crusts at wetting edges paired with brown scorched older leaf margins while soil stays damp are classic clues of salt accumulation."
+    },
+    {
+      "id": "q2",
+      "question": "Why does trying to flush white crusts with heavy extra water fail on a low clay block that has a dense compacted hardpan underneath?",
+      "options": [
+        "Heavy water turns harmless potassium directly into sodium",
+        "White surface crusts repel fresh irrigation water permanently",
+        "Trapped water cannot carry salts downward past the hardpan",
+        "Extra water cools the topsoil until roots stop transpiring"
+      ],
+      "answer": 2,
+      "explanation": "Leaching requires open downward drainage; a blocked hardpan holds soggy salty water around the roots and makes both drowning and salt stress worse."
+    },
+    {
+      "id": "q3",
+      "question": "Where do dissolved irrigation salts concentrate most visibly along a drip-irrigated vegetable ridge?",
+      "options": [
+        "Directly inside the clear wet puddle beneath each emitter",
+        "Along the outer drier edge where soil water evaporates",
+        "Deep below the wetting ball inside open sandy gravel",
+        "Along the shaded stem collar beneath heavy organic mulch"
+      ],
+      "answer": 1,
+      "explanation": "Water travels outward from emitters carrying dissolved salts, and as moisture evaporates at the outer drier rim, those salts crystallise visibly there."
+    },
+    {
+      "id": "q4",
+      "question": "Before buying gypsum or changing a crop plan to tackle crusty sticky clay, what should you rely on first?",
+      "options": [
+        "A second hand-ribbon texture check after the next heavy rain",
+        "The exact amendment plan a neighbour used on sandy land",
+        "Visual comparison of leaf greenness at bright midday hours",
+        "Accredited lab tests of both the soil and irrigation water"
+      ],
+      "answer": 3,
+      "explanation": "Only lab results reveal whether poor structure comes from excess sodium, salinity, bicarbonate, or simple compaction—guiding safe, targeted remedies."
+    },
+    {
+      "id": "q5",
+      "question": "Why does a thick organic mulch help limit surface salt crusting on a moderately saline drip-irrigated bed?",
+      "options": [
+        "Mulch absorbs sodium ions out of incoming mains water",
+        "Mulch slows surface evaporation that pulls salts upward",
+        "Mulch converts dissolved chloride into gentle plant sugar",
+        "Mulch raises clay soil into loose gravel within one season"
+      ],
+      "answer": 1,
+      "explanation": "By shading bare soil and cutting direct evaporation from the bed top, mulch reduces the upward wicking of water that deposits salts at the surface."
+    }
+  ]
+}

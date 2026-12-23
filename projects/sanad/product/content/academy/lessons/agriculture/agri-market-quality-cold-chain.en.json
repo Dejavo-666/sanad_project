@@ -1,0 +1,218 @@
+{
+  "minutes": 17,
+  "recap": "From cutting post-harvest losses through shade and gentle handling, you know how morning picking, short-trimmed stems, clean vented crates, and immediate cull sorting slow field heat and fungal decay. Grading and cold-chain planning carry that exact discipline straight to market delivery.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Top-grade fruit sitting in the same box beside tiny scarred culls drops the price of the ENTIRE crate—buyers always pay for the weakest piece they see. Consistent grading by soundness and size, clean ventilated packing, and unbroken cooling from field shade to buyer dock turn ordinary farm harvests into dependable repeat market sales.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why consistent grading protects price and buyer trust",
+      "body": "Wholesale markets, shops, and box-scheme buyers rely on predictability: when they order a top-grade crate, they expect uniform ripeness, matching size, clean dry skins, and zero hidden rot underneath the top layer. Putting bruised seconds inside the bottom of a nice box wins one careless sale and loses the buyer for the whole season.\n\nKeep grading honest and simple with two or three clear tiers agreed with your buyer before harvest: **Grade 1 (uniform sound)** for fresh retail displays, **Grade 2 (sound but slight cosmetic marks or odd sizes)** for cooking, local markets, or direct households, and **culls (cracked, leaking, pest-bored, or rotting)** removed strictly out of food sales. Never mix hot uncooled produce straight with already chilled crates—warm condensation drips immediately onto dry fruit and sparks rapid mould."
+    },
+    {
+      "type": "diagram",
+      "heading": "Unbroken cold-chain steps from farm shade to market buyer",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "grade",
+            "label": "Honest soundness/size grading"
+          },
+          {
+            "id": "pack",
+            "label": "Clean vented uncrushed pack"
+          },
+          {
+            "id": "cool",
+            "label": "Pre-cool before closed transit"
+          },
+          {
+            "id": "load",
+            "label": "Airflow gaps inside clean van"
+          },
+          {
+            "id": "sell",
+            "label": "Prompt shaded dock handoff"
+          }
+        ],
+        "notes": {
+          "grade": "Separate top, second, and cull grades cleanly.",
+          "pack": "Avoid overfilling so rims carry stack weight.",
+          "cool": "Strip field heat before doors shut tight.",
+          "load": "Never block cold air against walls or roofs.",
+          "sell": "Unload fast so temperature stays steady."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Uniform graded produce packed cleanly inside ventilated cartons",
+      "picture": {
+        "brief": "Medium indoor photo on a clean bright farm packing table showing three neat open vented cardboard cartons of uniform glossy red bell peppers sorted cleanly by matching size and ripeness, dry clean surfaces, plain unprinted box walls.",
+        "alt": "Uniform graded peppers packed cleanly into separate vented cartons."
+      },
+      "caption": "Matching ripeness and size across every layer—never hiding seconds underneath—earns repeat wholesale trust."
+    },
+    {
+      "type": "order",
+      "heading": "Packing and transit routine to protect quality to market",
+      "items": [
+        "Confirm buyer expectations before picking: preferred ripeness stage, crate weight limits, ventilation style, and whether cooling storage applies.",
+        "Sort strictly on a clean shaded dry table wearing clean gloves or clean hands—keep sound fruit gently apart by ripeness and size so faster-ripening items never spoil green crates.",
+        "Fill crates only below rim height so the crate wall—never the soft fruit underneath—carries stacking weight during bumpy rural road rides.",
+        "Pre-cool crops inside clean approved cool rooms (checking crop sensitivity with extension tables, since chilling-sensitive crops like tomatoes, cucumbers, or citrus suffer cold injury if cooled too harshly) before loading into clean insulated vehicles.",
+        "Leave clear air channels along van walls, floors (using pallets), and ceiling, keep transit trips brisk out of midday sun, and log departure condition beside the buyer's receipt."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close indoor photo comparing two clean stacked plastic produce crates: safe slightly under-rimmed fill where crate corners take full stacking load above glossy healthy fruit, clean dry packing shed light.",
+            "alt": "Produce packed neatly below crate rim height so walls bear stacking load."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium outdoor photo at a shaded farm loading bay showing neat clean produce pallets rolled carefully into the clean open rear of a white insulated delivery van with visible air spacing between rows and walls.",
+            "alt": "Clean palletised produce loaded neatly with airflow gaps inside a delivery van."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Cold-chain realities, chilling injury, and electrical safety",
+      "body": "A cold chain is only as strong as its warmest break: leaving cooled berries baking on an open sunlit loading apron for an hour ruins hours of careful refrigeration. Remember too that NOT every crop loves the same chilly room—leafy greens, broccoli, and stone fruit favour cooler rooms, whereas warm-season crops like bananas, basil, tomatoes, and cucumbers develop pitted dull skins and off-flavours if chilled too cold. Check official post-harvest extension charts for your exact crop's safe holding range rather than piling every vegetable into one generic box.\n\nIf your farm uses commercial cold rooms or refrigerated vans, leave every compressor, refrigerant line, thermostat, and mains panel strictly to licensed refrigeration technicians and electricians—and confirm inside emergency door-release latches and alarms always work smoothly so nobody can ever be trapped inside a walk-in cooler."
+    },
+    {
+      "type": "warning",
+      "body": "Walk-in cold rooms pose deadly entrapment, slip, and electrical hazards—always verify internal safety door releases work before loading pallets, keep floors dry and clear, and never tamper with compressors, refrigerant pipes, or mains panels. Leave all cooling-unit repairs strictly to licensed refrigeration technicians and electricians."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Grading honestly into consistent size and soundness tiers with clean dry skins on every layer.",
+        "Leaving crate rims above soft fruit and keeping clear airflow channels inside clean delivery vans.",
+        "Matching cooling to crop sensitivity via extension charts and keeping cold-room releases functional."
+      ],
+      "bad": [
+        "Hiding bruised low-grade fruit beneath shiny top layers to chase one extra coin on a crate.",
+        "Over-heaping soft tomatoes above box rims until upper stacks crush lower layers during transit.",
+        "Putting chilling-sensitive crops into overly cold rooms or hauling fresh food inside dirty fuel vans."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Grading",
+          "original": "Produce grading",
+          "meaning": "Sorting harvested crops into uniform tiers of ripeness, size, and soundness so buyers know exactly what sits inside each box."
+        },
+        {
+          "term": "Cold chain",
+          "original": "Cold chain",
+          "meaning": "Maintaining continuous suitable cooling and clean airflow from post-harvest shade through packing, transit, and buyer handoff."
+        },
+        {
+          "term": "Chilling injury",
+          "original": "Chilling injury",
+          "meaning": "Surface pitting, browning, or poor flavour triggered when cold-sensitive crops sit inside excessively chilly storage."
+        },
+        {
+          "term": "Pre-cooling",
+          "original": "Pre-cooling",
+          "meaning": "Removing field heat steadily before loading produce into closed transit trucks designed to hold temperature rather than pull it down."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Honest uniform grading by soundness, ripeness, and size protects market prices and wins loyal repeat buyers.",
+    "Pack below crate rim height so walls bear stacking weight, leaving clear airflow channels inside clean insulated vans.",
+    "Match holding temperatures to crop sensitivity using extension charts so cold-sensitive fruit escapes chilling injury.",
+    "Verify internal cold-room safety door releases work every week, and leave compressors and refrigerants to licensed technicians."
+  ],
+  "exercise": {
+    "title": "Draft a grading spec and cold-chain transit card on paper",
+    "steps": [
+      "Pick one marketable crop you know well and write a three-tier grading sheet (Grade 1, Grade 2, and Cull) describing soundness, colour/ripeness, and blemishes clearly.",
+      "Sketch a simple cross-section of a stacked crate and a loaded delivery van showing rim clearance, pallets off the floor, and airflow channels along walls.",
+      "Write two reminders checking whether that specific crop prefers chilly storage or moderate cool storage (checking an official post-harvest chart later).",
+      "List three safety checks around cold rooms and loading bays (working inside release handle, dry non-slip floor, licensed technician for cooling units)."
+    ],
+    "doneWhen": "You have a neat grading card, crate/van airflow diagram, and cold-room safety checklist.",
+    "safety": [
+      "This exercise is paper planning and dry visual study only—never open refrigerant pipes, compressor covers, or electrical cold-room panels.",
+      "Always verify internal walk-in safety releases function smoothly before entering any commercial cooler.",
+      "Use clean food-only vehicles free of fuel, chemicals, or animal manure odours for produce transport."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does hiding a layer of small bruised fruit underneath shiny top-grade fruit hurt a farm financially over the season?",
+      "options": [
+        "Buyers quickly lose trust and downgrade or refuse future loads",
+        "Bottom bruised layers brighten top fruit ripeness during rides",
+        "Mixed grades help cardboard cartons dry faster inside vans",
+        "Wholesale docks pay extra bonuses only for mixed-size crates"
+      ],
+      "answer": 0,
+      "explanation": "Buyers price crates by the weakest quality found inside; dishonest packing destroys repeat business and accelerates rot across good fruit."
+    },
+    {
+      "id": "q2",
+      "question": "Why should soft fruit always sit slightly BELOW the upper rim of stacked plastic harvest crates during road transport?",
+      "options": [
+        "Lower fills chill fruit slower against warm loading aprons",
+        "So crate walls carry stacking weight without crushing fruit",
+        "So dust drifts cleanly down between loose top layers first",
+        "Lower rims help stems slide smoothly through open van doors"
+      ],
+      "answer": 1,
+      "explanation": "Overfilled crates turn fragile fruit into the structural support for every box stacked above, crushing entire loads on bumpy tracks."
+    },
+    {
+      "id": "q3",
+      "question": "Which crop risk appears if warm-season produce like basil, bananas, or cucumbers sits inside an overly cold storage room?",
+      "options": [
+        "Excessive firmness that resists bruising on gravel tracks",
+        "Faster sweetening turning sour green fruit bright orange",
+        "Chilling injury causing pitted skins and poor off-flavours",
+        "Instant frost hardening sealing leaf pores cleanly forever"
+      ],
+      "answer": 2,
+      "explanation": "Cold-sensitive crops suffer cellular chilling injury well above freezing; always confirm crop-specific ranges from extension tables."
+    },
+    {
+      "id": "q4",
+      "question": "Why do refrigerated delivery trucks expect produce to be pre-cooled BEFORE doors shut for transit?",
+      "options": [
+        "Warm crates lock insulated van doors closed by vacuum force",
+        "Truck units hold steady temperatures better than stripping heat",
+        "Pre-cooling washes field dirt cleanly off plastic crate slots",
+        "Cold air channels open automatically only under frozen pallets"
+      ],
+      "answer": 1,
+      "explanation": "Most transport coolers maintain temperature rather than cooling hot stacks rapidly—removing field heat first protects the whole cold chain."
+    },
+    {
+      "id": "q5",
+      "question": "Which critical safety feature must always work inside any commercial walk-in cold room?",
+      "options": [
+        "An unlocked spare fuel shelf mounted beside the condenser",
+        "A direct floor hose spraying water straight across fan boxes",
+        "An unvented padlock latched strictly from the outside wall",
+        "A working internal emergency door-release handle and alarm"
+      ],
+      "answer": 3,
+      "explanation": "Walk-in entrapment is rapidly fatal; functioning internal releases, alarms, and licensed refrigeration service keep staff safe."
+    }
+  ]
+}

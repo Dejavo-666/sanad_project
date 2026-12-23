@@ -1,0 +1,238 @@
+{
+  "minutes": 19,
+  "recap": "From choosing sand, disc, and screen filters and collecting clean soil and water lab samples, you know how physical filters trap grit and algae while accredited lab tests uncover hidden water chemistry. Those reports directly guide how you address stubborn biofilms, iron rust, and chalky scale.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "A clean sand filter still cannot stop invisible dissolved iron, bicarbonate hardness, or microscopic bacteria from cementing drip emitters shut from the inside. Recognising organic slime, rust-brown iron staining, and hard white calcium scale—through lab reports and careful emitter checks—helps you act safely while keeping acid or chlorination dosing designs strictly in the hands of certified irrigation specialists.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading three stubborn water deposits: slime, iron, and calcium scale",
+      "body": "When clean filtered lines still lose uniformity quickly, look inside an opened flush cap and check the accredited water lab report for three distinct culprits. **Organic algae and bacterial slime** show up as dark green, grey, or clear slippery jelly coating inner tubing walls and smelling faintly swampy; they flourish inside sunlit ponds and warm low-flow rows fed by nutrients.\n\n**Iron and manganese deposits** leave rusty orange-brown or blackish gritty sludge inside valves, filter bowls, and white tank stains—often invisible in clear well water until oxygen hits the stream and turns dissolved iron solid inside pipes. **Calcium carbonate (lime) scale** appears as hard pale chalky white crusts clinging tightly around emitter tips and cooling-pad bottoms, especially where hard bicarbonate-rich water evaporates under hot sun. Note that squeezing vinegar onto a dried white sample is only a rough visual clue—true diagnosis belongs to an accredited water chemistry test."
+    },
+    {
+      "type": "diagram",
+      "heading": "Diagnosing emitter deposits before asking a specialist for treatment",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "sign",
+            "label": "Open flush cap residue check",
+            "kind": "sensor"
+          },
+          {
+            "id": "bio",
+            "label": "Slippery slime (organics)",
+            "kind": "part"
+          },
+          {
+            "id": "iron",
+            "label": "Rust-brown sludge (iron)",
+            "kind": "part"
+          },
+          {
+            "id": "calc",
+            "label": "Chalky crust (lime scale)",
+            "kind": "part"
+          },
+          {
+            "id": "pro",
+            "label": "Lab test + certified design",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "sign",
+            "to": "bio",
+            "kind": "signal"
+          },
+          {
+            "from": "sign",
+            "to": "iron",
+            "kind": "signal"
+          },
+          {
+            "from": "sign",
+            "to": "calc",
+            "kind": "signal"
+          },
+          {
+            "from": "bio",
+            "to": "pro",
+            "kind": "signal"
+          },
+          {
+            "from": "iron",
+            "to": "pro",
+            "kind": "signal"
+          },
+          {
+            "from": "calc",
+            "to": "pro",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "sign": "Collect residue safely after depressurising.",
+          "bio": "Shade tanks and upgrade sand/disc filtration.",
+          "iron": "Needs lab testing; aeration or settling designs.",
+          "calc": "Avoid incompatible fertiliser mixes and check lab.",
+          "pro": "Never dose acids or chlorine by guesswork."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Chalky white calcium scale crusting an aged emitter tip",
+      "picture": {
+        "brief": "Close outdoor macro photo of a black plastic drip irrigation emitter tip along dry brown farm soil showing distinct hard pale white chalky mineral scale crust ringing the outer droplet opening, crisp natural light.",
+        "alt": "Hard white chalky mineral scale crust built up around a drip emitter outlet."
+      },
+      "caption": "White chalky scale signals hard mineral water evaporating onto emitter outlets—always confirm severity via an accredited water lab."
+    },
+    {
+      "type": "image",
+      "heading": "Rust-brown iron staining inside an opened irrigation filter housing",
+      "picture": {
+        "brief": "Close outdoor view beside a dry bucket of an opened plastic drip filter housing interior coated with soft reddish-brown rusty iron sediment slime after depressurising, gloved adult hand resting on the clean rim outside.",
+        "alt": "Rust-brown iron sludge coating inside a depressurised irrigation filter bowl."
+      },
+      "caption": "Dissolved iron in clear well water oxidises into orange-brown sticky sludge that rapidly chokes fine emitter mazes."
+    },
+    {
+      "type": "text",
+      "heading": "Why acid and chlorination dosing stay strictly with certified specialists",
+      "body": "Prevention comes long before harsh chemicals: opaque tank covers block algae sunlight, sand media tanks strip suspended organics early, regular line flushing removes young slime before it hardens, and keeping incompatible fertilisers separated prevents artificial scale inside manifolds. On iron-rich wells, specialists sometimes combine settling ponds, aeration basins, or dedicated iron filters ahead of fine drip stations.\n\nWhen severe stubborn biofilms or hard lime scale force chemical remediation—such as controlled **chlorination** for organic slime or controlled **acid injection** for calcium scale—both carry extreme human, environmental, and pipe-damage hazards. **NEVER mix acid and chlorine together**, even accidentally through shared hoses or tanks: they react instantly into deadly chlorine gas. Strong acids blind eyes, burn skin, corrode metal fittings, and kill crops or beneficial soil microbes if mis-dosed; excess chlorine damages rubber seals and aquatic life downstream. Certified irrigation specialists calculate exact target chemistry from lab reports, install locked metering pumps with certified backflow protection, wear full splash PPE, and supervise neutral flushing."
+    },
+    {
+      "type": "warning",
+      "body": "NEVER mix chlorine bleach or hypochlorite with any acid—the reaction creates deadly toxic chlorine gas instantaneously. Acid and chlorination injection designs carry extreme burn, eye-loss, pipe-rupture, and water-pollution risks that belong strictly to certified irrigation specialists using lab-based dosing plans, approved backflow preventers, locked stores, and full PPE. Call poison control immediately after any exposure or fume leak."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using opaque covers, sand filtration, regular flushing, and compatible fertilisers to curb deposits first.",
+        "Pairing flush-cap visual clues with accredited water lab reports before planning treatment.",
+        "Handing all acid or chlorination dosing designs strictly to certified irrigation specialists."
+      ],
+      "bad": [
+        "Pouring household bleach or pool acid straight into an open farm tank by rough guess.",
+        "Storing chlorine jugs and acid bottles together or flushing both through the same unwashed injector.",
+        "Assuming crystal-clear well water holds zero dissolved iron, bicarbonate, or mineral scale risk."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Biofilm",
+          "original": "Organic biofilm / slime",
+          "meaning": "Slippery colonies of bacteria and algae coating inner pipe walls that glue fine silt together inside emitters."
+        },
+        {
+          "term": "Iron precipitation",
+          "original": "Iron oxidation sludge",
+          "meaning": "Invisible dissolved iron turning into rusty orange solid sludge once exposed to air or oxidisers inside pipes."
+        },
+        {
+          "term": "Calcium scale",
+          "original": "Calcium carbonate scale",
+          "meaning": "Hard chalky white mineral crust left behind by hard bicarbonate-rich water inside emitters and cooling pads."
+        },
+        {
+          "term": "Chlorine gas hazard",
+          "original": "Acid + chlorine reaction",
+          "meaning": "Lethal toxic fumes released immediately whenever chlorine products meet acids in tanks, lines, or drains."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Identify deposits by clue and lab report: slippery slime (biofilm), rusty sludge (iron), and chalky crust (calcium scale).",
+    "Start with non-chemical prevention: shade tanks, upgrade sand/disc filtration, flush routinely, and avoid incompatible fertiliser mixes.",
+    "Crystal-clear well water can still carry dissolved iron or hardness that precipitates inside lines and emitters.",
+    "Acid and chlorination dosing belong strictly to certified irrigation specialists—never mix chlorine and acid together under any circumstance."
+  ],
+  "exercise": {
+    "title": "Build a deposit-diagnosis and prevention log on paper",
+    "steps": [
+      "Create a three-column paper reference table for Organic Slime, Iron Sludge, and Calcium Scale.",
+      "Under each column, note: visible end-cap clue, likely water source, non-chemical prevention step, and which item to request from the accredited lab.",
+      "Write one highlighted safety box stating clearly why acid and chlorine products must never share tanks, hoses, or storage shelves.",
+      "List the certified specialist steps required whenever prevention alone cannot clear stubborn clogging."
+    ],
+    "doneWhen": "You have a complete three-deposit reference table, non-chemical prevention habits, and a clear specialist boundary box.",
+    "safety": [
+      "This exercise is paper planning only—never open, pour, mix, or dose acids, chlorine, or oxidising chemicals into any irrigation tank.",
+      "Never store acid containers beside chlorine containers or reuse hoses between them.",
+      "Call poison control and evacuate upwind immediately if chlorine fumes ever appear."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens if an irrigation worker accidentally injects acid and chlorine products together inside the same stock tank or line?",
+      "options": [
+        "They neutralise calmly into harmless salty crop water",
+        "They dissolve calcium scale twice faster with zero risk",
+        "They release deadly toxic chlorine gas instantaneously",
+        "They leave clear iron oxide safely trapped in sand beds"
+      ],
+      "answer": 2,
+      "explanation": "Mixing any acid with chlorine unleashes lethal toxic gas immediately—both must always remain strictly separated and specialist-managed."
+    },
+    {
+      "id": "q2",
+      "question": "Crystal-clear water drawn straight from a deep well coats filter bowls with rusty orange-brown sludge after pumping. What explains it?",
+      "options": [
+        "Fine pollen drifting into sealed buried pipes overnight",
+        "Dissolved iron oxidising into solid sludge once exposed to air",
+        "Algae blooms multiplying inside dark stainless well casings",
+        "Plastic drip emitters melting slightly inside cool loam soil"
+      ],
+      "answer": 1,
+      "explanation": "Well water often looks spotless until oxygen converts invisible dissolved iron into sticky orange precipitates that plug emitters."
+    },
+    {
+      "id": "q3",
+      "question": "Which deposit builds hard pale chalky white crusts around emitter openings and bottom edges of evaporative cooling pads?",
+      "options": [
+        "Calcium carbonate lime scale from hard mineral water",
+        "Soft dark bacterial biofilm fed by sunlit pond algae",
+        "Orange manganese rust flakes from deep steel pumps",
+        "Organic peat fibres slipping through torn mesh sleeves"
+      ],
+      "answer": 0,
+      "explanation": "Hard water rich in calcium and bicarbonate leaves crusty white mineral scale wherever water evaporates repeatedly."
+    },
+    {
+      "id": "q4",
+      "question": "Which first-line NON-chemical step cuts organic algae slime fastest inside an open farm tank feeding drip lines?",
+      "options": [
+        "Increasing morning fertiliser concentration inside stock drums",
+        "Removing the secondary control filter past sand vessels",
+        "Running longer midday watering cycles at slower velocity",
+        "Covering tanks to block sunlight and maintaining sand filters"
+      ],
+      "answer": 3,
+      "explanation": "Algae need light to bloom; shading tanks, filtering in depth with sand media, and routine flushing cut slime safely before chemistry."
+    },
+    {
+      "id": "q5",
+      "question": "Who should design and supervise controlled acid or chlorination injection when stubborn emitter deposits cannot be flushed away?",
+      "options": [
+        "A certified irrigation specialist using accredited lab results",
+        "Any helper pouring household bleach cautiously from memory",
+        "A pool cleaner copying backyard swimming dosing guesses",
+        "A tractor operator adjusting bypass valves during spraying"
+      ],
+      "answer": 0,
+      "explanation": "Chemical water treatment requires lab chemistry calculations, certified dosing hardware, backflow prevention, PPE, and formal oversight."
+    }
+  ]
+}

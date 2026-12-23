@@ -1,0 +1,218 @@
+{
+  "minutes": 17,
+  "recap": "From daily routine care for sheep and goats, you know how calm daily observation, steady clean water, secure latches, and early notes on limping or bloating keep a small flock healthy. You also know why stressed mothers with newborns demand wide quiet respect and trained veterinary help when needed.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "Cold rain, muddy bedding, and biting drafts take a far heavier toll on newborn lambs and kids than mild winter air alone. Preparing clean, dry, draft-free birthing pens before expected lambing or kidding—while recognising stalled labour or weak newborns quickly—raises survival rates sharply, protects handlers from defensive mothers, and gets the veterinarian onto the farm before trouble turns fatal.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why wet, muddy, drafty pens threaten newborns faster than cold air",
+      "body": "A healthy dry lamb or kid with a full warm belly handles cool winter weather surprisingly well once its coat dries fluffy. Wind and dampness change everything: wet newborn fleece loses insulation in minutes, cold concrete or soaked manure steals body heat rapidly, and chilling leaves newborns too weak to stand and nurse vital colostrum.\n\nDrafts are very different from gentle high fresh-air exchange. Solid lower walls (wind-blocking panels, stone walls, or clean straw-bale barriers) shelter animals right down at floor height where newborns curl up sleeping, while high protected openings above animal height let stale moisture and ammonia drift quietly away without creating icy floor tunnels. Good seasonal shelter also stays raised above yard runoff so winter cloudbursts never turn birthing pens into slippery cold mud."
+    },
+    {
+      "type": "order",
+      "heading": "Preparing clean birthing pens ahead of expected lambing or kidding",
+      "items": [
+        "Clear out old manure and damp soiled straw completely from the birthing shed well before due dates, and let sunlit floor surfaces dry cleanly under veterinary hygiene guidance.",
+        "Check fences, hurdles, gates, and latches from firm ground—remove protruding nails, loose wire coils, and sharp sheet edges that tear udders or trap newborn legs.",
+        "Block low floor-level cracks against cold wind drafts while keeping high upper vents open enough to prevent damp condensation dripping onto mothers and babies.",
+        "Spread a deep fresh layer of dry clean straw bedding (dry enough to kneel on comfortably without damp cold seeping through) and stage clean shallow water troughs safe from drowning newborns.",
+        "Arrange small quiet bonding pens (lambing or kidding jugs) alongside easy escape gates, warm dry towels, a bright torch, and your licensed veterinarian's phone number visibly posted."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium interior farm photo of a simple dry stone-and-timber sheep shelter showing solid low windbreak walls blocking cold floor drafts, high slatted ventilation openings near the roofline, clean swept floor ready for bedding, soft daylight.",
+            "alt": "Dry livestock shelter with solid lower windbreak walls and high ridge ventilation."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium interior photo of tidy wooden-fenced individual lambing pens lined deeply with bright clean dry golden straw bedding, sturdy latched low gates, clean shallow water buckets secured against tipping, quiet dry barn.",
+            "alt": "Individual birthing pens lined with deep dry clean straw bedding."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Seasonal birthing pen layout separating high vents from floor warmth",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "vent",
+            "label": "High protected air vents",
+            "thickness": "thin"
+          },
+          {
+            "id": "zone",
+            "label": "Calm dry mother and newborn",
+            "thickness": "medium"
+          },
+          {
+            "id": "wall",
+            "label": "Solid low draft-block walls",
+            "thickness": "medium"
+          },
+          {
+            "id": "bed",
+            "label": "Deep dry straw on raised floor",
+            "thickness": "thick"
+          }
+        ],
+        "notes": {
+          "vent": "Clears damp breath and ammonia without chilling.",
+          "zone": "Quiet bonding space away from crowded older stock.",
+          "wall": "Stops icy wind rushing straight across newborns.",
+          "bed": "Drains moisture away and keeps coats dry and warm."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Healthy mother resting beside dry newborns in clean bedding",
+      "picture": {
+        "brief": "Warm natural-light photo inside a quiet clean farm pen showing a calm healthy ewe resting on thick golden dry straw beside two dry fluffy newborn lambs, sturdy solid wooden wind-block wall behind, wide clear space around them.",
+        "alt": "Healthy ewe resting beside dry newborn lambs on deep clean straw."
+      },
+      "caption": "Quiet dry footing, draft-free lower walls, and calm observation let mother and newborns bond and nurse smoothly."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting stalled labour or weak newborns and calling a vet fast",
+      "body": "Calm observation beats interfering too early—and calling a licensed veterinarian beats attempting risky birthing pulls alone. Normal ewes and does separate quietly from the flock, paw bedding gently, and deliver steadily once active straining begins. Watch silently from outside the gate without crowding, loud shouting, or bright flashlights that startle mothers and delay labour.\n\nCall your licensed veterinarian without delay if a mother strains hard with no progress, looks exhausted or distressed, shows unusual swelling or heavy dark bleeding, or if a newborn fails to stand, stay warm, or nurse colostrum promptly. Also watch carefully after birth for cold shivering, limp ears, hollow belly, weak crying, or wet umbilical navels exposed to dirty bedding. Never attempt internal delivery pulls, cut umbilical cords recklessly, or administer unprescribed oxytocin, antibiotics, or iron shots—leave obstetric help, newborn resuscitation medications, and colostrum-tube plans strictly to your vet."
+    },
+    {
+      "type": "warning",
+      "body": "New mothers guarding lambs or kids can butt or kick aggressively, and certain birthing fluids carry zoonotic infections dangerous to people—especially pregnant helpers—such as brucellosis, Q fever, or toxoplasmosis. Wear disposable gloves and wash arms thoroughly after any pen contact, keep clear escape paths open, and call a licensed veterinarian immediately for stalled labour, retained placenta, or weak chilling newborns."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Cleaning pens early, blocking cold floor drafts, keeping high vents open, and laying deep dry straw.",
+        "Providing quiet bonding jugs, shallow newborn-safe waterers, and clear escape paths around new mothers.",
+        "Observing calmly from outside gates and calling a licensed veterinarian fast for stalled labour or weak young."
+      ],
+      "bad": [
+        "Leaving pregnant mothers on soaked freezing mud exposed to howling floor-level wind tunnels.",
+        "Sealing every single upper shed gap shut until dripping condensation and ammonia fill the barn.",
+        "Handling birthing fluids bare-handed or attempting forceful delivery pulls without veterinary training."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Draft-free shelter",
+          "original": "Draft-free housing",
+          "meaning": "Pen walls that block fast cold air at floor level while allowing stale damp air to escape through high vents."
+        },
+        {
+          "term": "Bonding pen (jug)",
+          "original": "Lambing / kidding jug",
+          "meaning": "A small clean dry individual pen keeping a mother and newborns safely paired during early nursing and bonding."
+        },
+        {
+          "term": "Colostrum",
+          "original": "Colostrum",
+          "meaning": "The mother's first thick antibody-rich milk vital for newborn warmth, gut protection, and disease immunity."
+        },
+        {
+          "term": "Zoonotic risk",
+          "original": "Zoonotic birthing risk",
+          "meaning": "Animal infections passed through birthing fluids or dirty bedding that can seriously sicken human handlers."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Wet bedding and floor-level drafts chill newborns dangerously fast—solid lower walls plus high vents protect them best.",
+    "Clean, inspect, and bed birthing pens deeply with dry straw ahead of due dates, removing sharp hazards and deep water traps.",
+    "Wear gloves around birthing areas to guard against zoonotic infections and always keep clear exit paths from protective mothers.",
+    "Observe labour calmly from outside gates and call a licensed veterinarian immediately for stalled births, heavy bleeding, or weak young."
+  ],
+  "exercise": {
+    "title": "Design a seasonal birthing-pen checklist on paper",
+    "steps": [
+      "Draw a simple top-down shelter plan showing prevailing winter wind direction, solid wind-block walls, high ventilation openings, yard drainage slope, and small individual bonding pens.",
+      "Mark clear handler escape gates and shallow newborn-safe water placement on the sketch.",
+      "Build a two-column preparation checklist separating pre-season shelter fixes (cleaning, fence nails, deep dry straw) from the birthing emergency kit (gloves, towels, torch, posted vet number).",
+      "Write four clear warning signs observed from outside the gate that require an immediate call to a licensed veterinarian."
+    ],
+    "doneWhen": "You have a complete seasonal shelter sketch, preparation checklist, and written veterinary call triggers.",
+    "safety": [
+      "This exercise is paper planning and calm outside-gate observation only—never step into a crowded pen with defensive mothers or handle birthing fluids bare-handed.",
+      "Pregnant people and vulnerable helpers should stay away from birthing pens due to zoonotic infection risks.",
+      "Call a licensed veterinarian immediately for stalled labour, bleeding, or weak newborns—never attempt untrained delivery pulls or unprescribed injections."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a winter lambing or kidding shed combine solid lower walls with open high upper vents?",
+      "options": [
+        "High vents block floor drafts while trapping warm rain",
+        "Solid lower walls stop drafts while high vents clear damp",
+        "Solid lower walls cool summer air beneath low straw beds",
+        "High vents keep newborn lambs jumping inside deep jugs"
+      ],
+      "answer": 1,
+      "explanation": "Floor-height wind strips warmth from newborns fast, while high openings quietly release damp breath and ammonia without icy floor drafts."
+    },
+    {
+      "id": "q2",
+      "question": "Which bedding condition steals body heat from a wet newborn lamb or kid fastest inside a winter pen?",
+      "options": [
+        "Thick dry loose golden straw placed over raised flooring",
+        "Clean dry chopped oat hulls sheltered behind solid boards",
+        "Soaked manure-packed mud or cold bare damp concrete floors",
+        "Deep fresh dry barley straw refreshed cleanly every morning"
+      ],
+      "answer": 2,
+      "explanation": "Damp cold floors and wet soiled bedding draw heat straight out of newborn coats before they can stand and nurse colostrum."
+    },
+    {
+      "id": "q3",
+      "question": "A ewe separates quietly, strains strongly with zero visible progress, and grows exhausted. What is the safest response?",
+      "options": [
+        "Crowd close inside the pen with bright lamps to check often",
+        "Reach straight in bare-handed and pull quickly on any limb",
+        "Give leftover medicine from last winter to relax straining",
+        "Keep calm outside and call a licensed veterinarian promptly"
+      ],
+      "answer": 3,
+      "explanation": "Stalled labour requires trained obstetric judgement and hygiene; untrained pulls injure mother and young and expose handlers to infection."
+    },
+    {
+      "id": "q4",
+      "question": "Why must helpers wear disposable gloves and follow strict handwashing around lambing and kidding pens?",
+      "options": [
+        "Birthing fluids can carry serious zoonotic infections",
+        "Gloves keep newborn coats dry faster during winter wind",
+        "Bare skin stains thick yellow colostrum during milking",
+        "Warm fingers frighten mothers away from licking newborns"
+      ],
+      "answer": 0,
+      "explanation": "Infections such as brucellosis, Q fever, and toxoplasmosis spread from birthing fluids to humans—gloves and thorough washing protect handlers."
+    },
+    {
+      "id": "q5",
+      "question": "Why should water buckets inside a small birthing bonding pen stay shallow, heavy, and stable?",
+      "options": [
+        "Shallow buckets keep winter hay drier along fence rails",
+        "Shallow buckets keep drinking water colder during rain",
+        "Newborns can drown easily inside deep open floor pails",
+        "Heavy buckets teach mothers to stop pawing fresh straw"
+      ],
+      "answer": 2,
+      "explanation": "Wobbly curious newborns readily tumble into deep open buckets and chill or drown; sturdy shallow bowls protect them cleanly."
+    }
+  ]
+}

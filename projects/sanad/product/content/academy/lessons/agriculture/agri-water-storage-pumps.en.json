@@ -1,0 +1,246 @@
+{
+  "minutes": 18,
+  "recap": "From the filter and lateral flushing lesson, you know how clean filtration protects emitters by stopping sand, silt, and organic slime before they travel down the network. You also know why isolating water supply and releasing stored line pressure must come before opening any irrigation housing.",
+  "objectiveBlocks": [
+    2,
+    4
+  ],
+  "intro": "A pump is only as reliable as the water entering its suction side and the shelter protecting its motor. Poorly sited farm tanks, uncovered ponds, and unprotected suction intakes pull sand, floating leaves, and air straight into the impeller, causing rapid wear, cavitation noise, and clogged emitters across every zone. Planning clean storage, proper intake protection, and strict electrical separation keeps water moving smoothly across dry seasons while preventing fatal electric shock and drowning hazards.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Choosing and shielding farm water tanks and lined ponds",
+      "body": "Farm storage evens out irregular deliveries from wells, rainwater catchments, or municipal turnouts so crops receive calm, predictable irrigation runs. Above-ground tanks sit on a flat, compacted, fully supported base—never overhanging hollow blocks or soft sloped fill—because a full tank carries enormous weight that twists unsupported seams and splits outlets. Opaque, dark-walled or shaded tanks block sunlight so suspended algae cannot multiply and slime your downstream filters within days.\n\nOpen earthen or geomembrane-lined ponds hold larger seasonal reserves, but windblown soil, falling leaves, algae blooms, and animal manure steadily load the water. Surrounding banks need stable gentle slopes, diversion berms that steer muddy stormwater away, and sturdy stock-proof fencing with latched gates and life-saving visibility markers so neither children nor livestock can slip into deep water. Keep covers, mesh screens, and overflow pipes clear of weeds and standing puddles, and route overflows away from foundations, walkways, and pump shelters so saturated soil never undermines the slab."
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe water path from covered tank through pump protection",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "tank",
+            "label": "Covered shaded tank",
+            "kind": "source"
+          },
+          {
+            "id": "screen",
+            "label": "Raised suction screen",
+            "kind": "part"
+          },
+          {
+            "id": "foot",
+            "label": "Foot or check valve",
+            "kind": "control"
+          },
+          {
+            "id": "pump",
+            "label": "Sheltered pump unit",
+            "kind": "part"
+          },
+          {
+            "id": "filter",
+            "label": "Main filter station",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "tank",
+            "to": "screen",
+            "kind": "water"
+          },
+          {
+            "from": "screen",
+            "to": "foot",
+            "kind": "water"
+          },
+          {
+            "from": "foot",
+            "to": "pump",
+            "kind": "water"
+          },
+          {
+            "from": "pump",
+            "to": "filter",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "tank": "Block sunlight and debris to slow algae growth.",
+          "screen": "Keep intake clear of bottom mud and surface scum.",
+          "foot": "Hold prime water so the pump does not run dry.",
+          "pump": "Mount dry, ventilated, and wired by a licensed pro.",
+          "filter": "Catch fine grit remaining before drip lines."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Positioning suction screens, foot valves, and shade protection",
+      "items": [
+        "Set the suction intake suspended well above the tank or pond floor so settled sand, heavy silt, and rust scale never get pulled into the line, yet deep enough below low operating water level that no swirling vortex draws air.",
+        "Fit a clean corrosion-resistant suction strainer basket matched to the pipe diameter and keep its mesh intact—never crush or remove the basket to chase slightly faster filling.",
+        "In ponds or fluctuating open basins, suspend the screened intake from a clean surface float anchored loosely to the bank so it rises and falls inside the clearest mid-depth layer instead of sinking into sludge.",
+        "Install the foot valve (for pumps mounted above water level) vertically and cleanly inside the strainer assembly so it seats tightly without grit holding the flap open and draining prime overnight.",
+        "Slope the suction pipe gently upward toward the pump inlet with zero high humps where air pockets can trap, and support heavy hoses so elbows never pull loose or suck air under vacuum."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Clear outdoor farm view of an open maintenance port beside a dark plastic irrigation storage tank on a neat flat gravel base, showing a clean mesh suction strainer suspended mid-height inside on a rigid support, shaded daylight.",
+            "alt": "Clean mesh suction strainer raised clear of the storage tank bottom."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Wide outdoor farmyard view of a fenced lined irrigation pond with a buoyant bright float supporting a screened suction intake hose out in clear water away from muddy banks, dry grassy berm and shade cover nearby.",
+            "alt": "Floating suction intake keeping a pond pump screen off the muddy bottom."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "A dry, ventilated, covered pump shelter beside the storage tank",
+      "picture": {
+        "brief": "Medium outdoor photo of a surface irrigation pump bolted firmly on a raised concrete pad under a ventilated metal shade roof next to a covered dark tank, dry gravel floor, intact protective shaft guard and neat conduit box on a dry wall.",
+        "alt": "Surface farm pump mounted on a raised dry pad under a shaded ventilated roof."
+      },
+      "caption": "Raising the pump pad above runoff and shading the motor from direct midday sun prevents water ingress, overheating, and early bearing wear."
+    },
+    {
+      "type": "text",
+      "heading": "Electrical protection and professional service boundaries",
+      "body": "Water and mains electricity are a lethal combination on every farm. Every surface or submersible pump installation needs a weather-rated enclosure, residual-current earth-leakage protection, proper earthing, correctly sized motor overload protection, and a dedicated lockable isolation switch mounted out of splash reach. Your daily role is strictly visual and dry: listen from outside the guard for unusual rattling or humming, check that cabinet doors stay latched and seals look intact, note tripped breakers in your log, and verify vents are clear of dust, spider webs, and straw.\n\nNever open a live control box, touch bare wires, reset a repeatedly tripping breaker by forcing it, splice wet extension cords across mud, or pull a submersible pump cable out of a deep well by yourself. If a motor hums without turning, trips earth-leakage protection, smells burnt, feels hot to a cautious back-of-hand check near the housing, or shows frayed insulation, shut off power only via the marked dry disconnect if safe to do so—otherwise keep everyone back—and call a licensed electrician or certified pump technician. Consult the manufacturer manual for rating-plate details, dry-run protection options, and recommended inspection intervals."
+    },
+    {
+      "type": "warning",
+      "body": "Pump electricity can kill instantly in damp farm yards, and deep tanks, cisterns, and steep lined ponds carry severe drowning and confined-space gas risks. Never enter a storage tank or cistern alone, never work inside an energised pump panel, and never splice wet cables or defeat earth-leakage protection. Lock out power through a qualified electrician before any mechanical opening or submersible retrieval."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keeping tanks opaque or shaded on flat full bases with mosquito-screened vents and overflow routed away.",
+        "Suspending a screened intake off bottom sludge and sloping the suction pipe steadily up toward the pump.",
+        "Keeping pump pads raised and dry, leaving all panels, earthing, and motor faults to a licensed electrician."
+      ],
+      "bad": [
+        "Dropping an unscreened suction hose straight onto muddy pond floor silt so grit strips the impeller.",
+        "Running temporary extension leads across wet puddles or propping open rain-damaged control doors.",
+        "Climbing down inside a dark empty cistern to clear debris or bypassing a breaker that keeps tripping."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Suction strainer",
+          "original": "Suction screen / strainer",
+          "meaning": "A corrosion-resistant mesh cage at the intake mouth that blocks leaves, gravel, and heavy debris before the pump."
+        },
+        {
+          "term": "Foot valve",
+          "original": "Foot valve",
+          "meaning": "A one-way check valve built into a suction intake that keeps water inside the suction line so an above-water pump stays primed."
+        },
+        {
+          "term": "Cavitation",
+          "original": "Pump cavitation",
+          "meaning": "Damage and rattling caused when starved or obstructed suction forms collapsing vapour bubbles inside the pump impeller."
+        },
+        {
+          "term": "Earth-leakage protection",
+          "original": "RCD / GFCI protection",
+          "meaning": "A safety device installed by an electrician that cuts power rapidly if stray current leaks toward water or a person."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Place farm tanks on full, level, compacted bases and block sunlight to limit algae loads reaching your filters.",
+    "Suspend suction screens and foot valves above bottom sludge yet below vortex depth, using floats in variable ponds.",
+    "Slope suction pipes smoothly upward toward the pump with clean tight joints so trapped air never breaks prime.",
+    "Keep pump shelters dry and shaded, and hand every electrical panel, trip, cable fault, or well pull strictly to a licensed professional."
+  ],
+  "exercise": {
+    "title": "Sketch a safe farm water storage and pump protection plan",
+    "steps": [
+      "Draw a clear top-down and side-view sketch of a real or planned tank or lined pond, marking sun shade, fence perimeter, overflow drainage path, and dry pump shelter location.",
+      "Label on your sketch where the suction strainer and foot valve sit between low water level and bottom sludge, showing the steady upward slope toward the pump inlet.",
+      "List four dry visual checks you can perform from outside guards during a weekly walk (dry pad, intact latches and vents, clear overflow, no rattling sound or leak puddles).",
+      "Write down the stop-and-call triggers that require a licensed electrician or pump technician instead of a farm hand."
+    ],
+    "doneWhen": "You have a complete labelled sketch and weekly dry-inspection checklist covering intake placement, fencing, overflow, and electrical boundaries.",
+    "safety": [
+      "This exercise is paper planning and dry visual observation from outside safety barriers only—never enter a tank, cistern, or fenced pond edge.",
+      "Never open an electrical pump panel, touch suspect cables, or stand in puddles beside powered equipment.",
+      "Call a licensed electrician immediately for any tripping breaker, burnt smell, damaged cable, or shock sensation."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A suction hose in an irrigation pond is lowered until its strainer rests directly on the liner floor. What problem starts first?",
+      "options": [
+        "Settled grit and sludge get pulled into the pump and filters",
+        "Floating leaves seal the mesh tight during midday winds",
+        "Sunlight heats the strainer faster and softens the pipe wall",
+        "Warm water pushes the check valve open and drains back fast"
+      ],
+      "answer": 0,
+      "explanation": "Bottom sludge holds sand, silt, and decaying debris that quickly erode the pump impeller and choke downstream irrigation filters."
+    },
+    {
+      "id": "q2",
+      "question": "Why should a suction pipe leading to an above-water pump slope gently upward toward the pump with no high humps?",
+      "options": [
+        "Upward slope increases water weight to cool the motor housing",
+        "High humps slow incoming water and trap floating pond algae",
+        "High humps trap air pockets that break prime and starve flow",
+        "Upward slope stops the foot valve flap from closing tightly"
+      ],
+      "answer": 2,
+      "explanation": "Air collects at the top of any high loop in a suction line, reducing flow, causing noisy cavitation, or making the pump lose prime completely."
+    },
+    {
+      "id": "q3",
+      "question": "A pump keeps losing prime overnight after shutting off, even though the suction hose joints look dry and tight. Which part should you check first?",
+      "options": [
+        "The shade roof angle above the pump concrete mounting pad",
+        "The foot valve flap for grit preventing a tight closed seal",
+        "The screen mesh on the tank overflow pipe near the roof rim",
+        "The main filter cartridge for fine silt from yesterday's run"
+      ],
+      "answer": 1,
+      "explanation": "A small piece of debris wedged in the foot valve lets water drain silently back into the tank or pond overnight, emptying the suction pipe."
+    },
+    {
+      "id": "q4",
+      "question": "A shaded irrigation pump suddenly trips its earth-leakage protection twice in one morning. What is the correct response?",
+      "options": [
+        "Wait until the concrete pad dries, then wedge the switch up",
+        "Plug the motor into a plain socket that skips that protection",
+        "Open the dry panel door and tighten any loose terminal screws",
+        "Leave power off and call a licensed electrician to find the fault"
+      ],
+      "answer": 3,
+      "explanation": "Repeated earth-leakage trips warn of dangerous stray current or moisture inside wiring or windings; forcing power back on risks fatal electric shock."
+    },
+    {
+      "id": "q5",
+      "question": "Why is a floating intake rig preferred over a fixed floor-mounted standpipe inside an open lined pond whose water level swings widely?",
+      "options": [
+        "It blocks pond algae from growing around the shaded deep edges",
+        "It stays suspended inside cleaner water clear of mud and air",
+        "It raises static delivery pressure before water hits the pump",
+        "It removes the need for a suction strainer screen on the hose"
+      ],
+      "answer": 1,
+      "explanation": "A buoyant float tracks changing water heights automatically so the screened intake stays below surface scum and vortexes yet well above bottom sludge."
+    }
+  ]
+}

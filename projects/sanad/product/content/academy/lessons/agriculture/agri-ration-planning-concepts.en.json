@@ -1,0 +1,246 @@
+{
+  "minutes": 17,
+  "recap": "From daily routine care for sheep and goats, you know how calm morning rounds, steady clean water, and spotting bloat or limping early keep a small herd thriving. From feed storage hygiene, you also know why hay, grain, and minerals stay dry, off damp floors, pest-proof, and completely separate from chemicals and fuels.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Feeding livestock well is more than tossing hay and a scoop of grain over a rail. Ruminants such as sheep, goats, and cattle depend on delicate microbes inside their rumen that react badly to sudden diet switches or unbalanced grain surges. Understanding conceptually how roughage, energy grains, protein sources, minerals, and clean water fit together helps you spot waste, prevent fatal digestive upsets, and give a veterinarian or nutritionist useful notes.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "The five building blocks of a balanced herd ration",
+      "body": "Every healthy farm ration balances five distinct roles rather than one filler feed. Roughage (forage)—dry grass hay, legume hay like alfalfa or vetch, straw, and managed pasture—provides the long fibre that keeps a ruminant's rumen churning, stimulates cud chewing, and prevents stomach acid upsets. Energy concentrates—such as barley, maize, oats, or wheat bran—pack dense digestible calories for late pregnancy, milk production, or fast growth, yet too much too quickly turns fatal.\n\nProtein sources—such as soybean meal, legume hays, cottonseed meal, or peas—build muscle, milk, wool, and healthy newborn growth. Minerals and salt—offered as species-specific clean licks or balanced premixes—supply calcium, phosphorus, sodium, and trace elements that forage alone misses (remember copper is toxic to sheep, so never give cattle or goat mineral blocks to sheep!). Above all stands clean, cool, unlimited drinking water: animals eat poorly, drop milk yield fast, and risk urinary or digestive trouble within hours when troughs run stale or empty."
+    },
+    {
+      "type": "diagram",
+      "heading": "Balancing the five parts of a ruminant ration conceptually",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "forage",
+            "label": "Roughage (hay / pasture)",
+            "kind": "source"
+          },
+          {
+            "id": "energy",
+            "label": "Energy grains (slow shift)",
+            "kind": "part"
+          },
+          {
+            "id": "prot",
+            "label": "Protein sources",
+            "kind": "part"
+          },
+          {
+            "id": "min",
+            "label": "Species-safe minerals",
+            "kind": "control"
+          },
+          {
+            "id": "water",
+            "label": "Clean unlimited water",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "forage",
+            "to": "water",
+            "kind": "signal"
+          },
+          {
+            "from": "energy",
+            "to": "water",
+            "kind": "signal"
+          },
+          {
+            "from": "prot",
+            "to": "water",
+            "kind": "signal"
+          },
+          {
+            "from": "min",
+            "to": "water",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "forage": "Long fibre base protects rumen chewing and health.",
+          "energy": "Introduce gradually so rumen microbes adapt safely.",
+          "prot": "Supports growth, lactation, and strong newborns.",
+          "min": "Match exact species; keep copper-free for sheep.",
+          "water": "Single most vital intake every hour of the day."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Clean elevated hay rack separating dry forage from pen bedding",
+      "picture": {
+        "brief": "Medium outdoor photo inside a tidy shaded stone-walled small-ruminant pen showing clean golden dry hay held neatly inside a sturdy raised metal hay rack above dry clean straw bedding, stainless water trough glistening fresh beside the shaded fence.",
+        "alt": "Raised clean hay rack and fresh water trough inside a shaded sheep pen."
+      },
+      "caption": "Keeping roughage off soiled bedding cuts parasite transmission and feed waste while keeping fibre dry and sweet-smelling."
+    },
+    {
+      "type": "order",
+      "heading": "Introducing any new feed or hay batch safely over time",
+      "items": [
+        "Inspect the new batch visually and by smell first—reject mouldy, dusty, heated, wet-clumped, or insect-contaminated hay or grain immediately.",
+        "Keep the exact feed bag tags and sample notes so you know which species the mix suits and confirm zero accidental cross-species additives.",
+        "Shift diets slowly over a gentle transition period recommended by your vet or nutritionist, replacing only a small share of the old feed with the new feed at first before increasing gradually.",
+        "Watch appetite, cud chewing, manure firmness, and belly shape calmly every morning during any transition—loose watery dung, off-feed behaviour, or left-side bloating means pause and call the vet.",
+        "Store bulk grain behind strong latched lids completely out of animal reach so escaped sheep or goats can never gorge overnight."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close outdoor natural-light photo of adult hands pulling open a clean dry flake of bright greenish-tan fragrant hay from a bale on a wooden pallet inside a dry shaded feed shed, free of dust clouds or white mould.",
+            "alt": "Checking clean dry greenish-tan hay for freshness and absence of mould."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium indoor photo of a tidy dry concrete farm feed room with sturdy sealed metal grain drums standing on low wooden pallets well away from concrete walls and locked latched doorway, clean swept floor.",
+            "alt": "Sealed latched metal grain bins raised on wooden pallets in a clean feed room."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Avoiding sudden grain overload and consulting nutrition specialists",
+      "body": "Inside a ruminant's stomach, specialised microbes digest hay separately from starch-rich grains. If you switch abruptly from plain dry straw to heavy barley or leave a grain bin unlatched overnight, acid-making microbes explode rapidly—turning rumen contents sharply acidic (acidosis), halting gut movement, triggering laminitis, and killing animals swiftly. The same caution applies to lush wet spring legume pasture, which can trigger frothy bloat unless introduced slowly after dry hay.\n\nExact feed formulas, mineral levels, and daily portions vary wildly by animal species, breed, age, body weight, pregnancy, lactation stage, local hay quality, and season. Never copy an online formula or neighbour's grain scoop blindly: submit forage samples when practical and ask a licensed veterinarian or qualified animal nutritionist for a written ration plan matched to your exact herd and feed tags. Separate livestock feed stores completely from fertilisers, fuels, rodent baits, and medicines—accidental urea or chemical mix-ups poison herds fatally."
+    },
+    {
+      "type": "warning",
+      "body": "Sudden grain overload, mouldy hay toxins, copper-rich cattle minerals fed to sheep, and stray urea fertiliser bags can kill livestock within hours. Never guess feed doses, never leave grain doors unlatched, and never feed mouldy or heat-damaged forage. Call a licensed veterinarian immediately for bloated flanks, staggering, frothy mouths, severe scours, or sudden herd refusal to eat."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Building every ruminant ration on clean long-fibre roughage plus unlimited fresh shaded water.",
+        "Transitioning slowly to any new hay or grain batch while monitoring manure, cud chewing, and appetite.",
+        "Using species-matched mineral tags and getting exact ration formulas from a nutritionist or vet."
+      ],
+      "bad": [
+        "Switching hungry sheep straight from dry straw onto heavy barley overnight without transition.",
+        "Placing cattle or goat copper-bearing mineral blocks inside a sheep pen to save money.",
+        "Feeding dusty white-spotted mouldy hay bales or leaving grain sacks open beside pen fences."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Roughage (forage)",
+          "original": "Roughage / forage",
+          "meaning": "Fibrous plant feeds such as grass hay, legume hay, straw, and pasture that drive healthy rumen chewing."
+        },
+        {
+          "term": "Concentrate",
+          "original": "Energy concentrate",
+          "meaning": "Dense low-fibre feeds such as barley, maize, or balanced pellets supplying extra energy or protein."
+        },
+        {
+          "term": "Rumen acidosis",
+          "original": "Grain overload / acidosis",
+          "meaning": "A dangerous drop in rumen pH caused by sudden heavy grain eating, halting digestion and risking death."
+        },
+        {
+          "term": "Cud chewing",
+          "original": "Rumination",
+          "meaning": "Calmly re-chewing softened forage while resting—a reliable everyday sign of healthy rumen function."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Balance five roles: long-fibre roughage, energy concentrates, protein sources, species-safe minerals, and unlimited clean water.",
+    "Introduce every new grain, concentrate, or rich pasture batch gradually so rumen microbes adapt safely.",
+    "Always read species tags—never give copper-rich cattle minerals to sheep, and lock grain bins tightly out of animal reach.",
+    "Ask a licensed veterinarian or animal nutritionist for exact ration formulas matched to age, pregnancy, milk, and hay quality."
+  ],
+  "exercise": {
+    "title": "Draft a five-part herd ration overview sheet on paper",
+    "steps": [
+      "Choose one small-herd group (for example dry ewes, lactating goats, or growing lambs) and list the five ration building blocks across a neat paper table.",
+      "Match locally available clean feeds beside each role (local hay, straw, grain, legume, species-safe mineral block, and shaded clean water source) without inventing exact weights or doses.",
+      "Write a calm four-step checklist describing how you would transition the group onto a new grain delivery while watching manure, cud chewing, and appetite.",
+      "List three feed-room errors that must trigger an immediate pause and call to a licensed veterinarian (mould, copper mismatch, or unlatched grain gorge)."
+    ],
+    "doneWhen": "You have a neat conceptual ration sheet, slow-transition checklist, and written veterinary stop-and-call triggers.",
+    "safety": [
+      "This exercise is paper planning and safe outside observation only—never change animal rations abruptly or guess mineral or medication doses.",
+      "Wash hands thoroughly after handling feed bags or hay dust, and keep dusty bales well ventilated.",
+      "Call a licensed veterinarian promptly if animals escape into grain stores, bloat rapidly, stagger, or stop chewing cud."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which feed group forms the fibrous foundation that keeps a sheep or goat's rumen churning and chewing cud normally?",
+      "options": [
+        "Clean long-fibre roughage such as hay or pasture",
+        "Finely ground maize meal offered before morning hay",
+        "Loose trace mineral salt placed beside water troughs",
+        "Soybean protein cake fed alone in narrow troughs"
+      ],
+      "answer": 0,
+      "explanation": "Long plant fibre drives healthy rumen movement and saliva flow from cud chewing, preventing dangerous digestive acid buildup."
+    },
+    {
+      "id": "q2",
+      "question": "What happens when sheep break into an unlatched grain room overnight and gorge heavily on dry barley?",
+      "options": [
+        "They gain safe muscle rapidly with extra resting time",
+        "Rumen microbes surge acid and risk fatal acidosis",
+        "Extra starch dries loose manure cleanly within hours",
+        "They skip water automatically until starch clears out"
+      ],
+      "answer": 1,
+      "explanation": "Sudden excess starch drives explosive acid production inside the rumen (acidosis), stopping digestion and endangering the animal's life quickly."
+    },
+    {
+      "id": "q3",
+      "question": "A farmer considers sharing a cattle mineral block inside the sheep pen to simplify buying. Why is this dangerous?",
+      "options": [
+        "Sheep refuse hard square salt licks during summer heat",
+        "Cattle blocks hold soft molasses that attracts flies",
+        "Cattle blocks often contain copper toxic to sheep",
+        "Cattle blocks carry hay seeds that spread field weeds"
+      ],
+      "answer": 2,
+      "explanation": "Sheep are uniquely sensitive to copper toxicity; always verify species tags and keep cattle or horse mineral blocks away from sheep."
+    },
+    {
+      "id": "q4",
+      "question": "How should you introduce a new batch of richer legume hay or concentrate mix to a herd?",
+      "options": [
+        "Replace the entire morning trough at once for quick pickup",
+        "Withhold water briefly first so animals accept new smells",
+        "Mix the new feed straight with dry straw and stop checking",
+        "Shift gradually over time while watching dung and appetite"
+      ],
+      "answer": 3,
+      "explanation": "Gradual transitions let rumen microbes adapt calmly; watching manure firmness, cud chewing, and belly shape catches trouble early."
+    },
+    {
+      "id": "q5",
+      "question": "Who should determine exact daily ration weights, protein targets, and mineral formulas for pregnant or milking stock?",
+      "options": [
+        "A licensed veterinarian or qualified animal nutritionist",
+        "A feed-store delivery driver estimating from truck loads",
+        "A neighbour raising a different breed on green pasture",
+        "Any online table listing generic average barn scoops"
+      ],
+      "answer": 0,
+      "explanation": "Nutritional needs depend tightly on species, age, stage, and local forage analysis—exact formulas belong to a vet or nutritionist."
+    }
+  ]
+}

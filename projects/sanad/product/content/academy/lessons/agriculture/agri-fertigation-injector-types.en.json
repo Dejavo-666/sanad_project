@@ -1,0 +1,246 @@
+{
+  "minutes": 18,
+  "recap": "From how fertigation works and backflow protection, you know the three-phase cycle—pre-wet, inject mid-run, and flush clean—and why certified backflow preventers sit directly upstream of every nutrient injection point. Choosing the right injector family builds reliably on that exact foundation.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Fertigation equipment ranges from simple steel bypass tanks to precision water-driven proportional dosing pumps. Picking the wrong injector leaves early rows starved, dumps concentrated salts onto weak plants, or kills flow pressure across hillside blocks. Comparing Venturi, proportional, and bypass-tank injectors—always paired with approved backflow prevention and clean flushing—helps you pick durable gear matched to your real farm size and headworks.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing Venturi, proportional, and bypass-tank injectors",
+      "body": "A **Venturi injector** is a simple cone-shaped plastic tube with zero moving parts mounted across a bypass loop with a throttling valve. As pressurised water squeezes through the narrow throat, vacuum pulls liquid fertiliser cleanly out of an open stock tank. It costs little and lasts years, yet it needs a noticeable pressure drop across the bypass loop—which may require a small booster pump when mainline pressure runs low.\n\nA **proportional dosing pump** (hydraulic water-driven or electric metering pump) injects a steady matched share of concentrate straight into the line even if flow fluctuates slightly as valves change. Water-driven models need no mains electricity and give smooth consistent dosing across varied blocks, though internal rubber seals and pistons need regular clean water flushing and periodic seal kits. A **bypass fertiliser tank** is a sealed pressurised vessel diverting a fraction of main flow through dissolving fertiliser inside the tank. It adds minimal head loss and handles simple batch feeding cheaply, yet concentration starts strong and steadily fades dilute as clean water replaces it—making it poor for tight uniform EC control."
+    },
+    {
+      "type": "diagram",
+      "heading": "Protected injection station order regardless of injector family",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "src",
+            "label": "Isolated water supply",
+            "kind": "source"
+          },
+          {
+            "id": "bf",
+            "label": "Approved backflow preventer",
+            "kind": "control"
+          },
+          {
+            "id": "inj",
+            "label": "Venturi, pump, or tank",
+            "kind": "part"
+          },
+          {
+            "id": "flt",
+            "label": "Secondary safety filter",
+            "kind": "part"
+          },
+          {
+            "id": "zone",
+            "label": "Flushed drip zone",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "src",
+            "to": "bf",
+            "kind": "water"
+          },
+          {
+            "from": "bf",
+            "to": "inj",
+            "kind": "water"
+          },
+          {
+            "from": "inj",
+            "to": "flt",
+            "kind": "water"
+          },
+          {
+            "from": "flt",
+            "to": "zone",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "src": "Clean filtered source upstream of dosing.",
+          "bf": "Mandatory certified reversal barrier.",
+          "inj": "Match injector type to pressure and uniformity need.",
+          "flt": "Stops stray undissolved flakes hitting emitters.",
+          "zone": "End every run with clean plain water flushing."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Venturi injector bypass assembly beside covered stock tank",
+      "picture": {
+        "brief": "Close outdoor photo of a clean shaded irrigation headworks showing a small black Venturi bypass loop with smooth plastic valves plumbed beside a clean covered blue fertiliser stock barrel on dry gravel, neat suction tube with weighted foot strainer.",
+        "alt": "Venturi injector bypass loop installed neatly beside a covered nutrient tank."
+      },
+      "caption": "Venturis stay simple with no moving seals, provided the headworks delivers enough pressure drop across the bypass loop."
+    },
+    {
+      "type": "order",
+      "heading": "Matching an injector to farm needs and key maintenance checks",
+      "items": [
+        "Confirm certified backflow prevention is fitted FIRST upstream of any injection point—never link any injector type directly to an unprotected drinking line.",
+        "Match **batch feeding** on small simple orchards to a sturdy pressure-rated bypass tank only where fading concentration stays acceptable across short runs.",
+        "Choose a **Venturi injector** where simplicity and low purchase cost matter AND you can spare the pressure differential across the bypass without starving uphill emitters.",
+        "Step up to a **proportional dosing pump** for high-value greenhouses, multi-zone nurseries, or soilless beds needing consistent nutrition even when zone flows shift.",
+        "Flush every injector, suction screen, check valve, and seal ring cleanly with plain water after each cycle—and leave electric metering pumps or pressurised steel vessels strictly to licensed technicians."
+      ],
+      "pictures": [
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close outdoor view inside a shaded dry greenhouse headworks box showing a compact water-driven proportional dosing injector mounted vertically in clear clean piping above a neat covered white nutrient drum, intact pressure gauge nearby.",
+            "alt": "Water-driven proportional dosing injector mounted in shaded clean pipework."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close outdoor natural-light photo of gloved adult hands rinsing a small clean plastic injector suction strainer gently with plain hose water over a dry bucket on concrete, keeping valve switches dry.",
+            "alt": "Rinsing an injector suction strainer gently with clean water over a bucket."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Maintenance points, pressure vessel safety, and specialist boundaries",
+      "body": "Each injector wears in predictable spots. On Venturis, tiny grit wedged inside the narrow suction check valve lets clean main water shoot backward into the stock tank and overflow fertiliser everywhere. On proportional pumps, gritty insoluble mixes grind cylinder seals fast—always keep a fine suction strainer plus a downstream control filter intact. On pressurised bypass tanks, rusted steel lids, cracked O-rings, and stuck isolation valves turn dangerous if opened before fully venting pressure to zero.\n\nConsult manufacturer sizing charts and a qualified irrigation specialist before selecting an injector—never improvise homemade steel tanks or attach electric dosing pumps inside wet sheds without earth-leakage protection wired by a licensed electrician. Wear splash goggles and chemical gloves whenever checking soluble fertiliser mixes, keep strong acids and pesticides off standard hobby injectors, and archive every block dosing date."
+    },
+    {
+      "type": "warning",
+      "body": "Pressurised fertiliser tanks burst violently if corroded or opened while holding pressure—always isolate and bleed completely down before loosening lids. Never inject strong acids, chlorine, or regulated pesticides without certified chemigation equipment, licensing, and approved backflow protection. Keep electric dosing pumps behind licensed earth-leakage protection and wear gloves and eye protection around concentrates."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Choosing Venturis where pressure drop exists, proportional pumps for uniform dosing, and tanks for simple batches.",
+        "Pairing every injector with an approved backflow preventer upstream and a fine safety filter downstream.",
+        "Flushing injectors with clean water after runs and inspecting suction check valves for backward leaks."
+      ],
+      "bad": [
+        "Using a fading bypass tank when tight constant hydroponic nutrition is required across long cycles.",
+        "Forcing a Venturi onto a weak gravity line until uphill rows drop completely flat and starved.",
+        "Opening a pressurised steel fertiliser tank lid without bleeding trapped air and liquid calmly first."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Venturi injector",
+          "original": "Venturi suction injector",
+          "meaning": "A no-moving-parts tapered tube creating suction vacuum when pressurised water drops across a narrow throat."
+        },
+        {
+          "term": "Proportional injector",
+          "original": "Proportional dosing pump",
+          "meaning": "A hydraulic or electric pump delivering a consistent fixed ratio of nutrient solution regardless of minor flow shifts."
+        },
+        {
+          "term": "Bypass tank",
+          "original": "Pressurised batch tank",
+          "meaning": "A sealed vessel diverting part of mainline flow through dissolving fertiliser, giving strong-to-weak fading concentration."
+        },
+        {
+          "term": "Suction check valve",
+          "original": "Injector check valve",
+          "meaning": "A small one-way valve stopping pressurised main water from backing up into and overflowing the open stock drum."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Venturis are simple and durable with zero moving parts but consume pressure drop across the bypass loop.",
+    "Proportional injectors deliver steady uniform dosing across shifting flows; bypass tanks feed cheaply but fade from strong to weak.",
+    "Every injector MUST sit downstream of certified backflow prevention and upstream of a fine control filter, followed by clean flushing.",
+    "Depressurise steel batch tanks completely before opening, wear PPE around concentrates, and leave electric or acid dosing to licensed pros."
+  ],
+  "exercise": {
+    "title": "Build a three-injector comparison matrix on paper",
+    "steps": [
+      "Draw a neat three-column paper table comparing Venturi injectors, proportional dosing pumps, and pressurised bypass tanks.",
+      "Add five rows: pressure requirement, dosing consistency, electricity needed, main maintenance spot, and best-fit farm scenario.",
+      "Sketch one clean headworks flow showing the mandatory safety devices wrapping ANY injector (backflow preventer upstream, safety filter downstream).",
+      "Write two stop-and-call triggers requiring a licensed plumber, electrician, or irrigation specialist before purchasing or running dosing gear."
+    ],
+    "doneWhen": "You have a neat three-injector table, safety headworks diagram, and written professional boundaries.",
+    "safety": [
+      "This exercise is paper planning only—never modify pressurised tanks, wire electric dosing pumps, or open concentrated acid/chemical containers.",
+      "Verify approved backflow protection is fitted by a licensed specialist before any real nutrient injection runs.",
+      "Wear splash goggles and chemical-resistant gloves when checking approved soluble fertiliser tanks later."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which fertigation injector maintains steady consistent dosing across multi-zone greenhouses even when irrigation flow shifts slightly?",
+      "options": [
+        "A sealed steel bypass batch tank filled with granular blend",
+        "A proportional dosing pump matching actual line flow rate",
+        "An open gravity hose dipped loosely inside a plastic bucket",
+        "A Venturi tube installed on a zero-pressure hilltop tank"
+      ],
+      "answer": 1,
+      "explanation": "Proportional injectors meter a fixed ratio relative to flowing water, avoiding the fading curve of batch tanks or weak Venturi suction."
+    },
+    {
+      "id": "q2",
+      "question": "What main drawback appears when a grower fits a Venturi bypass injector onto an irrigation line with weak baseline pressure?",
+      "options": [
+        "The pressure drop needed starves already weak uphill rows",
+        "It adds extra dissolved iron directly inside clear water",
+        "Moving internal gears snap rapidly inside gentle low flow",
+        "It forces clean water to bypass the main sand media tank"
+      ],
+      "answer": 0,
+      "explanation": "Venturis create suction by consuming a pressure differential; low-head lines lose flow unless assisted by a properly sized booster."
+    },
+    {
+      "id": "q3",
+      "question": "How does fertiliser concentration change from start to finish during one run of a sealed bypass batch tank?",
+      "options": [
+        "It stays identical right until the last minute of flushing",
+        "It starts weak early and doubles strength during shutdown",
+        "It starts strong early and gradually weakens during runs",
+        "It stops completely halfway until a second valve resets"
+      ],
+      "answer": 2,
+      "explanation": "Clean incoming water steadily replaces solution inside a batch tank, making concentration fade exponentially across the cycle."
+    },
+    {
+      "id": "q4",
+      "question": "Clean main water suddenly backs upward out of a Venturi suction hose and overflows an open blue stock drum. Which small part failed?",
+      "options": [
+        "The rubber gasket sealing the main concrete pump roof",
+        "The shade cloth covering the distant vegetable nursery",
+        "The figure-eight clamp closing the final drip row tail",
+        "The injector suction check valve jammed open with grit"
+      ],
+      "answer": 3,
+      "explanation": "A stuck or torn suction check valve lets pressurised mainline water reverse back into the nutrient barrel instead of pulling liquid out."
+    },
+    {
+      "id": "q5",
+      "question": "Which safety pairing MUST accompany EVERY type of fertigation injector connected to a shared water supply?",
+      "options": [
+        "Approved backflow prevention with clean final water flush",
+        "An ordinary garden tap valve with wider plastic row caps",
+        "Unfiltered tank drawing directly after the final row filter",
+        "A steel vessel opened immediately before stopping the pump"
+      ],
+      "answer": 0,
+      "explanation": "Certified backflow prevention protects clean supplies upstream, while plain water flushing clears corrosive salts out afterwards."
+    }
+  ]
+}

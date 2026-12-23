@@ -1,0 +1,235 @@
+{
+  "minutes": 17,
+  "recap": "From the greenhouse sensors and controllers lesson, you know how shaded canopy-height probes and daily manual verification rounds catch drifting schedules or stuck valves early. You also know why damp electrical control cabinets must stay closed and serviced only by licensed electricians.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "In hot dry summers, natural side ventilation alone cannot keep a sealed greenhouse cool enough for sensitive flowers and fruit. Evaporative cooling pads paired with exhaust fans draw outdoor air through wet corrugated cellulose sheets, dropping air temperature sharply through evaporation. Spotting dry streaks, algae slime, and chalky mineral scale from outside the protective guards keeps cooling efficient while protecting workers from lethal rotating fan blades and electric shock.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How evaporative cooling pads and exhaust fans work together",
+      "body": "An evaporative pad-and-fan house operates like a clean wind tunnel. Large exhaust fans placed on one gable wall pull stale hot air steadily outward, creating gentle negative pressure inside the closed house. Outside air enters strictly through wet corrugated honeycomb pads across the opposite end wall; as warm dry air passes through damp flutes, water evaporates and absorbs heat, sending cooler humid air smoothly across the crop toward the fans.\n\nNotice why pad-and-fan houses lose efficiency fast whenever side doors or roof vents sit accidentally open: air races straight through the open shortcut instead of pulling across the wet cooling wall. Check also that evaporative cooling works best in dry climates—during muggy humid mornings, evaporation slows down and fans must move fresh air carefully without soaking leaves."
+    },
+    {
+      "type": "diagram",
+      "heading": "Air and water path in a cooling pad-and-fan greenhouse",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "out",
+            "label": "Warm dry outside air",
+            "kind": "source"
+          },
+          {
+            "id": "pad",
+            "label": "Wet corrugated cooling pad",
+            "kind": "part"
+          },
+          {
+            "id": "crop",
+            "label": "Cool airflow over crops",
+            "kind": "outlet"
+          },
+          {
+            "id": "fan",
+            "label": "Guarded exhaust fans",
+            "kind": "part"
+          }
+        ],
+        "edges": [
+          {
+            "from": "out",
+            "to": "pad",
+            "kind": "air"
+          },
+          {
+            "from": "pad",
+            "to": "crop",
+            "kind": "air"
+          },
+          {
+            "from": "crop",
+            "to": "fan",
+            "kind": "air"
+          }
+        ],
+        "notes": {
+          "out": "Enters through pads only when doors stay closed.",
+          "pad": "Even damp face needed; dry gaps leak hot air.",
+          "crop": "Absorbs heat cleanly toward the exhaust wall.",
+          "fan": "Wire guards and louvres protect people from blades."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Inspecting wet cooling pads cleanly from outside the guard rail",
+      "picture": {
+        "brief": "Medium exterior greenhouse photograph showing a long bank of corrugated tan cellulose evaporative cooling pads evenly dampened beneath an upper header trough, shaded clean concrete splash gutter below, dry gravel apron, no algae mats or white scale.",
+        "alt": "Clean evenly wetted corrugated evaporative cooling pad wall outside a greenhouse."
+      },
+      "caption": "Healthy cooling pads look evenly damp edge to edge without pale dry streaks, green slime blankets, or chalky white scale crust."
+    },
+    {
+      "type": "order",
+      "heading": "Safe outside-the-guard visual inspection of pads and fans",
+      "items": [
+        "Stand on dry ground outside every mesh safety guard and verify side doors, curtains, and torn cladding patches are shut so incoming air crosses the wet pads properly.",
+        "Scan the entire pad face for dry vertical streaks (blocked distribution holes above), sagging soggy soft edges, green algae mats, or hard white calcium scale choking the airflow flutes.",
+        "Check the lower return gutter and covered sump tank from outside for cloudy algae smell, floating feathers or leaves, and visible pump strainer buildup without dipping bare hands in water.",
+        "Observe exhaust fans from strictly outside intact wire guards and shutters: check whether shutters open freely, mesh guards sit bolted tight, and listen for squealing belts or grinding bearings.",
+        "If pads need heavy descaling, or if any fan belt, bearing, shutter actuator, or motor shows a fault, have power isolated and locked out by a licensed electrician before a qualified technician services it."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor photo of a section of corrugated cellulose evaporative cooling pad showing crisp dry light-tan vertical streaks alongside darker evenly wet pad areas and small white chalky mineral flakes on the lower edge.",
+            "alt": "Close view of dry streaks and chalky mineral scale on a cooling pad."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium exterior farm photo of large square greenhouse exhaust fans mounted in a gable wall behind intact bolted wire mesh guards and clean grey aluminium louvre shutters resting open during daylight, clear empty concrete apron below.",
+            "alt": "Guarded greenhouse exhaust fans with intact wire shields and open shutters."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why dry streaks, algae, and unisolated fans cause serious failures",
+      "body": "Each visual flaw on a cooling pad signals a simple water problem. Dry vertical streaks mean debris plugged a drip hole inside the upper distribution pipe—hot air rushes unchecked straight through that dry window. Green slimy algae blooms thrive in sunlit uncovered sumps and choke air passages while adding foul mouldy smell. Chalky white scale comes from hard mineral water evaporating onto pad edges without scheduled bleed-off and sump refreshes, leaving stiff rock-like crusts that cut cooling capacity sharply and force fans to pull harder.\n\nNever scrape dry cellulose pads brutally with wire brushes, never pour strong bleach or descaling acids into recirculating sumps by guess, and never reach behind a fan guard—even when blades sit still—because an automatic thermostat can kick a fan motor on at full speed in an instant. Squealing belts, hot motor housings, rumbling bearings, rusted fan frames, and missing louvre guards are urgent stop-and-refer faults requiring proper lockout-tagout isolation and qualified mechanical or electrical technicians."
+    },
+    {
+      "type": "warning",
+      "body": "Thermostat-controlled exhaust fans start automatically with zero warning and can amputate fingers or pull clothing in a fraction of a second. Damp cooling sumps beside mains motors also pose severe electric shock hazards. Never remove a fan guard, touch a belt or shutter linkage, or open a pump box without full power lockout performed by a licensed electrician, and leave harsh acid descalers strictly to trained specialists."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Inspecting pad wetness, algae, scale, and fan noise strictly from outside intact bolted guards.",
+        "Keeping doors and curtains closed while cooling runs so air travels across the wet pad face.",
+        "Locking out power through a licensed electrician and calling technicians for belt, bearing, or motor faults."
+      ],
+      "bad": [
+        "Propping side doors open during pad operation because the house feels stuffy near the middle.",
+        "Reaching behind a stationary fan guard to clear dust or nudge a squealing belt without lockout.",
+        "Pouring unmeasured strong acid or household bleach into a recirculating pad sump to chase white scale."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Cooling pad",
+          "original": "Evaporative cooling pad",
+          "meaning": "Corrugated cellulose honeycomb sheets kept damp by recirculating water to cool dry air pulled across them."
+        },
+        {
+          "term": "Mineral scale",
+          "original": "Calcium / salt scale",
+          "meaning": "Chalky white hard crusts left on cooling pads as hard mineral water evaporates repeatedly without bleed-off."
+        },
+        {
+          "term": "Bleed-off",
+          "original": "Sump bleed-off / refresh",
+          "meaning": "Draining a controlled share of concentrated mineral sump water and replacing with fresh supply to slow scale buildup."
+        },
+        {
+          "term": "Lockout isolation",
+          "original": "Electrical lockout-tagout",
+          "meaning": "Securing power off with a locked disconnect by an authorised pro so automatic fans cannot restart during service."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Keep doors and side curtains shut while pad-and-fan cooling runs so hot outside air cannot shortcut around the wet wall.",
+    "Check cooling pads visually for dry vertical streaks, green algae mats, and chalky mineral scale from outside guards.",
+    "Listen outside fan guards for squealing belts or grinding bearings and verify shutters swing open and wire shields sit tight.",
+    "Fans restart automatically without warning—never reach inside guards or service belts, motors, or sumps without qualified lockout."
+  ],
+  "exercise": {
+    "title": "Complete an outside-the-guard pad-and-fan inspection card",
+    "steps": [
+      "Draw a simple top-down greenhouse box showing the wet cooling pad wall at one end, opposite exhaust fans, entry doors, and intended straight airflow arrows.",
+      "Build a six-item visual inspection table (strictly outside guards): doors sealed, even pad wetness, dry streaks, algae or foul odour, white scale crust, and fan sound/shutters/guards.",
+      "Add one note explaining in two sentences why propping an entry door open destroys cooling across the crop bay.",
+      "List every fault from the table that must go straight to a licensed electrician or mechanical technician under full power lockout."
+    ],
+    "doneWhen": "You have a complete airflow sketch, six-item visual inspection card, and lockout referral list.",
+    "safety": [
+      "This exercise is paper planning and outside-guard visual inspection only—never remove fan guards, touch belts, or dip hands into sump water.",
+      "Stay dry and stand clear of live pump or fan switchboards during inspections.",
+      "Call a licensed electrician immediately for full lockout before any cleaning, belt adjustment, bearing fault, or motor service."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A greenhouse helper props the side entry door wide open while evaporative pads and exhaust fans run on a hot dry afternoon. What happens?",
+      "options": [
+        "Cooler outside air shortcuts straight through, skipping wet pads",
+        "Extra wind spins the exhaust fan blades faster to save power",
+        "Water drains backwards out of the lower gutter into dry soil",
+        "Mineral scale dissolves cleanly off damp cellulose pad flutes"
+      ],
+      "answer": 0,
+      "explanation": "Exhaust fans draw air along the easiest path; an open door lets hot uncooled air bypass the evaporative cooling wall completely."
+    },
+    {
+      "id": "q2",
+      "question": "You spot crisp dry vertical pale streaks running down one strip of an otherwise wet evaporative cooling pad wall. What should you suspect?",
+      "options": [
+        "Extra cool outdoor shade drying one corner faster than others",
+        "Excess mineral bleed-off draining the entire sump too fast",
+        "Blocked distribution holes inside the upper water header pipe",
+        "Reverse airflow blowing fan exhaust out through the pad wall"
+      ],
+      "answer": 2,
+      "explanation": "Plugged openings in the upper distribution pipe starve water from the flutes directly underneath, leaving hot dry air streaks."
+    },
+    {
+      "id": "q3",
+      "question": "Why does hard chalky white scale build up along evaporative cooling pads over hot summer weeks?",
+      "options": [
+        "Fine roof dust mixes with cold night mist along bottom rails",
+        "Evaporating hard water leaves concentrated minerals behind",
+        "Cellulose fibres bleach pure white under humid indoor shade",
+        "Fan motor grease washes steadily through the top header bar"
+      ],
+      "answer": 1,
+      "explanation": "As pure water vapour evaporates into the greenhouse, dissolved calcium and other salts stay behind and crystallise into crust unless refreshed."
+    },
+    {
+      "id": "q4",
+      "question": "An exhaust fan sits completely still during a cool break while you notice dust stuck on its inner blades. Why must you NOT reach behind the wire guard?",
+      "options": [
+        "Blade dust triggers allergies around nearby crop flowers",
+        "Moving wet louvres gently snaps brittle aluminium hinges",
+        "Touching dusty blades tilts the outer wall frame out of line",
+        "A thermostat controller can start the blades without warning"
+      ],
+      "answer": 3,
+      "explanation": "Automatic greenhouse fans energise instantly whenever temperature rises; never reach near blades or belts without licensed lockout isolation."
+    },
+    {
+      "id": "q5",
+      "question": "Which step must come first when a cooling fan emits a loud squealing belt noise or grinding bearing sound?",
+      "options": [
+        "Tighten the belt quickly while the fan sits momentarily off",
+        "Spray light oil through the guard onto the spinning shaft end",
+        "Stop and have a licensed pro lock out power and inspect it",
+        "Run the fan at top speed to burn away minor rubber glazing"
+      ],
+      "answer": 2,
+      "explanation": "Belt, bearing, and motor defects require full electrical lockout by a licensed electrician followed by trained mechanical servicing."
+    }
+  ]
+}

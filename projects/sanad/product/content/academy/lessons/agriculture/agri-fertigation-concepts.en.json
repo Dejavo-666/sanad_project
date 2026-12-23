@@ -1,0 +1,246 @@
+{
+  "minutes": 18,
+  "recap": "From drip irrigation basics and filter flushing, you know the order of valves, filters, regulators, manifolds, laterals, and flushable tail ends along a drip line. You also know how clean water pressure and intact filtration stop fine particles from plugging narrow emitter channels.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "Fertigation delivers dissolved plant nutrients straight into the active root zone through your existing drip network, cutting wasted broadcast fertiliser and keeping feeding steady across growth stages. Yet connecting any nutrient tank directly to a shared or drinking water supply turns a simple valve mistake into a serious contamination event. Understanding the three-phase watering cycle and mandatory backflow protection keeps crops well fed, emitters clear, and water sources legally protected.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why fertigation demands clean solubility and strict sequence",
+      "body": "Drip emitters carry razor-thin internal pathways designed for clean filtered water. Only fully water-soluble, fertigation-grade fertilisers belong in an injection tank—ordinary granular blends coated with clay dust, undissolved clumps, or incompatible mixes (such as concentrated calcium meeting concentrated phosphate or sulphate in the same tank) react into chalky solids that turn emitters into concrete.\n\nAlways check the fertiliser bag label and local extension compatibility chart, stir concentrates thoroughly inside a separate clean mixing bucket first, and strain solution through a fine dedicated screen before it ever enters the injection tank. Notice too where the injection point sits on a headworks manifold: place injection before the final fine control filter (disc or screen) so stray undissolved flakes are caught before reaching the field, while staying downstream of the backflow preventer and main isolation valve."
+    },
+    {
+      "type": "order",
+      "heading": "The three-phase fertigation cycle on a drip zone",
+      "items": [
+        "Pre-wet with plain clean water first until the entire block fills evenly, air clears from laterals, and emitters wet the active root zone smoothly.",
+        "Confirm the backflow preventer is intact and check that the zone is the exact target crop block with no leaking headers or open tail ends.",
+        "Inject the soluble nutrient solution steadily during the middle phase of the run so nutrients enter moist soil right around active feeder roots rather than dry surface crust.",
+        "Stop injection before the watering schedule ends and switch back to plain clean water to flush nutrient residue completely out of injectors, filters, manifolds, and emitters.",
+        "Rinse buckets cleanly away from wells or streams, secure the locked nutrient store, and record the product name, crop block, date, and duration in the farm log."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close outdoor view of a clean farm drip irrigation headworks showing a blue nutrient injection bypass beside a brass backflow preventer valve and black control filter on a neat gravel pad, dry daylight setting.",
+            "alt": "Fertigation injection bypass installed downstream of a backflow preventer and before the filter."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor photo of an adult wearing nitrile gloves and eye protection pouring clear dissolved liquid gently through a fine mesh strainer funnel into a clean covered blue irrigation stock tank on a shaded concrete pad.",
+            "alt": "Gloved hands straining dissolved nutrient solution into a clean stock tank."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe headworks order protecting water sources during fertigation",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "src",
+            "label": "Water supply source",
+            "kind": "source"
+          },
+          {
+            "id": "bf",
+            "label": "Approved backflow preventer",
+            "kind": "control"
+          },
+          {
+            "id": "inj",
+            "label": "Nutrient injection point",
+            "kind": "part"
+          },
+          {
+            "id": "flt",
+            "label": "Fine control filter",
+            "kind": "part"
+          },
+          {
+            "id": "line",
+            "label": "Drip laterals and emitters",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "src",
+            "to": "bf",
+            "kind": "water"
+          },
+          {
+            "from": "bf",
+            "to": "inj",
+            "kind": "water"
+          },
+          {
+            "from": "inj",
+            "to": "flt",
+            "kind": "water"
+          },
+          {
+            "from": "flt",
+            "to": "line",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "src": "Keep wells and mains fully protected from reversal.",
+          "bf": "Mandatory barrier required by local water regulations.",
+          "inj": "Run only during the middle third of watering.",
+          "flt": "Stops stray flakes before entering thin emitters.",
+          "line": "Flush clean with plain water at the end of every run."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Separate clean flush phase clearing nutrient residue from emitters",
+      "picture": {
+        "brief": "Close ground-level view of clear drip irrigation drops falling evenly onto moist dark farm soil beside green young vegetable stems under bright morning light, neat black lateral line resting straight with zero white residue.",
+        "alt": "Clean flush water dripping from emitters to clear soluble fertiliser residue."
+      },
+      "caption": "Ending every run with plain clean water keeps corrosive salts and nutrient slime out of pipes and emitter orifices."
+    },
+    {
+      "type": "text",
+      "heading": "Backflow prevention and why shared water supplies need certified guards",
+      "body": "Whenever a pump stops, a municipal main bursts downhill, or pressure drops unexpectedly upstream, water can suddenly reverse direction and siphon straight back out of your irrigation lines—pulling concentrated fertiliser tanks straight into household taps, neighbour lines, or a groundwater aquifer. That is why every local plumbing and irrigation code strictly mandates an approved backflow preventer (such as a reduced-pressure-zone assembly or certified air-gap break tank, depending on hazard level) placed directly upstream of the injection point.\n\nNever bypass a backflow preventer, replace it with an ordinary cheap spring check valve where local code forbids it, or connect a fertiliser tank to a drinking tap hose. Have a licensed irrigation specialist or plumber select, install, and periodically test the backflow assembly—and remember that injecting strong acids, chlorine, or any registered pesticide (chemigation) triggers far stricter legal rules, dosing equipment, and licensing requirements. Consult the fertiliser safety sheet and an agronomist for crop-specific nutrient plans rather than guessing tank recipes."
+    },
+    {
+      "type": "warning",
+      "body": "Fertigation without an approved backflow preventer can poison drinking water wells and shared mains instantly during a pressure drop. Never inject pesticides, strong acids, or unlabelled products into a drip network without licensed training, certified chemigation equipment, and legal approval. Wear gloves and eye protection when handling dry soluble fertilisers, keep products locked away from food and feed, and call poison control immediately after any splash or ingestion."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Pre-wetting with clean water, injecting soluble nutrients mid-run, and flushing clean afterwards.",
+        "Installing an approved backflow preventer upstream of injection and a fine filter right downstream.",
+        "Using certified water-soluble grades, testing compatibility first, and keeping detailed block logs."
+      ],
+      "bad": [
+        "Connecting a nutrient tank to a shared water main using only a basic gate valve or garden hose.",
+        "Starting injection on dry empty pipes and shutting the pump straight off with concentrated solution still inside.",
+        "Mixing calcium and phosphate concentrates together inside one stock drum without checking compatibility."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Fertigation",
+          "original": "Fertigation",
+          "meaning": "Injecting fully water-soluble plant nutrients through a drip or micro-irrigation system directly to the root zone."
+        },
+        {
+          "term": "Backflow preventer",
+          "original": "Backflow preventer / air gap",
+          "meaning": "A mandatory certified device or physical break preventing contaminated irrigation water from siphoning back into clean supplies."
+        },
+        {
+          "term": "Pre-wet phase",
+          "original": "Pre-wetting phase",
+          "meaning": "Running plain clean water first to fill lines, purge air, and moisten roots before any nutrient enters the pipe."
+        },
+        {
+          "term": "Compatibility",
+          "original": "Tank-mix compatibility",
+          "meaning": "Whether dissolved fertilisers stay clear together rather than reacting into insoluble chalky solids that plug emitters."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always run fertigation in three stages: pre-wet with clean water, inject soluble nutrients mid-run, then flush clean with plain water.",
+    "Place injection downstream of an approved backflow preventer and upstream of a fine control filter.",
+    "Use only fully water-soluble fertilisers checked for compatibility—never dump dusty granular blends into stock tanks.",
+    "Have a licensed plumber or irrigation specialist fit and test backflow protection, and never inject pesticides or strong acids casually."
+  ],
+  "exercise": {
+    "title": "Draw a compliant fertigation headworks and three-phase log",
+    "steps": [
+      "Sketch your irrigation headworks in water-travel order showing the water source, isolation valve, approved backflow preventer, nutrient injection point, fine control filter, pressure regulator, and zone valves.",
+      "Draw a simple three-bar run timeline dividing one watering cycle into pre-wet, injection, and clean flush, labelling why each stage protects roots or emitters.",
+      "Check a commercial soluble fertiliser chart or label (unopened) and list two compatibility or safety precautions printed on it.",
+      "Write down the stop-and-call triggers where a licensed plumber, irrigation engineer, or agronomist is required before connecting any injector."
+    ],
+    "doneWhen": "You have a clean headworks diagram showing backflow placement, a three-phase run chart, and written safety boundaries.",
+    "safety": [
+      "This exercise is paper planning and label reading only—never open strong acids, chlorine, or pesticide jugs or connect injectors to drinking taps.",
+      "Wear gloves and eye protection whenever handling approved dry fertilisers in real work, and keep concentrates locked away from children and animals.",
+      "Call a licensed plumber or irrigation engineer before modifying any pipe connected to a shared or municipal water supply."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which irrigation sequence protects both crop roots and drip emitters best during a fertigation run?",
+      "options": [
+        "Inject first into empty pipes, then run plain water last",
+        "Pre-wet with clean water, inject mid-run, then flush clean",
+        "Pre-wet briefly, inject continuously, then shut water off",
+        "Inject into the tank overnight so morning water clears it"
+      ],
+      "answer": 1,
+      "explanation": "Pre-wetting clears air and fills soil evenly, mid-run injection feeds active roots, and clean flushing clears salt residue out of emitters."
+    },
+    {
+      "id": "q2",
+      "question": "Where must an approved backflow preventer sit relative to the nutrient injection point on a shared water line?",
+      "options": [
+        "Right downstream of the fine filter before the field valve",
+        "Directly between the main source and the injection point",
+        "At the far flush cap along the last irrigation lateral row",
+        "Inside the stock tank outlet hose above the strainer cap"
+      ],
+      "answer": 1,
+      "explanation": "The backflow preventer guards the clean water source upstream, stopping any pressure drop from siphoning nutrient tank water backwards."
+    },
+    {
+      "id": "q3",
+      "question": "Why should nutrient solution enter the irrigation manifold BEFORE the fine control filter rather than after it?",
+      "options": [
+        "So the filter traps stray flakes before emitters plug up",
+        "So incoming water cools concentrated fertiliser instantly",
+        "So fertiliser salts coat and seal rubber filter O-rings",
+        "So the tank can operate safely with zero backflow valve"
+      ],
+      "answer": 0,
+      "explanation": "Placing the fine control filter downstream of injection catches any undissolved grit or precipitates before they reach narrow emitter paths."
+    },
+    {
+      "id": "q4",
+      "question": "What happens if concentrated calcium fertiliser and phosphate fertiliser are mixed together inside one stock tank without checking compatibility?",
+      "options": [
+        "The solution turns brighter blue and feeds leaves twice faster",
+        "The mixture neutralises itself and drains safely through valves",
+        "They can react into solid chalky scale that clogs emitters",
+        "Nitrogen evaporates cleanly while calcium remains soluble"
+      ],
+      "answer": 2,
+      "explanation": "Incompatible concentrates precipitate into insoluble solids inside tanks and manifolds, quickly plugging filters and drip emitters permanently."
+    },
+    {
+      "id": "q5",
+      "question": "A farm helper wants to link a portable fertiliser injector to a yard hose fed by a shared village supply using only a normal shut-off valve. What is required?",
+      "options": [
+        "Open the tap wider so forward pressure keeps flow steady",
+        "Add a second plastic ball valve beside the mixing bucket",
+        "Run the injector only during dry morning hours off-peak",
+        "Stop and have a licensed pro fit approved backflow protection"
+      ],
+      "answer": 3,
+      "explanation": "A normal shut-off or ball valve cannot stop back-siphonage during an upstream break; approved backflow prevention fitted by a licensed pro is mandatory."
+    }
+  ]
+}

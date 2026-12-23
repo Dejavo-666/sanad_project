@@ -1,0 +1,200 @@
+{
+  "minutes": 16,
+  "recap": "From integrated pest management and daily greenhouse hygiene, you know how intact insect netting, double entry doors, clean floors, and natural predators hold pests down before treatments are considered. In enclosed greenhouses, beneficial insects and sticky traps work together even more effectively when planned properly.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "A greenhouse shuts out wind and rain—which also makes it a sheltered home where released beneficial predators stay right on the crop instead of flying away across neighbouring fields. Pairing simple yellow or blue sticky traps for early trend monitoring with specialist-guided releases of ladybirds, parasitic wasps, or predatory mites cuts chemical reliance sharply, protects pollinating bumblebees, and delays pest resistance.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why sticky traps are monitoring tools—not outbreak cures",
+      "body": "Bright yellow sticky cards draw flying whiteflies, winged aphids, fungus gnats, and leafminers; blue sticky cards attract thrips more strongly. Hung evenly just above the active crop canopy (and near entry doors and vents where outside pests sneak inside first), they reveal which pest appeared, where the hotspot begins, and whether weekly numbers climb or fall.\n\nNever expect sticky traps alone to eliminate a heavy outbreak. By the time a card turns black with pests, thousands of eggs and crawling larvae already hide safely beneath leaves where flying traps never catch them. Treat sticky cards like smoke alarms: inspect them on the same weekly day, tally rough counts per zone inside your farm notebook, replace dusty or crowded cards carefully, and notice whether useful flying predators start getting stuck so you can hang cards away from beneficial release sachets."
+    },
+    {
+      "type": "diagram",
+      "heading": "Weekly biological control rhythm inside a screened greenhouse",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "screen",
+            "label": "Intact screens and clean floor"
+          },
+          {
+            "id": "trap",
+            "label": "Sticky cards spot trends early"
+          },
+          {
+            "id": "plan",
+            "label": "Specialist selects beneficials"
+          },
+          {
+            "id": "rel",
+            "label": "Release calmly in cool shade"
+          },
+          {
+            "id": "prot",
+            "label": "Avoid harsh broad sprays"
+          }
+        ],
+        "notes": {
+          "screen": "Stop fresh swarms flying straight in from outside.",
+          "trap": "Record weekly counts at doors, vents, and centre.",
+          "plan": "Match exact pest species, crop, and house climate.",
+          "rel": "Check supplier cool chain and hang out of hot sun.",
+          "prot": "Protect allies and note long residual spray delays."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Hanging a yellow monitoring card just above the crop canopy",
+      "picture": {
+        "brief": "Close interior greenhouse photograph showing a plain bright yellow sticky monitoring card clipped neatly on a thin stake just above healthy green tomato shoot tips, clean double-screened doorway visible softly in background, natural diffused light.",
+        "alt": "Yellow sticky monitoring card hung just above tomato canopy tips."
+      },
+      "caption": "Placing monitoring cards near doors, vents, and canopy tips detects arriving pests long before colonies explode."
+    },
+    {
+      "type": "image",
+      "heading": "Slow-release beneficial sachet hung quietly inside shaded foliage",
+      "picture": {
+        "brief": "Close interior natural-light view of a small plain brown paper beneficial-mite hanging hook tucked calmly on a healthy cucumber leaf petiole in soft indoor shade beneath lush leaves, plain unprinted paper packet.",
+        "alt": "Plain shaded sachet for beneficial insects hung safely inside crop foliage."
+      },
+      "caption": "Keeping living beneficial sachets out of direct sun and away from misting spray lets fragile allies emerge steadily into the crop."
+    },
+    {
+      "type": "text",
+      "heading": "Coordinating beneficial releases and avoiding hidden spray residues",
+      "body": "Every beneficial insect or predatory mite acts like a specialist—ladybirds and lacewings devour aphids, tiny parasitic wasps target whitefly scales, and predatory mites hunt thrips or spider mites. Releasing the wrong ally against an unconfirmed pest wastes the whole delivery, which is why scouting confirmation and specialist advice always come first. Timing matters just as much: beneficials arrive alive and fragile inside chilled boxes, so receive deliveries promptly, keep sachets sheltered inside cool shaded foliage, and release early when pest numbers remain low rather than waiting for webbed severe infestations.\n\nHarsh broad-spectrum sprays—and even hidden residues left on plastic frames or leaves weeks earlier—wipe out released beneficials instantly while resistant pests bounce straight back. Before starting any biological program, share your full recent spray log with your agronomist or supplier so mandatory waiting gaps pass cleanly. Keep double doors latched, remove nearby weed hosts, and check local agricultural rules regarding imported beneficial species."
+    },
+    {
+      "type": "warning",
+      "body": "Harsh broad-spectrum insecticides destroy beneficial predators and pollinators faster than target pests—never mix chemical sprays into a biological program without written compatibility clearance from an agronomist. Wear gloves when handling dusty sticky traps or commercial biological carriers if sensitive to allergens, and keep all plant-protection bottles strictly locked away."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using yellow and blue sticky cards as weekly trend alarms near doors, vents, and upper canopies.",
+        "Confirming the exact pest first and coordinating living beneficial releases with specialist guidance.",
+        "Reviewing past spray residues, fixing torn insect screens, and keeping releases shaded and cool."
+      ],
+      "bad": [
+        "Hanging sticky cards once and expecting them to wipe out heavy established whitefly outbreaks alone.",
+        "Buying random predators online without confirming the pest species or greenhouse temperature range.",
+        "Spraying a harsh broad insecticide across the crop the week before or after releasing living allies."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Sticky trap",
+          "original": "Yellow / blue sticky card",
+          "meaning": "A coloured adhesive monitoring card placed at canopy height to track early arrivals and trends of flying pests."
+        },
+        {
+          "term": "Beneficial insect",
+          "original": "Biological control agent",
+          "meaning": "Natural predators, parasitoids, or mites released or encouraged to keep specific crop pests under control."
+        },
+        {
+          "term": "Residual toxicity",
+          "original": "Spray residue persistence",
+          "meaning": "Invisible leftover chemical activity on leaves or frames that can kill newly released beneficial insects weeks later."
+        },
+        {
+          "term": "Hotspot",
+          "original": "Early pest hotspot",
+          "meaning": "A localised corner—often near doors, torn screens, or hot dry vents—where a pest colony builds up first."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Yellow cards monitor whiteflies, aphids, and gnats while blue cards track thrips—use them as trend alarms, not standalone cures.",
+    "Always confirm the exact pest species and consult a specialist before ordering living beneficial predators or mites.",
+    "Store and hang biological sachets out of direct sun and keep insect netting intact so allies protect a calm closed crop.",
+    "Share full spray histories beforehand—lingering broad-spectrum residues wipe out beneficial releases rapidly."
+  ],
+  "exercise": {
+    "title": "Plan a sticky-trap map and biological-control log on paper",
+    "steps": [
+      "Draw a simple top-down greenhouse plan showing double entry doors, side vents, shady cooling end, sunny dry corners, and crop rows.",
+      "Mark balanced positions for yellow and blue sticky monitoring cards near doors, vents, and row middles without cluttering main walkways.",
+      "Build a four-week paper tally sheet tracking date, trap zone, pest type observed, trend arrow (rising, flat, falling), and screen condition.",
+      "Write down three checklist items to verify with an agronomist before ordering any beneficial insect release (exact pest, climate fit, and recent spray history)."
+    ],
+    "doneWhen": "You have a neat trap-placement map, four-week tally log, and specialist pre-release checklist.",
+    "safety": [
+      "This exercise is paper planning and safe ground-level observation only—never climb high greenhouse frames to hang cards or touch unlabelled chemical jugs.",
+      "Wear light gloves when replacing sticky cards or handling carrier bran if you experience skin or dust allergies, and wash hands afterwards.",
+      "Never apply chemical sprays inside a biological house without written compatibility advice from a licensed agronomist."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why are yellow and blue sticky cards placed near greenhouse doors, vents, and canopy tips?",
+      "options": [
+        "To eliminate severe whitefly outbreaks with zero extra care",
+        "To monitor early pest arrivals and track weekly count trends",
+        "To attract honeybees away from open morning blossoms",
+        "To reflect midday heat away from sunlit tomato fruits"
+      ],
+      "answer": 1,
+      "explanation": "Sticky cards catch flying adults early to show where hotspots begin and whether populations rise—they never catch eggs or crawling larvae."
+    },
+    {
+      "id": "q2",
+      "question": "Which monitoring card colour draws greenhouse thrips most strongly during weekly checks?",
+      "options": [
+        "Clear transparent plastic sheets beside gravel paths",
+        "Dark black rubber strips wrapped along metal posts",
+        "Blue sticky cards hung evenly near upper shoots",
+        "Plain brown cardboard folded under wet benches"
+      ],
+      "answer": 2,
+      "explanation": "Yellow attracts whiteflies, winged aphids, and fungus gnats strongly, while blue is particularly attractive for tracking thrips."
+    },
+    {
+      "id": "q3",
+      "question": "Why should a grower share their full recent spray log with a specialist BEFORE ordering beneficial insects?",
+      "options": [
+        "Hidden spray residues can kill newly released allies",
+        "Beneficial suppliers use spray logs to colour-code cards",
+        "Residual sprays make insect netting rust much faster",
+        "Predators only hatch when previous sprays smell strong"
+      ],
+      "answer": 0,
+      "explanation": "Many broad-spectrum sprays leave lingering residues on leaves and structures that wipe out living predators long after spraying ends."
+    },
+    {
+      "id": "q4",
+      "question": "When do living beneficial insects or predatory mites deliver the strongest control inside a greenhouse?",
+      "options": [
+        "After heavy silk webbing covers every upper leaf cluster",
+        "During bright dry noon hours right beside bare hot roofs",
+        "After sealing beneficial boxes warm inside closed vans",
+        "Early when pest numbers stay low and species are confirmed"
+      ],
+      "answer": 3,
+      "explanation": "Biological control works preventively—matched early to the exact pest, stored cool, and shaded calmly inside crop foliage."
+    },
+    {
+      "id": "q5",
+      "question": "A grower leaves sticky traps untouched for two months until they turn solid black with insects. What is the main flaw?",
+      "options": [
+        "Over-full cards drip sticky glue onto young fruit below",
+        "Thousands of pests still multiply unseen beneath leaves",
+        "Black cards raise house air heat around shady doors",
+        "Aged adhesive releases acid vapours onto roof plastic"
+      ],
+      "answer": 1,
+      "explanation": "Relying on sticky cards alone misses eggs and larvae underneath foliage; regular weekly reading triggers early action before outbreaks explode."
+    }
+  ]
+}

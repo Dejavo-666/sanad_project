@@ -1,0 +1,228 @@
+{
+  "minutes": 18,
+  "recap": "From understanding pH and conductivity roles in soilless nutrition, you know how water chemistry, raw source quality, and calibrated meters track dissolved salts and nutrient uptake while strong acids stay with trained staff. Managing what drains out the bottom of those slabs protects both your farm and surrounding water.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Drip-fed substrate slabs intentionally produce a small fraction of excess drain water every day so unused salts do not accumulate around tender roots. Letting that salty nutrient-rich runoff soak straight into bare soil pollutes groundwater, feeds algae blooms in nearby ditches, and violates environmental rules in many regions. Collecting drain water cleanly—and knowing the filtration and pathogen-sanitation stages needed before recirculating—saves both water and fertiliser responsibly.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why open soilless drainage must never reach ditches or groundwater",
+      "body": "Drain-to-waste substrate bags flush away excess water carrying concentrated nitrates, phosphates, potassium, and stray sodium from raw source water. Although tiny next to one plant, months of greenhouse discharge running straight onto bare gravel adds up quickly—driving excess nitrates downward toward drinking-water aquifers and washing algae-feeding nutrients straight into neighbouring valleys, canals, or seasonal wadis.\n\nResponsible greenhouse setups sit on clean sealed ground sheeting and sloped collection gutters that route every drop of runoff into a covered opaque catch tank. From there, water is NEVER dumped blindly into storm drains or dry streams; depending on local environmental law and accredited lab tests, collected drain water is either blended safely into a balanced outdoor crop irrigation plan with an agronomist or treated and recirculated cleanly inside the greenhouse loop."
+    },
+    {
+      "type": "diagram",
+      "heading": "Closed collection and sanitation loop before recirculating drain water",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "slab",
+            "label": "Sloped slab drain gutters",
+            "kind": "source"
+          },
+          {
+            "id": "tank",
+            "label": "Covered opaque drain tank",
+            "kind": "part"
+          },
+          {
+            "id": "filt",
+            "label": "Fine physical filtration",
+            "kind": "part"
+          },
+          {
+            "id": "san",
+            "label": "Pathogen sanitation step",
+            "kind": "control"
+          },
+          {
+            "id": "blend",
+            "label": "Tested blend to crop loop",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "slab",
+            "to": "tank",
+            "kind": "water"
+          },
+          {
+            "from": "tank",
+            "to": "filt",
+            "kind": "water"
+          },
+          {
+            "from": "filt",
+            "to": "san",
+            "kind": "water"
+          },
+          {
+            "from": "san",
+            "to": "blend",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "slab": "Catch every drop off sealed ground cover.",
+          "tank": "Block sunlight to slow algae and keep covered.",
+          "filt": "Remove roots, coir dust, and slime first.",
+          "san": "Engineer UV, heat, or ozone strictly via pros.",
+          "blend": "Check EC, pH, and sodium via lab tests first."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Sloped collection gutters carrying slab runoff into a closed drain line",
+      "picture": {
+        "brief": "Medium interior greenhouse photo showing tidy raised white metal drainage gutters supporting coco coir growing bags along a gentle slope with clean dark return pipework channelling excess runoff neatly toward an enclosed end manifold, spotless dry ground sheet below.",
+        "alt": "Clean sloped substrate gutters collecting runoff into an enclosed return pipe."
+      },
+      "caption": "Sealed ground cover and sloped gutters capture nutrient drain cleanly instead of soaking nitrates straight into subsoil."
+    },
+    {
+      "type": "image",
+      "heading": "Enclosed fine filtration and water-testing station for recirculated drain",
+      "picture": {
+        "brief": "Close interior photo inside a neat dry greenhouse utility corner showing covered dark holding tanks connected by tidy black poly pipes to dual disc filters and a sealed cylindrical UV unit on a raised concrete pad, zero open wiring.",
+        "alt": "Enclosed filtration and sanitation loop built on a raised dry greenhouse pad."
+      },
+      "caption": "Physical debris removal always comes BEFORE UV or other sanitation units—cloudy water shields pathogens from treatment."
+    },
+    {
+      "type": "text",
+      "heading": "Filtration, pathogen control, and salt limits before recirculation",
+      "body": "Recirculating raw untreated drain water straight back to healthy plants multiplies a single root-rot outbreak (such as Pythium or Fusarium) across an entire greenhouse in days. Safe closed-loop reuse follows three strict steps engineered by qualified specialists: **fine physical filtration** first (removing coir fibres, dead root scraps, and cloudy silt so pathogens cannot hide inside particles), **engineered pathogen sanitation** second (commonly UV light units, slow sand filtration, or heat treatment—never DIY bleach poured into live plant tanks), and **chemistry rebalancing** third (checking salinity, sodium, and pH so unwanted ballast salts do not pile up silently week after week).\n\nNotice that salty raw source water eventually forces a controlled clean bleed-out routed lawfully—never dumped onto wells or sensitive soils. Also remember that commercial UV lamps emit blinding radiation when opened energised, and ozone or strong oxidisers carry severe inhalation hazards—keep enclosures sealed and leave installation, bulb changes, and calibration strictly to certified technicians and licensed electricians."
+    },
+    {
+      "type": "warning",
+      "body": "Never dump concentrated nutrient drain water into storm ditches, dry wadis, neighbouring land, or near drinking wells—it pollutes groundwater and breaks environmental rules. Never look directly into an active UV sanitation lamp or open oxidiser/ozone vessels, and never add household bleach straight into live plant recirculation tanks. Use certified specialists for sanitation design and electrical safety."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Collecting all slab runoff on sloped gutters into covered opaque tanks away from bare subsoil.",
+        "Filtering out roots and fine debris BEFORE engineered UV, slow-sand, or specialist sanitation steps.",
+        "Monitoring sodium and EC buildup regularly and following lawful reuse or bleed-out plans."
+      ],
+      "bad": [
+        "Letting excess greenhouse nutrient runoff soak straight into bare gravel above local groundwater.",
+        "Pumping raw un-filtered drain straight from one wilted row right back across healthy blocks.",
+        "Pouring unmeasured household bleach into live plant tanks or opening glowing UV lamp sleeves."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Open drain-to-waste",
+          "original": "Drain-to-waste runoff",
+          "meaning": "Excess nutrient solution exiting growing bags without recapture—creating serious water-pollution risk if uncollected."
+        },
+        {
+          "term": "Closed recirculation",
+          "original": "Closed-loop recirculation",
+          "meaning": "Capturing, filtering, sanitising, and rebalancing nutrient drain water to reuse cleanly inside the greenhouse."
+        },
+        {
+          "term": "Pathogen sanitation",
+          "original": "Water disinfestation / UV",
+          "meaning": "Engineered steps such as UV treatment or slow sand beds that cut water-borne root diseases before reuse."
+        },
+        {
+          "term": "Sodium buildup",
+          "original": "Ballast salt accumulation",
+          "meaning": "Unwanted non-nutrient salts rising inside looped water when crops absorb pure water and nutrients faster than sodium."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Uncollected nutrient drain carries nitrates and salts straight into groundwater and ditches—always capture runoff cleanly.",
+    "Never send raw untreated drain directly back to crops or one root disease quickly wipes out every greenhouse bay.",
+    "Filter out roots, fibres, and cloudiness FIRST before specialist UV, heat, or slow-sand pathogen sanitation.",
+    "Track sodium and EC buildup via lab tests and keep UV/ozone/electrical servicing strictly with certified technicians."
+  ],
+  "exercise": {
+    "title": "Map a closed-loop runoff sketch on paper",
+    "steps": [
+      "Draw a simple flow diagram showing raised substrate bags, sloped return gutters, covered opaque catch tank, fine physical filter, specialist sanitation unit, and tested blend tank.",
+      "Add one note explaining why physical filtration MUST sit before a UV sanitation unit to work properly.",
+      "Write two environmental rules describing why excess drain water stays strictly away from storm ditches, wadis, and drinking wells.",
+      "List the safety boundaries for UV lamps, oxidisers, and lawful disposal of high-sodium bleed water."
+    ],
+    "doneWhen": "You have a neat closed-loop runoff diagram, clear filtration-order note, and written environmental and safety rules.",
+    "safety": [
+      "This exercise is paper planning only—never open active UV sleeves, touch oxidiser systems, or dump nutrient runoff into soil drains or waterways.",
+      "Wear gloves and wash hands when checking drain-gutter cleanliness later, keeping collected runoff separate from drinking water.",
+      "Consult certified greenhouse engineers and local environmental authorities for legal reuse or disposal plans."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What environmental harm occurs when excess nutrient runoff from soilless bags soaks directly into bare soil year after year?",
+      "options": [
+        "Excess nitrates and salts pollute groundwater and nearby ditches",
+        "Pure rain turns underground gravel layers into fertile loam fast",
+        "Nutrients sterilise soil bacteria evenly across deep wells",
+        "Runoff evaporates harmlessly leaving clean dry sand behind"
+      ],
+      "answer": 0,
+      "explanation": "Uncollected hydroponic runoff holds concentrated nitrates and phosphates that leach into aquifers and trigger severe algae blooms in ditches."
+    },
+    {
+      "id": "q2",
+      "question": "Why is pumping raw un-sanitised drain water straight back onto healthy greenhouse rows risky?",
+      "options": [
+        "Raw drain water turns clear plastic hoses brittle overnight",
+        "It spreads root-rot pathogens quickly across every single bay",
+        "Raw water dissolves solid coconut fibre into thick mud fast",
+        "It cools warm reservoir water far below safe root ranges"
+      ],
+      "answer": 1,
+      "explanation": "Water-borne fungi like Pythium travel silently through collected drain water—sanitation stops one sick plant infecting the whole house."
+    },
+    {
+      "id": "q3",
+      "question": "Why MUST fine physical filtration sit BEFORE an engineered UV lamp unit in a recirculating drain loop?",
+      "options": [
+        "UV glass breaks easily when clear water moves gently past",
+        "Cloudy particles raise water oxygen above healthy root limits",
+        "Particles shield hidden pathogens from the UV light rays",
+        "Fine filters cool warm UV bulbs down inside dry cabinets"
+      ],
+      "answer": 2,
+      "explanation": "Suspended roots, coir dust, and silt cast tiny shadows blocking UV rays—clean clarified water is mandatory for effective disinfestation."
+    },
+    {
+      "id": "q4",
+      "question": "Even with perfect filtration and UV sanitation, what hidden chemical change eventually forces a controlled refresh in closed loops?",
+      "options": [
+        "Beneficial nitrogen turns straight into clear rain overnight",
+        "Plastic drain gutters absorb calcium out of moving liquid",
+        "UV rays convert dissolved potassium straight into pure air",
+        "Unwanted salts like sodium accumulate slowly week after week"
+      ],
+      "answer": 3,
+      "explanation": "Plants absorb nutrients selectively while leaving ballast salts like sodium behind, requiring lab checks and lawful partial refreshes."
+    },
+    {
+      "id": "q5",
+      "question": "What is the right rule when a greenhouse UV sanitation lamp needs inspection or bulb replacement?",
+      "options": [
+        "Unplug the box calmly and glance into the glowing end",
+        "Keep hands away and call a certified trained technician",
+        "Add extra household bleach instead of servicing the bulb",
+        "Swap lamps quickly while pumps keep circulating water"
+      ],
+      "answer": 1,
+      "explanation": "Active UV radiation causes severe eye burns, and water-adjacent enclosures pose shock risk—only certified technicians should service them."
+    }
+  ]
+}

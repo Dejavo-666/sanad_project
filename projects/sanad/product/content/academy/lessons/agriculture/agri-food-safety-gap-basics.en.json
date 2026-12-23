@@ -1,0 +1,218 @@
+{
+  "minutes": 18,
+  "recap": "From market quality and cold-chain handling, you know how gentle picking, shading, clean crates, and steady cooling preserve harvest freshness and reduce bruising. From manure, bedding, and composting, you also know why raw manure sits downhill from wells, streams, and wash zones and must finish full composting before approaching food crops.",
+  "objectiveBlocks": [
+    1,
+    3
+  ],
+  "intro": "Fresh vegetables and fruit pass straight from field soil to family kitchens—often eaten raw without cooking. Good Agricultural Practices (GAP) protect consumers and farm markets using two down-to-earth habits: tracing every harvest crate cleanly back to its plot, water source, manure timing, and worker hygiene steps; and keeping wash water, packing benches, raw compost, and farm chemicals strictly apart.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why traceability logs protect customers and your farm's reputation",
+      "body": "If a buyer calls to report spoiled produce or a food-safety concern, farmers without records face a painful choice: recall the entire week's harvest from every field or lose the buyer's trust forever. Simple crate-to-plot traceability fixes that calmly. Give each plot a fixed plain name or code, and mark each harvested batch sheet with five quick facts: harvest date, plot name, irrigation water source used, last organic/manure application date (confirming safe pre-harvest spacing per national rules and full composting), and clean worker hygiene sign-off.\n\nGood worker hygiene requires practical facilities right near the field—never empty slogans. Provide clean running hand-washing water, plain liquid soap, single-use drying towels, clean covered waste bins, clean toilets placed away from crops and water lines, and clear sick-leave policies so workers with stomach illness, fever, or open uncovered cuts never handle ready-to-eat produce."
+    },
+    {
+      "type": "diagram",
+      "heading": "One-step-back traceability trail for every harvested crate",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "plot",
+            "label": "Plot and manure log"
+          },
+          {
+            "id": "water",
+            "label": "Clean water source"
+          },
+          {
+            "id": "hyg",
+            "label": "Handwash and sick rule"
+          },
+          {
+            "id": "wash",
+            "label": "Clean wash-pack zone"
+          },
+          {
+            "id": "crate",
+            "label": "Marked harvest crate"
+          }
+        ],
+        "notes": {
+          "plot": "Verify safe compost maturity and pre-harvest interval.",
+          "water": "Test wash water and guard wells from runoff.",
+          "hyg": "Soap, safe toilets, and covered clean gloves/wounds.",
+          "wash": "Food crates only—no raw manure or chemical drums.",
+          "crate": "Links straight to buyer receipt and harvest date."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Dedicated clean handwashing station at the packing shed entrance",
+      "picture": {
+        "brief": "Medium outdoor photo beside a shaded clean farm packing shelter doorway showing a neat elevated white handwashing water tank with tap, plain soap dispenser, single-use paper towel box, dry splash grate, and closed lid waste bin set well away from harvest crates.",
+        "alt": "Clean handwashing station placed outside a shaded farm packing area."
+      },
+      "caption": "Easy access to clean running water, soap, and paper towels turns food-hygiene habits into effortless daily routine during busy harvests."
+    },
+    {
+      "type": "text",
+      "heading": "Separating clean wash-pack zones from raw compost, animals, and chemicals",
+      "body": "Contamination loves lazy cross-traffic. Walk through your packing area like a droplet of muddy runoff: never place raw manure piles, composting bays, livestock pens, fuel cans, or pesticide cabinets uphill from wells, wash basins, or packing tables. Build physical separation using solid roofs, raised clean pallets (never setting food crates straight onto bare dirt or manure-tracked concrete), dedicated colour-distinct harvest crates never borrowed for compost or tool grease, and screened doors blocking birds, rodents, and pets.\n\nWatch wash water especially closely. Dirty reused dunk-tank water can quietly spread germs from one muddy tomato across hundreds of clean crates—test water sources regularly through an accredited lab and follow local food-safety authority guidance on potable rinse water and approved cleaning schedules. Keep pesticides locked strictly inside separate ventilated chemical stores with zero measuring jugs or sprayer gear ever washed inside vegetable packing sinks."
+    },
+    {
+      "type": "order",
+      "heading": "Clean daily harvest-to-crate packing workflow",
+      "items": [
+        "Inspect clean empty food-only crates and packing tables first, clearing stray soil, broken wood splinters, birds' droppings, or spilled dirt.",
+        "Confirm workers wash hands with clean water and soap before touching crops, after toilet breaks, and after handling soil, animals, or bins.",
+        "Harvest healthy produce gently into shaded clean crates kept up off bare ground, excluding dropped manure-contaminated items from food packs.",
+        "Rinse only in tested clean potable-grade water at a dedicated wash station—never beside chemical mixing taps or raw compost runoff.",
+        "Record date, plot code, water source, crate count, and supervisor check inside the traceability binder before shaded cold storage or dispatch."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Outdoor shaded field-edge photo of clean green vented plastic harvest crates filled neatly with fresh washed tomatoes resting on a raised wooden pallet over tidy dry gravel, well above dusty ground.",
+            "alt": "Clean vented harvest crates lifted off ground on a dry pallet in shade."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Interior photo of a bright tidy clean farm packing area showing stainless steel rinsing sink with running clear water, clean dry sorting table, smooth washed floor sloping cleanly toward a covered drain, zero chemical jugs or dirty boots nearby.",
+            "alt": "Clean farm rinse station kept strictly separate from chemicals and compost."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never rinse produce with untested canal, pond, or greywater, never wash pesticide sprayers or chemical containers in packing sinks, and never reuse chemical or fuel drums for water or food crops. Raw manure contains dangerous pathogens; respect national food-safety waiting intervals and keep workers with vomiting, diarrhoea, or infected uncovered cuts away from fresh produce."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Tracing every harvest crate to plot, date, water source, compost timing, and worker hygiene checks.",
+        "Keeping food crates raised off bare dirt and separated strictly from compost, livestock, and chemicals.",
+        "Providing accessible soap, clean running handwash water, and potable-grade rinse stations."
+      ],
+      "bad": [
+        "Filling harvest crates on bare dirt and mixing unlabelled lots together before market.",
+        "Reusing empty chemical containers for wash water or rinsing sprayers beside packing tables.",
+        "Siting raw manure heaps uphill from wells, wash basins, or fresh-cut packing doors."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "GAP",
+          "original": "Good Agricultural Practices",
+          "meaning": "Practical hygiene, water, soil, input, and record rules reducing biological and chemical contamination on farms."
+        },
+        {
+          "term": "Traceability log",
+          "original": "Crate-to-plot traceability",
+          "meaning": "Dated records linking harvested crates straight back to their plot, water source, manure history, and dispatch date."
+        },
+        {
+          "term": "Cross-contamination",
+          "original": "Cross-contamination",
+          "meaning": "Spreading germs, dirt, raw manure, or chemicals onto clean food through shared tools, dirty water, or mixed crates."
+        },
+        {
+          "term": "Potable water",
+          "original": "Potable rinse water",
+          "meaning": "Tested clean drinking-quality water safe for washing hands and rinsing ready-to-eat fresh produce."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Trace every harvested crate back to plot, date, water source, finished compost timing, and worker hygiene check.",
+    "Provide accessible running handwash water, soap, single-use towels, and clear illness-exclusion policies near fields.",
+    "Use clean dedicated food-only crates lifted off bare dirt, and keep packing zones free of pets, rodents, and dirty boots.",
+    "Site raw manure and locked chemical stores strictly downhill and separate from wells, rinse water, and packing sinks."
+  ],
+  "exercise": {
+    "title": "Map clean vs dirty zones and draft a traceability slip",
+    "steps": [
+      "Draw a simple farmyard map marking Clean zones (packing table, clean crates, rinse tap, handwash tank) separately from Dirty zones (compost bay, livestock pen, locked chemical store).",
+      "Add slope arrows verifying muddy or compost runoff always flows away from wells and packing doors.",
+      "Design a small harvest crate traceability slip with five blanks: Date, Plot name, Water source, Compost/manure check, and Supervisor initials.",
+      "List three worker-hygiene supplies kept permanently stocked at the packing shed doorway."
+    ],
+    "doneWhen": "You have a clean-vs-dirty zone sketch, runoff arrows, traceability slip draft, and hygiene supply list on one page.",
+    "safety": [
+      "This exercise is paper layout planning only—never wash chemical sprayers in produce sinks or reuse chemical drums for water or food.",
+      "Always verify wash-water quality through accredited lab tests and follow national food-safety waiting intervals for organic manure.",
+      "Workers with contagious stomach illness or uncovered infected wounds must not handle ready-to-eat fresh produce."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should every harvest crate trace cleanly back to a specific plot, water source, and harvest date?",
+      "options": [
+        "Issues stay isolated without recalling all crops",
+        "Written slips replace cooling inside shaded rooms",
+        "Paper logs make unwashed fruit last much longer",
+        "Crate codes eliminate testing wash water ever"
+      ],
+      "answer": 0,
+      "explanation": "Accurate traceability lets a farm pinpoint the exact affected batch quickly, protecting shoppers and preserving buyer trust."
+    },
+    {
+      "id": "q2",
+      "question": "Why must empty pesticide drums and sprayer gear NEVER enter vegetable rinse sinks or packing tables?",
+      "options": [
+        "Metal drums scratch soft wooden harvest crates",
+        "Toxic residues contaminate ready-to-eat fresh food",
+        "Sprayer hoses rust faster in clean tap water",
+        "Packing sinks dry slower after chemical rinses"
+      ],
+      "answer": 1,
+      "explanation": "Tiny invisible chemical traces poison produce directly; chemical mixing and cleaning stay strictly separated in locked dedicated zones."
+    },
+    {
+      "id": "q3",
+      "question": "Where should raw manure heaps and composting bays sit relative to farm wells and packing sheds?",
+      "options": [
+        "Right beside packing tables for shorter carrying",
+        "Directly uphill from wells so rain filters faster",
+        "Downhill and well apart from wells and food zones",
+        "Inside shaded cool storage rooms near clean fruit"
+      ],
+      "answer": 2,
+      "explanation": "Downhill separation keeps pathogen-rich seepage and contaminated dust from reaching clean drinking water, rinse taps, or fresh crops."
+    },
+    {
+      "id": "q4",
+      "question": "What should a harvest supervisor do if a worker reports vomiting or uncovered infected hand cuts before packing tomatoes?",
+      "options": [
+        "Issue darker plastic crates for that harvest shift",
+        "Move the worker straight to rinsing wet berries",
+        "Ignore symptoms until the midday crate tally ends",
+        "Keep them off food handling until cleared healthy"
+      ],
+      "answer": 3,
+      "explanation": "Illness and infected wounds spread dangerous pathogens directly onto raw produce; reassignment away from food protects consumers."
+    },
+    {
+      "id": "q5",
+      "question": "Why are harvested clean plastic food crates set onto raised pallets rather than bare soil?",
+      "options": [
+        "Lifting crates blocks soil and dirty runoff contact",
+        "Bare dirt heats fruit faster inside cool shade",
+        "Wooden pallets soften ripe tomatoes during transit",
+        "Raised crates prevent wind blowing paper logs away"
+      ],
+      "answer": 0,
+      "explanation": "Keeping food-only crates off bare soil prevents mud, manure bacteria, and dirty splash water from transferring onto clean produce."
+    }
+  ]
+}

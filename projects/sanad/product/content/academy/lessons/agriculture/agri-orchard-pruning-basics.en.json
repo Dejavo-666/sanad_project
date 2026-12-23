@@ -1,0 +1,232 @@
+{
+  "minutes": 18,
+  "recap": "From the farm hand tool safety lesson, you know how sharp, clean, properly carried secateurs, loppers, and pruning saws prevent personal injuries and reduce torn wood. You also know why sanitising blades between trees stops bacterial and fungal diseases from spreading across an entire orchard.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Every pruning cut sends a clear signal to a fruit tree: a clean cut in the right place lets sunlight reach fruiting buds, clears fungal humidity from the canopy, and seals neatly within a season. A ragged tear, a long dead stub, or a deep flush cut carved into the trunk leaves open wounds where wood-rotting fungi and borers move straight inside. Mastering which branches come off first—and exactly where the blade sits outside the branch collar—builds strong, productive orchards that stay safe to work around.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Choosing what to remove first: dead, diseased, and crossing wood",
+      "body": "Always step back and walk completely around a tree before squeezing the pruners. Pruning works best in a calm priority order called clearing the three Ds plus structure: remove dead limbs first, then diseased or cankered twigs (cutting cleanly back into healthy pale wood), and then damaged split shoots torn by wind or heavy fruit.\n\nNext, look inside the crown for crossing or rubbing branches that grind bark open in breezes, narrow vertical water sprouts shooting straight upward through the centre, and rootstock suckers emerging below the graft union. Opening the inner canopy gently brings morning sun and dry airflow onto fruiting spurs so leaves dry faster after dew and fruit colours evenly. Never strip away excessive live foliage in one sudden season—heavy hack-back stimulates dense wild shoots instead of balanced fruit, and weakens sun-exposed bark to sunscald."
+    },
+    {
+      "type": "diagram",
+      "heading": "Where a clean pruning cut sits relative to the branch collar",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "assembly",
+          "axis": "horizontal",
+          "parts": [
+            {
+              "id": "r_trunk",
+              "label": "Main trunk wood",
+              "shape": "cylinder"
+            },
+            {
+              "id": "r_collar",
+              "label": "Swollen branch collar kept",
+              "shape": "ring"
+            },
+            {
+              "id": "r_cut",
+              "label": "Clean cut just outside collar",
+              "shape": "seal"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "assembly",
+          "axis": "horizontal",
+          "parts": [
+            {
+              "id": "w_trunk",
+              "label": "Main trunk carved flush",
+              "shape": "cylinder"
+            },
+            {
+              "id": "w_wound",
+              "label": "Collar cut away deeply",
+              "shape": "box"
+            },
+            {
+              "id": "w_stub",
+              "label": "Or long dead stub left",
+              "shape": "pipe"
+            }
+          ]
+        },
+        "reason": "The branch collar holds natural healing cells that seal the wound; flush cuts destroy them while long stubs die back and invite decay."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Clean cut positioned neatly just outside the swollen branch collar",
+      "picture": {
+        "brief": "Close sunlit outdoor photo of a fruit tree branch junction after clean pruning showing the slightly wrinkled swollen branch collar left fully intact on the trunk and a smooth angled cut face just outside it, dry orchard bark in sharp focus.",
+        "alt": "Clean pruning cut made neatly just outside the intact branch collar."
+      },
+      "caption": "Keep the slightly raised collar ring untouched so the tree builds a complete doughnut-shaped sealing callus around the cut."
+    },
+    {
+      "type": "order",
+      "heading": "Making a clean, bark-safe cut on a heavier limb",
+      "items": [
+        "Confirm your feet rest solidly on level ground within comfortable reach—never stretch from wobbly orchard ladders or cut near overhead electrical lines.",
+        "Recognise the swollen wrinkled branch collar at the limb base and the bark ridge above the crotch so you know the exact protective zone to leave untouched.",
+        "On any limb thicker than a finger, make a shallow undercut outward from the trunk first so falling weight cannot tear bark down the trunk.",
+        "Cut cleanly through the limb slightly farther out from that undercut to drop the heavy weight safely clear of yourself and bystanders.",
+        "Finish with one crisp final cut just outside the branch collar—parallel to the collar slope, never flush against the trunk—and sanitise blades before moving to the next tree."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor view of gloved adult hands holding a sharp curved pruning saw making a small shallow undercut beneath a woody fruit tree limb away from the trunk, wearing sturdy safety glasses, sunlit orchard background.",
+            "alt": "Making a shallow relief undercut beneath a heavier orchard limb."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close outdoor view of a clean finished pruning wound just outside the branch collar on a young apple limb beside sanitised steel bypass secateurs held in a gloved hand, bright natural daylight.",
+            "alt": "Finished collar-safe pruning cut beside clean bypass secateurs."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Timing, tool hygiene, and safe heights in the orchard",
+      "body": "Pruning season changes with species and local climate. Most deciduous fruit trees—such as apples, pears, and stone fruit—are pruned structurally during calm dry winter dormancy when branch frameworks are easy to see and sap flow is quiet, though apricot and cherry often heal better in dry warm weather to dodge fungal silver-leaf infection. Always confirm the best seasonal window for your exact crop and region with local agricultural extension guides before cutting.\n\nKeep blades razor-sharp and properly aligned so cuts slice smoothly rather than crushing bark fibers; bypass secateurs suit live green stems cleanly, whereas anvil cutters bruise soft tissue. Clean and disinfect blades between diseased limbs and between trees using an approved disinfectant wipe or solution, and burn or remove diseased prunings well away from healthy rows instead of dropping them into mulch beds. Avoid painting ordinary household tar or thick sealants over healthy cuts—research shows clean open air heals faster while thick coats trap damp decay inside. Never climb tall weak branches, run chainsaws without certified training and full protective gear, or prune anywhere near overhead power wires."
+    },
+    {
+      "type": "warning",
+      "body": "Chainsaws, pole saws near overhead electrical lines, and high ladder work kill or cripple orchard workers every season. Never prune within sight of energised utility wires, never stand on top ladder rungs or tree limbs, and wear sturdy eye protection and cut-resistant gloves with hand saws. Call certified arborists or power utility crews for tall limbs, split storm trees, or anything near electrical conductors."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Removing dead, diseased, damaged, and crossing limbs first while leaving branch collars untouched.",
+        "Using the three-cut method on heavier limbs so falling weight never rips healthy trunk bark.",
+        "Sanitising sharp bypass blades between trees and confirming species-specific timing with extension guides."
+      ],
+      "bad": [
+        "Making flat flush cuts straight through the swollen collar or leaving jagged stubs sticking outward.",
+        "Sawing heavy limbs straight down from the top in one pass until bark peels down the trunk.",
+        "Sealing clean cuts with heavy household paint or pruning wet trees right near overhead wires."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Branch collar",
+          "original": "Branch collar",
+          "meaning": "The slightly swollen ring of trunk tissue around a branch base containing protective cells that seal pruning wounds."
+        },
+        {
+          "term": "Three-cut method",
+          "original": "Three-cut limb removal",
+          "meaning": "Using an undercut, a weight-removal cut, and a final collar cut to stop heavy branches tearing bark down the trunk."
+        },
+        {
+          "term": "Water sprout",
+          "original": "Water sprout",
+          "meaning": "A vigorous vertical non-fruiting shoot rising inside the canopy, often triggered by overly harsh pruning."
+        },
+        {
+          "term": "Bypass secateurs",
+          "original": "Bypass pruners",
+          "meaning": "Curved scissors-like pruners whose sharp blade slides cleanly past a hook without crushing live bark."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Walk around the tree first and clear dead, diseased, damaged, and crossing wood before shaping healthy limbs.",
+    "Cut just outside the swollen branch collar—never carve flush into the trunk or leave long decaying stubs.",
+    "Use the three-cut sequence on thicker limbs so bark cannot tear down the trunk under falling weight.",
+    "Keep blades sharp and sanitised between trees, stay strictly on firm ground, and hire certified arborists near power lines or heights."
+  ],
+  "exercise": {
+    "title": "Observe and plan collar-safe pruning priorities on paper",
+    "steps": [
+      "Stand at safe ground level beside one fruit tree (or use a clear photo) and diagram its main trunk, side limbs, and inner crossing shoots.",
+      "Circle any dead twigs, crossing rub points, rootstock suckers below the graft union, and upright water sprouts in priority order.",
+      "Draw a zoomed side diagram of one limb junction marking the bark ridge, swollen branch collar, and the three-stage line locations for a heavier limb.",
+      "Note the blade-cleanliness rule between separate trees and the safety boundaries for heights, ladders, and overhead lines."
+    ],
+    "doneWhen": "You have a neat orchard diagram showing priority groups, collar-safe lines, and written blade hygiene notes.",
+    "safety": [
+      "This exercise uses observation and paper sketching only—work strictly from ground level and never climb ladders or tree limbs.",
+      "Wear eye protection and gloves whenever inspecting thorns, dead twigs, or hand-pruning tools, and stay well clear of overhead power lines.",
+      "Never operate a chainsaw or pole saw near utility wires; call a certified arborist or utility crew."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a pruning cut sit just outside the swollen branch collar rather than flat and flush against the main trunk?",
+      "options": [
+        "Flush cuts leave sap dripping downward onto lower buds",
+        "The branch collar holds healing tissue that seals the wound",
+        "Short stubs block sunlight from entering the inner crown",
+        "Leaving the collar widens the tree trunk faster in spring"
+      ],
+      "answer": 1,
+      "explanation": "Cutting away the branch collar destroys natural defence cells that build a clean sealing callus ring around the wound, inviting rot inside."
+    },
+    {
+      "id": "q2",
+      "question": "In what order should you remove branches when stepping up to prune an overgrown fruit tree?",
+      "options": [
+        "Cut low outer fruiting twigs first, then thin the dry wood",
+        "Cut all upright leader branches flat first to lower height",
+        "Remove dead, diseased, damaged, and crossing wood first",
+        "Remove thick lower scaffold arms first for clean walking room"
+      ],
+      "answer": 2,
+      "explanation": "Clearing dead, diseased, damaged, and rubbing branches first removes hazards and infection sources before judging which healthy limbs remain."
+    },
+    {
+      "id": "q3",
+      "question": "Why do orchardists make a shallow undercut farther out beneath a heavy limb before cutting off its weight from above?",
+      "options": [
+        "To prevent falling weight tearing bark down the main trunk",
+        "To keep the pruning saw blade cool during dry winter air",
+        "To let rainwater drain off the middle of the outer stub",
+        "To push sap directly outward into neighbouring flower buds"
+      ],
+      "answer": 0,
+      "explanation": "A small undercut stops a downward bark rip before it reaches the trunk, leaving the final collar cut clean and smooth."
+    },
+    {
+      "id": "q4",
+      "question": "You finish cutting out a twig with dark sunken canker lesions and move on to a healthy tree nearby. What should happen next?",
+      "options": [
+        "Coat both wounds thickly with household tar before walking",
+        "Dip the blade in clean rainwater and wipe it on dry soil",
+        "Switch straight to the healthy tree while the sap stays wet",
+        "Clean and sanitise the blades before cutting the next tree"
+      ],
+      "answer": 3,
+      "explanation": "Disinfecting blades stops bacteria and fungi clinging to sap from entering fresh wounds on the next healthy tree."
+    },
+    {
+      "id": "q5",
+      "question": "What usually happens when a grower leaves a long dead branch stub sticking well outward beyond the collar?",
+      "options": [
+        "The stub sprouts healthy fruiting spurs the next spring",
+        "The collar quickly grows outward to bury the long stub",
+        "The stub dies back slowly and invites wood decay inside",
+        "The stub shields nearby buds from winter wind damage"
+      ],
+      "answer": 2,
+      "explanation": "A stub separated from active branch flow cannot form a healing callus easily, drying and rotting back toward the trunk."
+    }
+  ]
+}

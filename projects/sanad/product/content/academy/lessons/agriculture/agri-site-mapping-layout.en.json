@@ -1,0 +1,246 @@
+{
+  "minutes": 20,
+  "recap": "From farm water storage and pump intake protection, you know how tank siting, shade, dry pump shelters, and overflow routing keep water systems reliable and safe. From multi-season crop rotation, you also know why dividing plots along irrigation valves simplifies family switching and pest control.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Many small farms lose hours every week hauling heavy tools up steep tracks, digging mud out of poorly sited pump pads, or watching windstorms rip exposed greenhouse plastic to shreds. Mapping land slope, service access, water mainlines, and windbreaks on one whole-farm layout BEFORE fencing or planting locks in easy maintenance, cuts erosion, and builds durable shelter across every future season.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading slope, access tracks, and water mainlines as one whole farm",
+      "body": "Walk the entire boundary slowly with a plain clipboard before placing a single fence post or tree. High ground deserves serious thought: placing a sealed storage tank slightly upslope lets gravity assist delivery calmly, while placing manure heaps, livestock pens, or chemical stores upslope of wells, wash sheds, or vegetable beds invites toxic winter runoff straight into clean water. Trace mainlines along straight, accessible borders beside service tracks—never zig-zagged beneath thick tree roots or concrete slabs where future leaks turn into destructive digs.\n\nKeep vehicle access compact and purposeful. Wide straight tracks handle feed deliveries, harvest crates, and emergency access without reversing blind near livestock gates or utility poles. Mark underground pipes, overhead power lines, low flood pockets, and rocky outcrops clearly on the master map so no hired contractor drills into a cable or builds a greenhouse inside a winter drainage bowl."
+    },
+    {
+      "type": "diagram",
+      "heading": "Whole-farm zone flow from high water and windbreak down to outlets",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "wind",
+            "label": "Windward shelterbelt row",
+            "kind": "control"
+          },
+          {
+            "id": "high",
+            "label": "High tank and pump shelter",
+            "kind": "source"
+          },
+          {
+            "id": "main",
+            "label": "Track-side main pipeline",
+            "kind": "part"
+          },
+          {
+            "id": "plots",
+            "label": "Contour plots and orchards",
+            "kind": "outlet"
+          },
+          {
+            "id": "low",
+            "label": "Low drainage and manure site",
+            "kind": "control"
+          }
+        ],
+        "edges": [
+          {
+            "from": "wind",
+            "to": "plots",
+            "kind": "air"
+          },
+          {
+            "from": "high",
+            "to": "main",
+            "kind": "water"
+          },
+          {
+            "from": "main",
+            "to": "plots",
+            "kind": "water"
+          },
+          {
+            "from": "plots",
+            "to": "low",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "wind": "Breaks hot drying gusts before reaching fragile crops.",
+          "high": "Aids steady distribution while staying clear of runoff.",
+          "main": "Follows firm paths for easy repair and valve checks.",
+          "plots": "Aligned across slopes to slow erosion and hold rain.",
+          "low": "Keeps dirty runoff downhill from wells and packing."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Contour crop rows sheltered behind a living farm windbreak",
+      "picture": {
+        "brief": "Wide outdoor agricultural landscape photo showing curved contour-planted vegetable ridges running gently across a mild hillside sheltered on one side by a tall leafy row of olive and cypress windbreak trees, neat dry gravel service track alongside.",
+        "alt": "Contour-planted hillside crop rows sheltered behind a living tree windbreak."
+      },
+      "caption": "Running rows gently across the slope rather than straight downhill slows storm water, traps topsoil, and softens wind stress."
+    },
+    {
+      "type": "order",
+      "heading": "Creating a practical whole-farm master layout map",
+      "items": [
+        "Walk the site boundary and mark fixed constraints first: north direction, prevailing hot or cold wind direction, overhead wires, buried utilities, roads, and neighbour boundaries.",
+        "Trace slope lines across the ground—spot ridge tops, low pooling bowls, rocky shelves, and natural winter runoff channels before assigning crops or buildings.",
+        "Place high-priority permanent features cleanly: dry raised tank/pump shelter, locked storage well away from wells and homes, shaded packing area near the gate, and downhill manure composting pad.",
+        "Lay out straight track-side mainlines with logical valve clusters serving contour-aligned crop blocks of practical working size suited to rotation and equipment turning.",
+        "Plan permeable living windbreaks along the windward border—choosing drought-hardy non-invasive species whose roots stay clear of buried pipes, power lines, and greenhouse foundations."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close overhead photo on a shaded wooden table of an adult hand holding a fine pencil over a clean hand-drawn farm site plan showing curved contour lines, access tracks, wind arrows, and neat rectangular plots, wooden ruler resting beside.",
+            "alt": "Hand-drawn farm layout plan mapping contour lines, tracks, and wind direction."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium outdoor farm photo showing a straight dry compacted gravel service track running neatly beside green vegetable blocks with clearly placed grey plastic irrigation valve boxes lined tidily along the dry track border.",
+            "alt": "Accessible irrigation valve boxes aligned neatly beside a firm service track."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why windbreaks filter gusts and contour rows protect precious soil",
+      "body": "A solid concrete wall forces racing wind to tumble violently over the top and slam straight down onto young crops and tunnel frames just past the wall. A living permeable windbreak—trees or tall shrubs planted on the windward edge—lets a gentle portion of air filter through foliage while braking destructive gust speed smoothly over a wide downwind strip. That cuts evaporation off leaves, reduces soil dust abrasion, shields pollinating bees during calm flights, and spares fragile blossom petals.\n\nLikewise, aligning annual ridges and orchard terraces along land contours (across the slope rather than straight up and down) turns every bed into a miniature rainwater speed bump. Storm drops sink quietly into soil instead of racing straight downhill and carving gullies. Always check local rules and utility clearance distances before planting tall windbreak trees near overhead lines, neighbour shade zones, or buried drainage pipes—and engage a qualified surveyor before grading terraces or building retaining walls."
+    },
+    {
+      "type": "warning",
+      "body": "Always confirm underground pipes, buried power cables, and overhead utility wire clearances through official utility locators before staking deep fence posts, digging pipe trenches, or planting tall windbreak trees. Poorly sited manure pads or chemical stores upslope of wells pollute drinking water permanently. Engage a qualified surveyor and civil engineer for earthworks, terraces, and retaining walls."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Aligning mainlines and valve clusters beside firm service tracks for fast, tidy leak inspection.",
+        "Placing chemical storage and manure piles strictly downhill and far away from wells and packing sheds.",
+        "Planting permeable windbreaks and running rows across the slope to cut wind damage and storm erosion."
+      ],
+      "bad": [
+        "Burying irrigation mains diagonally beneath new orchard trees where future leaks destroy roots.",
+        "Putting animal pens or manure heaps upslope of the main drinking cistern for convenient short hauling.",
+        "Ploughing steep beds straight up and down hills so winter storms wash topsoil into roadside ditches."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Contour rows",
+          "original": "Contour planting",
+          "meaning": "Laying crop beds or orchard terraces across the hillside level rather than straight downhill to slow runoff and erosion."
+        },
+        {
+          "term": "Windbreak",
+          "original": "Permeable windbreak",
+          "meaning": "A living row of hardy trees or shrubs on the windward side that filters and slows harsh gusts smoothly."
+        },
+        {
+          "term": "Service track",
+          "original": "Farm access track",
+          "meaning": "A firm drained pathway linking gates, tanks, packing areas, and valve boxes for safe year-round maintenance."
+        },
+        {
+          "term": "Downslope siting",
+          "original": "Hydrologic zoning / setback",
+          "meaning": "Placing manure, chemical, and drainage runoff zones lower and well away from clean wells, homes, and food areas."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Map fixed constraints first: sun, prevailing winds, slope, low flood bowls, buried utilities, and overhead power wires.",
+    "Route irrigation mainlines and valve boxes beside firm service tracks so future checks and repairs stay fast and clean.",
+    "Place clean storage and packing uphill or separate, and keep manure and chemical runoff strictly downhill away from wells.",
+    "Use permeable living windbreaks and contour rows across slopes to curb evaporation, wind tearing, and winter soil erosion."
+  ],
+  "exercise": {
+    "title": "Draft a whole-farm master layout map on plain paper",
+    "steps": [
+      "Draw the outer boundary of a real or sample small farm on a large sheet of paper, adding a north arrow, prevailing wind arrow, and slope arrows pointing downhill.",
+      "Add fixed hazards and public road access first (gate, overhead wire clearance, low wet corner, and clean water source).",
+      "Assign clear zones for the dry tank/pump area, contour crop blocks aligned for rotation, firm service track with valve boxes, packing shed near the gate, and downhill manure zone.",
+      "Add a living windward windbreak line and note which earthworks, terraces, or tall-tree clearances need a surveyor or official utility check first."
+    ],
+    "doneWhen": "You have a complete one-sheet whole-farm map linking slope, access, mainlines, windbreaks, and safe downhill zoning.",
+    "safety": [
+      "This exercise is paper planning and ground-level observation only—never dig trenches or set tall posts near unmarked underground cables or overhead power lines.",
+      "Check official utility maps before planting tall windbreaks whose canopies or roots could reach conductors or pipes.",
+      "Involve a qualified surveyor or civil engineer before grading steep slopes, terraces, or retaining walls."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should farm irrigation mainlines and valve boxes generally follow firm service tracks instead of cutting diagonally across crop fields?",
+      "options": [
+        "Tracks heat water faster before entering plastic drip lines",
+        "Maintenance, leak checks, and valve access stay dry and easy",
+        "Track gravel filters silt automatically through sealed joints",
+        "Diagonal pipes pull groundwater uphill without booster pumps"
+      ],
+      "answer": 1,
+      "explanation": "Track-side mainlines keep valves visible and accessible in wet winters without tearing up mature crops or roots during future repairs."
+    },
+    {
+      "id": "q2",
+      "question": "Where must a manure composting pad sit relative to an irrigation well, drinking cistern, and vegetable packing shed?",
+      "options": [
+        "Directly upslope of the cistern so winter rain drains away",
+        "Right beside the packing shed doorway to shorten hauling",
+        "Downslope and cleanly separated away from water and crops",
+        "Centered beside the main gate where delivery trucks turn"
+      ],
+      "answer": 2,
+      "explanation": "Keeping manure strictly downhill and distant prevents storm runoff from washing pathogens and excess nitrates into clean water and produce."
+    },
+    {
+      "id": "q3",
+      "question": "Why does a living permeable row of trees protect crops against strong wind better than a solid concrete wall?",
+      "options": [
+        "Living rows slow wind smoothly without violent tumbling",
+        "Solid walls pull drying winds sideways into orchard rows",
+        "Concrete absorbs winter sunlight needed by spring roots",
+        "Trees block zero wind so stems thicken faster indoors"
+      ],
+      "answer": 0,
+      "explanation": "Filtering some air through foliage avoids turbulent downdrafts behind solid walls, shielding a wider calm strip downwind."
+    },
+    {
+      "id": "q4",
+      "question": "How does aligning vegetable ridges along hillside contours instead of straight up and down help manage winter rain?",
+      "options": [
+        "It speeds muddy runoff straight down toward roadside drains",
+        "It dries topsoil out faster before cool spring germination",
+        "It funnels all wind gusts across the lower rocky corners",
+        "It slows runoff water so rain soaks in with lower erosion"
+      ],
+      "answer": 3,
+      "explanation": "Contour rows act like gentle speed bumps across slopes, reducing topsoil loss and helping winter moisture recharge root depth."
+    },
+    {
+      "id": "q5",
+      "question": "Before planting a tall cypress windbreak along a farm fence boundary, what critical check must come first?",
+      "options": [
+        "Confirming overhead wires and buried pipe locations first",
+        "Checking which tree colour matches painted metal sheds",
+        "Deep-ripping wet clay immediately after heavy winter rain",
+        "Pruning rootballs short so saplings lean toward gusts"
+      ],
+      "answer": 0,
+      "explanation": "Mature windbreak canopies hit overhead electrical wires and aggressive roots crush buried pipes or foundations—always check clearances first."
+    }
+  ]
+}

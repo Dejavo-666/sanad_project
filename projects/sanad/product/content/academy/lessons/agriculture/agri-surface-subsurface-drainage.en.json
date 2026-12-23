@@ -1,0 +1,218 @@
+{
+  "minutes": 18,
+  "recap": "From the salinity and drainage lesson, you know how pale surface crusts, scorched lower leaf margins, and lingering puddles reveal trapped water and rising salts. You also know why leaching extra water fails completely unless open downward drainage carries salty water safely below the active root zone.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Moving unwanted water cleanly off a field is just as vital as bringing irrigation water onto it. Whether winter storms race downhill across bare beds or a shallow clay layer traps salty water beneath tree roots, good drainage protects oxygen in the root zone, prevents root rot, and keeps soil firm enough to work. Recognising open surface channels versus perforated subsurface drains—and checking outlets before heavy rains—prevents costly erosion and flooded crops.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Surface runoff channels versus perforated subsurface drainage",
+      "body": "Surface drainage manages visible water resting on top of the soil. Gently sloped grassed waterways, shallow diversion ditches upslope of greenhouses, and graded raised beds guide sudden storm runoff sideways before it pools inside low spots or strips away fertile topsoil. Surface channels are simple to see and inspect from ground level, though steep bare ditches erode quickly unless stabilised with gentle side slopes, grass cover, or rock check steps.\n\nSubsurface drainage handles hidden excess water trapped inside the root zone itself. Perforated corrugated plastic pipes (wrapped in suitable gravel envelopes or geotextile socks depending on soil texture) sit buried along a careful engineered slope beneath the active root zone. As rising groundwater or leaching water reaches the pipe envelope, water seeps inward through narrow slots and travels quietly downhill to an open collector ditch or approved safe discharge outlet. Both systems depend entirely on continuous downhill slope—one sagging section fills with silt and stops the entire line."
+    },
+    {
+      "type": "diagram",
+      "heading": "Subsurface drainage cross-section carrying salty water away",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "top",
+            "label": "Graded crop beds",
+            "thickness": "thin"
+          },
+          {
+            "id": "roots",
+            "label": "Aerated root zone",
+            "thickness": "medium"
+          },
+          {
+            "id": "pipe",
+            "label": "Gravel and perforated pipe",
+            "thickness": "medium"
+          },
+          {
+            "id": "sub",
+            "label": "Slow dense subsoil",
+            "thickness": "thick"
+          }
+        ],
+        "notes": {
+          "top": "Shape gentle crown to shed storm puddles quickly.",
+          "roots": "Stays damp and oxygenated instead of soggy.",
+          "pipe": "Collects excess leaching water to downhill outlet.",
+          "sub": "Prevents deep percolation without an engineered line."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Clear screened outlet pipe entering a stabilised collector ditch",
+      "picture": {
+        "brief": "Medium outdoor farm photo showing the rigid outlet end of a buried field drainage pipe protruding above clear low water inside a neat rock-lined earthen collector ditch, fitted with a simple hinged metal rodent guard flap, grassy stable bank.",
+        "alt": "Rigid field drain outlet with a protective rodent guard above a rock-lined ditch."
+      },
+      "caption": "Keeping outlets visible, rock-stabilised, and fitted with animal guards stops silt buildup and nesting rodents from backing up the whole field."
+    },
+    {
+      "type": "order",
+      "heading": "Walking and checking drainage outlets before seasonal rain",
+      "items": [
+        "Walk perimeter diversion ditches and grassed waterways from firm dry ground, checking for eroded gullies, collapsed banks, tangled weeds, or dumped farm trash blocking flow.",
+        "Locate every subsurface outlet marker stake along the collector ditch and clear dry tall grass from the pipe mouth so you can see whether water exits smoothly.",
+        "Check that the outlet rodent guard or mesh flap swings freely and shows no mud plugs, crushed plastic, or fine tree roots threading backward inside the opening.",
+        "Note any wet green stripe or sunken trench line running over a buried drain during dry weather—both hint at a crushed section, root clog, or displaced joint below.",
+        "Record blocked spots with photos and call a surveyor, civil engineer, or drainage contractor for slope surveys, deep trenching, or high-pressure jet clearing."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Wide outdoor agricultural photo of a gentle grass-lined shallow surface diversion channel curving calmly along the upslope border of a farm field beside plastic greenhouses, clear unobstructed pathway with tidy sloped banks.",
+            "alt": "Clean grass-lined surface diversion ditch upslope of farm greenhouses."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor view of a gloved adult hand holding a wooden notebook beside a clean dry farm drainage outlet cleared of weeds, showing an unobstructed round pipe opening fitted with intact wire flap guard against stone riprap.",
+            "alt": "Cleared field drain outlet inspected from firm dry ditch bank."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Slope surveys, downstream neighbours, and trench safety limits",
+      "body": "Eyeing a slope from a field corner fools almost everyone. Subsurface drainage requires surveyed grades, verified pipe sizes, matched gravel filters, and lawful discharge planning—so salty drainage water never dumps onto a neighbour's field, public road, drinking well, or natural wetland without authority approval. On steep hillsides, unengineered ditches accelerate devastating gullies instead of protecting soil.\n\nDeep trenching is one of the deadliest tasks on any farm: vertical soil walls can collapse silently without warning, burying a person in seconds. Never step inside an unshored trench, never dig near buried gas, water, or electrical lines without formal utility location checks, and never attempt steep bank work during wet muddy storms. Always consult a qualified surveyor and civil or irrigation engineer to design grades, outlet headwalls, and erosion controls, and use licensed crews with proper shoring equipment for any excavation."
+    },
+    {
+      "type": "warning",
+      "body": "Excavated soil trenches collapse without warning and can bury workers fatally, while unmarked buried electrical cables or gas pipes pose lethal shock and explosion hazards. Never enter an unshored trench, never dig before locating underground utilities, and never divert salty or muddy runoff onto roads or neighbours. Leave surveying, steep-slope design, and deep trenching strictly to civil engineers and licensed excavation crews."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using gentle grassed surface channels for storm runoff and surveyed perforated lines for root-zone drainage.",
+        "Checking outlets seasonally for silt, tree roots, crushed mouths, and missing rodent flaps from firm ground.",
+        "Involving surveyors and civil engineers for slopes, buried utility checks, and lawful discharge outlets."
+      ],
+      "bad": [
+        "Cutting steep bare ditches straight down hills until storms carve deep eroding gullies across the farm.",
+        "Letting willow roots, mud, and weeds seal subsurface outlet mouths until whole blocks drown silently.",
+        "Stepping into deep unshored farm trenches or sending salty drain water straight toward a neighbour's well."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Surface drainage",
+          "original": "Surface drainage channel",
+          "meaning": "Shallow graded ditches, waterways, or raised bed crowns that steer excess rainwater safely across the ground surface."
+        },
+        {
+          "term": "Subsurface drain",
+          "original": "Perforated subsurface drain",
+          "meaning": "Buried sloped perforated pipe wrapped in filter gravel or fabric to collect and remove trapped root-zone water."
+        },
+        {
+          "term": "Outlet guard",
+          "original": "Rodent / outlet guard",
+          "meaning": "A hinged screen or wire flap on an open drain mouth that stops animals nesting inside without blocking water exit."
+        },
+        {
+          "term": "Check step",
+          "original": "Rock check dam / riprap",
+          "meaning": "Small placed stone steps inside a sloped channel or around an outlet that slow water speed and prevent soil erosion."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Surface channels remove storm runoff above ground, while perforated subsurface lines lower trapped water inside the root zone.",
+    "Both systems rely on continuous surveyed downhill slope and clear, rock-protected outlets fitted with rodent guards.",
+    "Inspect ditches and outlet mouths seasonally from firm dry ground for silt, roots, weeds, and sunken wet stripes above buried lines.",
+    "Never enter unshored trenches or divert runoff onto neighbours; engage surveyors and civil engineers for slopes and excavations."
+  ],
+  "exercise": {
+    "title": "Plan a surface-and-outlet drainage map on paper",
+    "steps": [
+      "Draw a simple top-down farm or garden map showing higher ground, lower corners, greenhouses or buildings, main paths, and a collector boundary ditch.",
+      "Sketch arrows marking where heavy storm rain currently runs and place gentle grassed surface diversion channels upslope of beds and pump shelters.",
+      "Add marker dots where hypothetical subsurface outlets would sit along a rock-stabilised bank and list four seasonal visual checks you will perform from dry ground.",
+      "Write down the three professional boundaries required before any real trenching begins: utility checks, surveyor grades, and official exit-point approval."
+    ],
+    "doneWhen": "You have a neat drainage flow map, seasonal outlet inspection list, and written excavation safety boundaries.",
+    "safety": [
+      "This exercise is paper planning and dry ground-level visual inspection only—never dig near buried utilities or step inside any trench.",
+      "Stay back from steep muddy ditch banks during or right after heavy rain.",
+      "Call a qualified surveyor, civil engineer, and licensed crew for slope designs, drainage installation, or deep clearing."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "How does a perforated subsurface drainage pipe differ functionally from a shallow grassed surface channel?",
+      "options": [
+        "It stores winter storm rainwater deep beneath flat beds",
+        "It lowers trapped water from inside the active root zone",
+        "It sprays excess runoff evenly across dry lower pastures",
+        "It blocks hillside mud above ground during sudden storms"
+      ],
+      "answer": 1,
+      "explanation": "Surface channels steer overland storm runoff off the ground, whereas buried perforated pipes intercept and drain water sitting inside the root zone."
+    },
+    {
+      "id": "q2",
+      "question": "During a dry summer walk, you spot a sunken damp green stripe running straight across a field above a buried drain line. What does it suggest?",
+      "options": [
+        "Extra beneficial earthworms gathering above cool dry soil",
+        "Fast morning dew collecting only beside deep grass roots",
+        "A crushed pipe, separated joint, or root blockage below",
+        "An over-wide outlet flap allowing too much wind inside"
+      ],
+      "answer": 2,
+      "explanation": "A clogged or collapsed underground section forces water upward and settles soil above it, creating an isolated damp sunken line."
+    },
+    {
+      "id": "q3",
+      "question": "Why should a subsurface drainage outlet pipe carry a hinged wire flap or rodent guard at its open mouth?",
+      "options": [
+        "To keep animals nesting inside and sealing the drain shut",
+        "To hold salty groundwater back until dry harvest weeks",
+        "To measure outgoing water speed without any gauge dial",
+        "To stop cold wind freezing moist soil right behind pipes"
+      ],
+      "answer": 0,
+      "explanation": "Burrowing animals readily nest inside open drain mouths, packing them with mud and bedding that back water up through the field."
+    },
+    {
+      "id": "q4",
+      "question": "Why must you consult a surveyor rather than judging slope by eye before laying a long buried drain line?",
+      "options": [
+        "Surveyors choose pipe plastic colours accepted by neighbours",
+        "Flat soil blocks water moving sideways through dry gravel",
+        "Eyeballing works only after heavy winter rain fills ditches",
+        "Low sagging dips fill with silt and halt the whole line"
+      ],
+      "answer": 3,
+      "explanation": "Subsurface pipes need steady surveyed downhill grade; even a subtle sag collects sediment silently and chokes flow upstream."
+    },
+    {
+      "id": "q5",
+      "question": "What is the single most critical safety rule when drainage excavation is needed on a farm block?",
+      "options": [
+        "Never enter an unshored trench or dig without utility checks",
+        "Always dig vertical walls straight down so gravel fits neat",
+        "Enter the trench right after heavy rain while mud stays soft",
+        "Route salty drain water straight across the public dirt road"
+      ],
+      "answer": 0,
+      "explanation": "Soil walls collapse instantly without shoring, and hitting unmarked power or gas lines can be fatal; always use utility checks and licensed crews."
+    }
+  ]
+}

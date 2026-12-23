@@ -1,0 +1,245 @@
+{
+  "minutes": 18,
+  "recap": "From orchard pruning basics, you know how clean thinning cuts, dry-weather sanitation, and avoiding large stub wounds protect mature tree frames. From planning multi-year orchard establishment, you also know how rootstocks, water demand, and zero-income establishment years determine whether a block repays its care.",
+  "objectiveBlocks": [
+    1,
+    3
+  ],
+  "intro": "Every mature orchard eventually reaches a quiet crossroads: declining yields, taller ladders, aging varieties buyers no longer request, or creeping trunk disease. Deciding carefully whether to renew healthy old trees, convert crowns through specialist top-working, or replant gradually keeps you from pouring expensive water and labour into a tired block—while alerting you to serious soil-replant risks before pulling a single root.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading the four signals before keeping or clearing an aging block",
+      "body": "Sentiment pushes many growers to nurse failing blocks for years too long, while impatience pushes others to bulldoze healthy trees that only needed better drainage or balanced pruning. Score each older block honestly across four practical signals before deciding. First is tree vigour and structural health: look for steady annual shoot growth, sound bark, and sturdy branch angles—not widespread hollow rot, oozing cankers, or dead scaffolds. Second is disease burden: viral decline, chronic root rot, and aggressive wood borers silently spread across seasons and rarely recover after heavy pruning.\n\nThird is water and labour efficiency: compare litres pumped, spray runs, and tall-ladder harvest hours against actual marketable crates harvested. Fourth is cultivar demand: speak calmly with local packers and buyers to confirm whether this fruit variety still earns fair prices or gets discounted every season. Only a block strong in trunk health and root vigour—yet mismatched in fruit demand—usually warrants specialist cultivar conversion rather than full clearing."
+    },
+    {
+      "type": "diagram",
+      "heading": "Decision path for renewing, converting, or replanting an older block",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "audit",
+            "label": "Audit four block signals",
+            "kind": "sensor"
+          },
+          {
+            "id": "healthy",
+            "label": "Sound roots and low disease",
+            "kind": "part"
+          },
+          {
+            "id": "weak",
+            "label": "Severe rot or virus decline",
+            "kind": "part"
+          },
+          {
+            "id": "graft",
+            "label": "Specialist top-working check",
+            "kind": "control"
+          },
+          {
+            "id": "replant",
+            "label": "Replant risk and rest plan",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "audit",
+            "to": "healthy",
+            "kind": "signal"
+          },
+          {
+            "from": "audit",
+            "to": "weak",
+            "kind": "signal"
+          },
+          {
+            "from": "healthy",
+            "to": "graft",
+            "kind": "signal"
+          },
+          {
+            "from": "weak",
+            "to": "replant",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "audit": "Compare vigour, disease, water cost, and demand.",
+          "healthy": "Good frames may respond to renewal or conversion.",
+          "weak": "Avoid throwing water at failing diseased trunks.",
+          "graft": "Check compatibility and virus status with pros.",
+          "replant": "Manage replant fatigue, testing, and fallow years."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Comparing vigorous renewal shoots with declining hollow scaffold limbs",
+      "picture": {
+        "brief": "Outdoor overcast daylight photo comparing an older orchard row where one tree trunk shows smooth sound grey bark and lively leafy young shoots along clean branches, with a weathered stump and peeling dry bark on an adjacent neglected tree row behind it.",
+        "alt": "Older orchard comparing sound vigorous bark and shoots against declining weathered wood."
+      },
+      "caption": "Healthy bark and steady annual shoots point toward sensible renewal; deep rot, oozing wounds, and sparse leaves signal replacement time."
+    },
+    {
+      "type": "text",
+      "heading": "Why top-working and replant sites demand orchard specialists",
+      "body": "When sound older trees hold a dated cultivar, top-working—grafting new scion wood onto shortened scaffold branches—can switch varieties faster than raising saplings from bare soil because established roots stay intact. Even so, major top-working belongs with experienced orchard grafters and extension specialists: incompatible scion-to-interstock unions snap years later in heavy wind, hidden trunk viruses transfer directly into fresh grafts, and unshaded exposed bark quickly sunburns without timed whitewash and follow-up shoot care.\n\nReplanting right where an old orchard just came out brings its own hidden hazard called soil replant disease or replant fatigue. Years of the same crop leave stubborn root fungi, nematodes, depleted micro-zones, and root toxins directly in the old row strips. Dropping young saplings back into those exact holes stunts them painfully for years. Ask an agronomist or plant-health lab about testing roots and soil, resting the land with non-host break crops, shifting new tree rows into old grassy alleys, and selecting tolerant rootstocks before clearing heavy timber."
+    },
+    {
+      "type": "steps",
+      "heading": "Planning a calm block renewal or staged replacement",
+      "items": [
+        "Walk the block in late summer before leaf drop to note weak rows, oozing trunks, missing trees, and irrigation leaks on a block map.",
+        "Gather two or three seasons of crate yield, pumping cost, and buyer price notes to judge whether the block earns back its water.",
+        "Invite an orchard specialist to inspect suspect trunks, check virus risk before any top-working, and assess soil replant fatigue.",
+        "Compare staged options on paper: renewing healthy rows gently, specialist grafting on sound blocks, or clearing one section at a time to preserve income."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium outdoor photo inside a mature orchard aisle showing a farm planner walking with a blank paper map clipboard beside sunlit fruit trees, checking branch fullness and trunk bases along clean rows.",
+            "alt": "Grower mapping vigour and trunk condition along a mature orchard aisle."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Wide outdoor photo showing a neatly phased orchard where older leafy producing rows sit cleanly beside a freshly cleared fallow strip planted with green cover crop legumes waiting between orchard cycles.",
+            "alt": "Mature producing orchard rows beside a rested fallow cover-crop strip."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Major tree removal, chainsaws, suspended heavy limbs, and tractor stump pulling cause severe fatal injuries—leave large timber felling and root clearing strictly to trained, insured crews. Never attempt heavy top-working cuts from unstable ladders or high branches without certified climbing or platform training."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Scoring vigour, disease burden, water cost, and buyer demand together before choosing renewal.",
+        "Testing soil and roots for replant fatigue and using specialist advice before major top-working.",
+        "Clearing declining sections gradually so remaining healthy blocks steady farm income."
+      ],
+      "bad": [
+        "Dropping new saplings directly into old diseased tree holes without soil testing or rest.",
+        "Grafting new cultivars blindly onto virus-declining trunks without specialist checks.",
+        "Keeping low-yield sick rows purely out of habit while pumping scarce water each summer."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Top-working",
+          "original": "Top-working / framework grafting",
+          "meaning": "Replacing an established healthy tree's fruiting cultivar by grafting compatible new scions onto prepared scaffold branches."
+        },
+        {
+          "term": "Replant disease",
+          "original": "Soil replant fatigue",
+          "meaning": "Stunted growth in young trees planted directly on old orchard soil due to accumulated root fungi, nematodes, and soil imbalance."
+        },
+        {
+          "term": "Tree vigour",
+          "original": "Vigour",
+          "meaning": "The overall strength of seasonal shoot growth, leaf fullness, bark repair, and root recovery inside a mature tree."
+        },
+        {
+          "term": "Staged clearing",
+          "original": "Phased renewal",
+          "meaning": "Replacing one tired section at a time so productive orchard blocks continue covering farm bills."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Judge older orchard blocks by four honest signals: vigour, disease burden, water cost, and local buyer cultivar demand.",
+    "Consider specialist top-working only when roots and trunks stay healthy, virus-free, and compatible with the new cultivar.",
+    "Replanting directly into old tree holes triggers replant fatigue—test soil, rest land with break crops, and shift rows if advised.",
+    "Leave heavy felling, stump pulling, and high limb removal strictly to trained, insured crews."
+  ],
+  "exercise": {
+    "title": "Build a four-signal orchard block review card",
+    "steps": [
+      "Draw a simple scorecard with four rows: Tree vigour, Disease burden, Water/labour cost, and Buyer demand for the variety.",
+      "Add three columns comparing a healthy-but-dated block, a stressed dry block, and a severely diseased old block.",
+      "Write under each column which option warrants discussion with an orchard specialist (renewal pruning, top-working review, or staged replant).",
+      "List two replant precautions you would discuss with an agronomist before ordering saplings for cleared orchard land."
+    ],
+    "doneWhen": "You have a completed four-signal comparison card linking honest field symptoms to safe specialist-guided decisions.",
+    "safety": [
+      "This exercise is desk analysis only—never fell large orchard trees, winch stumps, or prune overhead heavy limbs without qualified crews.",
+      "Do not handle chainsaws or work from tall orchard ladders near overhead electrical wires.",
+      "Have plant-health specialists confirm suspect viral or soilborne diseases before moving grafting wood between blocks."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which combination of signals makes an older orchard block the strongest candidate for specialist top-working review?",
+      "options": [
+        "Deep trunk rot paired with widespread viral leaf curl",
+        "Severe nematode stunting inside wet salty low rows",
+        "Healthy sound roots and bark with low cultivar demand",
+        "Dead empty scaffold limbs across half the farm block"
+      ],
+      "answer": 2,
+      "explanation": "Top-working succeeds only when strong healthy roots and disease-free trunks are already established—just wearing an outdated variety."
+    },
+    {
+      "id": "q2",
+      "question": "What common hidden hazard stunts young fruit saplings planted right back into holes vacated by old orchard trees?",
+      "options": [
+        "Soil replant disease from old root pests and fungi",
+        "Excess winter sunlight burning underground root bark",
+        "Too many beneficial earthworms blocking drip lines",
+        "Overly alkaline fresh rain falling on old grass alleys"
+      ],
+      "answer": 0,
+      "explanation": "Replant fatigue builds up over decades of the same root family; testing soil, using break crops, and shifting rows protects new saplings."
+    },
+    {
+      "id": "q3",
+      "question": "Why should growers verify cultivar demand with packers before investing in renewing an aging block?",
+      "options": [
+        "Buyers require taller wooden ladders in older blocks",
+        "Packers decide how deep old orchard drainage sits",
+        "Renewal sprays only work on newly popular varieties",
+        "Healthy yield earns poorly if buyers discount the fruit"
+      ],
+      "answer": 3,
+      "explanation": "Even high yields of an outdated variety may fail to pay back rising water, pruning, and harvest labour costs."
+    },
+    {
+      "id": "q4",
+      "question": "What major risk appears when growers graft new scion wood blindly from old neighbourhood trees without specialist checks?",
+      "options": [
+        "New bark instantly turns deep purple during drought",
+        "Hidden viruses and weak unions ruin future crops",
+        "Roots suddenly stop absorbing clean irrigation water",
+        "Windbreaks lose leaves along nearby perimeter fences"
+      ],
+      "answer": 1,
+      "explanation": "Unchecked wood can spread incurable viruses directly into established roots, while incompatible unions split years later under fruit load."
+    },
+    {
+      "id": "q5",
+      "question": "Why is replacing one tired orchard section at a time often wiser than clearing the entire orchard in one season?",
+      "options": [
+        "Small clearings erase all soil fungi overnight",
+        "Tractor operators prefer muddier winter access lanes",
+        "Remaining sound blocks keep steady farm income flowing",
+        "Empty fallow rows eliminate every pest permanently"
+      ],
+      "answer": 2,
+      "explanation": "Staged clearing softens the financial shock of non-bearing establishment years and spreads nursery, water, and labour workloads safely."
+    }
+  ]
+}

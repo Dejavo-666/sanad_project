@@ -1,0 +1,223 @@
+{
+  "minutes": 18,
+  "recap": "From observing hydroponic water level, clarity, and algae, you know how healthy white roots, dark light-blocking reservoirs, and clean air gaps protect soilless plants from drowning or slime. You also know why nutrient concentrates belong locked away from heat, children, and drinking water.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Once you move beyond simple passive tubs into commercial soilless growing, three main designs dominate greenhouses worldwide: Nutrient Film Technique (NFT), Deep Water Culture (DWC), and drip-fed substrate bags or slabs. Each handles leafy greens versus heavy fruiting crops—and survives power or pump failures—very differently. Choosing the right system before building saves entire crops from scorching root loss during a single afternoon outage.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Matching NFT, Deep Water Culture, and drip substrate to crop types",
+      "body": "Nutrient Film Technique (NFT) sends a shallow, continuously flowing stream of nutrient water down slightly sloped rigid gullies. Roots spread into a thin moist mat inside the channel while staying bathed in moving oxygen-rich solution above air gaps. Because gullies hold little weight and recycle tightly, NFT excels for fast, compact leafy greens and culinary herbs—lettuce, basil, and mint—yet large tomatoes or cucumbers quickly pack narrow channels with thick roots that dam the stream.\n\nDeep Water Culture (DWC) floats plants on lightweight foam or plastic rafts directly over deep aerated troughs, keeping roots permanently submerged while air stones or bubblers replenish dissolved oxygen. That huge water volume stays steadier in warmth and suits lettuce, herbs, and leafy salad crops cleanly, though heavy trellised fruiting crops still prefer firmer anchoring. Drip substrate (drain-to-waste or closed-loop slabs/buckets holding coco coir, perlite, or rockwool) supports tall fruiting crops—tomatoes, peppers, cucumbers, strawberries, and eggplants—with independent trellising, clean spacing, and moisture buffered directly inside the growing medium."
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing root environments across three main hydroponic systems",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "nft",
+            "label": "NFT: thin moving film",
+            "kind": "part"
+          },
+          {
+            "id": "dwc",
+            "label": "DWC: deep aerated trough",
+            "kind": "part"
+          },
+          {
+            "id": "sub",
+            "label": "Substrate: drip bags/pots",
+            "kind": "part"
+          },
+          {
+            "id": "leafy",
+            "label": "Leafy greens and herbs",
+            "kind": "outlet"
+          },
+          {
+            "id": "fruit",
+            "label": "Tall fruiting crops",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "nft",
+            "to": "leafy",
+            "kind": "water"
+          },
+          {
+            "from": "dwc",
+            "to": "leafy",
+            "kind": "water"
+          },
+          {
+            "from": "sub",
+            "to": "fruit",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "nft": "Lowest water buffer; fastest stress if pumps stop.",
+          "dwc": "Large thermal buffer; needs steady aeration backup.",
+          "sub": "Holds damp media reserve; best for vines and fruit.",
+          "leafy": "Short cycle, light roots, easy raft or gully fit.",
+          "fruit": "Long cycle, heavy roots, needs trellis and media."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Neat NFT gullies carrying leafy greens above a closed reservoir",
+      "picture": {
+        "brief": "Wide interior view of a bright shaded greenhouse showing crisp parallel rows of white food-grade NFT hydroponic channels on waist-high frames growing uniform lush green lettuce heads, dark enclosed return pipes leading to a covered opaque reservoir, clean dry concrete floor.",
+        "alt": "White NFT hydroponic channels growing lettuce inside a shaded greenhouse."
+      },
+      "caption": "NFT shines for short-cycle leafy greens when shaded opaque channels stay clean, sloped evenly, and fed continuously."
+    },
+    {
+      "type": "image",
+      "heading": "Drip-irrigated substrate bags supporting tall greenhouse vine crops",
+      "picture": {
+        "brief": "Wide interior greenhouse photo showing tidy raised rows of white wrapped coco coir growing slabs resting on clean gutter rails with thin black drip stakes entering each tomato plant base, tall healthy staked green tomato vines reaching overhead, dry weed-free floor.",
+        "alt": "Tall tomato vines growing in drip-fed white substrate slabs on gutter rails."
+      },
+      "caption": "Drip substrate bags give long-season fruiting crops firm root anchoring and extra drying protection during short pump pauses."
+    },
+    {
+      "type": "text",
+      "heading": "Failure risks when pumps stop or electricity cuts out",
+      "body": "The biggest engineering difference among the three systems shows up the minute power fails on a hot afternoon. In NFT channels, there is almost no reserve water sitting around exposed roots—the thin film drains straight back into the reservoir within minutes, leaving delicate white roots baking dry inside hot plastic gullies. Without alarms, backup power, or redundant circulation pumps installed by a licensed electrician, a short midday outage can ruin an entire NFT house.\n\nDWC buys more time because deep troughs keep roots wet and buffer sudden heat swings, yet warm still water loses dissolved oxygen rapidly; if air pumps halt for hours, roots suffocate and rot quickly unless backup aeration kicks in. Drip substrate carries the widest emergency cushion because damp coir or perlite holds moisture for much longer between runs—buying valuable hours to repair a pump or switch to manual watering safely. In every powered system, water sits inches from electrical pumps and air compressors: keep all sockets elevated, weather-rated, earth-leakage protected, and wired strictly by a licensed electrician."
+    },
+    {
+      "type": "warning",
+      "body": "Powered hydroponic benches combine flowing nutrient water with mains electricity—a fatal shock hazard if pumps, timers, or extension cords sit wet on the floor. Never wire circulation pumps, backup generators, or alarms yourself, never run wet cables under troughs, and keep all nutrient salts away from drinking hoses. Use licensed electricians for weather-rated enclosures and earth-leakage protection."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Matching NFT or DWC to compact leafy greens and drip substrate bags to heavy fruiting crops.",
+        "Planning power-outage alarms, spare pumps, and safe backup aeration before filling NFT or DWC benches.",
+        "Keeping reservoirs opaque, floors dry, and all electrical sockets raised behind earth-leakage protection."
+      ],
+      "bad": [
+        "Growing massive long-season tomatoes inside narrow flat NFT gullies until thick roots dam the flow.",
+        "Running a single unmonitored NFT pump with zero outage alarm inside a scorching summer greenhouse.",
+        "Laying ordinary household power strips on damp concrete directly beneath leaking nutrient return pipes."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "NFT",
+          "original": "Nutrient Film Technique (NFT)",
+          "meaning": "A recirculating system flowing a very shallow nutrient stream across bare roots inside sloped light-blocking channels."
+        },
+        {
+          "term": "Deep Water Culture",
+          "original": "Deep Water Culture (DWC)",
+          "meaning": "A hydroponic system floating plants on rafts above deep tanks kept oxygenated by air stones or circulation."
+        },
+        {
+          "term": "Drip substrate",
+          "original": "Drip-fed substrate system",
+          "meaning": "Soilless pots, bags, or slabs of media such as coir or perlite irrigated slowly by precision drip stakes."
+        },
+        {
+          "term": "Power-loss buffer",
+          "original": "Root moisture / outage buffer",
+          "meaning": "How long a system protects roots from drying or suffocating when circulation or air pumps suddenly stop."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "NFT and DWC fit quick, light-rooted leafy greens and herbs; drip substrate bags best support tall heavy fruiting crops.",
+    "NFT carries the smallest outage buffer—roots dry out rapidly inside thin hot gullies once flow stops.",
+    "DWC keeps roots submerged during brief pauses but needs steady oxygen and backup aeration during warm weather.",
+    "Pair every powered soilless house with raised dry electrical gear, earth-leakage protection, and outage alarms fitted by licensed pros."
+  ],
+  "exercise": {
+    "title": "Compare NFT, DWC, and drip substrate for your own crop plan",
+    "steps": [
+      "Draw a three-column comparison sheet on paper for NFT, DWC, and drip substrate systems.",
+      "Under each column, write: best crop group, root support method, main failure mode during a summer power cut, and relative outage buffer (smallest, medium, or widest).",
+      "Pick one real target crop (for example lettuce, basil, strawberries, or indeterminate tomatoes) and justify your system choice in three short sentences.",
+      "List three electrical-safety features a licensed electrician must provide before switching on any circulation or air pump."
+    ],
+    "doneWhen": "You have a neat three-system comparison sheet, justified crop choice, and written electrical-safety checklist.",
+    "safety": [
+      "This exercise is paper planning only—never plug pumps or power strips into wet floor zones or wire backup generators yourself.",
+      "Keep all water tanks covered and walkways dry to prevent slip falls and electrical hazards.",
+      "Call a licensed electrician for earth-leakage protection, weatherproof outlets, alarms, and any tripped breaker."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which hydroponic system best handles heavy, tall, long-season fruiting crops such as trellised tomatoes and peppers?",
+      "options": [
+        "Drip-fed substrate slabs or buckets with coir or perlite",
+        "Narrow flat NFT channels designed for fast lettuce heads",
+        "Shallow floating foam rafts without overhead wire anchors",
+        "Unpowered open trays filled only with clear plain rain"
+      ],
+      "answer": 0,
+      "explanation": "Drip substrate bags anchor heavy root systems, work neatly with trellising, and keep large vines supplied without choking thin channels."
+    },
+    {
+      "id": "q2",
+      "question": "On a hot summer afternoon, the greenhouse power trips off suddenly. Which system's roots face drying out fastest?",
+      "options": [
+        "Drip-fed coco coir bags holding damp buffered media",
+        "Deep Water Culture tanks filled with deep still water",
+        "Nutrient Film Technique gullies holding only a thin film",
+        "Large outdoor raised soil beds topped with thick straw"
+      ],
+      "answer": 2,
+      "explanation": "NFT gullies drain quickly once circulation halts, leaving bare delicate roots exposed to hot plastic with minimal moisture buffer."
+    },
+    {
+      "id": "q3",
+      "question": "Why are dense long-season tomato roots risky inside narrow closed NFT gullies?",
+      "options": [
+        "Thick roots absorb too much oxygen away from overhead fans",
+        "Thick roots dam the shallow channel and cause uneven flow",
+        "Tomato roots dissolve white plastic walls during warm weeks",
+        "Tomato roots push dissolved salts upward onto raft tops"
+      ],
+      "answer": 1,
+      "explanation": "Large fruiting roots quickly mat across narrow gullies, damming nutrient flow, starving downstream plants, and overflowing trays."
+    },
+    {
+      "id": "q4",
+      "question": "During a prolonged pump pause in Deep Water Culture (DWC), what fails around submerged roots even while water stays deep?",
+      "options": [
+        "Light leaks bleach floating foam rafts completely white",
+        "Cool water turns solid and crushes delicate root tips",
+        "Dry roots crack immediately inside empty drain pipes",
+        "Dissolved oxygen drops low and roots start to suffocate"
+      ],
+      "answer": 3,
+      "explanation": "Deep troughs keep roots wet and thermally buffered, yet without active aeration or circulation, warm water loses oxygen and roots suffocate."
+    },
+    {
+      "id": "q5",
+      "question": "Which electrical safeguard belongs in every powered hydroponic bench area before pumps start?",
+      "options": [
+        "Household plug strips resting neatly under return troughs",
+        "Raised dry enclosures wired with earth-leakage protection",
+        "Taped extension joins tucked beside covered water tanks",
+        "Open timer boxes placed low near damp cooling floor pads"
+      ],
+      "answer": 1,
+      "explanation": "Nutrient water conducts electricity readily; weather-rated raised enclosures and earth-leakage protection installed by a licensed electrician save lives."
+    }
+  ]
+}

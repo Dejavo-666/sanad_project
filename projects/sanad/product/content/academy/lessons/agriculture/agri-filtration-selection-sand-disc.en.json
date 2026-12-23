@@ -1,0 +1,218 @@
+{
+  "minutes": 17,
+  "recap": "From the filter cleaning and lateral flushing lesson, you know how screen sleeves and stacked disc packs trap grit and algae and how isolating water and bleeding pressure come before opening any bowl. From farm water sources and quality basics, you also recognise why open ponds, cisterns, wells, and mains supplies carry very different debris loads.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "No single filter suits every farm water source. A fine screen that protects clean well water for months plugs within minutes on an algae-rich irrigation pond, while an oversized sand tank wastes budget on clean municipal supply. Matching sand media, disc, and screen filter families to the real debris entering your headworks—and reading inlet-versus-outlet pressure gauges properly—keeps drip emitters running evenly without constant emergency teardowns.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why debris type dictates sand, disc, or screen selection",
+      "body": "Choosing filtration starts with watching what settles in a clear bucket left undisturbed from your water source, and checking seasonal worst-case shifts such as spring algae blooms or autumn dust storms. Heavy, rigid particles—well sand, pipe rust flakes, and coarse grit—sink straight to the bottom and scrub easily against a screen mesh. Soft, flexible, slippery loads—pond algae mats, bacterial slime, pollen, and fine decaying leaves—flatten across flat mesh and choke it almost instantly.\n\nIf coarse well sand arrives in large volume, a hydrocyclone sand separator placed upstream spins dense grit downward into a collector chamber before water even reaches the main filter. Remember too that emitter passages are narrower than most people picture: check your emitter catalogue and filter supplier chart for the matching filtration grade rather than copying a neighbour's mesh grade blindly."
+    },
+    {
+      "type": "order",
+      "heading": "Matching common farm water sources to the right filter family",
+      "items": [
+        "Mains water or clean deep wells carrying light rigid grit: fit a fine stainless or nylon screen filter as the main safeguard right before pressure regulation.",
+        "Cisterns or covered wells carrying mixed fine silt and light organic specks: step up to a stacked grooved-disc filter offering deeper multi-channel trapping.",
+        "Open ponds, canals, or reservoirs carrying algae blooms and soft organic slime: install a crushed-silica sand media filter tank first to absorb heavy organic loads across deep media beds.",
+        "Follow every sand media tank with a secondary disc or screen control filter downstream so loose media grains can never escape into drip laterals during backwash transitions.",
+        "Size filter flow capacity generously using supplier charts so water moves gently through the bed rather than forcing slime straight across compressed discs or mesh."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close outdoor view of a clean farm irrigation headworks showing a black cylindrical screen filter beside a blue stacked disc filter mounted neatly on a shaded gravel pad, inlet and outlet dial gauges attached cleanly on brass fittings.",
+            "alt": "Screen and disc irrigation filters mounted side by side with pressure gauges."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium outdoor photo of two sturdy painted metal sand media filter tanks connected by neat steel manifold pipes and backwash valves on a concrete irrigation pad next to a secondary black disc safety filter, clear dry yard.",
+            "alt": "Paired sand media filter tanks linked ahead of a secondary disc safety filter."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Layered filtration order for algae-prone open pond water",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "intake",
+            "label": "Floating pond screen"
+          },
+          {
+            "id": "media",
+            "label": "Sand media filter tank"
+          },
+          {
+            "id": "polish",
+            "label": "Secondary disc or screen"
+          },
+          {
+            "id": "check",
+            "label": "Inlet and outlet gauges"
+          },
+          {
+            "id": "laterals",
+            "label": "Drip manifold and lines"
+          }
+        ],
+        "notes": {
+          "intake": "Blocks leaves and heavy debris before the pump.",
+          "media": "Depth bed catches algae mats and soft slime.",
+          "polish": "Stops escaping sand grains or fine leftover silt.",
+          "check": "Watch differential reading to time backwashing.",
+          "laterals": "Deliver uniform clean flow to every emitter."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Watching inlet and outlet gauges to read filter buildup",
+      "picture": {
+        "brief": "Close natural-light view of a black irrigation filter body fitted with two clean small round pressure gauges sitting on short riser ports immediately before and after the housing, clean dry PVC and black poly pipework, background softly blurred.",
+        "alt": "Two small pressure gauges placed before and after an irrigation filter housing."
+      },
+      "caption": "Comparing the upstream and downstream readings side by side reveals clogging long before crops show wilt."
+    },
+    {
+      "type": "text",
+      "heading": "Reading pressure gauges and planning safe backwashing",
+      "body": "Two small gauges—one placed immediately upstream before water enters the filter and one immediately downstream after water exits—act as the early-warning dashboard of your headworks. On a freshly cleaned filter running normally, both readings sit close together with only a small expected loss from the clean cartridge. As sand, silt, or algae pack across the screen, discs, or sand bed, upstream pressure stays high while downstream pressure drops steadily lower.\n\nConsult your filter manufacturer manual for the exact differential drop that signals cleaning or backwashing, because forcing a heavily choked cartridge risks tearing mesh, channelling straight through sand beds, or starving the farthest rows. Always inspect gauges while the same single irrigation zone is running steadily—comparing readings across different zones misleads you because flow demand shifts baseline pressure. For steel sand tanks, route backwash discharge safely away from electrical panels, wells, and crop rows, and leave compressed-vessel weld repairs, valve manifolds, or automatic flush controller wiring strictly to licensed specialists."
+    },
+    {
+      "type": "warning",
+      "body": "Pressurised sand tanks and large plastic filter housings store dangerous energy while running. Never open a bolted lid, clamp ring, or backwash flange before shutting off water supply and confirming both gauges read calm. Inspect corroded steel vessels carefully from outside, keep electrical backwash timers strictly dry, and call certified irrigation technicians if a vessel leaks, bulges, or rattles violently."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Matching sand media tanks to algae-heavy open ponds with a secondary safety disc or screen downstream.",
+        "Recording both inlet and outlet gauge readings on the same running zone to spot rising pressure differential early.",
+        "Choosing clean mesh or disc grade from the emitter catalogue and planning easy backwash drainage."
+      ],
+      "bad": [
+        "Installing only a single small fine screen filter straight onto a sunlit algae-filled open pond.",
+        "Running a sand media tank with zero downstream control filter to catch escaped grains after backwashing.",
+        "Skipping gauge checks until emitters clog solid or comparing readings between completely different zones."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Sand media filter",
+          "original": "Sand / gravel media filter",
+          "meaning": "A pressurised vessel packed with graded silica media that traps heavy algae, organic slime, and fine silt in depth."
+        },
+        {
+          "term": "Differential pressure",
+          "original": "Differential pressure drop",
+          "meaning": "The gap between upstream inlet pressure and downstream outlet pressure that widens as debris fills a filter."
+        },
+        {
+          "term": "Backwash",
+          "original": "Backwashing",
+          "meaning": "Reversing clean water flow through a media bed or disc stack to lift and carry trapped debris out to a drain."
+        },
+        {
+          "term": "Secondary safety filter",
+          "original": "Control / polish filter",
+          "meaning": "A smaller disc or screen unit installed after a sand tank to catch loose media grains before emitters receive flow."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Match filter family to debris: screens for light rigid grit, discs for mixed silt and mild organics, sand media for algae-rich ponds.",
+    "Always place a secondary disc or screen safety filter after any sand media tank to stop escaping grains.",
+    "Read inlet and outlet gauges together on the same active zone and clean when the manual's differential gap is reached.",
+    "Isolate water and depressurise completely before opening any vessel, and leave automatic controller wiring to licensed pros."
+  ],
+  "exercise": {
+    "title": "Design a water-source-to-filter match chart on paper",
+    "steps": [
+      "List three realistic farm water sources—clean deep well, covered rainwater cistern, and open sunlit pond—across a neat paper table.",
+      "For each source, record the likeliest seasonal debris (rigid sand, rust flakes, fine silt, pollen, or algae mats) and assign primary plus secondary filter stages.",
+      "Draw one headworks diagram on paper showing the inlet reading point, main filter, outlet reading point, backwash water path, and secondary filter without writing unverified values.",
+      "Write two short notes explaining why readings must be compared on the same running zone and when to stop and call a certified irrigation technician."
+    ],
+    "doneWhen": "You have a neat source-matching table and paper headworks diagram showing both reading points, secondary filtration, and backwash routing.",
+    "safety": [
+      "This exercise is paper design and safe outside observation only—never loosen a clamp or lid on a pressurised filter tank.",
+      "Keep electrical backwash timers dry and stand clear of backwash spray outlets if observing a specialist run a flush.",
+      "Call a qualified technician if a metal sand vessel shows rust bulging, weeping welds, or stuck pressure gauges."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which primary filter family handles heavy summer algae blooms and soft organic slime from an open lined pond most reliably?",
+      "options": [
+        "A single tubular stainless screen mesh sleeve",
+        "A sand media filter tank using graded silica",
+        "An open foot-valve cage wrapped in fine cloth",
+        "A plastic figure-eight end clamp at row tails"
+      ],
+      "answer": 1,
+      "explanation": "Deep silica media beds absorb large volumes of soft algae and slime without flattening shut the way a single flat screen quickly does."
+    },
+    {
+      "id": "q2",
+      "question": "Why should a secondary disc or screen safety filter sit immediately downstream of a sand media filter tank?",
+      "options": [
+        "To push extra air bubbles upward to stir the sand bed",
+        "To add extra dissolved calcium for stronger root zones",
+        "To lower incoming water heat before reaching drip lines",
+        "To catch stray sand grains escaping during backwashing"
+      ],
+      "answer": 3,
+      "explanation": "After backwash or pressure surges, small media grains can slip out of a tank; the control filter stops them before they block emitters."
+    },
+    {
+      "id": "q3",
+      "question": "While the exact same drip zone runs steadily, the inlet gauge stays high while the outlet gauge drops steadily lower. What does that widening gap mean?",
+      "options": [
+        "Debris is packing inside the filter and blocking flow",
+        "The downstream emitters have suddenly popped open wide",
+        "The tank water level rose faster during morning filling",
+        "The inlet gauge glass has fogged up from cool shade air"
+      ],
+      "answer": 0,
+      "explanation": "Growing restriction inside a dirty screen, disc pack, or media bed raises resistance, creating a widening drop between upstream and downstream gauges."
+    },
+    {
+      "id": "q4",
+      "question": "Why can comparing a morning gauge check on Zone A against an afternoon gauge check on Zone B give a misleading filter diagnosis?",
+      "options": [
+        "Afternoon sunlight heats plastic valves and closes lines",
+        "Different zones demand different flows and base pressures",
+        "Zone B automatically drains silt backward into the tank",
+        "Screen mesh tightens naturally after midday water runs"
+      ],
+      "answer": 1,
+      "explanation": "Zones with different lengths or emitter counts operate at different baseline pressures; always check differential readings on the same steady zone."
+    },
+    {
+      "id": "q5",
+      "question": "A deep borehole pumps heavy rigid sand into a drip network before fine filtration. Which unit placed upstream takes out dense grit first?",
+      "options": [
+        "A second fine mesh sleeve fitted past the manifold",
+        "A sealed floating surface skimmer near the outlet",
+        "A hydrocyclone sand separator ahead of main filters",
+        "A bigger pressure regulator beside the pump guard"
+      ],
+      "answer": 2,
+      "explanation": "Hydrocyclone separators spin heavy rigid sand outward into a collection chamber so fine disc or screen filters downstream do not choke immediately."
+    }
+  ]
+}

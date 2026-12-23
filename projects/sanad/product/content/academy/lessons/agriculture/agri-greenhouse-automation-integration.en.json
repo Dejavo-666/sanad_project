@@ -1,0 +1,218 @@
+{
+  "minutes": 19,
+  "recap": "From greenhouse sensors and controllers and evaporative cooling pad checks, you know how shaded canopy probes, daily backup walks, closed doors during cooling, and full fan lockout protect crops and workers. Integrating all those systems together turns separate gadgets into one coordinated house.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A greenhouse controller that runs evaporative cooling pads while roof vents sit wide open wastes electricity, dries out pads, and heats the crop right back up. Mapping how vents, shade curtains, cooling pads, and irrigation schedules interact during peak heat—and planning power-loss alarms, fail-safe vents, and licensed electrical commissioning—prevents systems fighting each other and saves entire crops during sudden outages.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why separate controls must act in coordinated stages",
+      "body": "Inside an integrated greenhouse, climate tools work in calm stepped stages rather than all slamming on together at sunrise. First comes **passive natural ventilation**: leeward vents crack open to clear damp morning air cheaply with zero fan electricity. Next comes **shading**: overhead woven screens glide out before harsh noon radiation bakes leaves and blossoms. Only when dry outside air and heat push past passive control should **closed-house evaporative cooling** take over—sealing side and ridge vents FIRST before starting pad pumps and exhaust fans so air actually crosses the wet wall.\n\n**Irrigation timing** ties straight into that sequence too. On cloudy humid mornings, crops transpire slowly, so fixed timers over-water soggy roots; on scorching dry peaks with fans humming continuously, plant demand climbs sharply. Linking irrigation pauses during heavy venting transitions and basing runs on real root-zone checks plus drain ratios prevents soggy fungus nights and wilted afternoons alike."
+    },
+    {
+      "type": "diagram",
+      "heading": "Stepped greenhouse automation order from mild morning to peak heat",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "s1",
+            "label": "Morning natural venting"
+          },
+          {
+            "id": "s2",
+            "label": "Pre-peak shade deployment"
+          },
+          {
+            "id": "s3",
+            "label": "Close vents and seal doors"
+          },
+          {
+            "id": "s4",
+            "label": "Cooling pads and fans"
+          },
+          {
+            "id": "s5",
+            "label": "Fail-safe alarm backup"
+          }
+        ],
+        "notes": {
+          "s1": "Clears night humidity cheaply with leeward openings.",
+          "s2": "Cuts radiant heat spike before leaves stress.",
+          "s3": "Must shut tight so fans pull air across wet pads.",
+          "s4": "Runs together while monitoring shaded canopy air.",
+          "s5": "Alerts staff immediately if power or motors trip."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Closed weatherproof integrated climate controller on a dry entry wall",
+      "picture": {
+        "brief": "Medium interior view inside a clean bright greenhouse vestibule showing a neatly arranged bank of sealed grey weatherproof electrical control enclosures with tidy plain unmarked conduit runs high on a dry concrete wall beside a closed glass door, dry gravel apron.",
+        "alt": "Sealed dry electrical control enclosures mounted neatly at a greenhouse entry."
+      },
+      "caption": "Grouping dry enclosures with proper conduits, clear labelling by an electrician, and physical door switches prevents costly conflicts."
+    },
+    {
+      "type": "order",
+      "heading": "Planning fail-safe responses and licensed electrical commissioning",
+      "items": [
+        "Write a simple staged response chart on paper before wiring begins—naming clearly when natural vents yield to shading, when vents shut for pad-and-fan cooling, and when irrigation pauses or steps up.",
+        "Plan **fail-safe behaviour** for power failures: battery-backed or gravity-assisted vents should open safely during hot summer outages so sealed crops do not cook silently inside dark houses.",
+        "Add independent **power-loss and high-temperature alarms** powered by separate batteries or backup cellular alerts—never rely on the exact mains circuit being monitored to raise the alarm.",
+        "Schedule **licensed electrical commissioning**: qualified electricians verify phase loads, motor interlocks (preventing vent-open and cooling-fan fights), earth-leakage protection, and emergency stop buttons.",
+        "Test fail-safe alarms and manual overrides calmly on a planned schedule with authorised staff, logging every test date and never overriding safety interlocks to bypass a tripped breaker."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Wide interior view inside a clean tall plastic greenhouse showing roof vents cracked gently open beneath neat overhead shade screens stretching calmly along steel guide wires over green staked crop rows, soft diffused light.",
+            "alt": "Integrated greenhouse roof vents and overhead shade curtains aligned above crops."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close interior photo of a plain sealed grey backup battery alarm box mounted cleanly on a dry concrete pillar beside a closed weatherproof panel box away from hanging hoses and crop mist.",
+            "alt": "Independent dry backup alarm enclosure mounted away from greenhouse water."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Avoiding controller conflicts and respecting high-voltage hazards",
+      "body": "The most common automation disaster is **fighting outputs**—where one independent thermostat tells exhaust fans to blast while a separate timer leaves roof curtains rolled high, or where a cooling pad drenches a wet house during a humid dawn fog. Integrated controllers (or properly interlocked relay panels installed by licensed technicians) read the same shaded sensors and enforce clear priorities so two opposite actions never run simultaneously.\n\nKeep strict safety boundaries around automated hardware. Sudden motorised curtains, rack-and-pinion roof vents, and exhaust fans crush hands and pull loose clothing without warning whenever software flips a switch. Mains voltage panels in humid houses require licensed electricians for every wiring diagram, surge protector, backup generator transfer switch, and commissioning sign-off. Never install transfer switches or wire controllers yourself, because back-feeding a generator into utility lines can electrocute repair crews miles away."
+    },
+    {
+      "type": "warning",
+      "body": "Automated greenhouse panels carry lethal mains electricity, and motorised vents or fans start silently under software control. Never wire controllers, relays, interlocks, or backup generator switches yourself—improper generator tie-ins electrocute utility workers off-site. Always hire licensed electricians for commissioning and maintain independent battery-backed power-loss and heat alarms."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Stepping smoothly from natural venting to shading to sealed pad-and-fan cooling using shared shaded sensors.",
+        "Planning independent battery-backed alarms and fail-safe vents before a hot summer outage strikes.",
+        "Commissioning interlocks, generator transfer switches, and earth-leakage gear via a licensed electrician."
+      ],
+      "bad": [
+        "Running separate uncoordinated thermostats so exhaust fans blast while roof vents stay rolled wide open.",
+        "Powering the heat-loss alarm strictly from the same mains circuit whose outage it is meant to report.",
+        "Wiring backup generator cords straight into panel breakers or climbing beside active motorised vents."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "System interlock",
+          "original": "Control interlock",
+          "meaning": "An electrical or software rule stopping conflicting equipment—like open roof vents and exhaust fans—from running together."
+        },
+        {
+          "term": "Fail-safe vent",
+          "original": "Fail-safe emergency opening",
+          "meaning": "A vent design with battery backup or safe manual release that opens hot greenhouses if mains power fails."
+        },
+        {
+          "term": "Independent alarm",
+          "original": "Battery-backed power alarm",
+          "meaning": "A separate alert powered independently so it rings or messages staff immediately when main electricity cuts out."
+        },
+        {
+          "term": "Commissioning",
+          "original": "Licensed commissioning",
+          "meaning": "Formal testing and sign-off by licensed electricians proving interlocks, grounding, alarms, and stops work safely."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Coordinate controls in calm stages: morning natural venting, pre-peak shading, then sealed vents before pad-and-fan cooling.",
+    "Link irrigation schedules to real weather and canopy demand—avoid blind wet watering on cold foggy mornings.",
+    "Plan independent battery-backed power-loss and heat alarms plus fail-safe ventilation before summer outages hit.",
+    "Leave all interlocks, generator transfer switches, mains panels, and commissioning strictly to licensed electricians."
+  ],
+  "exercise": {
+    "title": "Design a staged greenhouse automation matrix on paper",
+    "steps": [
+      "Draw a four-row stage table covering: Cool Damp Morning, Warm Sunny Mid-Morning, Scorching Dry Peak, and Sudden Power Outage.",
+      "For each row, mark the desired state (open, closed, partial, on, off, alarm) across four columns: side/roof vents, shade curtain, cooling pad + fans, and irrigation.",
+      "Add one note naming why powering an outage alarm from the exact mains breaker it monitors fails immediately during a blackout.",
+      "List the three commissioning items a licensed electrician must test and sign off before automated equipment runs unattended."
+    ],
+    "doneWhen": "You have a neat four-stage automation matrix, outage-alarm note, and licensed commissioning checklist.",
+    "safety": [
+      "This exercise is paper planning only—never open control enclosures, adjust interlocks, or wire backup generators yourself.",
+      "Stand well clear of motorised roof vents, rolling screens, and guarded fans that can start automatically.",
+      "Engage licensed electricians for all fixed wiring, transfer switches, grounding, and alarm commissioning."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a greenhouse controller close roof and side vents BEFORE starting pad-and-fan evaporative cooling?",
+      "options": [
+        "So exhaust fans pull incoming air right across wet pads",
+        "To let shade screens slide faster against calm still wind",
+        "To keep dry dust settled neatly onto lower gravel walkways",
+        "So morning drip lines drain warmer air toward outer walls"
+      ],
+      "answer": 0,
+      "explanation": "Open vents bypass the wet cooling wall completely; closing them first forces hot air cleanly through damp cellulose flutes."
+    },
+    {
+      "id": "q2",
+      "question": "Why must a greenhouse power-loss alarm carry its own independent battery backup power supply?",
+      "options": [
+        "Battery power stops humid dew wetting main wall switches",
+        "Mains-only alarms die silently at the moment power fails",
+        "Batteries double fan blade airflow speed during midday heat",
+        "Separate batteries remove the need for licensed electricians"
+      ],
+      "answer": 1,
+      "explanation": "An alarm fed only by the monitored mains circuit goes completely dark right when an outage traps heat inside the greenhouse."
+    },
+    {
+      "id": "q3",
+      "question": "What is the main purpose of an electrical control interlock inside an integrated greenhouse panel?",
+      "options": [
+        "To raise irrigation tank water pressure during short runs",
+        "To dim indoor lamps softly before evening sunset arrives",
+        "To stop opposing gear like open vents and fans fighting",
+        "To replace manual thermometer verification permanently"
+      ],
+      "answer": 2,
+      "explanation": "Interlocks enforce clear priority rules so conflicting outputs cannot waste energy, damage motors, or wreck crop climate."
+    },
+    {
+      "id": "q4",
+      "question": "Why is plugging a portable backup generator straight into a panel breaker without a licensed transfer switch dangerous?",
+      "options": [
+        "It bends copper conduit fittings along shaded concrete walls",
+        "It reverses sprinkler rotation across outer garden rows",
+        "It turns battery alarms quieter during midday storms",
+        "Back-fed power can electrocute utility crews working outside"
+      ],
+      "answer": 3,
+      "explanation": "Back-feeding energises dead public utility lines outside the farm, putting repair crews in fatal danger—licensed transfer switches isolate safely."
+    },
+    {
+      "id": "q5",
+      "question": "In what staged order should passive and active cooling tools normally respond as a dry sunny day heats up?",
+      "options": [
+        "Natural venting, then shade net, then sealed pad-and-fan",
+        "Pad-and-fan first, then wide vents, then folded shade",
+        "Close all vents tight, pause fans, then run late watering",
+        "Turn every motor on at dawn before checking shaded probes"
+      ],
+      "answer": 0,
+      "explanation": "Stepping from free natural airflow to shading and finally active sealed cooling protects crops efficiently while saving energy."
+    }
+  ]
+}
