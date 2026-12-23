@@ -1,0 +1,214 @@
+{
+  "minutes": 18,
+  "recap": "Earlier you learned how to map sockets and dedicated circuits before renovating a room. You also learned why fixed electrical work requires active licensing, national code compliance, and utility approval rather than informal assumptions.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Older residential breaker panels were often sized decades ago for a few lights, a television, and one small fridge. Adding electric vehicle chargers, rooftop solar inverters, heat pumps, or modern kitchens can push an ageing board well past safe spare capacity. This lesson helps you prepare a realistic load inventory and confirm the safety essentials every professional panel upgrade must include.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Listing current and future major loads before requesting upgrade designs",
+      "body": "When owners ask for a panel replacement without looking ahead five to ten years, they frequently pay twice—once to swap an obsolete box and again when a heat pump or electric car arrives with no spare ways left. Start planning by gathering every existing major fixed appliance in one list: electric ovens, induction hobs, water heaters, laundry machines, booster pumps, air conditioners, workshop tools, and heated floors.\n\nNext, add realistic future equipment you might install during the next decade: electric-vehicle charging stations, solar photovoltaic inverters, battery storage gateways, backup generator transfer switches, or garden outbuilding sub-panels. Copy model details and published power demands straight from each rating plate or official specification brochure—never guess. Share whether you expect appliances to run simultaneously (such as evening cooking alongside vehicle charging) because that timing heavily shapes service capacity, supply phase needs, and utility applications. Planning spare breaker slots inside the new enclosure leaves neat room for growth without crowding cables or risking improvised double-tapping."
+    },
+    {
+      "type": "diagram",
+      "heading": "From load inventory to a certified panel upgrade",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "inv",
+            "label": "List current and future loads"
+          },
+          {
+            "id": "util",
+            "label": "Check utility supply capacity"
+          },
+          {
+            "id": "des",
+            "label": "Design board, RCDs, spare ways"
+          },
+          {
+            "id": "cert",
+            "label": "Test, label, and sign handover"
+          }
+        ],
+        "notes": {
+          "inv": "Includes rating plates plus EV, solar, heat pump, or workshop plans.",
+          "util": "Major demand jumps often require formal utility approval first.",
+          "des": "Includes earth-leakage protection, surge options, and clean access.",
+          "cert": "Final pack provides full circuit legends and signed test measurements."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never open a main distribution board, add extra breakers, share a breaker lug between two cables, or bypass utility meter seals. Service upgrades involve lethal incoming supply conductors with high arc energy and must be engineered, permitted, and completed solely by licensed electricians and the utility."
+    },
+    {
+      "type": "text",
+      "heading": "Essential items every compliant panel upgrade should deliver",
+      "body": "When comparing written proposals for a distribution board upgrade, look beyond the steel or plastic door finish. Confirm the quote specifies properly rated enclosure construction matching its room environment (dry indoor hallway versus dusty garage), clear physical working space left unblocked in front of the cabinet, and spare blank slots for tidy future expansion.\n\nOn the protection side, insist on clear written details covering modern residual current protection (either thoughtfully grouped RCD sections or individual RCBO breakers reducing whole-home outages), properly matched surge protection where recommended by local standards, upgraded main earthing and bonding verification on water and gas pipes, and permanent typed circuit labels fixed cleanly inside the door—never faded handwritten scribbles. Finally, confirm the final handover includes a full schedule of measured test results, utility approval receipts where service capacity changed, and signed compliance certificates. Knowing these benchmarks protects you from bare-minimum box swaps that hide old wiring defects behind a shiny new door."
+    },
+    {
+      "type": "order",
+      "heading": "Preparing for a service or distribution panel upgrade consultation",
+      "items": [
+        "List every current heavy appliance alongside planned future loads such as EV chargers, solar inverters, heat pumps, or workshop circuits with official manuals handy.",
+        "Note existing panel symptoms—frequent trips, zero spare slots, missing residual current devices, unlabelled switches, or outdated fuse holders.",
+        "Check that the proposed cabinet location keeps dry, unobstructed standing clearance away from water pipes, gas meters, and stored household clutter.",
+        "Confirm in writing that the licensed quotation covers pipe bonding checks, clear typed labels, residual current protection, permits, and signed test sheets."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a clean newly upgraded closed white household distribution cabinet mounted flat on a dry plastered hallway wall with generous clear space around it and zero clutter underneath, bright calm daylight, intact plain cover.",
+            "alt": "Clean distribution cabinet mounted on an unobstructed dry hallway wall."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view inside the open outer hinged door of a tidy modern panel showing aligned switches, neat blank spare slot covers on one end, and a blank printed-style diagram pocket card taped smoothly on the door, natural light, no readable symbols.",
+            "alt": "Tidy panel front with spare slot covers and blank circuit schedule pocket."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Include future EV, solar, and heat-pump loads during initial panel upgrade sizing so spare capacity exists.",
+        "Require modern residual current protection, earthing verification, and clear durable circuit labels.",
+        "Maintain dry, unobstructed standing space right in front of the distribution cabinet permanently.",
+        "Confirm permits, utility supply reviews, and signed compliance certificates before releasing final payment."
+      ],
+      "bad": [
+        "Choosing the smallest packed enclosure with zero spare slots solely to shave modest upfront cost.",
+        "Accepting a glossy new board door that keeps old unlabelled fuses or unverified pipe bonding underneath.",
+        "Stacking cleaning shelves, bicycles, or coat racks directly blocking emergency access to the main switch.",
+        "Adding a fast EV charger onto a fully loaded older board without consulting the utility or electrician."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Leave generous spare room and clear standing space around the panel",
+      "picture": {
+        "brief": "Wide interior view of a bright tidy dry utility corridor showing a closed white electrical panel centred cleanly on a bare painted wall with clear floor space below and zero shelves or boxes obstructing access, calm natural light.",
+        "alt": "Clear unobstructed floor and wall space in front of a closed distribution panel."
+      },
+      "caption": "Keeping permanent clear space around the panel speeds emergency shutdown and safe licensed maintenance."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Spare ways",
+          "original": "Spare breaker slots",
+          "meaning": "Unused covered spaces kept inside a new panel to accept future circuits cleanly without replacing the board."
+        },
+        {
+          "term": "Service upgrade",
+          "original": "Incoming supply upgrade",
+          "meaning": "Utility-approved expansion of main feeder capacity and meter equipment to handle larger building demand safely."
+        },
+        {
+          "term": "RCBO",
+          "original": "Residual current breaker with overcurrent",
+          "meaning": "A single protective device combining overload, short-circuit, and earth-leakage protection for one individual circuit."
+        },
+        {
+          "term": "Handover test record",
+          "original": "Signed compliance test sheet",
+          "meaning": "Official measured results proving upgraded circuits, bonding, and protective devices passed required safety checks."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Include both present heavy appliances and realistic future loads—like EV chargers, solar, or heat pumps—before sizing an upgrade.",
+    "Leave spare covered ways inside the enclosure and clear, dry unobstructed standing access in front of the cabinet.",
+    "Every compliant upgrade verifies pipe bonding, provides modern RCD or RCBO protection, and adds permanent circuit labels.",
+    "Demand permits, utility approvals where demand increases, and signed test records—never accept a bare cosmetic swap."
+  ],
+  "exercise": {
+    "title": "Drafting a household load and upgrade readiness list",
+    "steps": [
+      "Split a blank sheet of paper into two columns titled Present Major Loads and Possible Next-Ten-Year Loads.",
+      "Fill both columns with real equipment in your home (oven, water heater, pumps, air conditioning) plus realistic future plans (EV charger, solar inverter, heat pump, workshop tools).",
+      "Stand in front of your closed panel from a safe dry spot and note whether clear access exists or if stored items block the cabinet door.",
+      "Write four scope items you would verify on any licensed upgrade quotation: RCD or RCBO coverage, bonding checks, permanent labels, and signed test records."
+    ],
+    "doneWhen": "Your sheet lists present and future loads, notes panel access clearance, and specifies four mandatory quotation checks.",
+    "safety": [
+      "Record observations purely visually with the inner panel cover firmly closed and untouched.",
+      "Move nothing touching fixed wiring; note blocking items on paper for safe clearing away from live equipment.",
+      "Direct every panel upgrade assessment, utility inquiry, and installation solely to licensed electricians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a panel upgrade plan include realistic future loads such as EV chargers, solar inverters, or heat pumps?",
+      "options": [
+        "The utility reduces its fee when future appliances are listed in advance",
+        "Proper sizing and spare ways avoid paying twice for another crowded board",
+        "Bigger breakers can then be fitted now to serve the later appliances too",
+        "The new loads can later be added by the owner without another inspection"
+      ],
+      "answer": 1,
+      "explanation": "Allowing appropriate supply capacity and spare covered slots upfront prevents costly premature board replacement."
+    },
+    {
+      "id": "q2",
+      "question": "Which combination represents the minimum safety paperwork expected when a licensed panel upgrade finishes?",
+      "options": [
+        "A pre-work panel layout sketch drafted before work began with no test data",
+        "A hardware store invoice listing breaker counts without any signed results",
+        "An older utility invoice plus a promise to label circuits next month later",
+        "Permanent legends, utility sign-off where required, and signed test sheets"
+      ],
+      "answer": 3,
+      "explanation": "Permanent circuit schedules, required permits or utility approvals, and signed measured test sheets document safe completion."
+    },
+    {
+      "id": "q3",
+      "question": "Why must the floor and wall area directly in front of a household breaker cabinet remain permanently clear?",
+      "options": [
+        "Dust from stored items can trip the residual current device",
+        "The space is needed only on the day of the yearly inspection",
+        "Occupants and responders need instant access for emergency shut-off",
+        "Clear space is reserved for a second panel to be added later"
+      ],
+      "answer": 2,
+      "explanation": "Unobstructed standing space protects safe maintenance clearance and lets anyone isolate power swiftly during emergencies."
+    },
+    {
+      "id": "q4",
+      "question": "What warning sign shows a contractor's cheap panel-swap quotation might cut dangerous corners?",
+      "options": [
+        "Omitting earthing checks, RCD details, and signed test records",
+        "Allowing spare covered slots inside a slightly wider wall enclosure",
+        "Asking to inspect water and gas bonding clamps before final quoting",
+        "Confirming whether simultaneous heavy loads require utility review"
+      ],
+      "answer": 0,
+      "explanation": "A safe upgrade checks existing defects, earthing, bonding, and residual current protection—not merely swapping outer hardware."
+    },
+    {
+      "id": "q5",
+      "question": "How does choosing individual RCBO protection compare conceptually with putting several rooms on one grouped RCD?",
+      "options": [
+        "RCBOs protect against overload only, while a grouped RCD covers leakage",
+        "A grouped RCD trips faster because it watches several rooms at once",
+        "One earth fault trips only its own circuit rather than several rooms",
+        "RCBOs make protective earthing unnecessary on the circuits they serve"
+      ],
+      "answer": 2,
+      "explanation": "An RCBO protects one circuit independently, limiting blackout disruption while maintaining full earth-leakage safety."
+    }
+  ]
+}

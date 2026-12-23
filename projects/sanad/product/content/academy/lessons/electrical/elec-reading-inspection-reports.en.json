@@ -1,0 +1,219 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned why protective earthing gives fault current a low-resistance path back to trip protection, and why equipotential bonding equalises voltage across metal pipes. You also learned that visual glances can never prove an earthing system actually works without specialist test instruments.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "When you buy a home, finish a renovation, or investigate repeated faults, a licensed electrician may hand you a formal inspection report filled with codes, test sheets, and technical abbreviations. Ignoring those pages—or mistaking urgent danger warnings for minor style suggestions—can leave hidden hazards unresolved for years. This lesson helps you separate immediate dangers from improvement notes and ask sharp, practical follow-up questions.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Immediate danger codes versus recommended improvements",
+      "body": "Inspection reports differ in exact wording from one country to another, yet nearly all national schemes sort findings into clear urgency bands. The highest priority marks immediate danger: an exposed live wire, a cracked socket exposing bare terminals, missing protective earth on a metal shower heater, scorching inside a breaker box, or reversed polarity leaving lamp holders live when switched off. Immediate danger items mean the defect already threatens shock or fire and must be made safe right away—never left on a slow someday list.\n\nThe next urgency level flags potentially dangerous defects that may not harm someone at this second yet turn hazardous during a fault or damp moment: missing residual current protection on wet-area or outdoor sockets, undersized earthing clamps, or ageing brittle insulation nearing failure. A third band covers recommended improvements: older wiring that complied with earlier rules and stays serviceable yet falls behind modern safety standards, such as an unlabelled breaker door, older grouped layouts instead of individual combined protection, or spare surge protection options. Finally, reports may list an item needing further investigation whenever a hidden junction, locked room, or unlabelled circuit prevented testing. Never treat an uninspected circuit as a clean pass."
+    },
+    {
+      "type": "diagram",
+      "heading": "Sorting inspection report findings by action urgency",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "imm",
+            "label": "Immediate danger — act now",
+            "thickness": "thick"
+          },
+          {
+            "id": "pot",
+            "label": "Potentially dangerous — urgent fix",
+            "thickness": "medium"
+          },
+          {
+            "id": "inv",
+            "label": "Further investigation needed",
+            "thickness": "medium"
+          },
+          {
+            "id": "imp",
+            "label": "Improvement — plan ahead",
+            "thickness": "thin"
+          }
+        ],
+        "notes": {
+          "imm": "Stop using affected circuit until licensed electrician makes it safe.",
+          "pot": "Plan prompt remedial work before faults or moisture expose risk.",
+          "inv": "Unchecked limits never count as satisfactory results.",
+          "imp": "Valuable upgrades worth bundling into future panel or renovation work."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "If an inspection report lists an immediate danger, follow the electrician's written isolation instructions immediately and keep that circuit switched off until remedial work is completed and retested. Never ask a contractor to alter a report status without fixing the defect and recording fresh test results."
+    },
+    {
+      "type": "text",
+      "heading": "Asking clear follow-up questions about protection, earthing, and compliance",
+      "body": "A trustworthy inspection report attaches three core elements alongside its observation list: the scope and agreed limitations (which rooms or hidden sections stayed untested), a circuit schedule linking every breaker label to its real room or appliance, and measured test results confirming insulation condition, continuity, earth-loop performance, and residual current tripping. You do not need to calculate engineering thresholds yourself—simply confirm those sections are filled in, signed, dated, and tied to your address rather than left blank or scribbled with tick marks.\n\nWhen reviewing the draft with your licensed electrician, ask direct plain-language questions: Which exact circuits showed immediate or urgent risk, and what makes them unsafe? Are all wet-area, bathroom, and outdoor circuits guarded by working residual current protection? Is main protective bonding intact on incoming water and gas pipes, and were any sections replaced with plastic? What stayed hidden behind limitations, and what would it take to test it? Finally, request separate quotes separating urgent safety fixes from optional upgrades, plus a retest certificate once repairs conclude so the final paperwork closes every serious observation cleanly."
+    },
+    {
+      "type": "order",
+      "heading": "Reviewing a written electrical safety report step by step",
+      "items": [
+        "Check the front summary for the property address, date, inspector's licence reference, overall verdict, and signature before reading technical tables.",
+        "Read the limitations section next so you spot immediately which rooms, attic runs, locked cupboards, or sub-boards were not tested.",
+        "Separate immediate and potentially dangerous items from optional improvements, asking the electrician to show where each serious observation sits on the circuit schedule.",
+        "File the report alongside written quotes, completion certificates, and updated breaker legends in one permanent home folder for future tradespeople."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Top-down view of a neat wooden desk holding an open blank report binder beside a plain ballpoint pen and reading glasses in warm natural daylight, clean dry workspace, plain unmarked white pages.",
+            "alt": "Open inspection binder resting on a desk beside a pen and glasses."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of two adults at a dry kitchen table looking calmly over a plain open folder while one points toward a blank boxed diagram sketch, ordinary home lighting, faces turned slightly out of focus, no readable writing.",
+            "alt": "Homeowner reviewing a blank safety layout sketch beside an electrician at a table."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Read the limitations page carefully so untested concealed areas are never mistaken for safe wiring.",
+        "Prioritise immediate and potentially dangerous findings ahead of cosmetic room upgrades.",
+        "Confirm measured test sheets are signed, dated, and matched with a clear room-by-room circuit schedule.",
+        "Keep both the original inspection report and the post-repair retest certificate stored together."
+      ],
+      "bad": [
+        "Skimming only the first headline word while ignoring incomplete or uninspected circuit notes.",
+        "Treating missing earthing on a water heater as a minor optional recommendation to delay indefinitely.",
+        "Accepting a verbal 'everything looks fine' guarantee with zero test sheets or licence details.",
+        "Discarding older inspection reports after moving in instead of tracking wiring history over time."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Clear panel schedules help match every report line to real rooms",
+      "picture": {
+        "brief": "Close view of the inside of an outer white breaker cabinet door showing a tidy blank coloured-stripe legend card taped smoothly inside the door panel beside closed breaker toggles, crisp natural hallway daylight, no writing or symbols.",
+        "alt": "Clean blank legend card mounted neatly inside an outer breaker cabinet door."
+      },
+      "caption": "An up-to-date circuit schedule allows any owner or future electrician to trace report findings straight to the right breaker."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Inspection limitations",
+          "original": "Agreed limitations / exclusions",
+          "meaning": "Specific areas or circuits an inspector could not open or test safely, clearly listed so nothing is assumed verified."
+        },
+        {
+          "term": "Circuit schedule",
+          "original": "Distribution board schedule",
+          "meaning": "The table matching each numbered breaker handle to the rooms, sockets, lighting, or fixed appliances it protects."
+        },
+        {
+          "term": "Remedial work",
+          "original": "Remedial electrical work",
+          "meaning": "Corrective repairs carried out by a licensed electrician to resolve urgent or dangerous inspection findings."
+        },
+        {
+          "term": "Retest certificate",
+          "original": "Minor works / completion certificate",
+          "meaning": "Signed proof confirming completed remedial work was properly tested and meets national safety rules."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Inspection reports distinguish immediate danger, potentially dangerous defects, further investigation items, and recommended improvements.",
+    "Always read the limitations section—an untested circuit or hidden junction never counts as a safe pass.",
+    "A proper report includes scope, a matching circuit schedule, measured test sheets, and the inspector's licence details and signature.",
+    "Ask clear questions about wet-area RCD coverage, pipe bonding, and separate quotes for urgent fixes versus future upgrades."
+  ],
+  "exercise": {
+    "title": "Drafting an inspection follow-up checklist",
+    "steps": [
+      "Create a one-page checklist on paper divided into four headings: Document Check, Urgent Defects, Earthing and Protection, and Untested Limits.",
+      "Under each heading, write two questions you would ask a licensed electrician who hands you a safety inspection report for a home you own or plan to buy.",
+      "Write one example of an immediate danger finding and one example of a recommended improvement, noting the right action timeframe for each.",
+      "Slip your checklist into the household folder where breaker schedules and appliance manuals live so it is ready before any future inspection."
+    ],
+    "doneWhen": "Your checklist covers all four report headings with clear questions and accurately separates immediate danger from optional improvements.",
+    "safety": [
+      "Use paper and existing household paperwork only; leave all enclosures and switches untouched.",
+      "If any real report already flags immediate danger, keep the noted circuit switched off until a licensed electrician repairs and retests it.",
+      "Never sign off or hide unresolved dangerous defects during a property sale or handover."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A safety report states that an attic junction could not be reached and lists it under 'limitations'. What does that tell you?",
+      "options": [
+        "The junction was checked by eye only and was found to be in good order",
+        "That section was not tested, so it cannot be treated as proven safe",
+        "The junction is too small to matter, so the report leaves it out",
+        "The attic junction automatically passes once the ground floor tests clear"
+      ],
+      "answer": 1,
+      "explanation": "Limitations record uninspected or inaccessible areas explicitly; untested wiring never qualifies as a verified pass."
+    },
+    {
+      "id": "q2",
+      "question": "Which observation belongs in the 'immediate danger' band rather than 'recommended improvement'?",
+      "options": [
+        "An older breaker panel door lacking a laminated printed room legend card",
+        "A spare module slot in the panel, closed with its proper blank cover",
+        "A cracked kitchen socket exposing bare energised brass terminals outside",
+        "A bedroom lacking optional surge protection alongside its circuit breakers"
+      ],
+      "answer": 2,
+      "explanation": "Exposed live metal presents an immediate shock and fire threat requiring urgent isolation and licensed correction."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you ask for separate pricing between urgent safety fixes and optional recommended upgrades?",
+      "options": [
+        "You can address immediate dangers promptly without delaying behind optional plans",
+        "Urgent repairs priced on their own do not have to be tested again afterwards",
+        "The optional upgrades can then be done without a licensed electrician",
+        "The potentially dangerous items can then wait until the next inspection"
+      ],
+      "answer": 0,
+      "explanation": "Separating urgent defects from enhancements keeps critical shock and fire risks from stalling during budget decisions."
+    },
+    {
+      "id": "q4",
+      "question": "Which extra document should accompany a signed inspection report so you can match each defect to real rooms?",
+      "options": [
+        "The electricity bills of the whole last year, showing the use in every month",
+        "The architect's floor plan, showing the size and name of every room",
+        "Photographs of the closed panel taken on the day of the inspection",
+        "An updated circuit schedule linking every breaker number to its exact load"
+      ],
+      "answer": 3,
+      "explanation": "A circuit schedule maps numbered breakers to rooms and appliances so findings and future isolations stay unmistakable."
+    },
+    {
+      "id": "q5",
+      "question": "After a licensed electrician completes remedial repairs for urgent report items, what closes the record properly?",
+      "options": [
+        "The electrician's word that everything worked when it was switched on",
+        "The first report, with each repaired item crossed out by the owner",
+        "A signed retest or completion certificate confirming new measured results",
+        "The paid invoice for the repair, listing the new parts that were fitted"
+      ],
+      "answer": 2,
+      "explanation": "Only signed retest paperwork documenting fresh safe measurements proves remedial work resolved the listed hazards."
+    }
+  ]
+}

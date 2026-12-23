@@ -1,0 +1,214 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how overloading plugs and daisy-chaining extension leads builds dangerous heat before fires start. You also learned to distinguish thermal overloads caused by too many healthy loads running together from short circuits and earth faults.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "The safest time to fix awkward socket placement, trailing extension cords, and overloaded kitchen strips is on paper before a licensed electrician chases a single wall. Good renovation planning costs very little effort yet prevents years of nuisance trips and cramped furniture workarounds. This lesson shows how to map rooms, appliance spots, and dedicated circuits so an electrician can quote accurately and build a clean, compliant layout.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Mapping furniture, reach, and switching before requesting a quote",
+      "body": "Start every room sketch with real daily movement rather than staring at bare plaster walls. Measure roughly where beds, desks, wardrobes, sofas, television stands, dining tables, and workbenches will sit, noting door-swing arcs and sliding wardrobe panels. A socket placed directly behind a heavy bed headboard or tucked inside a swing-door clearance quickly forces people back onto long extension leads draped across walkways.\n\nGroup switches where your hand reaches naturally upon entering each doorway—on the latch side rather than hidden behind an open door leaf. For bedrooms, hallways, and stairwells, plan two-way switching positions so you never cross a dark room to reach a single plate. Think ahead about where you sit to charge phones, plug a vacuum cleaner, iron clothes, or run a desk lamp, and remember spare outlets for future additions without clutter. Write notes directly onto a simple floor sketch showing wall lengths in metres (with feet in brackets if preferred), window positions, wet zones near sinks or showers, and ceiling heights. When you hand a clear room map to a licensed electrician, quotes become far easier to compare fairly because every contractor prices the same outlets, switch positions, and routes."
+    },
+    {
+      "type": "diagram",
+      "heading": "Sequence for planning a room's electrical layout",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "furn",
+            "label": "Sketch furniture and door swings"
+          },
+          {
+            "id": "loads",
+            "label": "Mark heavy fixed appliances"
+          },
+          {
+            "id": "switch",
+            "label": "Place doorway switch reach"
+          },
+          {
+            "id": "quote",
+            "label": "Review circuits with electrician"
+          }
+        ],
+        "notes": {
+          "furn": "Keeps sockets accessible instead of trapped behind wardrobes or beds.",
+          "loads": "Flags ovens, dryers, heaters, and pumps needing dedicated circuits.",
+          "switch": "Sets latch-side switches and two-way pairs for safe night travel.",
+          "quote": "Licensed tradespeople confirm cable routes, ratings, and local code rules."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Planning on paper never replaces licensed electrical design. Never cut wall channels, relocate socket boxes, or add spurs onto existing circuits yourself. The licensed electrician confirms exact cable cross-sections, breaker ratings, bathroom zoning rules, and utility approvals required by national wiring codes."
+    },
+    {
+      "type": "text",
+      "heading": "Planning dedicated circuits for heavy kitchen and laundry loads",
+      "body": "Ordinary general-purpose sockets serve lamps, chargers, fans, and small electronics comfortably. Heavy heating and motor-driven appliances behave differently: electric ovens, induction hobs, dishwashers, washing machines, tumble dryers, water heaters, air-conditioning units, and countertop kettles draw substantial steady demand—often running simultaneously during busy evenings. Sharing one general socket circuit across a laundry room and kitchen almost guarantees repeated thermal overload trips and encourages risky multi-socket adaptors.\n\nA dedicated circuit gives one heavy fixed appliance—or one specific appliance group—its own cable back to its own protective breaker inside the panel. Separating heavy loads keeps healthy equipment reliable, stops a trip on one appliance from plunging half the house into darkness, and makes maintenance isolation far clearer for technicians later. While preparing your appliance list for the electrician, gather the rating plates or manufacturer manuals of every planned unit so the contractor can read exact power requirements and local isolator-switch needs directly from official data rather than guessing. Also plan countertop outlet spacing slightly above splash height beside food-prep zones, while keeping sockets well away from sinks, hobs, and water spray according to your country's regulations."
+    },
+    {
+      "type": "order",
+      "heading": "Preparing a complete renovation brief for licensed quotes",
+      "items": [
+        "Sketch each room floor plan to rough scale with doors, windows, sinks, major furniture pieces, and future work surfaces clearly marked.",
+        "List every heavy fixed appliance alongside its manufacturer manual or rating plate details so the electrician knows which loads need dedicated circuits.",
+        "Count general outlets per wall—leaving practical access for vacuuming, desks, and bedside lamps—plus data or TV points separated from mains paths.",
+        "Ask every quoting electrician to confirm circuit labelling, residual current protection, bathroom zone clearances, and signed test certificates in writing."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Top-down view of a clean wooden dining table with a plain pencil-drawn room floor sketch using simple blank boxes and arrows beside a tape measure and pen, soft daylight, ordinary home interior, no legible writing or symbols.",
+            "alt": "Simple hand-drawn room layout sketch on paper with a pencil and tape measure."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a dry utility room corner showing a washing machine and clothes dryer standing cleanly side by side on level tile floor with separate intact white wall switches and plain blank sockets mounted at waist height above splash zone, crisp daylight.",
+            "alt": "Washing machine and dryer beside clearly separated dedicated wall switches in a dry utility room."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Map sofas, beds, and door swings before fixing socket positions on the renovation plan.",
+        "Gather official appliance manuals and rating plates so electricians size dedicated circuits accurately.",
+        "Request written circuit lists showing which appliances share breakers and which sit alone.",
+        "Allow modest spare socket capacity on dry walls to eliminate future extension-lead clutter."
+      ],
+      "bad": [
+        "Placing one double socket per wall in a kitchen expecting adaptors to serve kettles, ovens, and microwaves.",
+        "Hiding light switches behind open inward-swinging doors because they looked neat on an empty wall.",
+        "Comparing electrician quotes purely on bottom price without listing the same socket counts and dedicated circuits.",
+        "Placing countertop sockets directly behind a kitchen sink tap or above a gas hob splashback."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Accessible countertop sockets reduce reliance on trailing cords",
+      "picture": {
+        "brief": "Eye-level view of a dry modern home kitchen wall showing a clear tile splashback with neatly spaced white wall sockets placed cleanly to the side of the sink and away from the cooking hob, calm morning daylight, clean empty counter.",
+        "alt": "Neatly spaced kitchen wall sockets positioned safely away from the sink and hob."
+      },
+      "caption": "Planning outlets alongside prep spaces—safely away from taps and heat—keeps daily appliances tidy without extension strips."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Dedicated circuit",
+          "original": "Dedicated radial circuit",
+          "meaning": "An independent cable and protective breaker serving one heavy appliance or specific equipment group alone."
+        },
+        {
+          "term": "Door-swing clearance",
+          "original": "Door-swing arc",
+          "meaning": "The curved floor and wall area swept by an opening door, kept free of light switches and awkward socket positions."
+        },
+        {
+          "term": "Rating plate",
+          "original": "Appliance rating plate",
+          "meaning": "The permanent data plaque or sticker on an appliance giving official power, voltage, and installation requirements."
+        },
+        {
+          "term": "Local isolator",
+          "original": "Local isolation switch",
+          "meaning": "An accessible wall switch near a fixed appliance allowing maintenance shut-off without disconnecting the whole panel."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always map furniture, beds, desks, door swings, and daily habits before deciding socket and switch positions.",
+    "Heavy heating and laundry appliances belong on dedicated circuits planned using manufacturer rating plates and local codes.",
+    "Putting identical room sketches in front of every bidding electrician makes safety scope and pricing fairly comparable.",
+    "Planning stays strictly on paper—national standards, cable sizing, and physical installation belong to licensed electricians."
+  ],
+  "exercise": {
+    "title": "Drafting a one-room outlet and switch plan",
+    "steps": [
+      "Choose one room in your home—such as a kitchen, bedroom, or home office—and measure its main wall lengths simply with a tape measure or pacing notes.",
+      "Draw the room outline on blank paper showing doors with swing arcs, windows, water points, and major furniture footprints.",
+      "Mark where you would place doorway switches, everyday outlets for low-load devices, and any dedicated circuits needed for heavy fixed equipment.",
+      "Write two checklist items covering which official appliance documents you would show a licensed electrician before requesting a quotation."
+    ],
+    "doneWhen": "Your room sketch keeps switches and sockets clear of door swings and furniture, notes heavy dedicated loads, and lists needed appliance documents.",
+    "safety": [
+      "Measure and sketch safely on dry floors without disturbing furniture near cables or touching outlets.",
+      "Keep all outlet locations planned well away from taps, steam, and cooker heat.",
+      "Hand every plan to a licensed electrician to confirm code compliance, ratings, and physical installation."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you map beds, wardrobes, and door-swing arcs on paper before agreeing on final socket and switch positions?",
+      "options": [
+        "It keeps outlets and switches reachable, so nobody needs long extension leads",
+        "It lets the owner run the cables alone before the walls are plastered",
+        "It tells the electrician which cable size each of the rooms will need",
+        "It lets the electrician skip the final tests when the work is finished"
+      ],
+      "answer": 0,
+      "explanation": "Furniture and door swings often hide poorly placed sockets and switches, forcing awkward and risky extension-lead use later."
+    },
+    {
+      "id": "q2",
+      "question": "Why are heavy fixed appliances like electric ovens, water heaters, and tumble dryers normally given dedicated circuits?",
+      "options": [
+        "A heavy appliance on its own cable no longer needs a protective breaker",
+        "A cable of its own makes the appliance use less electricity every month",
+        "A dedicated circuit means that no isolating switch is needed near the appliance",
+        "Independent circuits prevent overload trips and isolate heavy loads cleanly"
+      ],
+      "answer": 3,
+      "explanation": "Separate circuits prevent heavy heating or motor loads from overloading general sockets and make isolation and fault finding clearer."
+    },
+    {
+      "id": "q3",
+      "question": "Where should an electrician take exact demand figures from when sizing circuits for planned kitchen appliances?",
+      "options": [
+        "From the typical figures given for such appliances on a shopping site",
+        "From each appliance's official rating plate or manufacturer manual",
+        "From the size of the plug and the thickness of the supply cord",
+        "From the rating of the breaker that served the old appliances"
+      ],
+      "answer": 1,
+      "explanation": "Official rating plates and manuals state the actual electrical requirements needed for safe circuit planning."
+    },
+    {
+      "id": "q4",
+      "question": "Where is the most practical position for a room's main doorway light switch on a renovation layout?",
+      "options": [
+        "Behind the hinged leaf of the door so the plate stays out of sight",
+        "On the wall facing the door, where it is easy to see from the bed",
+        "On the latch side of the doorway within natural reach when entering",
+        "Low near the skirting board matching the height of bedside plug sockets"
+      ],
+      "answer": 2,
+      "explanation": "Latch-side switches sit right beside the hand entering a dark room rather than trapped behind an open door."
+    },
+    {
+      "id": "q5",
+      "question": "How does giving every quoting electrician the exact same room sketch help a homeowner stay safe and fair?",
+      "options": [
+        "It means the utility need not inspect, as three electricians saw the plan",
+        "It ensures every bid covers identical circuits, safety parts, and outlet counts",
+        "It lets each electrician leave out the parts that they think are optional",
+        "It makes sure that the lowest price is also the safest of all the bids"
+      ],
+      "answer": 1,
+      "explanation": "A shared sketch makes technical scope transparent so lower prices cannot silently drop necessary circuits or safety devices."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "minutes": 15,
+  "recap": "Earlier you learned how to gather as-built drawings, circuit schedules, and signed test records into one handover pack, and how to build a calm household emergency plan. This final electrical lesson ties those pieces together into a simple periodic safety maintenance log.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Electrical installations age quietly out of sight: rubber weather seals harden in sunlight, screws loosen slowly through thermal cycles, outdoor dust clogs fans, and household loads grow year by year. A simple annual maintenance log—pairing safe external visual checks, regular external RCD test-button presses, and timely licensed inspections—catches small problems long before they turn dangerous.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Organising external visual checks, RCD-test dates, and symptom notes",
+      "body": "A useful household maintenance log needs only one page inside your electrical binder, never complicated engineering forms. Divide routine care into three calm visual habits. First, perform periodic seasonal walk-through checks by sight only from dry floors: scan switches and sockets for cracks, discolouration, loose mounting, or warm faces; glance at exposed flexible cords for frayed sheaths or pinched edges behind desks; check outdoor light lenses and exterior socket lids for condensation, brittle gaskets, or cracked plastic; and confirm extractor grilles stay clear of thick lint or grease.\n\nSecond, schedule the external residual current device test-button check at the interval printed on your RCD cover or recommended by your national wiring code—recording the date pressed and whether it tripped smoothly off right away. If pressing the test button ever fails to trip the device, write it down immediately, leave power safe as guided, and call a licensed electrician straight away. Third, keep a brief fault-symptom table recording date, time, weather, room, which breaker dropped, and any flicker, buzz, or smell noticed. Spotting patterns—such as rain preceding two trips—speeds professional diagnosis sharply."
+    },
+    {
+      "type": "diagram",
+      "heading": "Ongoing cycle of a household electrical safety log",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "vis",
+            "label": "Seasonal visual walk-through"
+          },
+          {
+            "id": "rcd",
+            "label": "External RCD button check"
+          },
+          {
+            "id": "log",
+            "label": "Note symptoms and trip patterns"
+          },
+          {
+            "id": "pro",
+            "label": "Schedule licensed periodic test"
+          }
+        ],
+        "notes": {
+          "vis": "Dry sight check only—zero tools or opened covers.",
+          "rcd": "Follow the printed panel interval; failure means urgent licensed call.",
+          "log": "Tracks weather, room, time, and which exact switch dropped.",
+          "pro": "National codes set recommended periodic inspection intervals."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "A home maintenance log supports awareness only—it never replaces periodic licensed instrument testing. If any outlet looks scorched, any RCD test button fails to trip, or any tap delivers a mild tingle, skip routine notes and summon a licensed electrician immediately."
+    },
+    {
+      "type": "text",
+      "heading": "When age, moisture, or changed loads call for a licensed periodic inspection",
+      "body": "Even when external visual checks look neat, hidden insulation, terminal grip, and earthing rods degrade steadily over decades. National standards publish recommended intervals for formal licensed periodic inspection—often shorter for rented homes, damp coastal buildings, older wiring, workshops, farms, and commercial premises than for dry modern owner-occupied apartments. Check your local electrical regulator for the exact schedule applying to your property type.\n\nBeyond calendar dates, certain real-world changes always justify bringing forward an earlier licensed inspection: buying an older home with missing handover paperwork, noticing repeated nuisance trips or dimming lights, discovering water leaks or flooding near wiring or panels, completing plumbing changes that swap metal pipes for plastic, adding heavy continuous loads like EV chargers or heat pumps, or experiencing heat-damaged equipment. Filing every periodic report beside earlier records creates a clear lifetime history showing how safely your building has aged—and giving you confidence before emergencies ever strike."
+    },
+    {
+      "type": "order",
+      "heading": "Maintaining a practical annual electrical log inside your binder",
+      "items": [
+        "Place a clean single-page log at the front of your electrical binder alongside your emergency contact card and circuit schedule.",
+        "Walk every room visually once each season to check outer switch plates, exposed cords, outdoor weather seals, panel clearance, and fan grilles.",
+        "Log every external RCD test-button check with its date and clean pass or urgent failure note—calling a licensed electrician immediately on failure.",
+        "Review age, moisture events, plumbing edits, and newly added heavy appliances annually to schedule formal licensed periodic inspections on time."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Top-down view of a clean home wooden table holding an open plain blank ruled logbook sheet beside a simple pencil and wall-calendar grid page, calm warm daylight, dry ordinary interior, zero readable printing.",
+            "alt": "Open blank maintenance logbook beside a pencil and calendar page on a table."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of an adult inspecting a dry clean exterior stone wall outlet cover visually from standing height with hands resting neatly at their sides, sunny calm courtyard, intact weatherproof grey lid closed tightly.",
+            "alt": "Adult inspecting a closed exterior weatherproof socket lid visually from a dry patio."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep seasonal visual checks, RCD-test dates, and fault notes together in one clean binder page.",
+        "Record exact weather, room, and breaker details whenever an unexpected trip or flicker happens.",
+        "Bring forward licensed periodic inspections after leaks, flooding, pipe swaps, or heavy new loads.",
+        "Treat a failed external RCD test button as an urgent fault requiring a licensed electrician."
+      ],
+      "bad": [
+        "Relying solely on memory to notice whether trips happen more often during heavy rain.",
+        "Assuming older homes with zero visible wall cracks never need formal licensed periodic checks.",
+        "Skipping external RCD test-button checks for years out of concern the switch might turn off clocks.",
+        "Continuing to add heavy chargers or heaters onto ageing wiring without a licensed review."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Regular sight checks catch brittle outdoor seals early",
+      "picture": {
+        "brief": "Close side view of an exterior stone patio wall featuring a clean grey weatherproof outdoor socket housing with its hinged lid closed tightly and intact dry rubber gasket along the edge, soft natural daylight, no people or cords.",
+        "alt": "Intact closed grey weatherproof outdoor socket lid showing a healthy dry gasket."
+      },
+      "caption": "Noticing cracked plastic covers or perished rubber seals early stops rain entering outdoor fittings before faults occur."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Periodic inspection",
+          "original": "Periodic electrical inspection",
+          "meaning": "A formal instrument-based safety audit carried out at regulated intervals by a licensed electrician."
+        },
+        {
+          "term": "Symptom log",
+          "original": "Electrical fault log",
+          "meaning": "A brief dated record tracking trips, flicker, warmth, smells, and weather to speed licensed fault finding."
+        },
+        {
+          "term": "Weather gasket",
+          "original": "Enclosure IP seal",
+          "meaning": "The flexible rubber edge inside outdoor sockets and lights keeping rain, dust, and insects out."
+        },
+        {
+          "term": "Mechanical test check",
+          "original": "RCD test-button check",
+          "meaning": "Pressing the panel's external test button periodically to verify mechanical earth-leakage tripping still responds."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Pair seasonal visual walk-throughs with scheduled external RCD test-button checks and concise dated fault-symptom notes.",
+    "Always call a licensed electrician immediately if an RCD test button fails to trip, smoke signs appear, or taps tingle.",
+    "Age, moisture events, missing paperwork, plumbing edits, and heavy new loads justify bringing formal periodic inspections forward.",
+    "File every maintenance note and signed periodic report inside the home handover binder to preserve a complete safety history."
+  ],
+  "exercise": {
+    "title": "Setting up your one-page electrical maintenance log",
+    "steps": [
+      "Draw a simple four-column table on blank paper titled Date, Check or Symptom, Room or Switch, and Action Needed.",
+      "Add three scheduled reminders matching your household year: a seasonal visual sight walk, external RCD test-button check interval (read from the panel label or local code), and annual panel-clearance check.",
+      "Write down three trigger events that would make you book a licensed periodic inspection sooner than normal.",
+      "Place this log right at the front of your electrical binder alongside your emergency contact card."
+    ],
+    "doneWhen": "Your one-page log has four clear columns, three scheduled reminders, and three early-inspection triggers.",
+    "safety": [
+      "Draft this log strictly on paper and plan visual sight checks from dry standing positions only.",
+      "Leave all wall covers, breaker screws, and outdoor enclosures closed and undisturbed.",
+      "Contact a licensed electrician immediately whenever any real warning sign, failed RCD check, or leak appears."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What should happen immediately if pressing an RCD's external test button fails to trip the switch off?",
+      "options": [
+        "Press it again every evening, because the mechanism frees itself with use",
+        "Record the failure and call a licensed electrician straight away to inspect",
+        "Spray contact cleaner into the gap around the switch and test it again",
+        "Wait until the next scheduled seasonal walk-through before mentioning it"
+      ],
+      "answer": 1,
+      "explanation": "A test button that fails to trip shows the life-saving protection may be jammed or faulty and needs urgent licensed attention."
+    },
+    {
+      "id": "q2",
+      "question": "Which real-world event should prompt booking an earlier formal licensed periodic inspection ahead of normal schedules?",
+      "options": [
+        "Flooding near sockets, plastic pipe swaps, or heavy new equipment",
+        "Repainting the rooms, even if no plate or fitting was ever removed",
+        "Replacing several old bulbs at the same time with new LED lamps",
+        "Moving to another electricity company or a different price plan"
+      ],
+      "answer": 0,
+      "explanation": "Moisture events, altered pipe bonding, and major load additions directly impact electrical safety and earthing integrity."
+    },
+    {
+      "id": "q3",
+      "question": "Why does logging date, weather, room, and exact tripped breaker help a licensed electrician diagnose recurring faults faster?",
+      "options": [
+        "It lets the electrician skip the instruments and trust the notes alone",
+        "It shows which breaker should be replaced with one of a larger size",
+        "It proves that the utility caused the fault and must pay for the repair",
+        "It reveals patterns linking rain, seasons, or loads straight to the fault"
+      ],
+      "answer": 3,
+      "explanation": "Structured symptom logs pinpoint intermittent causes like damp outdoor fittings during rain instead of relying on fuzzy memory."
+    },
+    {
+      "id": "q4",
+      "question": "Why can tidy external visual walk-throughs never replace formal periodic licensed instrument testing?",
+      "options": [
+        "Owners cannot tell a cracked plate from a sound one without training",
+        "Instruments measure dust and dirt, which the eye cannot judge properly",
+        "Hidden wear, loose joints, and earth faults remain invisible outside",
+        "Walk-throughs find every fault, but the law still asks for a stamped paper"
+      ],
+      "answer": 2,
+      "explanation": "Insulation resistance, terminal heating, and earth-loop integrity degrade silently behind closed covers and need specialist meters."
+    },
+    {
+      "id": "q5",
+      "question": "What determines how often a building should arrange a formal licensed periodic electrical inspection?",
+      "options": [
+        "The number of people who live there, whatever the building is like",
+        "Whether any breaker has tripped since the last inspection was done",
+        "How high the electricity bill is compared with the previous year",
+        "Building type, age, moisture, use, and national code guidance"
+      ],
+      "answer": 3,
+      "explanation": "National codes assign shorter intervals to older, rented, damp, commercial, or high-demand buildings than to dry modern homes."
+    }
+  ]
+}
