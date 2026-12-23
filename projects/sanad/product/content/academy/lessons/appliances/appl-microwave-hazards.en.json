@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Why unplugging a microwave does not make its interior safe",
-      "body": "Inside a microwave oven, a heavy transformer and rectifier feed a **high-voltage capacitor** that stores electrical energy to drive the magnetron tube (which generates microwave radiation). Unlike an ordinary capacitor that drains immediately on a small circuit board, a **microwave high-voltage capacitor can hold a lethal electrical charge for hours or days even after the wall plug is completely removed**.\n\nAlthough manufacturers fit an internal bleeder resistor designed to discharge it slowly, **those tiny resistors can fail silently**. You cannot tell by looking whether the capacitor is empty or still fully charged. Touching a terminal, dropping a screwdriver across a bracket, or resting a forearm against the metal casing inside can deliver a fatal shock instantly.\n\nAdded to that electrical danger are three more specialist hazards: **triple-interlock door switches** carefully calibrated to stop radiation instantly upon opening (never adjusted or bypassed), the **magnetron's beryllium-oxide ceramic insulator** (toxic dust if cracked or crushed), and **sharp stamped sheet-metal edges** inside the cabinet. Opening a microwave outer cover belongs solely to trained, equipped technicians—never homeowners or learners."
+      "body": "Inside a microwave oven, a heavy transformer and rectifier feed a **high-voltage capacitor** that stores electrical energy to drive the magnetron tube (which generates microwave radiation). Unlike an ordinary capacitor that drains immediately on a small circuit board, a **microwave high-voltage capacitor can hold a lethal electrical charge for hours or days even after the wall plug is completely removed**.\n\nAlthough manufacturers fit an internal bleeder resistor designed to discharge it slowly, **those tiny resistors can fail silently**. You cannot tell by looking whether the capacitor is empty or still fully charged. Touching a terminal, dropping a screwdriver across a bracket, or resting a forearm against the metal casing inside can deliver a fatal shock instantly.\n\nAdded to that electrical danger are three more specialist hazards: **door interlock switches** (usually two independent interlocks plus a monitoring switch) carefully calibrated to stop radiation instantly upon opening (never adjusted or bypassed), the **magnetron's ceramic insulator**, which can contain beryllium oxide (toxic dust if cracked or crushed), and **sharp stamped sheet-metal edges** inside the cabinet. Opening a microwave outer cover belongs solely to trained, equipped technicians—never homeowners or learners."
     },
     {
       "type": "diagram",
@@ -17,7 +17,7 @@
         "direction": "horizontal",
         "nodes": [
           { "id": "ext", "label": "Door, plate & cord outside", "kind": "source" },
-          { "id": "lock", "label": "Triple door interlocks", "kind": "control" },
+          { "id": "lock", "label": "Door safety interlocks", "kind": "control" },
           { "id": "cap", "label": "Stored-charge capacitor", "kind": "part" },
           { "id": "mag", "label": "Magnetron & wave guide", "kind": "outlet" }
         ],
@@ -118,7 +118,7 @@
   ],
   "keyPoints": [
     "Microwave high-voltage capacitors can stay fatally charged even long after the wall plug is pulled because bleeder resistors can fail.",
-    "Triple-interlock door switches, magnetron ceramic insulators, and internal radiation shielding require trained technicians.",
+    "Door interlock switches, magnetron ceramic insulators, and internal radiation shielding require trained technicians.",
     "Safe owner care stops strictly at the turntable, roller ring, coupler, interior wipe-down, door alignment check, and cord inspection.",
     "Unplug and retire or refer any microwave with a scorched waveguide cover, loose door, arcing empty cavity, or burning odour."
   ],
