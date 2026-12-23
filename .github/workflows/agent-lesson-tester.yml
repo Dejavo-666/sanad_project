@@ -19,7 +19,8 @@
 # GitHub blocks pull_request_target in public repositories by default since 2 December 2026, so this starts by
 # workflow_dispatch: "Agent PR opener" (agent-pr-opener.yml, every 30 minutes) starts it once for each open lesson
 # pull request that was never tested; later pushes (an Opus fix) do not start it again, and a commit already tested is
-# never tested twice. Start it by hand, or again: Actions > Agent lesson tester > Run workflow, with the number.
+# never tested twice. A merged one can be tested by hand: the tester then reads its lessons as they are on main now.
+# Start it by hand, or again: Actions > Agent lesson tester > Run workflow, with the number.
 name: Agent lesson tester
 run-name: Agent lesson tester PR ${{ inputs.pr }}
 
@@ -79,14 +80,15 @@ jobs:
           ref, sha = head.get("ref") or "", head.get("sha") or ""
           owner = ((hrepo.get("owner") or {}).get("login") or "").lower()
           author = ((d.get("user") or {}).get("login") or "").lower()
-          ok = (d.get("state") == "open" and d.get("draft") is False and (d.get("base") or {}).get("ref") == "main"
+          # A closed one counts only if main has its merge: "gather" below checks that, and then reads main's lessons.
+          ok = (d.get("state") in ("open", "closed") and d.get("draft") is False and (d.get("base") or {}).get("ref") == "main"
                 and owner == agent and author in (agent, owner_login)
                 and (hrepo.get("full_name") or "").lower() != repo and re.fullmatch(r"[0-9a-f]{40}", sha)
                 and re.fullmatch(r"agent/[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*", ref) and not ref.endswith("-content")
                 and not ref.startswith("agent/pictures-"))  # the pictures lane has no lesson tester (task 64 Part B)
           if not ok:
-              sys.exit(f"Not an open lesson pull request from {agent}'s fork on an agent/<task> branch: {ref}")
-          print(f"HEAD={sha}\nBRANCH={ref}")
+              sys.exit(f"Not a lesson pull request from {agent}'s fork on an agent/<task> branch: {ref}")
+          print(f"HEAD={sha}\nBRANCH={ref}\nPR_STATE={d['state']}")
           PY
           cat "$RUNNER_TEMP/pr.env"
           cat "$RUNNER_TEMP/pr.env" >> "$GITHUB_ENV"
@@ -110,7 +112,7 @@ jobs:
           git cat-file -e "$HEAD^{commit}" 2>/dev/null || git fetch -q origin "$HEAD" || exit 1
           # File names from the pull request are printed: no line of them may act as a workflow command.
           t="$(openssl rand -hex 16)"; echo "::stop-commands::$t"
-          bash "$RUNNER_TEMP/tools/agent-lesson-tester.sh" gather "$GITHUB_WORKSPACE" "$PR" "$HEAD" "$BRANCH" "$RUNNER_TEMP/lessons"; code=$?
+          bash "$RUNNER_TEMP/tools/agent-lesson-tester.sh" gather "$GITHUB_WORKSPACE" "$PR" "$HEAD" "$BRANCH" "$RUNNER_TEMP/lessons" "$PR_STATE"; code=$?
           echo "::$t::"; exit "$code"
       - uses: actions/upload-artifact@v4
         if: steps.pr.outputs.skip != 'true'

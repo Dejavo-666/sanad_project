@@ -4,6 +4,9 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **23 Dec 2026, 17:22** (Workflow): Lesson tester runs on the OpenCode Go plan (the owner's choice, 23 December 2026). [See the change](https://github.com/Dejavo-666/sanad_project/commit/d562b8c26aaa6591f567d89628091828355d16f6)
+- **23 Dec 2026, 16:43** (Workflow): Lesson tester: names an empty model balance, and can test merged lesson sets. [See the change](https://github.com/Dejavo-666/sanad_project/commit/ed413a7fe98bf0fc4c0784b7d2c8144894167c17)
+- **23 Dec 2026, 16:39** (Notes): Lesson tester findings for agent pull request #20. [See the change](https://github.com/Dejavo-666/sanad_project/commit/8e4aed9d8e8f2f8826bd1cfb6eb212aa1fb9fdb0)
 - **23 Dec 2026, 16:12** (Task files, Cost log): Logged what the Claude review of lesson sets 35 and 37 used, about $11 at list prices, and removed the rough estimates it replaces. **Why:** Every Claude use goes in the cost log, and the same work must not be counted twice. [See the change](https://github.com/Dejavo-666/sanad_project/commit/7f5bb71bab418b934cac4809b825b29531a329db)
 - **23 Dec 2026, 14:32** (Task files): Round 1: review, approved. [See the change](https://github.com/Dejavo-666/sanad_project/commit/ec1faa5192fb96a34650b5a41515706003a53062)
 - **23 Dec 2026, 14:23** (Task files): Round 1 review: approved. [See the change](https://github.com/Dejavo-666/sanad_project/commit/25fa97f976ac8af15966b1f478500c314e1f359f)
