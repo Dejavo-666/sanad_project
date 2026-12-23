@@ -46,8 +46,7 @@ Not run here. The merge script runs the full checks with every browser test on t
 - An emergency lesson about electric shock must say to check breathing and start CPR once the power is off. [37]
 - A panel slot without its cover is a danger, never a harmless quiz option. [37]
 
-Tokens are this task's estimated share of the conversation's total, cached input included; the measured total is in the cost log.
+Usage: measured, in the cost log (CLAUDE-RUNS.csv); no estimate here, so that it is not counted twice.
 
-Run usage: model=claude-opus-5-6 tokens_in=~3500000 cache_read=~3000000 tokens_out=~80000 paid_by="Claude plan" minutes=~15 started="2026-12-23 14:24 UTC" queue_min=0
 
 VERDICT: APPROVED

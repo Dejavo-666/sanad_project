@@ -26,7 +26,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 
 | Who | What for | Runs | No numbers | Tokens in | of which cached | Tokens out | List price ($) | Share |
 |---|---|---|---|---|---|---|---|---|
-| Claude | review | 123 | 62 | 174,220,000 | 100,250,000 | 1,954,000 | 387.21 | 45% |
+| Claude | review | 125 | 64 | 174,532,035 | 100,633,936 | 1,952,324 | 386.39 | 45% |
 | Claude | one-off jobs (older rows, not split) | 12 | 0 | 36,400,000 | 0 | 622,000 | 158.04 | 18% |
 | Claude | fixes | 48 | 33 | 18,370,000 | 0 | 414,000 | 81.76 | 9% |
 | Claude | orchestrating (older rows, not split) | 3 | 0 | 75,813,359 | 72,573,601 | 226,037 | 44.96 | 5% |
@@ -82,9 +82,9 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 33-lessons-plumbing-3-4 | 2 | 14,458,231 | 180,181 | 0.13 | 33.66 | 72 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
 | 34-lessons-appliances-1-2 | 3 | 14,361,601 | 255,322 | 0.16 | 30.52 | 81 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
-| 35-lessons-appliances-3-4 | 3 | 3,500,000 | 60,000 | 0.00 | 5.80 | 44 | 0 | 0 | 0 | 0 | 0 | Claude plan, DeepSeek API, Google AI plan (Antigravity) |
+| 35-lessons-appliances-3-4 | 4 | 3,656,017 | 69,162 | 0.00 | 5.59 | 19 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Claude plan, DeepSeek API, Google AI plan (Antigravity) |
 | 36-lessons-electrical-1-2 | 3 | 21,663,860 | 322,572 | 0.21 | 35.21 | 93 | 0 | 37 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
-| 37-lessons-electrical-3-4 | 3 | 3,500,000 | 80,000 | 0.00 | 6.20 | 34 | 0 | 0 | 0 | 0 | 0 | Claude plan, DeepSeek API, Google AI plan (Antigravity) |
+| 37-lessons-electrical-3-4 | 4 | 3,656,018 | 69,162 | 0.00 | 5.59 | 19 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Claude plan, DeepSeek API, Google AI plan (Antigravity) |
 | 38-lessons-agriculture-1 | 3 | 19,606,855 | 366,899 | 0.24 | 21.48 | 144 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
 | 41-lessons-carpentry-1-2 | 4 | 34,735,590 | 244,266 | 0.17 | 13.66 | 59 | 0 | 201 | 0 | 0 | 0 | Claude plan, DeepSeek API, Google AI plan (Antigravity) |
 | 43-lessons-metalwork-1-2 | 4 | 39,765,670 | 257,442 | 0.17 | 14.55 | 55 | 0 | 212 | 0 | 0 | 0 | Claude plan, DeepSeek API, Google AI plan (Antigravity) |
@@ -477,13 +477,15 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 34-lessons-appliances-1-2 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-20 23:09 UTC | ~50 |  |  | ~7000000 | ~110000 |  | Duet credit | ~30.20 | APPROVED |
 | 35-lessons-appliances-3-4 |  | 2026-12-22-35-lessons-appliances-3-4-1 | Gemini agent (lessons) | Gemini (Google Antigravity) | 2026-12-22 14:04 UTC | 19 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 40; quota not visible (read Antigravity Settings > Models) |
 | 35-lessons-appliances-3-4 |  | PR 17 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-22 15:56 UTC | 0 | 0 |  | 0 | 0 |  | DeepSeek API | 0.0000 | verdict none (exit code 1) |
-| 35-lessons-appliances-3-4 | 1 |  | Opus reviewer | claude-opus-5-6 | 2026-12-23 14:12 UTC | ~25 | 0 |  | ~3500000 | ~60000 |  | Claude plan | ~5.80 | APPROVED |
+| 35-lessons-appliances-3-4 | 0 |  | review | claude-opus-5-6 | 2026-12-23 16:09 UTC (logged) |  |  |  | 3656017 | 69162 |  | Claude plan | 5.59 | Opus review of the appliance lessons, levels 3-4; half of the conversation's measured total, as both sets were reviewed together (measured; conversation: Review Sanad appliance and electrical lessons) |
+| 35-lessons-appliances-3-4 | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
 | 36-lessons-electrical-1-2 |  | 2026-12-21-36-lessons-electrical-1-2-1 | Gemini agent (lessons) | Gemini (Antigravity) | 2026-12-21 14:11 UTC | 22 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 48; quota not visible (read Antigravity Settings > Models) |
 | 36-lessons-electrical-1-2 |  | PR 6 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 17:17 UTC | 11 | 0 |  | 13663860 | 182572 | 0.2066 | DeepSeek API | 0.4133 | verdict FAIL (exit code 1) |
 | 36-lessons-electrical-1-2 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-21 18:05 UTC | ~60 | 37 |  | ~8000000 | ~140000 |  | Duet credit | ~34.80 | APPROVED |
 | 37-lessons-electrical-3-4 |  | 2026-12-22-37-lessons-electrical-3-4-1 | Gemini agent (lessons) | Google Antigravity default Gemini model | 2026-12-22 14:04 UTC | 19 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 44; quota not visible (read Antigravity Settings > Models) |
 | 37-lessons-electrical-3-4 |  | PR 18 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-22 15:56 UTC | 0 | 0 |  | 0 | 0 |  | DeepSeek API | 0.0000 | verdict none (exit code 1) |
-| 37-lessons-electrical-3-4 | 1 |  | Opus reviewer | claude-opus-5-6 | 2026-12-23 14:24 UTC | ~15 | 0 |  | ~3500000 | ~80000 |  | Claude plan | ~6.20 | APPROVED |
+| 37-lessons-electrical-3-4 | 0 |  | review | claude-opus-5-6 | 2026-12-23 16:10 UTC (logged) |  |  |  | 3656018 | 69162 |  | Claude plan | 5.59 | Opus review of the electrical lessons, levels 3-4; the other half; last turn not included (measured; conversation: Review Sanad appliance and electrical lessons) |
+| 37-lessons-electrical-3-4 | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
 | 38-lessons-agriculture-1 |  | 2026-12-21-38-lessons-agriculture-1-1 | Gemini agent (lessons) | Gemini (Google Antigravity) | 2026-12-21 14:12 UTC | 22 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 46; quota not visible (read Antigravity Settings > Models) |
 | 38-lessons-agriculture-1 |  | PR 7 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 17:17 UTC | 12 | 0 |  | 15106855 | 216899 | 0.2410 | DeepSeek API | 0.4820 | verdict FAIL (exit code 1) |
 | 38-lessons-agriculture-1 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-21 18:05 UTC | ~110 |  |  | ~4500000 | ~150000 |  | Duet credit | ~21.00 | APPROVED |
