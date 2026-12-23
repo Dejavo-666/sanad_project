@@ -26,11 +26,12 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 
 | Who | What for | Runs | No numbers | Tokens in | of which cached | Tokens out | List price ($) | Share |
 |---|---|---|---|---|---|---|---|---|
-| Claude | review | 121 | 62 | 167,220,000 | 94,250,000 | 1,814,000 | 375.21 | 48% |
-| Claude | one-off jobs (older rows, not split) | 12 | 0 | 36,400,000 | 0 | 622,000 | 158.04 | 20% |
+| Claude | review | 121 | 62 | 167,220,000 | 94,250,000 | 1,814,000 | 375.21 | 46% |
+| Claude | one-off jobs (older rows, not split) | 12 | 0 | 36,400,000 | 0 | 622,000 | 158.04 | 19% |
 | Claude | fixes | 48 | 33 | 18,370,000 | 0 | 414,000 | 81.76 | 10% |
-| Claude | orchestrating (older rows, not split) | 3 | 0 | 75,813,359 | 72,573,601 | 226,037 | 44.96 | 6% |
+| Claude | orchestrating (older rows, not split) | 3 | 0 | 75,813,359 | 72,573,601 | 226,037 | 44.96 | 5% |
 | Claude | task start | 5 | 0 | 13,500,000 | 4,000,000 | 105,000 | 42.90 | 5% |
+| Claude | records and merge | 1 | 0 | 18,300,000 | 14,030,000 | 85,500 | 38.68 | 5% |
 | OpenCode models | building | 94 | 37 | 2,188,922,212 | 2,168,757,504 | 8,163,639 | 29.80 | 4% |
 | Claude | workflow change | 8 | 0 | 29,411,826 | 27,766,465 | 335,640 | 24.89 | 3% |
 | OpenCode models | testing | 78 | 23 | 894,213,283 | 880,016,764 | 5,587,400 | 16.24 | 2% |
@@ -73,7 +74,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 24-global-search | 14 | 195,566,038 | 906,394 | 1.31 | 21.63 | 383 | 45 | 3 | 32 | 43 | 4 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo), on the review's row |
 | 25-community | 10 | 189,368,610 | 842,379 | 0.00 | 33.92 | 513 | 84 | 2 | 12 | 47 | 1 | Duet credit, GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
 | 26-moderation | 14 | 361,539,854 | 1,390,257 | 0.00 | 50.79 | 757 | 87 | 144 | 19 | 51 | 21 | Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
-| 27-studio-plans | 16 | 767,191,518 | 1,853,950 | 0.00 | 26.59 | 898 | 130 | 1 | 44 | 54 | 26 | Claude plan, Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
+| 27-studio-plans | 17 | 785,491,518 | 1,939,450 | 0.00 | 65.27 | 898 | 130 | 1 | 44 | 54 | 26 | Claude plan, Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
 | 28-hardening | 2 | 7,871,573 | 80,498 | 0.00 | 6.89 | 5 | 0 | 0 | 0 | 0 | 0 | Claude plan, Claude plan (Project Sanad thread) |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 7.46 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -418,6 +419,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 27-studio-plans | 0 |  | brief sharpening | claude-opus-5-6 | 2026-12-22 05:11 UTC (logged) | ~7 |  |  | ~2800000 | ~38000 |  | Claude plan (Project Sanad thread) | ~3.66 | builder notes and content brief added; estimate (steps x conversation size, no usage data in this session); the first reads ran on Opus 5.5 |
 | 27-studio-plans | 0 |  | following a build | claude-opus-5-6 | 2026-12-22 12:32 UTC (logged) |  |  |  | 609945 | 490 |  | Claude plan | 0.16 | owner's note that the text was started, 12:06 UTC (measured; conversation: Build Sanad phase 3 tasks) |
 | 27-studio-plans | 0 |  | wake-up | claude-opus-5-6 | 2026-12-22 12:33 UTC (logged) |  |  |  | 614182 | 372 |  | Claude plan | 0.14 | 2 messages from other conversations, 12:19 and 12:22 UTC, one short answer each, with 307,000 tokens of history (still in the cache) (measured; conversation: Build Sanad phase 3 tasks) |
+| 27-studio-plans | 0 |  | records and merge | claude-opus-5-6 | 2026-12-23 09:19 UTC (logged) |  |  |  | 18300000 | 85500 |  | Claude plan | 38.68 | 22 Dec 12:33 to 23 Dec 09:19 UTC: cost page clash fixed, reviews prepared and followed, merge; measured total less the three reviews' own estimates; last turn not included (conversation: Build Sanad phase 3 tasks) |
 | 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 11:30 UTC | 90 | 0.1 |  | 184090236 | 489955 |  | OpenCode Go plan | 1.9962 | stopped (exit code 124) |
 | 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 13:01 UTC | 90 | 0.1 |  | 128513852 | 262846 |  | OpenCode Go plan | 1.3914 | stopped (exit code 124) |
 | 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 14:32 UTC | 91 | 0.1 |  | 152368957 | 255775 |  | OpenCode Go plan | 1.4874 | stopped (exit code 124) |

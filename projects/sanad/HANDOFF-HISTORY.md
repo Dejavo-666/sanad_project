@@ -4,6 +4,12 @@ Everything HANDOFF.md no longer needs: what happened, and the owner's decisions 
 Search it (`grep -n "<task or word>"`), do not read it whole. HANDOFF.md holds the present; if the two differ, HANDOFF.md
 and CLAUDE.md win. New entries go right below this line.
 
+- **23 Dec 2026, 09:19 UTC: 27-studio-plans approved and merged** (3 rounds, 2 of 3 Opus fixes). Its review was due from 22
+  Dec 22:24 UTC and was missed for six hours: Records and Costs clashed over the cost pages (fixed in `sync_main`) and
+  the notices did not reach the conversation. Four of the 7 failing browser tests were an app fault (the answer format
+  sent to the AI was invalid), three a test fault. Full checks: runs 51264248077 and 51273897915, then the merge workflow
+  51285094906, its first real run. Antigravity's text (pull request 12) went in with the review's fix.
+
 - **22 Dec 2026, 14:05 UTC: emergency check, pull request 13 merged** (owner: "Yes, fix it here", then "Yes" to merging).
   A hidden character in place of a space no longer hides "gas smell". Two independent reviews; full checks with browser
   tests passed (run 51061206530). Conversation "Fix missed gas smell emergencies".

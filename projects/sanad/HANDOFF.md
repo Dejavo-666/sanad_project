@@ -4,15 +4,15 @@ What a fresh conversation needs to go on, and nothing else (limit 8,000 bytes, c
 release`). Replace what changed; move finished things to [HANDOFF-HISTORY.md](HANDOFF-HISTORY.md) (search it, do not read
 it whole). What is running, what is approved and who holds the lock: [STATUS.md](STATUS.md), "Now". Rules: `CLAUDE.md` (full text, to search: `docs/WORKFLOW-RULES.md`).
 
-Last updated: 2026-12-22 12:55 UTC by "Automate Sanad merges and task starts".
+Last updated: 2026-12-23 09:25 UTC by "Build Sanad phase 3 tasks".
 
 ## Now
-- **27-studio-plans** round 1 is building on GitHub, run by the conversation "Build Sanad phase 3 tasks". Its text comes
-  from the Antigravity agent (started by the owner 22 Dec 12:05 UTC) as a content pull request; the Opus review waits for
-  both, takes the pull request's files in, and closes it as included.
+- **27-studio-plans** is approved and merged (23 Dec, 09:19 UTC). No app task is running.
+- **Hold:** before 28 or a lesson review starts, "Automate Sanad merges and task starts" cleans main's public history
+  (the owner's request, 22 Dec 14:32 UTC). Start only after it says it is done, and in a new clone. Then delete this line.
 
 ## Next
-1. **28-hardening**, in a fresh conversation, once 27's last review says APPROVED. Two builders at once, then a
+1. **28-hardening**, in a fresh conversation, after the hold above. Two builders at once, then a
    joining builder (the owner, 22 Dec 15:32 UTC): the roles are the PART-*.md files in its folder; it starts like any task.
    If a builder stops at a limit, start the task again after the reset: finished parts are kept. Approved by the owner (21 Dec: "Okay,
    start them", one at a time). First compare section 14 of its BRIEF.md with 27's code and add its SENIOR-TESTER file (as
@@ -23,13 +23,16 @@ Last updated: 2026-12-22 12:55 UTC by "Automate Sanad merges and task starts".
    content. Task: 28-hardening.` `start-sanad.cmd` needs a try on the owner's PC after 28.
 2. Lessons: the Antigravity agent writes them, at most 2 open pull requests; STATUS.md lists the free sets. Each finished
    set gets its own conversation for the review (REVIEW-HELPERS.md, section 2).
-3. After all tasks: the final review (CLAUDE.md, step 10), with the open points in each task's last REVIEW.md.
+3. After all tasks: the final review (CLAUDE.md, step 10), with the open points in each task's last REVIEW.md. First for 27: "Show again" on a hidden
+   guide with a newer unpublished version brings the old text back (all three of its reviews list open points).
 
 ## Waiting for the owner
 - Which fixes from AUDIT-MERGED-TASKS.md to make (task 13's emergency links are done).
 - Task 20's live test needs the owner's API key.
 - False alarms of the safety word list (kettle, fuse box, cistern): leave or fix.
 - Jordan's civil defence number 199: only a site that GitHub cannot open lists it.
+- Task 27: pausing somebody who never opened the community creates a hidden profile with their account name; a comment
+  after the pause would show that name. Ask for a name first? (Not blocking; round 2 review.)
 - Leftover branches to delete by hand: search HANDOFF-HISTORY.md for "branches".
 
 ## How it runs, in short
@@ -47,7 +50,7 @@ Last updated: 2026-12-22 12:55 UTC by "Automate Sanad merges and task starts".
   `wf.sh orchestrator sanad beat` first when one arrives.
 - **Merging:** approved work merges by itself after the full checks passed on it combined with main (about 40 minutes).
   STATUS.md shows it with its time; the queue hears of it only when it stops. Lesson reviews end with `wf.sh
-  approve-lessons`. Details: docs/WORKFLOW-RULES.md, "Merging and starting by script". 27 still gets its approval post.
+  approve-lessons`. Details: docs/WORKFLOW-RULES.md, "Merging and starting by script".
 - **Review:** one fresh helper on Opus 5.6 (`claude-opus-5-6`), effort high, with the brief in REVIEW-HELPERS.md. It fixes
   what it finds; a larger fix gets a lean re-review by another fresh helper. At most 3 Opus fixes, then the owner decides.
 - **Cost log:** every Claude step gets a row (REVIEW-HELPERS.md). A conversation that ran one task logs its whole total
