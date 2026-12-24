@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you compared concrete, masonry mortar, exterior render, gypsum plaster, and tile grout so each surface gets the right binder. Now you will examine interior and exterior wall-lining materials—cement render, gypsum, lime finishes, and drywall boards—by how they handle moisture.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A wall that looks smooth and painted inside a bedroom can peel, crumble, or grow dark mould quickly if the wrong lining sits underneath in a bathroom or rainy facade. Picking between cement render, gypsum plaster, breathable lime, and colour-coded drywall boards decides whether a wall lasts decades or softens after the first damp winter.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing cement render, gypsum plaster, lime finishes, and drywall",
+      "body": "Cement render blends Portland cement, sharp clean sand, and water into a tough moisture-resistant coat built for block walls, exterior facades, garden boundaries, kitchens, and wet bathrooms. It tolerates splashes, weather swings, and heavy tile loads once cured properly.\n\nGypsum plaster hardens fast with a creamy smooth interior finish that saves sanding time across dry bedrooms and living rooms—yet softens steadily if soaked by leaks or shower steam. Traditional lime plaster breathes water vapour gently across older stone or heritage walls so trapped ground moisture dries outward instead of blowing modern rigid cement off old soft masonry. Finally, drywall—also called plasterboard or gypsum board—uses a factory-pressed gypsum core wrapped inside thick paper sheets, fixed rapidly across timber or metal frames for fast dry interior partitions and ceilings."
+    },
+    {
+      "type": "text",
+      "heading": "Distinguishing standard, moisture-resistant, and fire-rated drywall boards",
+      "body": "Drywall sheets look alike once painted, so manufacturers tint outer paper liners and print back stamps so crews tell grades apart on delivery. Standard ivory or pale grey board serves ordinary dry rooms and ceilings. Moisture-resistant board—commonly green-faced—adds water-repellent additives inside core and paper so humid kitchens and bathroom vanity walls resist swelling longer; it is water-resistant rather than waterproof, meaning shower zones still demand a full tanking membrane underneath tiles.\n\nFire-rated board—often pink or marked red—adds glass fibres and dense mineral core mass to slow flame spread along stairwells, garages, or service dividers according to local building codes. Never swap standard board where plans call for fire-rated lining, and always confirm ratings on the manufacturer's printed edge stamp instead of trusting paper colour alone."
+    },
+    {
+      "type": "text",
+      "heading": "Why wet rooms and exterior facades rely on cement-based finishes",
+      "body": "Showers, laundry walls, exterior balconies, and rainy facades face repeated wetting, vapour, and temperature changes. Plain gypsum plaster and ordinary paper-faced drywall lose internal strength quickly when wet, allowing mould to digest paper layers silently behind loose tiles until whole sections slump downward.\n\nWet shower enclosures and exterior blockwork therefore rely on cement render or waterproof-backed cement boards paired with certified tanking membranes underneath tile finishes. Remember that paint alone never turns indoor gypsum into a weatherproof exterior surface."
+    },
+    {
+      "type": "warning",
+      "body": "Never replace fire-rated drywall specified on building plans with ordinary board—doing so breaks code fire separation. Confirm board grade from printed edge stamps, store sheets flat and dry off bare concrete floors, and wear a fitted dust respirator whenever cutting or sanding gypsum."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Specify cement render or cement backer boards behind tiled shower enclosures and exterior facades.",
+        "Confirm moisture-resistant and fire-rated board grades using printed edge stamps and datasheets.",
+        "Use breathable lime finishes where restoring soft historic stone walls that need vapour drying.",
+        "Stack flat drywall sheets horizontally indoors off damp floors so edges do not warp or mould."
+      ],
+      "bad": [
+        "Installing ordinary ivory drywall straight inside a direct shower splash zone behind tiles.",
+        "Skimming exterior garden block walls with smooth indoor gypsum filler before painting.",
+        "Assuming green moisture-resistant board needs no waterproofing membrane behind shower tiles.",
+        "Leaning tall drywall sheets upright on wet garage corners where edges wick water and bow."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Choosing the right wall lining by moisture and exposure",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "zone", "label": "Check moisture and code", "kind": "source" },
+          { "id": "dry", "label": "Dry room: gypsum or board", "kind": "part" },
+          { "id": "damp", "label": "Wet zone: cement + membrane", "kind": "control" },
+          { "id": "old", "label": "Old stone: breathable lime", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "zone", "to": "dry", "kind": "signal" },
+          { "from": "zone", "to": "damp", "kind": "water" },
+          { "from": "zone", "to": "old", "kind": "air" }
+        ],
+        "notes": {
+          "damp": "Green drywall resists humidity—not constant direct shower water.",
+          "old": "Hard cement can trap moisture inside soft heritage masonry."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Standard, moisture-resistant, and fire-rated drywall edges compared",
+      "picture": {
+        "brief": "Close daylight view of three neatly stacked cut drywall board corner samples lying flat on a clean dry bench: pale grey standard board, green-faced moisture-resistant board, and pink-faced fire-rated board showing gypsum cores clearly, no people.",
+        "alt": "Standard grey, green moisture-resistant, and pink fire-rated drywall boards stacked flat."
+      },
+      "caption": "Paper colours help quick sorting on delivery, while printed edge stamps and datasheets confirm exact ratings."
+    },
+    {
+      "type": "image",
+      "heading": "Cement render resisting outdoor exposure on a concrete block wall",
+      "picture": {
+        "brief": "Medium daylight outdoor shot of a solid exterior masonry wall showing bare grey concrete block transitioning cleanly into a smooth weather-resistant grey cement render base coat beside a dry walkway, no people.",
+        "alt": "Exterior block wall partially covered in durable grey cement render."
+      },
+      "caption": "Cement-based render handles rain, humidity, and heavy tiles where indoor gypsum softens quickly."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Drywall / plasterboard",
+          "original": "Gypsum drywall board",
+          "meaning": "Factory-made gypsum core sandwiched between thick paper liners for quick interior walls and ceilings."
+        },
+        {
+          "term": "Lime plaster",
+          "original": "Breathable lime render",
+          "meaning": "A softer traditional wall finish that lets trapped moisture vapour escape gently from historic stone masonry."
+        },
+        {
+          "term": "Cement backer board",
+          "original": "Cement board",
+          "meaning": "A rigid water-stable mineral panel designed to hold tile adhesive reliably inside damp rooms and showers."
+        },
+        {
+          "term": "Fire-rated board",
+          "original": "Fire-resistant drywall",
+          "meaning": "Dense glass-fibre-reinforced plasterboard tested to slow fire spread along code-required partitions."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Cement render resists outdoor weather and wet rooms; gypsum plaster suits smooth dry interior rooms only.",
+    "Breathable lime finishes protect older soft stone masonry from trapped moisture and peeling coats.",
+    "Green drywall resists occasional humidity—never constant shower spray without a waterproofing membrane underneath.",
+    "Always verify fire-rated and moisture-resistant board grades via printed stamps and building specifications."
+  ],
+  "exercise": {
+    "title": "Classify wall linings in three rooms of your home",
+    "steps": [
+      "Visit three contrasting areas: a dry bedroom or living room, a tiled bathroom or kitchen wall, and an exterior rendered garden wall.",
+      "Tap each wall gently with a knuckle to hear solid dense masonry render versus hollow paper-faced drywall framing.",
+      "Write down which lining type belongs in each room (cement render, gypsum plaster, drywall, or lime finish) and explain how each responds to moisture.",
+      "Note why moisture-resistant green drywall still requires tanking protection behind direct shower spray."
+    ],
+    "doneWhen": "You have mapped three home surfaces to their likely wall-lining material and moisture limits.",
+    "safety": [
+      "Tap walls gently on finished painted spots only without breaking surfaces or disturbing loose outlets.",
+      "Keep dry fingers clean and avoid testing walls near damaged switches or damp electrical sockets.",
+      "Never remove older textured ceilings or unknown boards without checking specialist advice if dust looks fibrous."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What does green-faced moisture-resistant drywall still need before tiles are set inside a direct shower enclosure?",
+      "options": [
+        "Two heavy coats of ordinary interior bedroom ceiling emulsion",
+        "A continuous waterproofing membrane applied beneath tile adhesive",
+        "A thin wipe of dry gypsum filler spread across every paper face",
+        "Extra bright bathroom lighting to evaporate standing shower spray"
+      ],
+      "answer": 1,
+      "explanation": "Moisture-resistant drywall tolerates room humidity longer, yet direct shower zones require a continuous waterproof tanking layer."
+    },
+    {
+      "id": "q2",
+      "question": "Why should ordinary smooth interior gypsum plaster never be trowelled onto an exterior rainy garden wall?",
+      "options": [
+        "Exterior paint cannot bond onto dry pale gypsum surfaces indoors",
+        "Cement sand turns gypsum bright orange after a sunny afternoon",
+        "Rain softens gypsum plaster so coats crumble and peel",
+        "Hard gypsum shrinks tight enough to crack solid concrete blocks"
+      ],
+      "answer": 2,
+      "explanation": "Gypsum loses strength when repeatedly damp; exterior facades require weather-resistant cement render or suitable lime."
+    },
+    {
+      "id": "q3",
+      "question": "How should a buyer verify that drywall sheets meet fire-rated or moisture-resistant specs instead of guessing?",
+      "options": [
+        "Check printed edge stamps and datasheets on delivery",
+        "Judge solely from which stack sits nearest the warehouse shutter",
+        "Flex one corner sheet slightly by hand to hear its internal tone",
+        "Compare sheet weight against ordinary unpainted pine floorboards"
+      ],
+      "answer": 0,
+      "explanation": "Outer paper tints vary across makers; printed stamps and technical sheets confirm exact tested fire or moisture ratings."
+    },
+    {
+      "id": "q4",
+      "question": "Why do restoration specialists prefer breathable lime plaster over hard cement render on old soft stone walls?",
+      "options": [
+        "Cement powder costs more and sets too slowly on rough stone",
+        "Hard lime turns glossy black when facing seasonal garden winds",
+        "Lime sets waterproof underwater without needing clean fresh water",
+        "Breathable lime lets vapour escape instead of peeling stone"
+      ],
+      "answer": 3,
+      "explanation": "Soft historic stone expands and breathes; dense rigid cement traps moisture behind it and accelerates surface decay."
+    },
+    {
+      "id": "q5",
+      "question": "How should flat drywall boards be stored safely on site before installation starts?",
+      "options": [
+        "Leaning steeply upright against damp concrete corner walls outdoors",
+        "Stacked flat indoors off bare concrete floors on dry level supports",
+        "Laid loosely across outdoor pallets exposed to morning dew daily",
+        "Propped diagonally inside humid unventilated bathroom shower bays"
+      ],
+      "answer": 1,
+      "explanation": "Standing boards upright or exposing them to damp floors bows sheets permanently and encourages hidden paper mould."
+    }
+  ]
+}

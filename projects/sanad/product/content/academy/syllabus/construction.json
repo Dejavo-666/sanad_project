@@ -1,0 +1,1384 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "construction",
+      "levels": [
+        {
+          "level": 1,
+          "modules": [
+            {
+              "slug": "const-l1-safety-tools",
+              "title": {
+                "en": "Site Safety, Measuring, and Hand Tools",
+                "ar": "سلامة الموقع والقياس والأدوات اليدوية"
+              },
+              "summary": {
+                "en": "Protect your skin, eyes, and lungs from wet cement and masonry dust, use tapes, levels, squares, and trowels correctly, and recognise where structural and height work stops for beginners.",
+                "ar": "احمِ جلدك وعينيك ورئتيك من الإسمنت الرطب وغبار البناء، واستخدم أشرطة القياس والموازين والزوايا والمالج بشكل صحيح، وتعرّف إلى الحدود التي تتوقف عندها الأعمال الإنشائية وأعمال الارتفاعات للمبتدئين."
+              },
+              "lessons": [
+                {
+                  "slug": "const-site-safety-ppe",
+                  "title": {
+                    "en": "Personal Safety, Dust, Cement Burns, and Site Hazards",
+                    "ar": "السلامة الشخصية والغبار وحروق الإسمنت ومخاطر الموقع"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why wet cement causes chemical burns and why dry masonry dust harms the lungs",
+                      "ar": "توضيح سبب تسبب الإسمنت الرطب بحروق كيميائية وأضرار غبار البناء الجاف على الرئتين"
+                    },
+                    {
+                      "en": "Select gloves, eye protection, dust respirators, footwear, and hearing protection suited to masonry tasks",
+                      "ar": "اختيار القفازات وواقيات العين وكمامات الغبار والأحذية وواقيات السمع المناسبة لأعمال البناء"
+                    },
+                    {
+                      "en": "Set up a tidy, ventilated work zone and respond safely to wet cement splashes on skin or eyes",
+                      "ar": "تجهيز منطقة عمل مرتبة وجيدة التهوية والتعامل بأمان مع تناثر الإسمنت الرطب على الجلد أو العينين"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-measuring-levelling-tools",
+                  "title": {
+                    "en": "Measuring Tapes, Spirit Levels, Squares, and Plumb Bobs",
+                    "ar": "أشرطة القياس وموازين الماء والزوايا وخيط الشاقول"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Use a tape measure, builder's square, and diagonal check to mark accurate right-angle layouts",
+                      "ar": "استخدام شريط القياس وزاوية البناء وفحص الأقطار لتحديد زوايا قائمة دقيقة"
+                    },
+                    {
+                      "en": "Check level and plumb surfaces with a spirit level, straightedge, and plumb bob",
+                      "ar": "فحص استواء السطوح الأفقية وشاقوليتها بميزان الماء والمسطرة المستقيمة وخيط الشاقول"
+                    },
+                    {
+                      "en": "Test a spirit level for accuracy before trusting it and recognise when a laser level helps",
+                      "ar": "اختبار دقة ميزان الماء قبل الاعتماد عليه ومعرفة الحالات التي يفيد فيها ميزان الليزر"
+                    }
+                  ],
+                  "requires": [
+                    "const-site-safety-ppe"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-masonry-hand-tools",
+                  "title": {
+                    "en": "Trowels, Floats, Hawks, and Mixing Tools",
+                    "ar": "الموالج والمحارات واللوحات اليدوية وأدوات الخلط"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell apart brick trowels, pointing trowels, plastering trowels, hawks, and wood or sponge floats",
+                      "ar": "التمييز بين مالج الطوب ومالج التكحيل ومالج القصارة ولوحة الحمل والمحارات الخشبية والإسفنجية"
+                    },
+                    {
+                      "en": "Match buckets, hoes, shovels, rubber mallets, and mixers to small home masonry batches",
+                      "ar": "اختيار الدلاء والمجارف والمطرقة المطاطية والخلاطات المناسبة لخلطات البناء المنزلية الصغيرة"
+                    },
+                    {
+                      "en": "Clean, rinse, and store metal masonry blades promptly so cured cement does not ruin them",
+                      "ar": "تنظيف شفرات أدوات البناء المعدنية وشطفها وتخزينها فورًا حتى لا يتلفها الإسمنت المتصلب"
+                    }
+                  ],
+                  "requires": [
+                    "const-site-safety-ppe"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-structural-height-boundaries",
+                  "title": {
+                    "en": "Structural Work, Heights, and When to Stop",
+                    "ar": "الأعمال الإنشائية والارتفاعات ومتى يجب التوقف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish safe surface maintenance from structural work, demolition, and excavation hazards",
+                      "ar": "التمييز بين صيانة السطوح الآمنة والأعمال الإنشائية ومخاطر الهدم والحفر"
+                    },
+                    {
+                      "en": "Recognise why falls from roofs, ladders, and scaffolds are leading causes of severe injury",
+                      "ar": "إدراك سبب كون السقوط من الأسطح والسلالم والسقالات من أبرز أسباب الإصابات البليغة"
+                    },
+                    {
+                      "en": "Identify hidden services and warning signs that require licensed engineers or tradespeople",
+                      "ar": "التعرّف على التمديدات المخفية وعلامات الخطر التي تستدعي مهندسًا أو فنيًا مرخّصًا"
+                    }
+                  ],
+                  "requires": [
+                    "const-site-safety-ppe"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "const-l1-concrete-basics",
+              "title": {
+                "en": "Concrete, Mortar, and Foundation Basics",
+                "ar": "أساسيات الخرسانة والمونة والقواعد"
+              },
+              "summary": {
+                "en": "Understand cement, sand, aggregate, and water, tell concrete, mortar, plaster, and grout apart, read bag instructions for curing, and see how footings and slabs carry building weight.",
+                "ar": "افهم أدوار الإسمنت والرمل والحصمة والماء، وميّز بين الخرسانة والمونة والقصارة والروبة، واقرأ تعليمات الأكياس للمعالجة، وتعرّف إلى كيفية نقل القواعد والبلاطات لأحمال المبنى."
+              },
+              "lessons": [
+                {
+                  "slug": "const-cement-sand-aggregate",
+                  "title": {
+                    "en": "Cement, Sand, Aggregate, and Water Roles",
+                    "ar": "أدوار الإسمنت والرمل والحصمة والماء"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how Portland cement reacts with clean water to bind sand and stone together",
+                      "ar": "توضيح كيفية تفاعل الإسمنت البورتلاندي مع الماء النظيف لربط الرمل والحصى معًا"
+                    },
+                    {
+                      "en": "Distinguish fine plastering sand, sharp masonry sand, and coarse crushed aggregate by look and feel",
+                      "ar": "التمييز بين رمل القصارة الناعم ورمل البناء الخشن والحصمة المكسرة بالشكل والملمس"
+                    },
+                    {
+                      "en": "Describe why salty water, clay contamination, or adding extra water weakens the finished mix",
+                      "ar": "بيان سبب إضعاف الماء المالح أو الطين أو زيادة الماء المضافة للخلطة النهائية"
+                    }
+                  ],
+                  "requires": [
+                    "const-site-safety-ppe",
+                    "const-masonry-hand-tools"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-concrete-vs-mortar-grout",
+                  "title": {
+                    "en": "Concrete, Mortar, Plaster, and Grout Compared",
+                    "ar": "مقارنة الخرسانة والمونة والقصارة والروبة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Match concrete, masonry mortar, cement render, and tile grout to the jobs each material serves",
+                      "ar": "مطابقة الخرسانة ومونة البناء والقصارة الإسمنتية وروبة البلاط للأعمال التي تناسب كلًا منها"
+                    },
+                    {
+                      "en": "Explain why swapping mortar for concrete or plaster for structural repair causes early failure",
+                      "ar": "توضيح سبب فشل استبدال الخرسانة بالمونة أو استخدام القصارة لإصلاحات حاملة للأحمال"
+                    },
+                    {
+                      "en": "Recognise pre-bagged dry mixes and polymer-modified mortars from their sack labels",
+                      "ar": "التعرّف على الخلطات الجافة المعبأة والمونة المعدّلة بالبوليمر من بطاقة الكيس"
+                    }
+                  ],
+                  "requires": [
+                    "const-cement-sand-aggregate"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-mixing-placing-curing-basics",
+                  "title": {
+                    "en": "Reading Bags, Mixing Safely, Placing, and Curing",
+                    "ar": "قراءة الأكياس والخلط الآمن والصب والمعالجة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Follow bag labels for mix proportions, clean water limits, and pot life instead of guessing",
+                      "ar": "اتباع بطاقات الأكياس لنسب الخلط وحدود الماء النظيف وزمن التشغيل بدل التخمين"
+                    },
+                    {
+                      "en": "Sequence dry blending, controlled water addition, placing, compacting, and surface levelling",
+                      "ar": "ترتيب خطوات الخلط الجاف وإضافة الماء بتحكم والصب والدمك وتسوية السطح"
+                    },
+                    {
+                      "en": "Explain why moisture curing keeps fresh concrete strong and stops shrinkage cracks in hot sun",
+                      "ar": "توضيح سبب حفظ المعالجة بالرطوبة لقوة الخرسانة الطازجة ومنع تشققات الانكماش في الشمس الحارة"
+                    }
+                  ],
+                  "requires": [
+                    "const-concrete-vs-mortar-grout"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-foundations-and-load-paths",
+                  "title": {
+                    "en": "Footings, Slabs, and How Buildings Carry Weight",
+                    "ar": "القواعد والبلاطات وكيفية انتقال الأحمال في المباني"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace gravity loads downward from roof and walls through columns or beams into soil footings",
+                      "ar": "تتبّع انتقال الأحمال الرأسية من السطح والجدران عبر الأعمدة أو الجسور نحو القواعد والتربة"
+                    },
+                    {
+                      "en": "Tell apart a ground-bearing slab, a raised suspended floor, and a strip footing in simple terms",
+                      "ar": "التمييز ببساطة بين البلاطة المرتكزة على الأرض والأرضية المعلقة والقاعدة الشريطية"
+                    },
+                    {
+                      "en": "State why soil bearing, reinforcement steel, and foundation design always belong to a structural engineer",
+                      "ar": "توضيح سبب اقتصار تصميم قدرة التربة وحديد التسليح والأساسات دائمًا على المهندس الإنشائي"
+                    }
+                  ],
+                  "requires": [
+                    "const-concrete-vs-mortar-grout",
+                    "const-structural-height-boundaries"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "const-l1-blockwork-basics",
+              "title": {
+                "en": "Blockwork and Brickwork Fundamentals",
+                "ar": "أساسيات البناء بالبلوك والطوب"
+              },
+              "summary": {
+                "en": "Tell concrete blocks, clay bricks, and dressed stone apart, learn why staggered courses build wall strength, and lay out dry runs with corner leads and taut string lines.",
+                "ar": "ميّز البلوك الخرساني والطوب الطيني والحجر الملبّس، وتعلّم سبب تقوية التداخل المتعاقب للجدار، ونفّذ التخطيط الجاف باستخدام أركان الدليل وخيوط الشد."
+              },
+              "lessons": [
+                {
+                  "slug": "const-blocks-bricks-types",
+                  "title": {
+                    "en": "Concrete Blocks, Clay Bricks, and Stone Types",
+                    "ar": "أنواع البلوك الخرساني والطوب الطيني والحجر"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare hollow concrete blocks, solid blocks, aerated blocks, clay bricks, and natural facing stone",
+                      "ar": "مقارنة البلوك الخرساني المفرغ والمصمت والبلوك الخلوي والطوب الطيني وحجر الواجهات الطبيعي"
+                    },
+                    {
+                      "en": "Explain how porosity and moisture suction affect dampening units before laying mortar",
+                      "ar": "توضيح أثر المسامية وامتصاص الرطوبة في الحاجة إلى ترطيب الطوب قبل فرد المونة"
+                    },
+                    {
+                      "en": "Recognise damaged, cracked, or salt-stained masonry units that should not enter a wall",
+                      "ar": "تمييز وحدات البناء المتشققة أو التالفة أو المتملّحة التي لا ينبغي إدخالها في الجدار"
+                    }
+                  ],
+                  "requires": [
+                    "const-concrete-vs-mortar-grout"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-wall-bonds-and-joints",
+                  "title": {
+                    "en": "Courses, Staggered Bonds, and Mortar Joint Basics",
+                    "ar": "المداميك والترابط المتدرّج وأساسيات فواصل المونة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Define course, bed joint, head joint, running bond, and stretcher bond on a masonry wall",
+                      "ar": "تعريف المدماك والفاصل الأفقي والفاصل الرأسي والترابط الجاري وطريقة الرص المتداخل في الجدار"
+                    },
+                    {
+                      "en": "Explain why vertical joints are staggered rather than stacked directly one above another",
+                      "ar": "توضيح سبب توزيع الفواصل الرأسية بالتناوب بدل رصّها مباشرة فوق بعضها البعض"
+                    },
+                    {
+                      "en": "Recognise well-filled weathered or concave mortar joints versus hollow crumbly gaps",
+                      "ar": "تمييز فواصل المونة الممتلئة والمكحّلة جيدًا مقارنةً بالفجوات المفرغة أو المتفتتة"
+                    }
+                  ],
+                  "requires": [
+                    "const-blocks-bricks-types",
+                    "const-measuring-levelling-tools"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-dry-layout-string-lines",
+                  "title": {
+                    "en": "Dry Runs, String Lines, and Corner Leads",
+                    "ar": "التخطيط الجاف وخيوط الشد وبناء الزوايا الدليلية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Arrange a dry run of blocks or bricks first to check joint spacing and avoid awkward thin cuts",
+                      "ar": "تنفيذ رص جاف أولي للبلوك أو الطوب لفحص الفواصل وتفادي القطع الرفيعة غير المتزنة"
+                    },
+                    {
+                      "en": "Explain how corner leads guide straight, plumb, and level courses using a taut mason's line",
+                      "ar": "توضيح كيفية توجيه الزوايا الدليلية للاستقامة والشاقولية والأفقية عبر خيط البناء المشدود"
+                    },
+                    {
+                      "en": "Prevent bowing, drifting, and tilted edges by checking face alignment continuously as courses rise",
+                      "ar": "منع تقوّس الجدار أو ميلانه عبر فحص استقامة الوجه باستمرار مع ارتفاع المداميك"
+                    }
+                  ],
+                  "requires": [
+                    "const-wall-bonds-and-joints"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "const-l1-plaster-tile-waterproof-intro",
+              "title": {
+                "en": "Intro to Plastering, Tiling, and Waterproofing",
+                "ar": "مدخل إلى القصارة والبلاط والعزل المائي"
+              },
+              "summary": {
+                "en": "Meet the interior and exterior finishing layers: cement plaster, gypsum, drywall, ceramic and porcelain tiles, adhesives, water-entry paths, and basic thermal insulation.",
+                "ar": "تعرّف إلى طبقات التشطيب الداخلية والخارجية: القصارة الإسمنتية والجبس والجبس بورد والسيراميك والبورسلان واللواصق ومسارات دخول الماء وأساسيات العزل الحراري."
+              },
+              "lessons": [
+                {
+                  "slug": "const-plaster-drywall-materials",
+                  "title": {
+                    "en": "Cement Plaster, Gypsum, and Drywall Board Basics",
+                    "ar": "أساسيات القصارة الإسمنتية والجبس وألواح الجبس بورد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare cement render, gypsum plaster, lime finishes, and drywall boards by moisture resistance",
+                      "ar": "مقارنة القصارة الإسمنتية والجبس والتشطيبات الجيرية وألواح الجبس بورد من حيث مقاومة الرطوبة"
+                    },
+                    {
+                      "en": "Distinguish standard, moisture-resistant, and fire-rated drywall boards from their outer colour and labels",
+                      "ar": "التمييز بين ألواح الجبس بورد العادية والمقاومة للرطوبة والمقاومة للحريق من اللون والبطاقة"
+                    },
+                    {
+                      "en": "Explain why wet rooms and exterior facades rely on cement-based finishes rather than plain gypsum",
+                      "ar": "توضيح سبب اعتماد الحمامات والواجهات الخارجية على التشطيبات الإسمنتية بدل الجبس العادي"
+                    }
+                  ],
+                  "requires": [
+                    "const-concrete-vs-mortar-grout"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-tile-types-and-adhesives",
+                  "title": {
+                    "en": "Ceramic, Porcelain, Natural Stone, and Tile Adhesives",
+                    "ar": "السيراميك والبورسلان والحجر الطبيعي ولواصق البلاط"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell apart glazed ceramic, dense porcelain, and porous natural stone tiles on walls and floors",
+                      "ar": "التمييز بين السيراميك المزجج والبورسلان الكثيف والحجر الطبيعي المسامي للجدران والأرضيات"
+                    },
+                    {
+                      "en": "Read tile box symbols and adhesive bags to match flexible or water-resistant grades to the room",
+                      "ar": "قراءة رموز علب البلاط وأكياس اللاصق لمطابقة النوع المرن أو المقاوم للماء مع الغرفة"
+                    },
+                    {
+                      "en": "Explain why thick mortar spots under tile corners create hollow voids that crack easily",
+                      "ar": "توضيح سبب تكوّن فراغات مجوفة تحت زوايا البلاط عند وضع كتل مونة متفرقة مما يسهل كسرها"
+                    }
+                  ],
+                  "requires": [
+                    "const-measuring-levelling-tools"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-moisture-leaks-insulation-intro",
+                  "title": {
+                    "en": "How Water Enters Buildings and Thermal Insulation Basics",
+                    "ar": "كيف يدخل الماء إلى المباني وأساسيات العزل الحراري"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace four common moisture sources: rainwater leaks, plumbing seepage, ground damp, and condensation",
+                      "ar": "تتبّع أربعة مصادر شائعة للرطوبة: تسرب المطر وتسرب السباكة ورطوبة التربة والتكثّف"
+                    },
+                    {
+                      "en": "Recognise visual signs such as efflorescence, peeling paint, dark corners, and musty smells",
+                      "ar": "رصد العلامات الظاهرة مثل التزهّر الملحي وتقشّر الدهان وتعتيم الزوايا والروائح العفنة"
+                    },
+                    {
+                      "en": "Explain how keeping thermal insulation dry preserves comfort and prevents heat gain or loss",
+                      "ar": "توضيح كيفية حفظ العزل الحراري الجاف لراحة المبنى ومنع اكتساب الحرارة أو فقدانها"
+                    }
+                  ],
+                  "requires": [
+                    "const-site-safety-ppe"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "modules": [
+            {
+              "slug": "const-l2-concrete-masonry-repair",
+              "title": {
+                "en": "Small Concrete Pads and Masonry Repairs",
+                "ar": "البلاطات الخرسانية الصغيرة وإصلاحات البناء"
+              },
+              "summary": {
+                "en": "Prepare ground and edge formwork for small non-structural outdoor pads, separate harmless surface spalling from structural cracks, and repoint weathered mortar joints cleanly.",
+                "ar": "جهّز الأرض والقوالب الجانبية لبلاطات خارجية صغيرة غير إنشائية، وافصل بين التقشّر السطحي البسيط والشقوق الإنشائية، وأعد تكحيل فواصل المونة المتآكلة بعناية."
+              },
+              "lessons": [
+                {
+                  "slug": "const-small-slab-formwork-prep",
+                  "title": {
+                    "en": "Preparing Ground, Sub-Base, and Edge Formwork",
+                    "ar": "تجهيز الأرض والطبقة التأسيسية والقوالب الجانبية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Clear topsoil and compact a granular sub-base so small garden pads stay flat without settling",
+                      "ar": "إزالة التربة السطحية ودك طبقة حصوية تأسيسية كي تبقى البلاطات الصغيرة مستوية دون هبوط"
+                    },
+                    {
+                      "en": "Set rigid timber edge formwork straight, braced against bowing, and sloped gently away from walls",
+                      "ar": "تثبيت قوالب خشبية جانبية مستقيمة ومسنودة ضد التقوس وبميل خفيف بعيدًا عن الجدران"
+                    },
+                    {
+                      "en": "Identify when buried cables, drainage lines, or heavy loads require professional site checks first",
+                      "ar": "تحديد الحالات التي تستدعي فحصًا مهنيًا مسبقًا لوجود كابلات أو أنابيب مدفونة أو أحمال ثقيلة"
+                    }
+                  ],
+                  "requires": [
+                    "const-mixing-placing-curing-basics",
+                    "const-measuring-levelling-tools"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-spalling-crack-patching",
+                  "title": {
+                    "en": "Spotting Structural Cracks Versus Surface Concrete Patches",
+                    "ar": "تمييز الشقوق الإنشائية عن ترقيعات الخرسانة السطحية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish fine hairline shrinkage crazing from wide stepped, diagonal, or moving structural cracks",
+                      "ar": "التمييز بين التشققات الشعرية السطحية الناتجة عن الانكماش والشقوق الواسعة أو المائلة أو المتحركة"
+                    },
+                    {
+                      "en": "Outline how sound surface spalls are cleaned, primed, and patched with repair mortar from a bag",
+                      "ar": "تلخيص خطوات تنظيف التقشّر السطحي السليم وتأسيسه وترميمه بمونة إصلاح معبأة"
+                    },
+                    {
+                      "en": "Explain why exposed rusty reinforcement bars or cracking beams always halt home repair work",
+                      "ar": "توضيح سبب وجوب إيقاف أي عمل منزلي فور ظهور حديد تسليح صدئ مكشوف أو تشقق في الجسور"
+                    }
+                  ],
+                  "requires": [
+                    "const-foundations-and-load-paths",
+                    "const-mixing-placing-curing-basics"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-repointing-masonry-joints",
+                  "title": {
+                    "en": "Raking Out Failed Mortar and Repointing Joints",
+                    "ar": "تفريغ المونة التالفة وإعادة تكحيل الفواصل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise hollow, recessed, or powdery mortar joints that let wind-driven rain enter masonry walls",
+                      "ar": "رصد فواصل المونة المفرغة أو الغائرة أو المتفتتة التي تسمح لمياه الأمطار بدخول الجدار"
+                    },
+                    {
+                      "en": "Sequence careful dust-controlled raking, brushing, pre-wetting, filling, and joint tooling",
+                      "ar": "ترتيب خطوات التفريغ الهادئ مع التحكم بالغبار والتنظيف والترطيب والملء وتشكيل الفاصل"
+                    },
+                    {
+                      "en": "Match new mortar strength and colour so repairs do not spall softer brick or natural stone faces",
+                      "ar": "مواءمة قوة المونة الجديدة ولونها كي لا تتسبب في تقشّر الطوب أو الحجر الطبيعي الأضعف"
+                    }
+                  ],
+                  "requires": [
+                    "const-wall-bonds-and-joints",
+                    "const-masonry-hand-tools"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "const-l2-plastering-drywall",
+              "title": {
+                "en": "Surface Prep, Plastering, and Drywall Patching",
+                "ar": "تجهيز الجدران والقصارة وترميم الجبس بورد"
+              },
+              "summary": {
+                "en": "Prepare bare and painted walls so plaster adheres reliably, patch cracks and float cement or gypsum repairs flat, and tape and skim everyday drywall damage invisibly.",
+                "ar": "جهّز الجدران الخام والمدهونة لتلتصق بها القصارة بثبات، ورمّم الشقوق وامسح ترقيعات الإسمنت والجبس باستواء، وعالج فواصل وأضرار الجبس بورد بشكل غير مرئي."
+              },
+              "lessons": [
+                {
+                  "slug": "const-wall-prep-bonding-coats",
+                  "title": {
+                    "en": "Cleaning, Dampening, Bonding Agents, and Dash Coats",
+                    "ar": "التنظيف والترطيب ومواد الربط وطبقة الطرطشة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Remove dust, loose paint, mould, and grease that break the bond between wall and fresh plaster",
+                      "ar": "إزالة الغبار والدهان المقشّر والعفن والزيوت التي تضعف الالتصاق بين الجدار والقصارة الجديدة"
+                    },
+                    {
+                      "en": "Control wall suction safely by dampening porous blocks and applying manufacturer bonding primers",
+                      "ar": "ضبط امتصاص الجدار بترطيب البلوك المسامي وتطبيق مواد الربط الأساسية وفق تعليمات الشركة"
+                    },
+                    {
+                      "en": "Explain how a rough cement dash coat creates mechanical grip on smooth concrete or block walls",
+                      "ar": "توضيح كيفية توفير طبقة الطرطشة الإسمنتية الخشنة تماسكًا ميكانيكيًا فوق الخرسانة أو البلوك الأملس"
+                    }
+                  ],
+                  "requires": [
+                    "const-plaster-drywall-materials"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-patch-plaster-and-skimming",
+                  "title": {
+                    "en": "Patching Cracks, Applying Render, and Float Finishing",
+                    "ar": "ترميم الشقوق وتطبيق القصارة والإنهاء بالمحارة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Widen and clean stable non-structural hairline cracks slightly so filler keys inside firmly",
+                      "ar": "تنظيف الشقوق السطحية الثابتة غير الإنشائية وفتحها برفق كي يثبت المعجون داخلها جيدًا"
+                    },
+                    {
+                      "en": "Build deep plaster patches in thin firm coats instead of one heavy slumped layer",
+                      "ar": "بناء ترقيعات القصارة العميقة على طبقات رقيقة متماسكة بدل طبقة واحدة ثقيلة تنزلق"
+                    },
+                    {
+                      "en": "Use straightedge ruling and sponge floating to blend patch edges flush with surrounding walls",
+                      "ar": "استخدام المسطرة المستقيمة والمحارة الإسفنجية لدمج حواف الترميم باستواء مع الجدار المحيط"
+                    }
+                  ],
+                  "requires": [
+                    "const-wall-prep-bonding-coats",
+                    "const-masonry-hand-tools"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-drywall-taping-and-repairs",
+                  "title": {
+                    "en": "Drywall Panel Repairs, Joint Tape, and Compound Coats",
+                    "ar": "إصلاح ألواح الجبس بورد وشريط الفواصل وطبقات المعجون"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish tiny fastener dimples, small punctures, and larger holes needing rear timber backing",
+                      "ar": "التمييز بين خدوش البراغي الصغيرة والثقوب المحدودة والفتحات الكبيرة التي تتطلب دعمًا خلفيًا"
+                    },
+                    {
+                      "en": "Compare paper tape and fibreglass mesh tape for flat seams, inside corners, and patch edges",
+                      "ar": "مقارنة شريط الورق وشريط الألياف الشبكي للفواصل المسطحة والزوايا الداخلية وحواف الترقيع"
+                    },
+                    {
+                      "en": "Feather joint compound wide across thin drying coats and sand gently with dust protection",
+                      "ar": "سحب معجون الفواصل بتدريج واسع عبر طبقات رقيقة وجافة وصنفرتها بلطف مع حماية من الغبار"
+                    }
+                  ],
+                  "requires": [
+                    "const-plaster-drywall-materials"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "const-l2-tiling-grouting",
+              "title": {
+                "en": "Tile Layout, Setting, Grouting, and Silicone",
+                "ar": "تخطيط البلاط وتركيبه والروبة والسيليكون"
+              },
+              "summary": {
+                "en": "Plan balanced centre lines before opening adhesive, choose notched trowels and spacer systems for flat coverage, and finish with clean grout lines and flexible corner silicone.",
+                "ar": "خطّط محاور منتصف متوازنة قبل فتح اللاصق، واختر المالج المسنّن وفواصل البلاط لتغطية مستوية، وأنهِ العمل بروبة نظيفة وفواصل سيليكون مرنة عند الزوايا."
+              },
+              "lessons": [
+                {
+                  "slug": "const-tile-layout-and-cutting",
+                  "title": {
+                    "en": "Centre Lines, Dry Layout, and Scoring Tiles Safely",
+                    "ar": "خطوط المنتصف والتخطيط الجاف وقص البلاط بأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Snap balanced reference lines to avoid narrow slivers along doorways, edges, and room corners",
+                      "ar": "رسم خطوط مرجعية متوازنة لتفادي الشرائح الرفيعة جدًا عند الأبواب والحواف وزوايا الغرفة"
+                    },
+                    {
+                      "en": "Dry-lay tiles with spacers first to inspect shade variation, pattern flow, and perimeter cuts",
+                      "ar": "رص البلاط جافًا مع الفواصل أولًا لفحص تباين اللون وانسيابية النمط وقصات الأطراف"
+                    },
+                    {
+                      "en": "Choose manual score-and-snap cutters for straight ceramic cuts and explain wet-saw dust safety",
+                      "ar": "اختيار قاطع الحز والكسر اليدوي للقصات المستقيمة وشرح قواعد السلامة ضد الغبار في المناشير الرطبة"
+                    }
+                  ],
+                  "requires": [
+                    "const-tile-types-and-adhesives",
+                    "const-measuring-levelling-tools"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-notched-trowel-setting",
+                  "title": {
+                    "en": "Substrates, Notched Trowels, Back-Buttering, and Spacers",
+                    "ar": "الأسطح التحتية والمالج المسنّن وتبطين الظهر والفواصل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Verify that walls and floors are flat, clean, dry, and primed before spreading adhesive",
+                      "ar": "التحقق من استواء الجدران والأرضيات ونظافتها وجفافها وتأسيسها قبل فرد اللاصق"
+                    },
+                    {
+                      "en": "Comb adhesive in straight parallel ridges with a notched trowel and back-butter large tiles",
+                      "ar": "تمشيط اللاصق بخطوط مستقيمة متوازية بالمالج المسنّن وتبطين ظهر البلاط الكبير بطبقة رقيقة"
+                    },
+                    {
+                      "en": "Check fresh tile bedding coverage and open time so tiles bond solidly without lippage",
+                      "ar": "فحص امتلاء اللاصق تحت البلاط وزمن تشغيله لضمان التصاق كامل دون تفاوت في الارتفاع"
+                    }
+                  ],
+                  "requires": [
+                    "const-tile-layout-and-cutting"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-grouting-and-movement-joints",
+                  "title": {
+                    "en": "Grouting, Haze Cleaning, and Flexible Silicone Joints",
+                    "ar": "الروبة وتنظيف الضباب وفواصل السيليكون المرنة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Match sanded, unsanded, or stain-resistant grout to joint width and tile surface finish",
+                      "ar": "مطابقة الروبة الخشنة أو الناعمة أو المقاومة للبقع مع عرض الفاصل وملمس سطح البلاط"
+                    },
+                    {
+                      "en": "Pack grout diagonally with a rubber float and wash haze cleanly without digging out joints",
+                      "ar": "ضغط الروبة بشكل مائل بمالج مطاطي ومسح الأثر الضبابي بنظافة دون تفريغ الفواصل"
+                    },
+                    {
+                      "en": "Explain why changes of plane, corners, and perimeter gaps take flexible silicone instead of rigid grout",
+                      "ar": "توضيح سبب استخدام السيليكون المرن بدل الروبة الصلبة في الزوايا والتقاء الأسطح والفواصل المحيطية"
+                    }
+                  ],
+                  "requires": [
+                    "const-notched-trowel-setting"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "const-l2-waterproofing-heights",
+              "title": {
+                "en": "Wet-Area Waterproofing, Roof Care, and Heights",
+                "ar": "عزل المناطق الرطبة والعناية بالأسطح والعمل على ارتفاعات"
+              },
+              "summary": {
+                "en": "Observe how continuous bathroom membranes, roof drainage details, ladders, and scaffolding protect buildings and workers, and keep all height and structural tasks strictly for trained professionals.",
+                "ar": "راقب كيف تحمي أغشية الحمامات المتصلة وتفاصيل تصريف الأسطح والسلالم والسقالات المباني والعاملين، واترك جميع أعمال الارتفاعات والأعمال الإنشائية للمختصين المؤهلين."
+              },
+              "lessons": [
+                {
+                  "slug": "const-wet-room-waterproofing-layers",
+                  "title": {
+                    "en": "Bathroom Membranes, Upstands, Drains, and Penetrations",
+                    "ar": "أغشية الحمامات والحواف الصاعدة والمصارف واختراقات الأنابيب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise why tile grout alone is not waterproof and needs a continuous tanking layer underneath",
+                      "ar": "إدراك أن روبة البلاط وحدها ليست عازلة للماء وتحتاج إلى طبقة عزل متصلة تحتها"
+                    },
+                    {
+                      "en": "Identify weak leak points: floor-to-wall corners, wall upstands, shower drains, and pipe collars",
+                      "ar": "رصد نقاط الضعف المسببة للتسرب: التقاء الأرضية بالجدار والحواف الصاعدة والمصارف وأطواق الأنابيب"
+                    },
+                    {
+                      "en": "Explain why wet-room membrane continuity and leak testing are verified before any tiling begins",
+                      "ar": "توضيح سبب التحقق من استمرارية غشاء العزل واختبار التسرب قبل بدء أي أعمال بلاط"
+                    }
+                  ],
+                  "requires": [
+                    "const-moisture-leaks-insulation-intro",
+                    "const-notched-trowel-setting"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-exterior-sealants-roof-checks",
+                  "title": {
+                    "en": "Exterior Wall Cracks, Parapets, and Roof Drainage Checks",
+                    "ar": "تشققات الجدران الخارجية والتصوينة وفحص تصريف الأسطح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot blocked roof scuppers, cracked parapet capping, and failed window flashing from safe viewpoints",
+                      "ar": "رصد مصارف السطح المسدودة وتصدع غطاء التصوينة وتلف صفائح النوافذ من مواقع رصد آمنة"
+                    },
+                    {
+                      "en": "Tell apart cosmetic hairline paint cracks from water-admitting exterior facade gaps",
+                      "ar": "التمييز بين تشققات الدهان الشعرية التجميلية وفواصل الواجهة الخارجية التي تُدخل الماء"
+                    },
+                    {
+                      "en": "Explain why elevated roof repairs, membrane torching, and exterior masonry access need licensed crews",
+                      "ar": "توضيح سبب اشتراط فرق مرخّصة لإصلاحات الأسطح المرتفعة ولحام الأغشية وأعمال الواجهات الخارجية"
+                    }
+                  ],
+                  "requires": [
+                    "const-moisture-leaks-insulation-intro",
+                    "const-structural-height-boundaries"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-scaffold-ladder-inspection-awareness",
+                  "title": {
+                    "en": "Ladders, Scaffolding Components, and Safe Access Rules",
+                    "ar": "السلالم ومكونات السقالات وقواعد الوصول الآمن"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Name the visible parts of a safe scaffold: sole boards, base plates, standards, ledgers, bracing, and guardrails",
+                      "ar": "تسمية الأجزاء الظاهرة للسقالة الآمنة: الألواح القاعدية وصفائح الارتكاز والقوائم والعوارض والتدعيم والحواجز"
+                    },
+                    {
+                      "en": "Recognise dangerous ladder habits such as unstable footing, missing ties, overreaching, and wet rungs",
+                      "ar": "تمييز ممارسات السلالم الخطرة مثل القاعدة غير الثابتة وغياب الربط والتمدد الزائد والدرجات المبتلة"
+                    },
+                    {
+                      "en": "State why erecting, altering, inspecting, and tagging scaffolds belong strictly to competent certified personnel",
+                      "ar": "توضيح أن تركيب السقالات وتعديلها وفحصها ووضع بطاقات صلاحيتها من اختصاص المؤهلين المعتمدين فقط"
+                    }
+                  ],
+                  "requires": [
+                    "const-structural-height-boundaries"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "modules": [
+            {
+              "slug": "const-l3-structural-concrete-concepts",
+              "title": {
+                "en": "Reinforced Concrete and Structural Framing Concepts",
+                "ar": "مفاهيم الخرسانة المسلحة والهيكل الإنشائي"
+              },
+              "summary": {
+                "en": "Understand how steel reinforcement, cover, lintels, columns, beams, and control joints work together, and diagnose concrete defects while keeping structural design strictly with engineers.",
+                "ar": "افهم كيف يعمل حديد التسليح والغطاء الخرساني والأعتاب والأعمدة والجسور وفواصل التحكم معًا، وشخّص عيوب الخرسانة مع إبقاء التصميم الإنشائي حصريًا بيد المهندس."
+              },
+              "lessons": [
+                {
+                  "slug": "const-rebar-cover-and-corrosion",
+                  "title": {
+                    "en": "Reinforcement Steel, Cover, Spacers, and Rust Spalling",
+                    "ar": "حديد التسليح والغطاء الخرساني والبسكوت وتآكل الصدأ"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why steel carries tension while concrete resists compression inside structural elements",
+                      "ar": "توضيح سبب حمل الحديد لقوى الشد ومقاومة الخرسانة للضغط داخل العناصر الإنشائية"
+                    },
+                    {
+                      "en": "Describe how spacers preserve concrete cover that protects embedded bars from moisture and chloride attack",
+                      "ar": "وصف دور فواصل التباعد في حفظ الغطاء الخرساني الذي يحمي الأسياخ من الرطوبة والأملاح"
+                    },
+                    {
+                      "en": "Recognise rust staining and expanding concrete spalls that require prompt structural evaluation",
+                      "ar": "تمييز بقع الصدأ وتقشّر الخرسانة المتمدد اللذين يستوجبان تقييمًا إنشائيًا عاجلًا"
+                    }
+                  ],
+                  "requires": [
+                    "const-foundations-and-load-paths",
+                    "const-spalling-crack-patching"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-lintels-columns-and-beams",
+                  "title": {
+                    "en": "Lintels, Tie-Columns, Ring Beams, and Load Transfer",
+                    "ar": "الأعتاب والأعمدة الرابطة والجسور الحزامية ونقل الأحمال"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify the roles of window lintels, confining tie-columns, and perimeter ring beams in masonry frames",
+                      "ar": "تحديد أدوار الأعتاب فوق الفتحات والأعمدة الرابطة والجسور الحزامية في هياكل المباني"
+                    },
+                    {
+                      "en": "Trace why cutting openings under lintels or into tie-columns compromises the entire load path",
+                      "ar": "تتبّع أثر فتح تجاويف أسفل الأعتاب أو داخل الأعمدة الرابطة في إضعاف مسار الأحمال كاملًا"
+                    },
+                    {
+                      "en": "Outline why engineer-specified bearing lengths and detailing cannot be approximated on site",
+                      "ar": "بيان سبب عدم جواز تقدير أطوال الارتكاز والتفاصيل التي يحددها المهندس بالتخمين في الموقع"
+                    }
+                  ],
+                  "requires": [
+                    "const-rebar-cover-and-corrosion"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-non-load-bearing-partitions",
+                  "title": {
+                    "en": "Partition Walls, Control Joints, and Movement Gaps",
+                    "ar": "الجدران الفاصلة وفواصل التحكم وفراغات الحركة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish lightweight infill partitions from load-bearing masonry walls on observation checklists",
+                      "ar": "التمييز بين القواطع غير الحاملة والجدران الحاملة للأحمال في قوائم الفحص والملاحظة"
+                    },
+                    {
+                      "en": "Explain why head deflection gaps, wall ties, and control joints prevent diagonal plaster cracking",
+                      "ar": "توضيح دور فراغات الهبوط العلوي وروابط الجدار وفواصل التحكم في منع التشقق المائل للقصارة"
+                    },
+                    {
+                      "en": "Identify concealed pipes or electrical conduits mapped before planning any approved partition work",
+                      "ar": "التعرّف على مسارات الأنابيب والكهرباء المخفية قبل التخطيط لأي عمل معتمد في القواطع"
+                    }
+                  ],
+                  "requires": [
+                    "const-wall-bonds-and-joints",
+                    "const-lintels-columns-and-beams"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-concrete-defects-diagnosis",
+                  "title": {
+                    "en": "Diagnosing Honeycombing, Shrinkage, and Settlement Cracks",
+                    "ar": "تشخيص التعشيش وتشققات الانكماش والهبوط"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell apart poor-compaction honeycombing, plastic shrinkage crazing, and thermal movement cracks",
+                      "ar": "التمييز بين تعشيش الخرسانة وتشققات الانكماش اللدن وتشققات التمدد الحراري"
+                    },
+                    {
+                      "en": "Recognise active widening, differential step movement, and water-leaking cracks that signal settlement",
+                      "ar": "رصد اتساع الشقوق المستمر والتدرّج المتفاوت وتسرب المياه كعلامات على الهبوط"
+                    },
+                    {
+                      "en": "Record crack direction, width trend, location, and moisture evidence clearly for a structural engineer",
+                      "ar": "توثيق اتجاه الشق وتغيّر عرضه وموقعه وأدلة الرطوبة بوضوح لتقديمها لمهندس إنشائي"
+                    }
+                  ],
+                  "requires": [
+                    "const-spalling-crack-patching",
+                    "const-rebar-cover-and-corrosion"
+                  ],
+                  "minutes": 20
+                }
+              ]
+            },
+            {
+              "slug": "const-l3-advanced-finishes-tiling",
+              "title": {
+                "en": "Screeds, Wet-Room Falls, and Large-Format Tiling",
+                "ar": "الطبقات التسوية وميول الحمامات والبلاط كبير المقاس"
+              },
+              "summary": {
+                "en": "Plan flat sand-cement screeds and reliable drainage slopes, specify lippage control and sealers for large porcelain and stone tiles, and understand acoustic drywall ceiling assemblies.",
+                "ar": "خطّط لخلطات تسوية مستوية وميول تصريف موثوقة، وحدّد متطلبات منع التفاوت وحماية البورسلان الكبير والحجر، وافهم أنظمة الأسقف والقواطع الجبسية العازلة للصوت."
+              },
+              "lessons": [
+                {
+                  "slug": "const-floor-screeds-and-falls",
+                  "title": {
+                    "en": "Sand-Cement Screeds, Self-Levelling, and Drainage Falls",
+                    "ar": "طبقات التسوية الإسمنتية والمواد الذاتية وميول التصريف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare bonded, unbonded, and floating floor screeds plus where self-levelling underlayments fit",
+                      "ar": "مقارنة طبقات التسوية الملتصقة والمنفصلة والعائمة ومواضع استخدام مواد التسوية الذاتية"
+                    },
+                    {
+                      "en": "Plan continuous slope toward floor drains or linear channels so wet areas never hold puddles",
+                      "ar": "تخطيط ميل مستمر نحو مصارف الأرضية أو القنوات الطولية لمنع تجمّع الماء في المناطق الرطبة"
+                    },
+                    {
+                      "en": "Recognise hollow curling, dusting surfaces, and moisture readings checked prior to tiling or flooring",
+                      "ar": "رصد التطبيل والتقوّس وتفتت السطح وفحوص الرطوبة قبل البدء بالبلاط أو الأرضيات"
+                    }
+                  ],
+                  "requires": [
+                    "const-small-slab-formwork-prep",
+                    "const-wet-room-waterproofing-layers"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-large-format-natural-stone",
+                  "title": {
+                    "en": "Large-Format Porcelain, Lippage Control, and Stone Sealers",
+                    "ar": "البورسلان كبير المقاس وضبط الاستواء ومواد عزل الحجر"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why large dense tiles need flatter substrates, full-bed transfer, and deformable adhesives",
+                      "ar": "توضيح حاجة البلاط الكبير الكثيف إلى أرضيات أكثر استواءً وتغطية كاملة ولواصق مرنة"
+                    },
+                    {
+                      "en": "Evaluate mechanical levelling clips and why offset patterns exaggerate slight natural tile bowing",
+                      "ar": "تقييم مشابك التسوية وسبب إبراز أنماط التراكم النصفي لأي انحناء طبيعي طفيف في البلاط"
+                    },
+                    {
+                      "en": "Compare penetrating impregnating sealers with surface coatings on marble, limestone, and travertine",
+                      "ar": "مقارنة المواد العازلة المتغلغلة والطبقات السطحية فوق الرخام والحجر الجيري والترافرتين"
+                    }
+                  ],
+                  "requires": [
+                    "const-notched-trowel-setting",
+                    "const-grouting-and-movement-joints"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-acoustic-drywall-ceilings",
+                  "title": {
+                    "en": "Metal Stud Framing, Acoustic Insulation, and Suspended Ceilings",
+                    "ar": "هياكل الألمنيوم والصاج والعزل الصوتي والأسقف المستعارة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Name key metal stud, track, resilient channel, and suspension hanger components in interior systems",
+                      "ar": "تسمية عناصر القوائم والمسارات المعدنية والقنوات المرنة وحمالات التعليق في الأنظمة الداخلية"
+                    },
+                    {
+                      "en": "Explain how mineral wool infill, staggered joints, and acoustic sealant block noise transmission",
+                      "ar": "توضيح دور الصوف الصخري وتبادل الفواصل والمعجون الصوتي في تقليل انتقال الضجيج"
+                    },
+                    {
+                      "en": "Outline why ceiling suspension load limits, lighting cutouts, and fire barriers need specialist checks",
+                      "ar": "بيان سبب حاجة أحمال تعليق الأسقف وفتحات الإنارة وفواصل الحريق إلى تدقيق متخصص"
+                    }
+                  ],
+                  "requires": [
+                    "const-drywall-taping-and-repairs"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "const-l3-building-envelope-insulation",
+              "title": {
+                "en": "Thermal Bridges, Condensation, and Roof Waterproofing Systems",
+                "ar": "الجسور الحرارية والتكثّف وأنظمة عزل الأسطح"
+              },
+              "summary": {
+                "en": "Compare roof waterproofing assemblies, external insulation systems, and dampness mechanisms so you can specify durable repairs and prevent hidden mould and heat loss.",
+                "ar": "قارن أنظمة عزل الأسطح وأنظمة العزل الخارجي وآليات الرطوبة لتوصيف إصلاحات معمرة والوقاية من العفن الخفي وفقدان الحرارة."
+              },
+              "lessons": [
+                {
+                  "slug": "const-roof-membrane-systems",
+                  "title": {
+                    "en": "Bituminous Sheets, Liquid Membranes, and Inverted Roof Layers",
+                    "ar": "رولات البيتومين والأغشية السائلة وطبقات السطح المقلوب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare torch-applied bituminous membranes, polyurethane liquid systems, and protective ballast layers",
+                      "ar": "مقارنة رولات البيتومين والأغشية السائلة من البولي يوريثان وطبقات الحماية والبحص"
+                    },
+                    {
+                      "en": "Explain layer ordering in conventional versus inverted insulated roofs and parapet terminations",
+                      "ar": "توضيح ترتيب الطبقات في الأسطح التقليدية مقابل المقلوبة ونهايات العزل عند التصوينة"
+                    },
+                    {
+                      "en": "State why open-flame torching and roof edge access require licensed waterproofing contractors",
+                      "ar": "توضيح اشتراط مقاولي عزل مرخّصين لأعمال اللهب المكشوف والوصول إلى حواف الأسطح"
+                    }
+                  ],
+                  "requires": [
+                    "const-exterior-sealants-roof-checks",
+                    "const-scaffold-ladder-inspection-awareness"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-thermal-insulation-eifs",
+                  "title": {
+                    "en": "External Wall Insulation, Vapour Barriers, and Thermal Bridges",
+                    "ar": "العزل الحراري الخارجي وحواجز البخار والجسور الحرارية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare EPS, XPS, and mineral wool boards by compressive strength, moisture behaviour, and fire class",
+                      "ar": "مقارنة ألواح البوليسترين المتمدد والمبثوق والصوف الصخري من حيث المتانة والرطوبة ومقاومة الحريق"
+                    },
+                    {
+                      "en": "Locate thermal bridges at concrete columns, slab edges, and window reveals that cause cold spots",
+                      "ar": "تحديد مواقع الجسور الحرارية عند الأعمدة وحواف البلاطات وتجاويف النوافذ المسببة لنقاط البرودة"
+                    },
+                    {
+                      "en": "Explain how vapour-barrier placement prevents trapped condensation inside insulated walls",
+                      "ar": "توضيح دور موقع حاجز البخار في منع انحباس التكثّف داخل الجدران المعزولة"
+                    }
+                  ],
+                  "requires": [
+                    "const-moisture-leaks-insulation-intro",
+                    "const-roof-membrane-systems"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-rising-damp-and-drainage",
+                  "title": {
+                    "en": "Rising Damp, Capillary Action, French Drains, and Tanking",
+                    "ar": "الرطوبة الصاعدة والخاصية الشعرية والمصارف الأرضية والعزل السفلي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Differentiate ground capillary rising damp from condensation, leaky pipes, and wind-driven rain",
+                      "ar": "التفريق بين الرطوبة الصاعدة من التربة والتكثّف وتسرب الأنابيب وأمطار الواجهة"
+                    },
+                    {
+                      "en": "Describe how perimeter French drains, gravel backfill, and external damp-proofing reduce water load",
+                      "ar": "وصف كيفية خفض حمل الماء عبر المصارف المحيطية والردم الحصوي والعزل الخارجي"
+                    },
+                    {
+                      "en": "Explain why below-ground excavation and chemical damp-course work require qualified specialists",
+                      "ar": "توضيح سبب استلزام الحفر تحت الأرض وحقن حواجز الرطوبة لمتخصصين مؤهلين"
+                    }
+                  ],
+                  "requires": [
+                    "const-moisture-leaks-insulation-intro",
+                    "const-foundations-and-load-paths"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "modules": [
+            {
+              "slug": "const-l4-structural-assessment-codes",
+              "title": {
+                "en": "Structural Safety, Drawings, and Building Codes",
+                "ar": "السلامة الإنشائية والمخططات وأكواد البناء"
+              },
+              "summary": {
+                "en": "Read architectural and structural drawings, understand municipal permits and fire-rating rules, and manage alteration and excavation boundaries strictly with licensed engineers.",
+                "ar": "اقرأ المخططات المعمارية والإنشائية، وافهم التراخيص البلدية واشتراطات مقاومة الحريق، واضبط حدود التعديلات والحفريات مع المهندسين المرخّصين حصرًا."
+              },
+              "lessons": [
+                {
+                  "slug": "const-reading-structural-drawings",
+                  "title": {
+                    "en": "Floor Plans, Sections, Schedules, and Engineer Revisions",
+                    "ar": "المساقط والمقاطع والجداول وتعديلات المهندس"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Read key symbols, gridlines, section callouts, and revision stamps on construction drawings",
+                      "ar": "قراءة الرموز الرئيسة والمحاور ومؤشرات المقاطع وأختام التعديل في مخططات البناء"
+                    },
+                    {
+                      "en": "Match door, window, and finish schedules against floor plan tags to catch discrepancies early",
+                      "ar": "مطابقة جداول الأبواب والنوافذ والتشطيبات مع رموز المسقط لرصد التعارضات مبكرًا"
+                    },
+                    {
+                      "en": "Explain why superseded drawings must never remain active on a work site",
+                      "ar": "توضيح سبب وجوب إخراج المخططات الملغاة فورًا من التداول داخل الموقع"
+                    }
+                  ],
+                  "requires": [
+                    "const-lintels-columns-and-beams",
+                    "const-non-load-bearing-partitions"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-building-codes-permits",
+                  "title": {
+                    "en": "Permits, Inspections, Setbacks, and Fire-Rating Rules",
+                    "ar": "التراخيص والفحوص والارتدادات واشتراطات مقاومة الحريق"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify work scopes that normally trigger municipal permits, neighbour rules, or engineer stamps",
+                      "ar": "تحديد نطاقات العمل التي تستلزم عادةً تراخيص بلدية وموافقات أو أختام مهندسين"
+                    },
+                    {
+                      "en": "Outline how fire-stopping seals, egress routes, and mandatory hold-point inspections protect occupants",
+                      "ar": "تلخيص دور فواصل إيقاف الحريق ومخارج الطوارئ ونقاط الفحص الإلزامية في حماية السكان"
+                    },
+                    {
+                      "en": "State why local codes supersede generic online advice and must be verified with the authority",
+                      "ar": "تأكيد أولوية الكود المحلي على النصائح العامة ووجوب التحقق من الجهة المختصة"
+                    }
+                  ],
+                  "requires": [
+                    "const-reading-structural-drawings"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-assessing-alterations-safely",
+                  "title": {
+                    "en": "Why Opening Walls, Slabs, or Roofs Requires an Engineer",
+                    "ar": "لماذا يستلزم فتح الجدران أو البلاطات أو الأسطح مهندسًا"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain the hidden redistribution risks of cutting openings, removing piers, or adding heavy roof loads",
+                      "ar": "توضيح مخاطر إعادة توزيع الأحمال الخفية عند فتح الجدران أو إزالة الأعمدة أو زيادة أحمال السطح"
+                    },
+                    {
+                      "en": "Prepare an accurate photo and measurement brief for an engineer before proposing any alteration",
+                      "ar": "إعداد ملف صور وملاحظات دقيق للمهندس قبل اقتراح أي تعديل في المبنى"
+                    },
+                    {
+                      "en": "Outline the written approval chain required before licensed demolition or shoring contractors begin",
+                      "ar": "بيان سلسلة الموافقات الخطية المطلوبة قبل بدء مقاولي الهدم أو التدعيم المرخّصين"
+                    }
+                  ],
+                  "requires": [
+                    "const-building-codes-permits",
+                    "const-concrete-defects-diagnosis"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-excavation-shoring-hazards",
+                  "title": {
+                    "en": "Trench Collapse Risks, Services Locating, and Site Boundaries",
+                    "ar": "مخاطر انهيار الخنادق وتحديد التمديدات وحدود الموقع"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why unsupported soil trenches collapse suddenly without warning even in shallow cuts",
+                      "ar": "توضيح سبب انهيار الخنادق الترابية غير المدعومة فجأة ودون إنذار حتى في الأعماق المحدودة"
+                    },
+                    {
+                      "en": "Identify underground gas, water, sewer, and power locating duties prior to any excavation",
+                      "ar": "تحديد التزامات الكشف عن تمديدات الغاز والماء والصرف والكهرباء المدفونة قبل أي حفر"
+                    },
+                    {
+                      "en": "State why edge fencing, spoil setback, and shoring design belong to qualified civil professionals",
+                      "ar": "توضيح أن تسوير الحواف وإبعاد نواتج الحفر وتصميم التدعيم من مسؤولية مهندس مدني مؤهل"
+                    }
+                  ],
+                  "requires": [
+                    "const-rising-damp-and-drainage",
+                    "const-building-codes-permits"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "const-l4-estimating-scheduling",
+              "title": {
+                "en": "Bill of Quantities, Sequencing, and Quality Control",
+                "ar": "جداول الكميات وترتيب الأعمال وضبط الجودة"
+              },
+              "summary": {
+                "en": "Measure areas and volumes with sensible wastage margins, sequence wet trades around curing and hidden first-fix work, and maintain hold-point checklists on site.",
+                "ar": "احسب المساحات والحجوم مع هوامش الهدر المنطقية، ورتّب أعمال المهن الرطبة حول أزمنة المعالجة والتأسيس المخفي، وأدر قوائم الفحص ونقاط التوقف في الموقع."
+              },
+              "lessons": [
+                {
+                  "slug": "const-material-takeoffs-wastage",
+                  "title": {
+                    "en": "Area and Volume Takeoffs, Wastage Factors, and Ordering",
+                    "ar": "حساب المساحات والحجوم ونسب الهدر والطلبيات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate net surface areas and concrete volumes from openings before applying wastage allowances",
+                      "ar": "فصل المساحات الصافية وحجوم الخرسانة عن الفتحات قبل احتساب هوامش الهدر"
+                    },
+                    {
+                      "en": "Verify batch numbers, shade tones, and delivery staging so tiles and coatings match across rooms",
+                      "ar": "التحقق من أرقام الدفعات وتدرج اللون ومواقع التخزين كي يتطابق البلاط والدهان عبر الغرف"
+                    },
+                    {
+                      "en": "Document clear material specifications and exclusions inside a written bill of quantities",
+                      "ar": "توثيق المواصفات الدقيقة والاستثناءات بوضوح ضمن جدول كميات مكتوب"
+                    }
+                  ],
+                  "requires": [
+                    "const-reading-structural-drawings"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-trade-sequencing-curing-gates",
+                  "title": {
+                    "en": "Coordinating Plumbing, Electrical First-Fix, and Curing Gates",
+                    "ar": "تنسيق السباكة وتأسيس الكهرباء وبوابات المعالجة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Sequence rough-in plumbing, electrical conduits, pressure tests, and insulation before closing walls",
+                      "ar": "ترتيب تأسيس السباكة ومواسير الكهرباء واختبارات الضغط والعزل قبل إغلاق الجدران"
+                    },
+                    {
+                      "en": "Explain why tiling or painting over uncured render and damp screeds causes blistering and debonding",
+                      "ar": "توضيح سبب تقشّر الدهان وتفكك البلاط عند التنفيذ فوق قصارة أو تسوية غير مكتملة المعالجة"
+                    },
+                    {
+                      "en": "Build realistic lead times and weather buffers into renovation schedules without rushing safety steps",
+                      "ar": "إدراج فترات انتظار واقعية واحتياطيات للطقس في جداول الترميم دون اختصار خطوات السلامة"
+                    }
+                  ],
+                  "requires": [
+                    "const-floor-screeds-and-falls",
+                    "const-material-takeoffs-wastage"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-site-inspection-checklists",
+                  "title": {
+                    "en": "Hold Points, Substrate Tests, and Tolerance Checks",
+                    "ar": "نقاط التوقف وفحوص الأسطح ومطابقة السماحيات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Define mandatory hold points where work pauses until substrate flatness, dampness, or tests pass",
+                      "ar": "تحديد نقاط التوقف الإلزامية التي ينتظر عندها العمل حتى يجتاز السطح فحص الاستواء والرطوبة"
+                    },
+                    {
+                      "en": "Use straightedges, moisture meters, and raking light systematically to spot defects before handover",
+                      "ar": "استخدام المسطرة المستقيمة وأجهزة الرطوبة والإضاءة المائلة لرصد العيوب قبل التسليم"
+                    },
+                    {
+                      "en": "Log dated photos and corrective notes objectively so trades correct issues without disputes",
+                      "ar": "توثيق صور مؤرخة وملاحظات تصحيحية موضوعية لمعالجة العيوب دون خلافات"
+                    }
+                  ],
+                  "requires": [
+                    "const-trade-sequencing-curing-gates"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "const-l4-professional-handover",
+              "title": {
+                "en": "Defects Liability, Moisture Logs, and Client Handover",
+                "ar": "فترة الضمان وسجلات الرطوبة وتسليم العمل"
+              },
+              "summary": {
+                "en": "Record waterproofing tests cleanly, hand over practical maintenance guides for finishes and joints, and keep subcontractor safety briefings and documentation complete.",
+                "ar": "وثّق اختبارات العزل المائي بدقة، وسلّم أدلة صيانة عملية للتشطيبات والفواصل، وحافظ على اكتمال إرشادات السلامة ووثائق المقاولين الفرعيين."
+              },
+              "lessons": [
+                {
+                  "slug": "const-water-testing-acceptance",
+                  "title": {
+                    "en": "Flood-Test Planning, Documentation, and Sign-Off Records",
+                    "ar": "تخطيط اختبار الغمر والتوثيق ومحاضر الاعتماد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how standing-water flood testing verifies wet-room and roof membranes before finishes cover them",
+                      "ar": "توضيح دور اختبار الغمر بالماء الراكد في التحقق من سلامة عزل الحمامات والأسطح قبل تغطيته"
+                    },
+                    {
+                      "en": "Record datum marks, ceiling checks underneath, photo dates, and witness sign-offs accurately",
+                      "ar": "توثيق علامات المنسوب وفحص الأسقف السفلية وتواريخ الصور وتواقيع الشهود بدقة"
+                    },
+                    {
+                      "en": "Describe how failed tests lead to root-cause repair and a full re-test rather than patch cover-ups",
+                      "ar": "وصف معالجة فشل الاختبار عبر إصلاح السبب الجذري وإعادة الاختبار كاملًا بدل التغطية السريعة"
+                    }
+                  ],
+                  "requires": [
+                    "const-roof-membrane-systems",
+                    "const-site-inspection-checklists"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "const-warranties-maintenance-plans",
+                  "title": {
+                    "en": "Coating Care, Movement-Joint Renewal, and Client Guides",
+                    "ar": "العناية بالطلاءات وتجديد فواصل الحركة وأدلة العميل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish manufacturer product warranties from workmanship defects liability conditions",
+                      "ar": "التمييز بين ضمان الشركة المصنّعة للمنتج والتزامات ضمان جودة التنفيذ"
+                    },
+                    {
+                      "en": "Prepare clear client schedules for roof-drain clearing, stone resealing, and silicone joint renewal",
+                      "ar": "إعداد جداول واضحة للعميل لتنظيف مصارف الأسطح وإعادة عزل الحجر وتجديد السيليكون"
+                    },
+                    {
+                      "en": "Archive spare tile codes, paint formulas, and hidden-pipe maps inside the handover pack",
+                      "ar": "حفظ رموز البلاط الاحتياطي ومواصفات الدهان وخرائط الأنابيب المخفية ضمن ملف التسليم"
+                    }
+                  ],
+                  "requires": [
+                    "const-water-testing-acceptance"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "const-managing-contractors-safety",
+                  "title": {
+                    "en": "Subcontractor Safety Briefings, Method Statements, and Records",
+                    "ar": "إرشادات سلامة المقاولين الفرعيين وبيانات العمل والسجلات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Verify trade licences, hazard briefs, dust controls, and emergency plans before site work starts",
+                      "ar": "التحقق من تراخيص المهن وإرشادات المخاطر وضبط الغبار وخطط الطوارئ قبل بدء العمل"
+                    },
+                    {
+                      "en": "Review written method statements and safe access certifications for high-risk or elevated scopes",
+                      "ar": "مراجعة بيانات طريقة العمل المكتوبة وشهادات الوصول الآمن للأعمال الخطرة أو المرتفعة"
+                    },
+                    {
+                      "en": "Document near-misses, variations, and sign-offs transparently across multi-trade projects",
+                      "ar": "توثيق الحوادث الوشيكة والتغييرات والموافقات بشفافية في المشاريع متعددة التخصصات"
+                    }
+                  ],
+                  "requires": [
+                    "const-assessing-alterations-safely",
+                    "const-warranties-maintenance-plans"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

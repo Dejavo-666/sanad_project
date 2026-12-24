@@ -1,0 +1,199 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you compared ceramic, porcelain, and natural stone tiles and learned how checked spirit levels, builder's squares, and diagonal checks verify room geometry. Now you can plan balanced tile layouts and safe straight cuts before mixing adhesive.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Few mistakes hurt the eye faster than starting full tiles blindly against one doorway only to finish the opposite wall with awkward razor-thin slivers. Rooms are rarely perfectly square either, so balanced centre lines, a quick dry layout, and clean scoring prevent waste, crooked seams, and uneven shade patches before a single bucket opens.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Snapping balanced centre lines to avoid narrow perimeter slivers",
+      "body": "Measure between opposite walls at both ends and mark their exact midpoints; snapping chalk lines connecting those midpoints divides the floor into four balanced quadrants. Check corner squareness by comparing opposite diagonals across the chalk cross rather than assuming room walls meet at true right angles.\n\nIf starting along the centre line puts tiny fragile slivers against the far wall or tub edge, shift the entire starting line cleanly by half a tile width so both opposite borders finish evenly with generous balanced cut pieces. Balanced perimeter cuts look intentional, hide slight wall bow, and resist cracking better than skinny narrow strips."
+    },
+    {
+      "type": "text",
+      "heading": "Dry-laying tiles with spacers to inspect shade variation and pattern flow",
+      "body": "Before opening any adhesive sack, open several tile cartons from matching dye-lot codes together and shuffle tiles gently between boxes so natural tone variation distributes evenly rather than grouping light boxes on one side and dark boxes beside the door.\n\nSet one complete row lengthwise and one crosswise dry on the floor using the exact plastic spacers chosen for the grout width printed on the tile box. Step back beside the doorway to verify cut widths around cabinets, floor drains, thresholds, and exposed corners—moving a line before mixing saves throwing away costly cut tiles later."
+    },
+    {
+      "type": "text",
+      "heading": "Manual score-and-snap cutters versus wet-saw dust safety",
+      "body": "For straight cuts across ordinary glazed ceramic wall tiles and many light floor tiles, a sturdy manual score-and-snap tile cutter works quietly with zero airborne dust: measure carefully, roll the sharp scoring wheel steadily once along the glazed face using firm uniform pressure, then depress the breaker bar cleanly along the scored seam.\n\nDense thick porcelain, textured stone, and L-shaped corner notches around doorways require wet diamond tile saws or appropriate tile nippers. Wet saws flood the cutting edge with clean water to cool the diamond blade and suppress deadly airborne silica dust—never dry-cut tiles indoors with unguarded grinders, and always wear impact eye protection, ear defenders, cut-resistant dry gloves for handling raw edges, and a fitted dust respirator whenever dry scoring or shaping creates fine powder."
+    },
+    {
+      "type": "warning",
+      "body": "Freshly cut ceramic and porcelain tile edges are razor-sharp like broken glass—wear protective gloves and handle cut pieces carefully. Never dry-cut porcelain, ceramic, or stone tiles indoors with a handheld grinder, because silica dust harms lungs permanently; use wet-cutting methods outdoors with hearing and eye protection."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Find room midpoints, check diagonal squareness, and shift lines to eliminate thin edge slivers.",
+        "Mix tiles from several matching-batch cartons together during dry layout for even shade flow.",
+        "Use a quiet dust-free manual score-and-snap cutter for straight cuts on standard ceramic tiles.",
+        "Cut dense stone or notches with wet water-cooled blades outdoors wearing eye and ear protection."
+      ],
+      "bad": [
+        "Starting full tiles straight off one crooked wall without measuring what lands on the far side.",
+        "Emptying one carton completely at a time so subtle firing shade shifts form boxy floor patches.",
+        "Rolling the manual cutter scoring wheel repeatedly back and forth, chipping brittle glaze badly.",
+        "Dry-cutting dense porcelain tiles inside an enclosed bathroom with an unwatered angle grinder."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Clean layout sequence prior to opening tile adhesive",
+      "items": [
+        "Verify matching dye-lot cartons, inspect dry clean floors, and snap balanced chalk centre lines.",
+        "Check opposite corner diagonals and shift reference lines by half a tile if thin slivers appear.",
+        "Dry-lay sample cross rows with spacers, blending tiles from multiple cartons to spot awkward cuts.",
+        "Mark neat cut lines cleanly and cut straight ceramic pieces on a manual score-and-snap cutter."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "High angled daylight view of a clean flat indoor concrete floor showing pale ceramic floor tiles laid out dry with neat blue plastic cross spacers along chalked centre reference lines near a doorway, no adhesive, no people.",
+            "alt": "Dry floor tile layout using cross spacers along balanced chalk reference lines."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close daylight bench view of a sturdy manual rail score-and-snap tile cutter holding a pale ceramic tile cleanly against its square guide fence ready to score straight across, protective gloves resting beside it, no people.",
+            "alt": "Manual score-and-snap tile cutter aligned cleanly with a ceramic tile."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Balancing opposite border cuts with centre-line shifting",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "mid", "label": "Mark wall midpoints", "kind": "source" },
+          { "id": "dry", "label": "Dry lay cross rows", "kind": "part" },
+          { "id": "shift", "label": "Shift half tile if slim", "kind": "control" },
+          { "id": "even", "label": "Wide balanced end cuts", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "mid", "to": "dry", "kind": "mechanical" },
+          { "from": "dry", "to": "shift", "kind": "mechanical" },
+          { "from": "shift", "to": "even", "kind": "mechanical" }
+        ],
+        "notes": {
+          "dry": "Spacers keep grout width realistic during dry trials.",
+          "shift": "Equal wider border tiles hide slight out-of-square walls."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Dry layout",
+          "original": "Dry layout / dry run",
+          "meaning": "Setting loose tiles with spacers over chalk lines before mixing adhesive to confirm balanced cuts and colours."
+        },
+        {
+          "term": "Score-and-snap",
+          "original": "Manual rail tile cutter",
+          "meaning": "A quiet bench tool that scores one crisp shallow line across tile glaze before snapping cleanly downward."
+        },
+        {
+          "term": "Sliver cut",
+          "original": "Narrow sliver tile",
+          "meaning": "An awkward tiny strip left along a wall edge that looks uneven and cracks easily under everyday traffic."
+        },
+        {
+          "term": "Box blending",
+          "original": "Shuffle / blend cartons",
+          "meaning": "Drawing tiles evenly from multiple opened boxes so minor natural shade differences blend seamlessly."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always snap balanced centre lines and shift by half a tile if needed so opposite walls hold generous matching cuts.",
+    "Blend tiles across several matching-batch boxes during dry layout with real spacers in place.",
+    "Manual score-and-snap cutters give clean, dust-free straight ceramic cuts with one firm scoring pass.",
+    "Use wet water-cooled diamond saws for dense porcelain or notches, never dry indoor grinding."
+  ],
+  "exercise": {
+    "title": "Plan a balanced dry tile layout on paper or with cardboard",
+    "steps": [
+      "Measure one rectangular hallway or bathroom floor area roughly on paper, noting where the main doorway sits.",
+      "Sketch perpendicular centre lines and check how equal tile widths sit toward both side walls.",
+      "Shift your drawn starting line by half a tile width to compare skinny edge strips against generous symmetrical cuts.",
+      "Write down the safety gear and dust-control choice separating straight manual scoring from cutting thick porcelain notches."
+    ],
+    "doneWhen": "You have a scaled layout sketch showing balanced perimeter cuts and safe cutting choices.",
+    "safety": [
+      "Work purely on paper or light cardboard cut-outs without handling bare sharp cut ceramic edges or powered saws.",
+      "Keep dry walkways open when measuring rooms with steel tape blades.",
+      "Never operate wet saws or grinders without proper guards, eye protection, ear protection, and water dust control."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you shift your chalk centre line by half a tile if a dry run reveals tiny narrow slivers along opposite walls?",
+      "options": [
+        "Wider balanced border cuts look cleaner and resist cracking better",
+        "Shifting lines cuts down the total amount of floor adhesive needed",
+        "Narrow edge strips dry much slower than central whole room tiles",
+        "Centre-shifted rows eliminate diagonal squareness checks cleanly"
+      ],
+      "answer": 0,
+      "explanation": "Re-centring turns fragile skinny strips into broad, strong perimeter cuts that hide slightly crooked room walls."
+    },
+    {
+      "id": "q2",
+      "question": "Why do tilers pull tiles alternately from several matching-batch cartons during installation?",
+      "options": [
+        "Opened cartons let cold dry room air shrink glaze slightly flat",
+        "Blending spreads slight natural tone variation evenly across rooms",
+        "Switching boxes prevents diamond saw blades from losing sharpness",
+        "Separate cartons contain opposite angled plastic spacer widths"
+      ],
+      "answer": 1,
+      "explanation": "Even matching dye lots show subtle variations; shuffling avoids visible square patches of slightly lighter or darker tiles."
+    },
+    {
+      "id": "q3",
+      "question": "What happens if you roll a manual tile cutter's scoring wheel back and forth repeatedly across the same ceramic line?",
+      "options": [
+        "Repeated rolling softens tough thick porcelain cores cleanly inside",
+        "Double passes keep brittle red clay straight without side snapping",
+        "Multiple tracks chip the glaze jaggedly and spoil clean breaking",
+        "Extra wheel pressure welds raw ceramic edges smoothly shut again"
+      ],
+      "answer": 2,
+      "explanation": "One steady continuous scoring pass creates a single crisp stress line so the breaker snaps smoothly along the glaze."
+    },
+    {
+      "id": "q4",
+      "question": "Why should dense porcelain tiles never be dry-cut inside a closed bathroom using a handheld grinder?",
+      "options": [
+        "Indoor electric sockets lower the rotational speed of diamond discs",
+        "Dry cutting fades porcelain surface colours straight into pale grey",
+        "Waterless discs stay too cool to slice through glazed clay cleanly",
+        "Fine airborne silica dust harms lungs permanently in enclosed rooms"
+      ],
+      "answer": 3,
+      "explanation": "Porcelain releases hazardous crystalline silica clouds when ground dry; wet cutting outdoors controls deadly dust."
+    },
+    {
+      "id": "q5",
+      "question": "Why do tilers insert actual plastic spacers during a quick dry layout check before mixing adhesive?",
+      "options": [
+        "Small joint gaps add up across long rows and shift perimeter cuts",
+        "Plastic spacers flatten humps along bare concrete slabs overnight",
+        "Spacers lock loose dry tiles safely so nobody slips while walking",
+        "Dry spacing predicts how thick wet polymer paste spreads beneath"
+      ],
+      "answer": 0,
+      "explanation": "Omitting grout-joint widths during a dry trial makes accumulated positions drift noticeably by the time you reach the far wall."
+    }
+  ]
+}

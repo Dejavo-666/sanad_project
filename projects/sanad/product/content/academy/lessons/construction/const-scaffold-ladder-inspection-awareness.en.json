@@ -1,0 +1,187 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you saw how roof and facade checks remain grounded for beginners and why falls from height remain a leading cause of severe construction injuries. This final Level 2 lesson teaches how to recognise safe scaffold components and spot dangerous access setups from safe ground.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "You never need to assemble a scaffold yourself to stay safe around one—being able to glance at a contractor's setup and spot a missing guardrail, crooked base plate, or risky ladder angle protects everyone passing underneath. This observation-only lesson introduces the parts of safe access systems and explains why certified specialists handle all erection, inspection, and tagging.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Naming the visible parts of a safe scaffold system from ground level",
+      "body": "A properly designed metal tube or modular scaffold spreads loads safely down into solid ground through layered components. At the very bottom sit flat timber sole boards bridging soft earth or paving so vertical legs cannot punch downward; directly above each sole board sits a flat steel base plate cradling the upright vertical post called a standard.\n\nHorizontal tubes called ledgers and transoms link standards solidly together to carry full flat boarded working platforms—leaving no wide tipping gaps. Diagonal bracing tubes cross frames obliquely to stop the whole frame racking sideways like a loose parallelogram. Around every working deck sit top guardrails, mid-rails, and bottom toe boards preventing both people and dropped trowels or bricks from falling off the edge."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising dangerous ladder habits around homes and work sites",
+      "body": "Even short portable ladders cause catastrophic injuries when misused. Common red flags visible straight from ground level include unstable footing sitting across soft mud, uneven bricks, or wet smooth tiles; leaning angles set far too steep (tipping backward) or too shallow (kicking feet outward); missing top ties or stabilisers; and worn, bent, mud-coated, or wet rungs.\n\nTwo more habits injure people constantly: overreaching sideways instead of stepping down to reposition, and carrying heavy mortar buckets or wide drywall sheets single-handed instead of keeping three steady points of contact. Remember also never to step onto the top cap of a freestanding stepladder or rest ladders near live overhead electrical lines."
+    },
+    {
+      "type": "text",
+      "heading": "Why erecting, altering, inspecting, and tagging scaffolds need certified personnel",
+      "body": "Scaffolding looks simple like giant metal shelving, yet wind loading, tie-in wall anchors, base soil bearing, plank spans, and safe load ratings depend strictly on training and manufacturer calculations. Removing just one diagonal brace or tie bar so a plasterer reaches a window faster can destabilise an entire wall elevation.\n\nCompetent certified scaffolders assemble, modify, and inspect scaffolds at scheduled intervals and after severe storms—affixing a visible weatherproof inspection tag (commonly green for safe, red for do-not-use) near every entry ladder. Never alter a frame yourself, never step onto untagged or red-tagged platforms, and cordon the ground area below if anything looks bent, rusted, loose, or incomplete."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: never assemble, modify, loosen ties on, or use any scaffolding, tower, or roof ladder yourself unless properly trained, equipped, and certified. Stay well clear of overhead power lines and incomplete untagged frames, and tell the site supervisor immediately if you see missing guardrails, loose planks, or sinking base plates."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Verify solid timber sole boards, steel base plates, diagonal bracing, and full guardrails from ground level.",
+        "Confirm a current signed safe-access tag sits beside entry points before any authorised worker uses it.",
+        "Spot overhead electrical lines, soft wet ground, and falling-object danger zones underneath access areas.",
+        "Leave every scaffold erection, adjustment, inspection, and sign-off strictly to certified specialists."
+      ],
+      "bad": [
+        "Ignoring missing mid-rails, absent toe boards, or missing wooden sole boards resting on soft garden earth.",
+        "Allowing anyone to loosen diagonal bracing tubes temporarily just to pass heavy tools past a corner.",
+        "Setting a metal extension ladder on wet smooth courtyard tiles directly beneath overhead power cables.",
+        "Approaching or stepping onto an unfinished or red-tagged scaffold awaiting certified safety inspection."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Load and safety components of a standard scaffold bay",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "rail", "label": "Guardrails and toe boards", "thickness": "thin" },
+          { "id": "deck", "label": "Full flat boarded platform", "thickness": "thin" },
+          { "id": "frame", "label": "Standards, ledgers, bracing", "thickness": "thick" },
+          { "id": "base", "label": "Steel base plates on sole boards", "thickness": "thin" },
+          { "id": "ground", "label": "Firm compacted ground below", "thickness": "medium" }
+        ],
+        "notes": {
+          "rail": "Protects both workers and tools falling toward ground paths.",
+          "base": "Sole boards spread heavy point loads over soft or paved earth."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Ground-level view of safe scaffold base plates, bracing, and rails",
+      "picture": {
+        "brief": "Clear daylight ground-level view of a tidy empty metal facade scaffold outside a rendered house showing timber sole boards, steel base plates, diagonal cross braces, full deck planks, guardrails, and toe boards neatly fitted, no people.",
+        "alt": "Empty metal scaffold showing sole boards, base plates, diagonal braces, guardrails, and toe boards."
+      },
+      "caption": "Every visible layer—sole boards, base plates, diagonal bracing, full decking, rails, and toe boards—works together."
+    },
+    {
+      "type": "image",
+      "heading": "Unsafe ladder placement resting across unstable loose blocks",
+      "picture": {
+        "brief": "Daylight ground-level caution photo showing an empty aluminium ladder propped crookedly on soft uneven dirt and a loose spare concrete block beside an exterior wall, completely unused as a hazard example, no people.",
+        "alt": "Empty ladder resting unstably on soft earth and a loose block shown as a hazard example."
+      },
+      "caption": "Uneven footing, wet tiles, missing ties, and loose blocks underneath feet cause sudden severe tipping falls."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Sole board",
+          "original": "Sole board / timber pad",
+          "meaning": "A wide flat timber plank placed under steel base plates to spread leg load safely over soil or paving."
+        },
+        {
+          "term": "Standard and ledger",
+          "original": "Scaffold standards and ledgers",
+          "meaning": "Standards are the vertical load-carrying legs; ledgers are horizontal tubes tying legs together lengthwise."
+        },
+        {
+          "term": "Toe board",
+          "original": "Toe board",
+          "meaning": "A low upright barrier along platform edges stopping bricks, hammers, or boots from sliding off overhead."
+        },
+        {
+          "term": "Scaffold tag",
+          "original": "Inspection status tag",
+          "meaning": "A visible holder showing whether a certified inspector marked the scaffold safe to use or off-limits."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Safe scaffolds stack sole boards, base plates, standards, ledgers, diagonal bracing, full decks, guardrails, and toe boards.",
+    "Unstable footing, steep or shallow lean angles, missing ties, wet rungs, and overreaching cause severe ladder falls.",
+    "Even one removed diagonal brace or loosened tie compromises an entire wall scaffold under wind or weight.",
+    "Only certified scaffolders assemble, modify, inspect, and tag access equipment; observers stay on firm ground."
+  ],
+  "exercise": {
+    "title": "Sketch safe scaffold anatomy and a ground-level hazard check",
+    "steps": [
+      "On paper away from work sites, draw a simple side view of one scaffold bay and name all six key parts: sole board, base plate, standard, ledger, diagonal brace, and guardrail with toe board.",
+      "List five red-flag ladder hazards you can recognise instantly from safe ground level around homes or streets.",
+      "Explain in two sentences why leaving out a single diagonal brace or resting legs across loose hollow blocks creates severe danger.",
+      "Write down what you would say to pause work immediately if an incomplete or untagged frame appeared outside your home."
+    ],
+    "doneWhen": "You have sketched a labelled scaffold bay and recorded a five-point grounded hazard checklist.",
+    "safety": [
+      "Complete this exercise strictly on paper at home away from elevated work zones, streets, or active construction bays.",
+      "Never touch, shake, adjust, or use any scaffolding, temporary tower, or outdoor ladder during observation.",
+      "Keep children and visitors well outside falling-object zones underneath any exterior access frame."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why are flat timber sole boards placed directly underneath metal scaffold base plates on earth or garden paving?",
+      "options": [
+        "Raising lowest steel tubes cleanly above damp morning dew drops",
+        "Spreading vertical leg loads wider so feet cannot sink or shift",
+        "Insulating heavy horizontal ledgers smoothly against wind noise",
+        "Marking exact paint colour boundaries beside lower garden beds"
+      ],
+      "answer": 1,
+      "explanation": "Sole boards prevent concentrated scaffold leg pressure from punching downward into softer ground or cracking paving slabs."
+    },
+    {
+      "id": "q2",
+      "question": "What critical job do diagonal cross-bracing tubes perform inside a metal scaffold frame?",
+      "options": [
+        "Holding weather sheets clear of open windows",
+        "Supporting bright safety tags visibly beside bottom entry stairs",
+        "Stopping the frame from swaying or racking sideways under load",
+        "Providing smooth gripping rails for carrying heavy plaster tubs"
+      ],
+      "answer": 2,
+      "explanation": "Triangular diagonal bracing locks vertical and horizontal tubes rigidly so sideways push or wind cannot fold the structure."
+    },
+    {
+      "id": "q3",
+      "question": "What is the main safety role of upright toe boards fitted along every open edge of a scaffold platform?",
+      "options": [
+        "Stopping tools or debris sliding off onto people below",
+        "Guiding tape measures beside tall plaster",
+        "Replacing upper guardrails cleanly along sunny sheltered roof edges",
+        "Helping painters carry dry aluminium ladders across upper floors"
+      ],
+      "answer": 0,
+      "explanation": "Toe boards guard people passing below against falling bricks, hammers, and slips at deck height."
+    },
+    {
+      "id": "q4",
+      "question": "Who is authorised to remove a tie bar, replace a plank, or sign off a scaffold as safe after a strong storm?",
+      "options": [
+        "Any homeowner looking up from the patio",
+        "The painter finishing exterior window trim before sunset arrives",
+        "The delivery driver stacking fresh bags neatly beside the frame",
+        "A certified scaffolder trained to inspect and tag frames"
+      ],
+      "answer": 3,
+      "explanation": "Altering or approving access scaffolds requires certified competence and formal inspection tags before anyone uses the deck."
+    },
+    {
+      "id": "q5",
+      "question": "Why does resting a ladder across loose blocks or carrying heavy buckets up with one hand create severe risk?",
+      "options": [
+        "Wet metal rungs expand wider during breezy bright garden mornings",
+        "Unstable footing tips and breaks steady three-point contact",
+        "Heavy buckets scratch dull paint along soft upper window frames",
+        "Aluminium legs absorb excess ground moisture inside muddy soil"
+      ],
+      "answer": 1,
+      "explanation": "Sudden footing collapse or losing three-point contact causes immediate falls onto hard ground even at modest heights."
+    }
+  ]
+}

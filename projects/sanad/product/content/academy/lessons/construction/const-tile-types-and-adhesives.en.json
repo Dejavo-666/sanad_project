@@ -1,0 +1,194 @@
+{
+  "minutes": 15,
+  "recap": "In an earlier lesson you learned how measuring tapes, straightedges, and checked spirit levels verify flat walls and square floors. Those straight checks matter directly when choosing and bedding ceramic, porcelain, or natural stone tiles.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Two tiles resting on a showroom shelf may share the exact same shiny colour yet behave completely differently once stuck onto a shower wall or courtyard patio. Dense porcelain ignores plain wall paste, porous marble drinks stains and coloured grout, and lazy dabs of thick mortar leave hollow corners ready to crack under one dropped mug. Reading tile boxes and adhesive bags prevents expensive rework.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Telling apart glazed ceramic, dense porcelain, and natural stone tiles",
+      "body": "Glazed ceramic tiles press softer red or white clay baked under a decorative glass-like glaze. They cut effortlessly on manual score-and-snap tools and suit most indoor walls and light-duty bathrooms—yet unglazed clay edges absorb water quickly and chip easily on busy driveways or outdoor frost zones.\n\nPorcelain tiles fire denser refined clay at higher heat until nearly waterproof and remarkably hard across their entire thickness. That toughness makes porcelain ideal for busy floors, wet rooms, kitchens, and outdoor patios, though cutting or drilling takes sharper blades and plain cement paste barely grips its smooth low-porosity back. Natural stone—such as marble, travertine, limestone, and granite—brings unique natural veining and outdoor elegance, yet calcareous stones react with acidic cleaners and need breathable sealing before grouting."
+    },
+    {
+      "type": "text",
+      "heading": "Reading tile boxes and matching flexible or water-resistant adhesives",
+      "body": "Always check tile cartons for batch or shade codes, slip-resistance icons for wet floors, indoor-versus-outdoor frost suitability, and floor-wear ratings before opening boxes—mixing two dye batches leaves noticeable shade patches across one room.\n\nTurn to the adhesive bag next: ready-mixed bucket pastes dry strictly by air evaporation and suit only small ceramic wall tiles in dry kitchens or splashbacks—never large porcelain, submerged showers, or outdoor slabs. Powdered cement-based adhesives cure chemically by hydration; polymer-modified and deformable grades carry stronger bond grip and slight flexibility so dense porcelain stays anchored across warm radiant floors, drywall backings, and sunny outdoor terraces."
+    },
+    {
+      "type": "text",
+      "heading": "Why spot-dabs of mortar leave hollow voids that crack corners",
+      "body": "A shortcut seen too often on rushed repairs is placing four or five thick mortar dabs ('dot-and-dab') behind each tile and tapping corners down flush. While the front looks flat on day one, huge empty pockets sit right underneath unsupported tile edges and centres.\n\nThe moment someone steps in firm shoes or drops a pan above one hollow corner, the rigid brittle tile bends slightly into thin air and snaps cleanly. Hollow cavities behind bathroom tiles also trap leaking condensation and cold mould. Solid notched-trowel bedding transfers adhesive continuously across nearly the whole back face so every tile edge sits supported down into solid ground."
+    },
+    {
+      "type": "warning",
+      "body": "Never lay smooth glossy wall tiles onto wet shower floors where slippery surfaces create serious fall hazards—check slip-resistance ratings on the carton first. Wear eye protection, waterproof gloves, and a fitted respirator when mixing powdered tile adhesive or handling cut ceramic edges."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match dense porcelain tiles with powdered polymer-modified adhesive suited to wet or outdoor areas.",
+        "Buy extra matching tiles from the exact same shade and batch code stamped on the carton.",
+        "Check slip ratings for shower floors and seal porous natural stone prior to applying grout.",
+        "Aim for continuous solid adhesive coverage underneath tile backs, edges, and corners."
+      ],
+      "bad": [
+        "Setting large heavy porcelain floor tiles using ready-mixed tub paste meant for small wall splashbacks.",
+        "Spotting five quick blobs of thick mortar behind each tile corner instead of full combed bedding.",
+        "Washing natural marble or limestone floors with sharp acidic vinegar or harsh descaling cleaners.",
+        "Installing glossy smooth indoor wall ceramic tiles straight across a wet sloped shower floor."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Continuous adhesive bedding versus cracked spot-dab voids",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            { "id": "rtile", "label": "Tile edge and centre", "thickness": "thin" },
+            { "id": "rbed", "label": "Full combed adhesive bed", "thickness": "medium" },
+            { "id": "rsub", "label": "Flat primed substrate", "thickness": "thick" }
+          ]
+        },
+        "wrong": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            { "id": "wtile", "label": "Unsupported corner spans", "thickness": "thin" },
+            { "id": "wdab", "label": "Empty air beside spot-dabs", "thickness": "medium" },
+            { "id": "wsub", "label": "Uneven substrate behind", "thickness": "thick" }
+          ]
+        },
+        "reason": "Spot-dabs leave hollow pockets under tile corners that snap under point loads and trap hidden damp."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Ceramic, dense porcelain, and natural stone tile backs compared",
+      "picture": {
+        "brief": "Clear overhead daylight close-up showing three upside-down tile corners spaced neatly on a dry light bench: warm reddish clay ceramic tile back, dense pale grey porcelain back, and textured porous cream natural travertine stone back, no people.",
+        "alt": "Backs of ceramic, dense porcelain, and porous natural stone tiles compared side by side."
+      },
+      "caption": "Porosity differences on the underside explain why porcelain demands polymer-modified powdered adhesive."
+    },
+    {
+      "type": "image",
+      "heading": "Full notched ridges preventing hollow unsupported corners",
+      "picture": {
+        "brief": "Close daylight angled view of grey tile adhesive combed cleanly into uniform straight parallel ridges with a steel notched trowel across a clean flat concrete floor slab next to one neatly stacked porcelain tile, no people.",
+        "alt": "Straight parallel ridges of combed tile adhesive spread evenly across a flat floor."
+      },
+      "caption": "Combed continuous ridges collapse flat when pressed, leaving zero hollow air pockets under edges."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Porcelain tile",
+          "original": "Porcelain tile",
+          "meaning": "A high-fired dense tile with extremely low water absorption requiring polymer-modified adhesive for lasting bond."
+        },
+        {
+          "term": "Spot-dabbing",
+          "original": "Dot-and-dab bedding",
+          "meaning": "Placing isolated mortar blobs behind a tile instead of continuous combed coverage—leaving fragile hollow pockets."
+        },
+        {
+          "term": "Deformable adhesive",
+          "original": "Flexible / polymer adhesive",
+          "meaning": "A powdered cement adhesive enriched with polymers to grip dense tiles and absorb minor thermal flexing."
+        },
+        {
+          "term": "Batch shade code",
+          "original": "Dye lot / calibre code",
+          "meaning": "The carton mark identifying tiles fired together so colours and exact sizes match cleanly across a room."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Ceramic suits dry/light walls; dense porcelain resists heavy floors and frost; porous stone requires sealing and gentle cleaners.",
+    "Always verify shade batch codes, slip ratings, and indoor/outdoor suitability printed on tile cartons.",
+    "Ready-mixed tub paste dries by air and fails under large porcelain or constant wetness; use polymer-modified powdered adhesive.",
+    "Spot-dabbed mortar blobs leave hollow air voids under tile corners that snap cleanly under ordinary impacts."
+  ],
+  "exercise": {
+    "title": "Compare household tile textures, sounds, and carton ratings",
+    "steps": [
+      "Look at two tiled areas in your home (for example a kitchen splashback, bathroom floor, or outdoor patio entrance).",
+      "Inspect surface glaze shine, slip feel when dry, and visible edge thickness to guess ceramic, porcelain, or natural stone.",
+      "Tap gently across several floor tile centres and corners with a wooden pencil eraser or plastic handle—note clear solid thuds versus hollow ringing spots.",
+      "Record why hollow sounds warn of spot-dab voids and note what carton icons you would check before buying spare boxes."
+    ],
+    "doneWhen": "You have compared two tiled rooms by material, floor-safety grip, and hollow-spot tapping checks.",
+    "safety": [
+      "Tap tiles softly using a light plastic or wooden eraser end—never strike tiles with metal hammers or tools.",
+      "Keep dry feet steady during inspection and never test slippery wet shower floors while barefoot.",
+      "Leave loose cracked tiles alone until safely repaired so sharp glaze edges cannot cut skin."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does dense low-porosity porcelain tile usually require powdered polymer-modified adhesive instead of plain tub paste?",
+      "options": [
+        "Ready-mixed paste dries only in air and grips dense porcelain weakly",
+        "Porcelain reacts chemically with white plastic lids inside ready tubs",
+        "Polymer powders turn grey grout seams permanently glossy and smooth",
+        "Tub paste shrinks fast enough to shatter thick stone floor slabs"
+      ],
+      "answer": 0,
+      "explanation": "Dense porcelain backs barely absorb moisture, so air-drying wall paste stays soft and lacks chemical grip compared with polymer powder."
+    },
+    {
+      "id": "q2",
+      "question": "What long-term risk comes from setting floor tiles with five isolated blobs of mortar ('dot-and-dab') behind each piece?",
+      "options": [
+        "Excess grout stains the front ceramic glaze along bright sunny walls",
+        "Hollow pockets leave corners unsupported so tiles snap under weight",
+        "Continuous mortar bonds hold tiles too tightly for gentle removal",
+        "Adhesive ridges shrink upward and tilt the floor flat toward drains"
+      ],
+      "answer": 1,
+      "explanation": "Unsupported corners flex slightly over hollow air pockets under footsteps or dropped pans, cracking brittle tiles cleanly."
+    },
+    {
+      "id": "q3",
+      "question": "Why should natural marble or limestone floors never be cleaned with sharp acidic vinegar or harsh descalers?",
+      "options": [
+        "Acids soften the underlying concrete screed slab right underneath",
+        "Mild household acids leave sticky rubber residue across flat grout",
+        "Calcareous natural stone etches and dulls rapidly on acid contact",
+        "Natural stone absorbs clear acid fumes and turns bright terracotta"
+      ],
+      "answer": 2,
+      "explanation": "Marble and limestone react directly with acids, permanently etching polished faces dull unless neutral stone cleaners are used."
+    },
+    {
+      "id": "q4",
+      "question": "Why do installers check dye-lot batch codes printed on tile cartons before beginning a full floor layout?",
+      "options": [
+        "Different batches ship with incompatible sharp ceramic backing ribs",
+        "Older carton ink predicts how fast wet adhesive cures in winter",
+        "Carton codes tell you which tile edges require acidic acid washing",
+        "Mixing separate kiln firings leaves visible shade shifts across rooms"
+      ],
+      "answer": 3,
+      "explanation": "Slight kiln firing changes alter tile tone and exact sizing; blending matched batch codes keeps one room visually uniform."
+    },
+    {
+      "id": "q5",
+      "question": "What makes smooth glossy indoor wall ceramic tiles unsafe when installed directly onto a wet sloped shower floor?",
+      "options": [
+        "Smooth glaze turns dangerously slick underfoot under soapy wet water",
+        "Porcelain wall adhesives fail to bond flat ceramic across warm rooms",
+        "Shower water strips red clay straight up out of thick glossy faces",
+        "Narrow wall tiles hide clogged floor drain grilles beneath bright light"
+      ],
+      "answer": 0,
+      "explanation": "Floor tiles carry tested slip-resistance ratings suited to soapy wet footing—glossy wall glaze creates severe fall danger."
+    }
+  ]
+}

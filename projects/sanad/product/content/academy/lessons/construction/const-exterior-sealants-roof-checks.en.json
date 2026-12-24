@@ -1,0 +1,191 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you traced rainwater leaks through building envelopes and learned why roof edges and heights fall outside beginner work. Now you will inspect exterior wall cracks, parapet caps, and roof drainage warning signs strictly from safe grounded viewpoints.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Many damp ceilings blamed on broken pipes actually begin outdoors at a single leaf-choked roof scupper, split parapet coping joint, or open window-head sealant seam. Watching carefully from firm ground with daylight and a camera zoom catches early exterior leak paths long before serious rot or plaster collapse happens indoors.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Spotting blocked scuppers, cracked parapets, and failed flashing safely",
+      "body": "Flat and low-slope concrete roofs shed storm water through perimeter openings called scuppers, internal drain outlets, and exterior downpipes. Whenever blowing dust, nesting debris, or dry leaves choke an outlet, deep rainwater ponds against wall corners—eventually forcing itself through aged membrane laps and soaking ceiling insulation.\n\nParapet walls (low perimeter safety walls around roof edges) take brutal sun and wind exposure. From safe ground level, look upward with clear daylight or camera zoom for loose coping stones, split mortar joints along top capping, missing metal drip grooves underneath sills, or separated window flashings and vertical silicone joints where rain tracks inward behind rendered walls."
+    },
+    {
+      "type": "text",
+      "heading": "Cosmetic hairline paint cracks versus water-admitting facade gaps",
+      "body": "Not every visible line outside calls for scaffolding and major facade stripping. Faint web-like paint crazing sitting flush across dry sun-baked render generally reflects normal surface weathering and UV aging—easily noticed right where southern sun beats strongest.\n\nBy contrast, open vertical or diagonal render splits with dark damp halos, bulging hollow edges, white efflorescence streaks washing downward from window corners, or wide movement gaps beside columns let wind-driven rain funnel deep behind masonry. Track those suspicious seams with dated ground-level photographs taken after dry weather and immediately after winter rain so contractors see exact moisture paths."
+    },
+    {
+      "type": "text",
+      "heading": "Why elevated roof repairs, torching, and facade access need licensed crews",
+      "body": "Roof membrane repairs carry three severe hazards stacked together: fall danger at unprotected edges, open-flame torch fire risks on bituminous sheets, and hidden soft or deteriorated substrates underneath. High facade sealing and parapet masonry work likewise demand engineered scaffolding, edge guardrails, fall-arrest systems, and trained waterproofing specialists.\n\nNever step out onto damp slippery parapet walls, reach sideways over balcony railings, or use improvised ladders to poke leaves out of an upper scupper. Call licensed waterproofing contractors equipped with certified access gear whenever exterior maintenance sits above safe ground reach."
+    },
+    {
+      "type": "warning",
+      "body": "Observation from safe ground only: never walk onto flat roof edges, lean over parapets, use open torches near bitumen sheets, or attempt exterior wall sealing above ground level without licensed crews and certified fall protection. If you see cracked leaning parapet blocks or loose facade stone overhead, cordon the yard underneath immediately."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Inspect upper roof parapets, window flashings, and scuppers from firm ground using camera zoom.",
+        "Record dark damp trails, peeling render edges, and white salt streaks with dated photos after rain.",
+        "Keep ground-level downpipe outlets, yard grates, and splash aprons clear of leaves and soil.",
+        "Hire licensed waterproofing crews with certified access gear for elevated roof or facade work."
+      ],
+      "bad": [
+        "Stepping past unguarded roof edges in wind to check a backed-up rainwater scupper personally.",
+        "Using an unapproved flame torch near dry insulation boards or timber eaves to patch bitumen.",
+        "Painting thick household acrylic straight over wide open water-admitting exterior render splits.",
+        "Ignoring staining dripping straight down beneath window-frame silicone gaps or parapet joints."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How blocked roof drainage drives water beneath parapet walls",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "leaf", "label": "Debris chokes roof scupper", "kind": "source" },
+          { "id": "pond", "label": "Rain ponds against parapet", "kind": "control" },
+          { "id": "split", "label": "Split lap or failed cap", "kind": "part" },
+          { "id": "leak", "label": "Indoor ceiling damp rings", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "leaf", "to": "pond", "kind": "water" },
+          { "from": "pond", "to": "split", "kind": "water" },
+          { "from": "split", "to": "leak", "kind": "water" }
+        ],
+        "notes": {
+          "pond": "Standing water multiplies hydrostatic leak pressure across seams.",
+          "split": "Cracked coping caps let rain enter straight behind exterior render."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Checking parapet capping and window joints from firm ground",
+      "picture": {
+        "brief": "Clear daylight upward ground-level view of an ordinary rendered residential house exterior showing a flat roof parapet edge with clean rainwater scupper spout projecting outward over a neat stone coping lip, no ladders, no people.",
+        "alt": "House exterior seen from safe ground showing roof parapet coping and outward scupper spout."
+      },
+      "caption": "Zooming from firm ground reveals dark damp drip stains or split parapet joints without leaving the floor."
+    },
+    {
+      "type": "image",
+      "heading": "Failed exterior window-sill sealant admitting wind-driven rain",
+      "picture": {
+        "brief": "Close daylight view of an accessible ground-floor exterior aluminium window corner showing aged cracked sealant pulled away from painted cement render with faint dark rain staining underneath, no people.",
+        "alt": "Cracked exterior window sealant separated from surrounding cement render with damp streaks."
+      },
+      "caption": "Open sealant gaps beside window heads and sills channel driving rain directly behind wall plaster."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Scupper",
+          "original": "Roof scupper outlet",
+          "meaning": "An opening through a parapet wall letting flat-roof storm water discharge cleanly into an exterior downpipe or spout."
+        },
+        {
+          "term": "Parapet coping",
+          "original": "Parapet coping cap",
+          "meaning": "The sloped stone, concrete, or metal cap crowning a roof parapet wall to shed rain outward away from the core."
+        },
+        {
+          "term": "Flashing",
+          "original": "Metal / sheet flashing",
+          "meaning": "Thin shaped weather-resistant strips bridging roof edges, parapets, or window openings so water runs safely outside."
+        },
+        {
+          "term": "Drip groove",
+          "original": "Throating / drip groove",
+          "meaning": "A narrow underside notch beneath window sills or copings that makes rainwater drop cleanly rather than tracking back."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Blocked roof scuppers, split parapet copings, and open window sealants drive most storm-related ceiling leaks.",
+    "Faint sun-aged paint crazing differs sharply from open damp-stained render gaps that funnel wind-driven rain inside.",
+    "Inspect elevated walls and roof outlets strictly from firm ground using clear daylight and dated camera photos.",
+    "All roof membrane torching, parapet masonry, and elevated facade sealing belong strictly to licensed crews."
+  ],
+  "exercise": {
+    "title": "Conduct a ground-level exterior envelope observation log",
+    "steps": [
+      "Walk slowly around your building exterior staying strictly on firm level ground paths in clear daylight.",
+      "Observe visible upper scuppers, downpipe joints, parapet capping lines, and accessible ground-floor window sealants using eyes or camera zoom.",
+      "Classify each mark noticed as cosmetic faded paint versus a potential water-admitting gap, damp streak, or white salt bloom.",
+      "Write down one clear reason explaining why high roof and parapet repairs go strictly to licensed waterproofing contractors."
+    ],
+    "doneWhen": "You have completed a grounded exterior observation log separating cosmetic weathering from specialist leak items.",
+    "safety": [
+      "Complete this entire inspection strictly from firm flat ground without approaching roof edges, railings, or outdoor slopes.",
+      "Observe window seals, downpipes, and upper walls visually only without leaning on brittle sills or older garden walls.",
+      "Cordon the ground area underneath and alert licensed professionals immediately for any loose facade stones or overhead cracks."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens when windblown leaves and dust choke a flat roof's parapet scupper outlet during heavy rain?",
+      "options": [
+        "Rainwater ponds deeply beside seams and leaks down into ceilings",
+        "Trapped dust dissolves smoothly and rinses white render clean",
+        "Standing roof puddles cool upper plaster hard against cracking",
+        "Downpipes draw fresh indoor room air backward through switches"
+      ],
+      "answer": 0,
+      "explanation": "Ponding pushes hydrostatic water pressure straight into aged lap seams and parapet junctions, causing indoor ceiling stains."
+    },
+    {
+      "id": "q2",
+      "question": "What is the role of a narrow drip groove cut beneath an exterior window sill or parapet coping cap?",
+      "options": [
+        "Providing shallow gripping edges for painters wrapping plastic film",
+        "Forcing rainwater to drop free instead of tracking back along walls",
+        "Venting warm room steam outward through thick concrete blockwork",
+        "Marking exact horizontal alignment lines for lower garden tiles"
+      ],
+      "answer": 1,
+      "explanation": "A clean underside drip groove breaks water surface tension so rain drops clear instead of staining and soaking lower render."
+    },
+    {
+      "id": "q3",
+      "question": "How should an untrained homeowner inspect upper roof parapets and high rainwater scuppers safely?",
+      "options": [
+        "Balancing briefly along lower balcony railings during calm wind",
+        "Reaching outward from upper bathroom casements with a broom handle",
+        "Viewing from firm ground level using clear daylight and camera zoom",
+        "Stepping out onto wet roof membranes in soft household slippers"
+      ],
+      "answer": 2,
+      "explanation": "Camera zoom and binoculars from firm ground let you log defects cleanly with zero fall exposure."
+    },
+    {
+      "id": "q4",
+      "question": "Which exterior clue suggests active water-admitting facade gaps rather than harmless dry paint weathering?",
+      "options": [
+        "Slightly pale uniform colour across a sunlit south-facing garden wall",
+        "Fine spiderwebs hanging loosely beneath sheltered porch eaves",
+        "Dry autumn leaves resting beside a flat clean courtyard drain grate",
+        "Open render cracks ringed by dark damp halos and white salt streaks"
+      ],
+      "answer": 3,
+      "explanation": "Moisture halos and efflorescence washing downward prove rainwater is entering and migrating behind exterior wall surfaces."
+    },
+    {
+      "id": "q5",
+      "question": "Why must torch-applied bituminous roof membrane repairs always be handed to licensed waterproofing contractors?",
+      "options": [
+        "They combine serious fall exposure, open-flame fire, and access risks",
+        "Household hoses deliver insufficient water to cool dry bitumen rolls",
+        "Roof insulation turns soft black under ordinary sunny morning air",
+        "Bitumen sheets refuse to bond unless laid during freezing winter rain"
+      ],
+      "answer": 0,
+      "explanation": "Elevated open-flame work beside combustible building materials and unprotected roof edges demands certified safety training."
+    }
+  ]
+}

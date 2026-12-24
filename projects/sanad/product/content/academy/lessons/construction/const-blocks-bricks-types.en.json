@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you saw how cement, sharp sand, and clean water combine into mortar instead of gravel-heavy concrete. You also learned why wall mixes and pre-bagged labels must match the exact indoor, wet, or outdoor surface.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A block is not just a grey rectangle—hollow blocks, solid blocks, aerated blocks, clay bricks, and facing stone behave very differently around water, heat, and mortar. Laying bone-dry clay brick straight onto wet mortar or picking brittle salt-damaged units ruins bond strength before the wall even finishes curing. Knowing how each unit looks, drinks water, and carries weight keeps repairs reliable.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing concrete blocks, aerated blocks, clay bricks, and facing stone",
+      "body": "Hollow concrete blocks contain open interior cores that trim lifting weight, leave space for approved reinforcement or insulation, and reduce material cost—common across interior partitions and perimeter garden walls. Solid concrete blocks carry dense mass with no hollow cores, preferred beneath heavy fixtures, lower damp-resistant courses, and jamb corners where fixings need solid grip.\n\nAerated lightweight blocks—often white or pale grey and filled with tiny sealed air bubbles—insulate well against heat and slice cleanly with special hand saws, though ordinary nails slip loose easily unless rated anchors are chosen. Fired clay bricks carry high density, warm terracotta or buff tones, and crisp rectangular faces suited to garden edging, barbecues, and visible facades. Dressed natural limestone or basalt facing stone brings rich outdoor durability and low wear, though dense irregular backs require matching mortar and experienced support to keep faces true."
+    },
+    {
+      "type": "text",
+      "heading": "How porosity and moisture suction affect dampening before laying",
+      "body": "Every masonry unit absorbs water out of fresh mortar at a different rate—known as suction. Dry clay bricks and porous aerated blocks drink mixing water instantly like a dry sponge. As soon as water leaves the mortar bed, cement hydration stops prematurely at the seam, leaving a dusty weak skin where bricks tap loose effortlessly days later.\n\nTo balance suction, experienced masons lightly dampen very thirsty clay bricks with clean water ahead of laying so cores stay slightly moist while outer faces lose shiny surface puddles. Dense engineering bricks, glazed units, and wet concrete blocks need little or no dampening; soaking them causes bricks to skate sideways across watery mortar like soap on glass. Aerated blocks normally require manufacturer-approved primers or thin-bed adhesives rather than heavy soaking."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting cracked, damaged, or salt-stained masonry units",
+      "body": "Inspect deliveries carefully at ground level before stacking units near the work zone. Reject blocks with diagonal body cracks, crumbled corner webs, soft sandy faces that scratch deep with a fingernail, or broken hollow shells—defective units compromise strength and invite leaking plaster seams later.\n\nWatch also for efflorescence: powdery white crystal blooms across dried bricks or blocks caused by soluble salts migrating outward with evaporating moisture. Light dry dust brushes away gently with a stiff nylon bristle brush once walls stay dry, yet heavily flaking spalled bricks showing white salt crusts inside fresh cracks should stay out of exposed exterior walls."
+    },
+    {
+      "type": "warning",
+      "body": "Lift concrete blocks with steady bent knees, a straight back, and clean dry gloves—stacking heavy blocks high overhead risks sudden tipping onto feet. Keep dry units covered against rain before laying, and never install cracked blocks into supporting corners or lintel bearings."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Pick solid dense units where heavy wall anchors or lower splash resistance matter most.",
+        "Dampen overly thirsty clay bricks lightly so faces feel cool without dripping surface puddles.",
+        "Set aside cracked, crumbly, or deeply salt-damaged blocks before bringing mortar onto the board.",
+        "Store stacked block deliveries neatly low on flat firm ground wrapped loosely against rain."
+      ],
+      "bad": [
+        "Laying bone-dry dusty clay bricks straight into stiff mortar under hot summer wind.",
+        "Soaking dense low-absorption blocks in water tubs until mortar slides freely underneath.",
+        "Using hollow fragile broken shells inside wall corners to finish a delivery pallet cheaply.",
+        "Driving ordinary plastic wood plugs into soft aerated blocks expecting strong heavy grip."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Quick delivery inspection before accepting blocks or bricks",
+      "items": [
+        "Check overall delivery stacks sit flat, stable, and dry with no crushed bottom corners.",
+        "Pick up sample units wearing gloves to check clean square edges, uniform size, and firm sharp corners.",
+        "Tap two clay bricks lightly together: sound fired brick gives a clear ring rather than a dull thud.",
+        "Test suction gently by sprinkling clean water droplets—fast soaking indicates controlled dampening ahead of laying."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Clear daylight side-by-side display on a dry paved yard showing four distinct masonry units spaced evenly: a grey hollow concrete block, a grey solid concrete block, a pale white aerated block, and a warm red fired clay brick, no people.",
+            "alt": "Hollow block, solid block, aerated block, and fired clay brick placed side by side."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching masonry unit porosity to pre-laying preparation",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "unit", "label": "Inspect brick or block type", "kind": "source" },
+          { "id": "suction", "label": "Sprinkle water test drop", "kind": "control" },
+          { "id": "prep", "label": "Dampen thirsty clay only", "kind": "part" },
+          { "id": "bond", "label": "Balanced mortar hydration", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "unit", "to": "suction", "kind": "water" },
+          { "from": "suction", "to": "prep", "kind": "water" },
+          { "from": "prep", "to": "bond", "kind": "mechanical" }
+        ],
+        "notes": {
+          "suction": "Dry clay bricks pull water from mortar too fast if unmoistened.",
+          "prep": "No shiny surface puddle—units should be cool and damp inside."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "White salt efflorescence staining an exposed exterior brick face",
+      "picture": {
+        "brief": "Close daylight view of an outdoor red-brown clay brick garden wall displaying chalky white salt efflorescence streaks across several weathered mortar joints and brick faces, no people.",
+        "alt": "Exterior brick wall showing powdery white salt efflorescence across weathered faces."
+      },
+      "caption": "White powdery blooms mark escaping dissolved salts carried outward as trapped moisture dries."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Suction",
+          "original": "Unit water suction",
+          "meaning": "The speed at which a dry brick or block draws mixing water out of freshly spread mortar."
+        },
+        {
+          "term": "Aerated block",
+          "original": "Autoclaved aerated concrete (AAC)",
+          "meaning": "A lightweight porous concrete block packed with tiny air cells for thermal insulation and easy hand cutting."
+        },
+        {
+          "term": "Efflorescence",
+          "original": "Efflorescence",
+          "meaning": "Chalky white crystalline salt deposits left behind on dry masonry faces as dissolved moisture evaporates."
+        },
+        {
+          "term": "Solid web",
+          "original": "Block shell and web",
+          "meaning": "The outer walls and internal cross-ribs of a hollow block that carry downward load between open cores."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Hollow blocks save weight, solid blocks support heavy fixings, aerated blocks insulate, and dense clay or stone resists wear.",
+    "Bone-dry thirsty clay bricks steal hydration water from fresh mortar, producing weak dusty joints.",
+    "Dampen overly absorbent units slightly without leaving puddles; keep dense units dry so they do not skate on mortar.",
+    "Reject cracked webs, soft crumbly faces, and heavily salt-flaking bricks before construction starts."
+  ],
+  "exercise": {
+    "title": "Identify masonry unit types and check porosity outdoors",
+    "steps": [
+      "Look at two accessible masonry walls around your home or yard (for example a concrete block garden fence, brick step, or stone cladding plinth).",
+      "Classify each visible material as hollow concrete block, solid block, aerated block, clay brick, or natural facing stone based on colour and face texture.",
+      "Place a few clean drops of water gently on a dry spare brick or stone edging piece outdoors and watch how quickly the surface darkens or beads.",
+      "Note whether any white powdery salt streaks, chipped edges, or cracked corners appear near lower splash zones."
+    ],
+    "doneWhen": "You have classified two real masonry materials and observed their surface water suction and condition.",
+    "safety": [
+      "Leave wall units untouched and inspect spare loose bricks safely at ground level while wearing gloves.",
+      "Keep fingers out of sharp jagged edges on broken blocks or garden stone slabs.",
+      "Wash dust off hands and keep children away from heavy stacked spare masonry."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a mason lightly dampen very dry clay bricks before pressing them into fresh mortar?",
+      "options": [
+        "So bright red dust rinses clean before plaster touches the outer face",
+        "So porous bricks stop stealing hydration water out of the mortar bed",
+        "So wet mortar stays soft overnight inside sunny summer garden walls",
+        "So heavy bricks slide freely sideways during the first alignment check"
+      ],
+      "answer": 1,
+      "explanation": "Dry absorbent bricks pull moisture straight out of fresh mortar, starving cement hydration and weakening bond grip."
+    },
+    {
+      "id": "q2",
+      "question": "What happens if dense low-absorption bricks or wet concrete blocks are soaked in water right before laying?",
+      "options": [
+        "The lime mortar expands outward across the face and hides clean edges",
+        "Excess trapped water pulls bright white salt blooms inside two minutes",
+        "Units float and skate sideways on watery mortar instead of gripping firmly",
+        "Cured mortar turns permanently chalky before joints can be tooled neat"
+      ],
+      "answer": 2,
+      "explanation": "Dense units barely drink water, so soaking coats them in a slippery film that stops mortar from stiffening cleanly in place."
+    },
+    {
+      "id": "q3",
+      "question": "Which masonry unit is lightest to handle and provides good thermal insulation, yet needs special wall anchors?",
+      "options": [
+        "Autoclaved aerated concrete blocks packed with tiny air cells",
+        "Heavy solid dense concrete blocks moulded without open cores",
+        "High-density fired clay engineering bricks for outdoor steps",
+        "Thick dressed natural limestone blocks laid with stone mortar"
+      ],
+      "answer": 0,
+      "explanation": "Aerated blocks insulate well and trim weight, yet their soft cellular body requires anchors designed specifically for AAC."
+    },
+    {
+      "id": "q4",
+      "question": "What usually causes chalky white powdery streaks (efflorescence) to appear on an exterior brick wall?",
+      "options": [
+        "Fine dry wood sawdust drifting off nearby roof framing boards",
+        "Direct afternoon sun bleaching natural terracotta clay pigments pale",
+        "Unwashed rubber mallets rubbing grey dust across wet brick faces",
+        "Dissolved salts moving outward with drying moisture from inside"
+      ],
+      "answer": 3,
+      "explanation": "As trapped moisture evaporates through exterior faces, soluble salts carried by water crystallise as white surface blooms."
+    },
+    {
+      "id": "q5",
+      "question": "What does a dull flat thud instead of a clear ring often suggest when tapping two fired clay bricks together?",
+      "options": [
+        "The fired brick holds extra dense core strength suited to lower courses",
+        "The clay unit may contain hidden firing cracks or soft weak structure",
+        "The brick absorbs rain slowly and needs extra soaking before laying",
+        "The smooth face glaze was sprayed cleanly before leaving the kiln yard"
+      ],
+      "answer": 1,
+      "explanation": "Sound well-fired clay bricks ring sharply when tapped together, whereas hairline cracks or poor firing dull the sound."
+    }
+  ]
+}
