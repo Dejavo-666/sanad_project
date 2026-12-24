@@ -1,0 +1,210 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you mapped balanced centre lines, blended dye lots during a dry layout, and saw why full combed adhesive beats brittle spot-dabs. Now you can verify substrate flatness, trowel straight parallel ridges, back-butter large tiles, and prevent lippage.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Setting tile properly is a race against thin skin forming over open adhesive. Spread too much area at once and tiles stick poorly onto dry crusted ridges; comb wavy swirls instead of straight lines and air stays trapped beneath every slab. Checking the wall or floor first, combing straight ridges, and testing lift coverage keep every tile locked flat for decades.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Verifying flat, clean, dry, and primed substrates before adhesive",
+      "body": "Tile adhesive is designed for uniform thin-bed bonding, never to double as thick crooked floor levelling. Before opening a bag, span a long straightedge across walls and floors to verify humps and dips stay within the adhesive sack's flatness limit. Grind down humps and fill deep dips first using rated levelling compounds.\n\nBrush away every speck of sawdust, sand, dry plaster crumbs, paint flakes, and oily soap residue. Make sure new concrete slabs or wet-room tanking membranes have cured fully per manufacturer guides, and brush the exact matching primer recommended on the adhesive sack so porous render does not suck water out of thin ridges prematurely."
+    },
+    {
+      "type": "text",
+      "heading": "Combing straight parallel ridges, back-buttering large tiles, and spacers",
+      "body": "Spread a tight flat skim layer ('keying in') first using the smooth flat edge of your notched trowel so adhesive grips substrate pores solidly. Then tilt the toothed edge steadily to comb uniform straight parallel ridges running in one consistent direction—across the shorter tile side whenever practical—never swirling messy circles that trap air bubbles underneath.\n\nMatch notch size directly to tile size and surface flatness as printed on the adhesive sack. For large-format porcelain tiles, exterior floors, or tiles with deep ribbed backs, also skim a thin flat layer across the underside ('back-buttering') before pressing firmly and sliding slightly perpendicular to the ridge lines so ridges collapse completely into one continuous air-free bed. Insert clean matching spacers to hold uniform grout widths straight along your reference line."
+    },
+    {
+      "type": "text",
+      "heading": "Checking coverage transfer, open time, and lippage right away",
+      "body": "Never guess whether your trowel notch achieved full contact. Early on—and occasionally as batches move—lift one freshly pressed tile right back up to inspect transfer: continuous smeared contact should cover both floor and tile back without bare dry stripe gaps (wet areas and heavy floors need near-complete transfer per manufacturer specs).\n\nRespect adhesive open time: lightly touch an uncovered ridge with a gloved fingertip—if paste no longer sticks wetly to the glove, it has skinned over and must be scraped off and re-combed fresh rather than pressed onto tiles. Slide a flat straightedge across finished joints to catch lippage (one tile corner sitting higher than its neighbour) immediately before setting locks it permanently."
+    },
+    {
+      "type": "warning",
+      "body": "Always obey wet-room membrane drying times and manufacturer adhesive open times—never press tiles onto dry skinned ridges or walk across freshly set floors before the sack's foot-traffic time passes. Wear waterproof gloves, safety goggles, and a fitted dust respirator during dry adhesive mixing."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Key adhesive flat into the primed substrate first, then comb straight uniform parallel ridges.",
+        "Back-butter large or ribbed porcelain tiles so wet adhesive transfers solidly across corners.",
+        "Pull up an early test tile occasionally to confirm solid ridge collapse with zero dry bands.",
+        "Scrape off and re-comb any adhesive area that skins over dry before setting the next tile."
+      ],
+      "bad": [
+        "Combing decorative wavy circles that trap sealed pockets of air beneath floor tiles.",
+        "Spreading adhesive across an entire room at once so far ridges crust dry before tiling.",
+        "Compensating for deep floor hollows with extra-thick adhesive blobs instead of levelling first.",
+        "Ignoring slight corner height steps (lippage) hoping grout later hides uneven tile edges."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Disciplined setting sequence for solid, flat tile coverage",
+      "items": [
+        "Confirm flat, clean, cured, primed substrate and mix adhesive per sack water limits and slake rest.",
+        "Key a thin flat contact pass onto the surface, then comb straight parallel ridges inside arm's reach.",
+        "Back-butter large tiles, press firmly with slight slide across ridges, and place uniform spacers.",
+        "Lift-check coverage transfer early, level edges free of lippage, and wipe squeezed joint paste clean."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close daylight angled view of a clean flat primed floor showing a gloved hand holding a notched steel trowel tilted steadily to comb straight parallel uniform grey adhesive ridges across one small reachable section, no face visible.",
+            "alt": "Notched trowel combing straight parallel tile adhesive ridges cleanly across a primed floor."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close daylight view of a porcelain tile upside down on a clean flat surface with a thin even flat skim layer of grey adhesive wiped across its entire back face with a flat trowel edge (back-buttering), gloved hand visible, no face.",
+            "alt": "Thin even layer of adhesive back-buttered smoothly across the underside of a porcelain tile."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Why straight ridges beat wavy swirls for solid tile transfer",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "rline", "label": "Straight parallel ridges", "kind": "source" },
+            { "id": "rslide", "label": "Press and slide across", "kind": "control" },
+            { "id": "rfull", "label": "Air escapes; solid bed", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "rline", "to": "rslide", "kind": "mechanical" },
+            { "from": "rslide", "to": "rfull", "kind": "mechanical" }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "wswirl", "label": "Curved swirl arcs", "kind": "source" },
+            { "id": "wtrap", "label": "Rings seal air inside", "kind": "control" },
+            { "id": "whollow", "label": "Hollow weak pockets", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "wswirl", "to": "wtrap", "kind": "mechanical" },
+            { "from": "wtrap", "to": "whollow", "kind": "mechanical" }
+          ]
+        },
+        "reason": "Straight channels let trapped air vent outward sideways while ridges flatten into one dense bond bed."
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Back-buttering",
+          "original": "Back-buttering",
+          "meaning": "Wiping a thin flat coat of adhesive directly onto the back of a tile to boost solid coverage and grip."
+        },
+        {
+          "term": "Lippage",
+          "original": "Tile lippage",
+          "meaning": "A sharp uneven step where one tile edge sits noticeably higher than the neighbouring tile across a joint."
+        },
+        {
+          "term": "Open time",
+          "original": "Adhesive open time",
+          "meaning": "The short window after combing ridges during which paste stays tacky enough to bond tiles solidly."
+        },
+        {
+          "term": "Lift check",
+          "original": "Coverage lift test",
+          "meaning": "Peeling up a newly pressed tile briefly to confirm wet paste transferred continuously across both faces."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Level deep dips first—thin-bed adhesive needs a clean, flat, dry, cured, and primed substrate.",
+    "Key adhesive flat, then comb straight parallel ridges instead of wavy swirls so trapped air escapes sideways.",
+    "Back-butter large, heavy, or ribbed porcelain tiles and collapse ridges perpendicular with a gentle press-and-slide.",
+    "Lift-check coverage early, monitor finger-tack open time, and keep joints clean of squeezed wet paste."
+  ],
+  "exercise": {
+    "title": "Inspect existing tiled joints for lippage and plan ridge direction",
+    "steps": [
+      "Run a flat rigid straightedge or thick cardboard card softly across three adjacent floor tile joints in your bathroom or kitchen.",
+      "Notice whether edges meet even or show slight steps (lippage), especially beside doorway thresholds.",
+      "Sketch one rectangular floor tile showing straight parallel trowel ridges running across its shorter span plus arrows showing the slight slide direction that collapses them.",
+      "List the three checks performed right before pressing tiles down: flatness, primer cure, and wet finger-tack open time."
+    ],
+    "doneWhen": "You have checked real floor tiles for lippage and sketched proper directional combing and back-buttering.",
+    "safety": [
+      "Slide flat rulers gently across clean dry tiles only without walking barefoot across soapy wet floors.",
+      "Keep dry walkways clear of tools and stop if you notice cracked loose tiles underfoot.",
+      "Always wear gloves, eye protection, and a fitted dust mask when mixing dry cement tile adhesives."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should notched-trowel adhesive ridges be combed straight and parallel instead of curved wavy swirls?",
+      "options": [
+        "Straight ridges use more adhesive, so the tile sits higher and firmer",
+        "Straight channels let trapped air escape cleanly as tiles press flat",
+        "Straight ridges dry faster, so the floor can be walked on sooner",
+        "Straight ridges show where the grout lines will run between the tiles"
+      ],
+      "answer": 1,
+      "explanation": "Swirled rings trap sealed air bubbles underneath the tile, while straight parallel grooves vent air smoothly out the sides."
+    },
+    {
+      "id": "q2",
+      "question": "What does 'back-buttering' achieve when installing large porcelain or ribbed-back wall tiles?",
+      "options": [
+        "It lets you skip the adhesive on the floor and coat only the tile",
+        "It makes up for dips in the floor, so no levelling is needed first",
+        "It keeps the adhesive wet longer, so a whole room can be spread at once",
+        "It secures fuller wet adhesive transfer across dense tile backs"
+      ],
+      "answer": 3,
+      "explanation": "A thin flat wipe across the underside helps eliminate dry gaps and strengthens bonding to dense or recessed porcelain backs."
+    },
+    {
+      "id": "q3",
+      "question": "What should you do if combed adhesive ridges feel dry and fail to stick onto a gloved fingertip before tiling?",
+      "options": [
+        "Press the tile down harder and tap it until the ridges flatten out",
+        "Mist the ridges with water until they feel sticky again, then tile",
+        "Scrape off the skinned paste cleanly and comb fresh adhesive down",
+        "Comb a thin new layer over the dry ridges and tile right away"
+      ],
+      "answer": 2,
+      "explanation": "Skinned-over adhesive past its open time loses grip drastically; pressing tiles onto dry crust leads to loose hollow failures."
+    },
+    {
+      "id": "q4",
+      "question": "How do tilers verify quickly that their chosen trowel notch size gives solid adhesive coverage underneath?",
+      "options": [
+        "Tapping each tile the next day and listening for a hollow sound",
+        "Checking that adhesive squeezes up into the joints on every side",
+        "Laying a straightedge over the tiles to see that they sit level",
+        "Pulling up an early pressed tile briefly to inspect transfer contact"
+      ],
+      "answer": 3,
+      "explanation": "An early lift test shows bare dry stripes immediately so you can adjust notch size, slide action, or back-buttering."
+    },
+    {
+      "id": "q5",
+      "question": "What is 'tile lippage' across a newly tiled kitchen or hallway floor?",
+      "options": [
+        "A visible step where one tile edge sits higher than its neighbour",
+        "A hollow spot under a tile where the adhesive did not reach the back",
+        "A joint that gets wider from one end of the room to the other",
+        "A difference in shade between tiles that came from two cartons"
+      ],
+      "answer": 0,
+      "explanation": "Lippage creates uncomfortable catching edges and chipping risks; fix it immediately while adhesive remains wet."
+    }
+  ]
+}

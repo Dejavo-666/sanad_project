@@ -1,0 +1,199 @@
+{
+  "minutes": 15,
+  "recap": "In previous lessons you learned masonry bond terms—courses, bed joints, head joints, and running bond—and how measuring tapes and spirit levels confirm straight, plumb, and square lines. Now you can combine those checks into a clean dry layout before mixing mortar.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Experienced masons spend far more time thinking before the first trowel of mortar touches the ground than chipping crooked blocks away later. Dry-running units across the base line, raising true corner leads, and guiding every middle block along a taut mason's line turn a shaky guesswork wall into a crisp, straight run.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Running a dry layout first to prevent awkward thin cuts",
+      "body": "Before opening any mortar sack, mark out the exact wall footprint on the clean base and check opposite corner diagonals with a tape measure. Then set loose blocks or bricks along that first course without mortar—leaving small even gaps matching your planned head joints. This quick dry run reveals right away whether the run finishes cleanly with whole and half units or ends in an ugly weak sliver tucked against a doorway or pillar.\n\nIf an awkward narrow sliver appears at one end, widen or tighten joints slightly within manufacturer limits across the whole wall—or start with balanced cut halves symmetrically at both ends—so every course bonds solidly and stays pleasing to the eye."
+    },
+    {
+      "type": "text",
+      "heading": "How corner leads and taut mason's lines guide straight, level, and plumb courses",
+      "body": "Masons rarely fill an entire long wall row by row from scratch using a hand level on every single block. Instead, they establish both end corners first, building short stepped pyramid sections called corner leads several courses high. Every corner lead gets checked carefully three ways: horizontal course level across the top, vertical plumb along both outer faces, and exact course height matching a marked story rod.\n\nOnce both corner leads sit true and firm, line pins or corner blocks stretch a braided nylon mason's line taut right along the upper outer edge of each next course. Laying middle infill blocks then becomes straightforward: keep the top outer edge hovering a paper-thin clearance behind the string without pushing against it, and the course stays straight."
+    },
+    {
+      "type": "text",
+      "heading": "Catching bowing, drifting, and tilted edges early",
+      "body": "Even one block nudged gently against the taut string deflects the entire line outward, causing every neighbour laid beside it to bow in a slow curve. Stand back at the end corner periodically to sight down the wall face with one eye, and check mid-span blocks with a long straightedge and spirit level before mortar stiffens.\n\nKeep the mason's line clear of drooping sagging weight across long walls by adding a temporary intermediate line twig (tingle) set flush to exact line height. Also check block faces stay vertically plumb rather than tilting slightly forward or backward—tilted bottom edges compound sharply as walls rise, throwing upper plaster coats far out of thickness."
+    },
+    {
+      "type": "warning",
+      "body": "Do not build freestanding masonry walls taller than modest garden edgings without proper footing design, structural tie-ins, and lateral engineering review. Never yank line pins blindly toward your face—stretched braided mason's line snaps back rapidly if released suddenly."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Set out loose blocks dry with evenly spaced head joints before wetting any mortar mix.",
+        "Build careful plumb-and-level corner leads and match course heights with a marked story rod.",
+        "Leave a whisper-thin breathing gap between each block edge and the taut mason's string line.",
+        "Sight along the outer wall face regularly and test vertical plumb with a straightedge before setting."
+      ],
+      "bad": [
+        "Starting straight with wet mortar at one corner and hoping the far end finishes evenly.",
+        "Pressing each new block face firmly into the taut string until the guideline bows outward.",
+        "Skipping intermediate line supports across long spans so string sag dips courses downward.",
+        "Continuing upward over a slightly leaning lower course planning to hide tilt with thick plaster."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Orderly sequence for laying out a straight wall run",
+      "items": [
+        "Check base cleanliness, chalk straight wall footprints, and confirm right angles using diagonals.",
+        "Dry-lay the first course with planned joint gaps to eliminate awkward narrow end cuts.",
+        "Construct and verify plumb, level, and equal-height corner leads at both ends using a story rod.",
+        "Stretch a taut mason's line between corner blocks and fill infill courses keeping hairline clearance."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Daylight ground-level outdoor view showing clean grey concrete blocks spaced neatly dry without mortar along a straight chalked line on a flat concrete yard slab, small even gaps between blocks, bright uncluttered light, no people.",
+            "alt": "Concrete blocks arranged in a dry run along a chalked line before mixing mortar."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Angled daylight close-up along a tidy stepped brick corner lead with a bright taut orange braided string line held cleanly by wooden corner line blocks right beside the top outer brick edge, no people.",
+            "alt": "Stepped corner lead guiding a taut orange mason's line straight along the outer brick edge."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How corner leads and string lines keep infill courses true",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "dry", "label": "Dry run checks end spacing", "kind": "source" },
+          { "id": "lead", "label": "Plumb corner leads built", "kind": "part" },
+          { "id": "line", "label": "Taut line stretched across", "kind": "control" },
+          { "id": "infill", "label": "Blocks hover hairline clear", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "dry", "to": "lead", "kind": "mechanical" },
+          { "from": "lead", "to": "line", "kind": "mechanical" },
+          { "from": "line", "to": "infill", "kind": "mechanical" }
+        ],
+        "notes": {
+          "lead": "Corners set level, plumb, and exact course height for the whole span.",
+          "infill": "Touching the string pushes the whole row out into a curved bow."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Dry run",
+          "original": "Dry-bond layout",
+          "meaning": "Setting units temporarily without mortar along the marked line to plan balanced joints and avoid weak slivers."
+        },
+        {
+          "term": "Corner lead",
+          "original": "Corner lead",
+          "meaning": "A stepped section of blocks built carefully plumb and level at wall ends to guide the rest of the wall."
+        },
+        {
+          "term": "Story rod",
+          "original": "Gauge rod / story rod",
+          "meaning": "A straight wooden baton marked with uniform course lines so opposite wall corners rise at matching heights."
+        },
+        {
+          "term": "Line block",
+          "original": "Corner line block",
+          "meaning": "A notched timber or plastic clip gripping a corner brick cleanly to hold a mason's line taut without drilling."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always run a dry layout before opening mortar bags to catch awkward narrow sliver cuts at wall ends.",
+    "Build stepped corner leads dead plumb, level, and matched in height using a marked story rod.",
+    "Keep every infill block a hairline behind the taut string line—touching the line bows the entire course outward.",
+    "Sight down wall faces and support long string lines mid-span to stop hidden sag and compounding tilt."
+  ],
+  "exercise": {
+    "title": "Practice a dry layout using spare pavers, bricks, or books",
+    "steps": [
+      "On a flat floor or dry patio slab, stretch a short piece of household string tightly between two weighted objects to act as a mason's line.",
+      "Line up several uniform books, wooden blocks, or clean spare bricks dry behind the string with equal finger-width spacing, keeping hairline clearance off the cord.",
+      "Gently push one middle block into the string and sight straight down the edge from one end to watch the whole guideline bow out of alignment.",
+      "Sketch how moving cut units symmetrically to both ends beats leaving one narrow sliver beside a doorway."
+    ],
+    "doneWhen": "You have tested hairline string clearance, observed line deflection firsthand, and recorded a balanced dry-run sketch.",
+    "safety": [
+      "Use light household books, wooden offcuts, or clean spare bricks low on firm flat flooring while wearing gloves.",
+      "Release stretched string gently so line ends do not whip back toward eyes or faces.",
+      "Keep dry-run pieces neatly clear of doorways and walkways so nobody trips."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why do masons lay out the first row of bricks or blocks dry without mortar before mixing a batch?",
+      "options": [
+        "To let the units settle under their own weight before they are bonded",
+        "To find out which units soak up water fastest and need dampening",
+        "To see whether the base is strong enough to carry the whole wall",
+        "To verify joint balance and avoid weak narrow sliver cuts at ends"
+      ],
+      "answer": 3,
+      "explanation": "A dry run reveals awkward end cuts and lets you balance joints or symmetrical end cuts before mortar starts setting."
+    },
+    {
+      "id": "q2",
+      "question": "What happens if an infill block is pushed firmly right against a stretched mason's string line?",
+      "options": [
+        "The shifted line bows outward, curving every block laid beside it",
+        "The line gets tighter, so the course ends up straighter than before",
+        "The line lifts at that point, so the next blocks are laid too high",
+        "Only that one block is out of place, and the rest still follow the line"
+      ],
+      "answer": 0,
+      "explanation": "Blocks must hover a hairline clear of the line; even light pressure bends the reference guide and bows the entire course."
+    },
+    {
+      "id": "q3",
+      "question": "What is the main role of a marked wooden story rod when building two opposite wall corners?",
+      "options": [
+        "Checking that each corner stands plumb without using a spirit level",
+        "Holding the string line tight between the corners while blocks are laid",
+        "Ensuring both corner leads rise at identical uniform course heights",
+        "Measuring the two diagonals to prove that the corners are square"
+      ],
+      "answer": 2,
+      "explanation": "A gauge or story rod prevents cumulative joint drift so left and right corners reach matching horizontal level lines."
+    },
+    {
+      "id": "q4",
+      "question": "Why do experienced masons add a temporary mid-span support on very long stretched string lines?",
+      "options": [
+        "To keep the line from touching blocks that sit slightly too far out",
+        "To hold the middle blocks upright until their mortar has stiffened",
+        "To take some of the pull off the corner leads so they do not lean",
+        "To stop string weight from sagging courses downward across the middle"
+      ],
+      "answer": 3,
+      "explanation": "Even tight cord droops slightly across long spans; a mid-span twig keeps the horizontal reference straight."
+    },
+    {
+      "id": "q5",
+      "question": "Why is trying to hide a leaning lower block wall later under thicker plaster a bad repair plan?",
+      "options": [
+        "Thick plaster dries so slowly that the blocks behind it turn soft",
+        "Tilting compounds upward and overly thick plaster cracks and detaches",
+        "Thick plaster holds the wall up, but it costs more than rebuilding",
+        "The lean stays the same all the way up, but the plaster looks uneven"
+      ],
+      "answer": 1,
+      "explanation": "Errors at the bottom grow rapidly as walls rise; overloaded plaster coats exceed bag limits, crack, and lose grip."
+    }
+  ]
+}

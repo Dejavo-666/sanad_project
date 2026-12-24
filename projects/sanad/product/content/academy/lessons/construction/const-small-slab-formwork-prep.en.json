@@ -1,0 +1,195 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you saw how to verify right angles by diagonal measurement and how controlled mixing, tamping, and moisture curing turn bagged concrete into durable pads. Now you can prepare the ground, compacted sub-base, and edge formwork for a small non-structural garden slab.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A small concrete pad for a rubbish bin area, garden shed base, or air-conditioner plinth stays flat only as long as the ground underneath stays firm. Pouring wet concrete directly over soft grass, loose topsoil, or sagging unbraced boards guarantees tilted edges and diagonal cracking within a single rainy winter. Sound base prep takes careful ground work before any bag opens.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Clearing topsoil and compacting a firm granular sub-base",
+      "body": "Never pour concrete straight onto soft topsoil, turf roots, leaf mould, or loose muddy garden fill. Organic soil holds rainwater like a sponge, rots slowly, and compresses unevenly under modest weight—leaving hollow voids beneath the slab that crack it apart.\n\nFor a small non-structural ground-bearing pad, excavate loose organic ground down to firm mineral subsoil, then lay clean crushed stone or road-base gravel in shallow even lifts. Mist lightly with clean water only if overly dusty and compact each lift firmly using a heavy hand tamper or plate compactor until footprints leave almost no indentation. A firm free-draining sub-base stops frost heave, distributes loads evenly, and keeps rising soil dampness lower beneath the concrete."
+    },
+    {
+      "type": "text",
+      "heading": "Setting straight, braced formwork sloped gently away from house walls",
+      "body": "Rigid straight timber edge boards—free of knots or severe bowing—hold wet concrete cleanly while it sets. Stake the outer face firmly into firm ground behind the boards using stout wooden or steel pegs spaced tightly enough to resist heavy wet concrete pushing outward; screw stakes from the outside so smooth inner faces release cleanly once cured.\n\nCheck opposite corners diagonally to prove the frame sits square, and never build a flat dead-level exterior patio beside a wall where rainwater collects in standing pools. Tilt the formwork gently downward away from house walls and damp-proof courses toward safe garden drainage, checking slope smoothly with a straightedge and spirit level. Add a narrow flexible compressible isolation strip wherever a new pad meets an existing house wall so thermal expansion cannot shove masonry or crack edges."
+    },
+    {
+      "type": "text",
+      "heading": "Hidden services and heavy loads that call for professional checks first",
+      "body": "Before driving even a single wooden formwork peg or digging garden topsoil, confirm where buried electrical cables, irrigation pipes, sewer lines, gas supplies, and rainwater drains pass beneath your lawn. Utility maps, licensed locating checks, and careful hand inspection protect against costly or fatal strikes.\n\nEqually, remember what stays outside simple DIY garden pads: driveways carrying heavy cars or delivery vans, retaining walls holding back deep soil, raised suspended decks, and pads tied directly into house foundations require engineered slab thickness, steel mesh specifications, drainage design, and municipal permits."
+    },
+    {
+      "type": "warning",
+      "body": "Never dig or hammer formwork stakes anywhere underground gas, power, or water lines could pass without checking buried-service records and qualified locators first. Keep excavation strictly shallow and non-structural, and hire a licensed builder or structural engineer for vehicle slabs, retaining walls, or foundation-linked extensions."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Clear soft roots and organic topsoil down to firm ground before building a compacted gravel sub-base.",
+        "Brace straight timber edge boards from the outside and slope outdoor pads gently away from walls.",
+        "Place a thin compressible isolation strip where a small patio slab butts against existing house walls.",
+        "Locate buried cables, gas lines, and drains before driving pegs or disturbing garden soil."
+      ],
+      "bad": [
+        "Pouring fresh bagged concrete straight across living grass or loose dark garden topsoil.",
+        "Using flimsy unbraced edge boards that belly outward under heavy wet concrete weight.",
+        "Setting an exterior slab dead flat right next to a rendered house plinth where rain puddles.",
+        "Driving long steel stakes blindly beside garden meter boxes or sewer inspection covers."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Preparation sequence for a small non-structural outdoor pad",
+      "items": [
+        "Confirm buried services are clear, mark the footprint, and verify square corners with opposite diagonals.",
+        "Clear organic topsoil down to firm subsoil and compact clean crushed-stone sub-base firmly in shallow lifts.",
+        "Stake straight rigid edge formwork firmly on the outside with gentle drainage slope away from walls.",
+        "Add a compressible wall isolation strip, dampen dry gravel lightly, and check depth before mixing."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Daylight outdoor view of a shallow rectangular garden ground area filled evenly with compacted angular grey crushed stone sub-base surrounded by straight braced wooden edge formwork held by stout outer pegs, no people.",
+            "alt": "Compacted crushed stone sub-base framed cleanly inside braced wooden edge formwork."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Layers underneath a durable small outdoor concrete pad",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "pad", "label": "Sloped concrete pad", "thickness": "medium" },
+          { "id": "sub", "label": "Compacted crushed-stone sub-base", "thickness": "medium" },
+          { "id": "soil", "label": "Firm undisturbed mineral subsoil", "thickness": "thick" }
+        ],
+        "notes": {
+          "pad": "Slopes away from walls and separates with an isolation strip.",
+          "sub": "Prevents uneven settling and drains moisture below the pad."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Gentle surface fall directing rainwater clear of masonry walls",
+      "picture": {
+        "brief": "Close daylight side view showing straight timber formwork running beside an exterior concrete house wall plinth with a thin dark flexible expansion strip tucked cleanly between the wall and the wooden form, no people.",
+        "alt": "Flexible dark isolation strip positioned cleanly along a wall edge beside wooden formwork."
+      },
+      "caption": "An isolation strip lets outdoor pads expand and settle slightly without stressing main house masonry."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Sub-base",
+          "original": "Compacted granular sub-base",
+          "meaning": "Clean crushed stone or gravel compacted below concrete to prevent settling and provide steady drainage."
+        },
+        {
+          "term": "Formwork",
+          "original": "Edge formwork / shuttering",
+          "meaning": "Temporary straight staked boards shaped to hold wet concrete cleanly until it cures self-supporting."
+        },
+        {
+          "term": "Isolation strip",
+          "original": "Expansion / isolation joint",
+          "meaning": "A thin compressible strip dividing a new slab from fixed walls so movement will not crack either structure."
+        },
+        {
+          "term": "Drainage fall",
+          "original": "Surface fall / slope",
+          "meaning": "A deliberate gentle tilt on outdoor paving or pads guiding rainwater smoothly away from buildings."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Clear organic roots and soft topsoil first; compact clean angular crushed stone in thin lifts for firm support.",
+    "Stake rigid formwork from outside, verify square diagonals, and add gentle drainage fall away from house walls.",
+    "Separate new pads from existing walls using a compressible isolation strip so thermal movement avoids cracks.",
+    "Always locate buried utilities first, and call professionals for driveways, retaining walls, or foundation-tied slabs."
+  ],
+  "exercise": {
+    "title": "Survey a hypothetical small bin-pad site on paper",
+    "steps": [
+      "Choose a flat outdoor yard spot beside a wall and note visually any nearby utility cabinets, outdoor taps, gutter downpipes, or drainage grates.",
+      "Sketch the pad outline with arrows showing which safe drainage direction rainwater should run away from the building plinth.",
+      "List where wooden stakes and braces would sit along the outside of straight formwork boards to prevent bowing outward.",
+      "Note where a compressible isolation band belongs and which buried-line records you would review first."
+    ],
+    "doneWhen": "You have a site-prep sketch marking drainage direction, outer formwork braces, isolation band, and utility-record checks.",
+    "safety": [
+      "Complete this survey visually from ground level without digging soil, moving drain covers, or hammering pegs.",
+      "Keep clear of buried electrical or gas zones during any future real ground prep.",
+      "Engage a licensed builder or structural engineer before planning vehicle driveways or load-bearing slabs."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should soft grass and dark topsoil be removed before laying concrete for a small garden pad?",
+      "options": [
+        "Grass roots grow up through the concrete and split it from below",
+        "Topsoil holds salts that stop the concrete from setting hard",
+        "Soft topsoil decays and compresses unevenly, cracking the slab",
+        "Topsoil drains the water away so fast that the slab cannot cure"
+      ],
+      "answer": 2,
+      "explanation": "Topsoil shrinks and rots over time, leaving hollow pockets underneath concrete that settle unevenly and split the pad."
+    },
+    {
+      "id": "q2",
+      "question": "Why is formwork braced firmly along the outside face rather than simply resting straight boards loose?",
+      "options": [
+        "Bracing keeps the boards dry, so they can be used again for the next slab",
+        "Heavy wet concrete pushes outward strongly and bows unbraced boards",
+        "Bracing stops the boards from sinking into the sub-base under the slab",
+        "Bracing holds the gravel in place while the concrete is being mixed"
+      ],
+      "answer": 1,
+      "explanation": "Fresh concrete exerts strong sideways pressure against edges, quickly bowing weak unbraced formwork into crooked curves."
+    },
+    {
+      "id": "q3",
+      "question": "What is the role of a thin compressible isolation strip where a new patio pad meets an existing house wall?",
+      "options": [
+        "Fixing the new pad firmly to the wall so that the two move together",
+        "Stopping all rainwater from getting down between the pad and wall",
+        "Letting the pad expand and move slightly without stressing the wall",
+        "Giving the boards something soft to rest on while the concrete sets"
+      ],
+      "answer": 2,
+      "explanation": "Thermal changes and tiny settlement shift outdoor slabs slightly; an isolation joint prevents crushing or cracking either structure."
+    },
+    {
+      "id": "q4",
+      "question": "Which step belongs strictly first before hammering formwork stakes or digging garden topsoil?",
+      "options": [
+        "Compacting the crushed stone so that the stakes have a firm hold",
+        "Checking the two diagonals to make sure the corners are square",
+        "Setting the slope of the boards so that rain drains off the pad",
+        "Checking buried power, gas, water, and drain locations reliably"
+      ],
+      "answer": 3,
+      "explanation": "Hidden underground utilities pose lethal shock, gas, or flooding risks if struck blindly by stakes or shovels."
+    },
+    {
+      "id": "q5",
+      "question": "Why should an outdoor concrete pad beside a house slope gently away from the main wall?",
+      "options": [
+        "The concrete cures faster because the extra water runs out of it",
+        "Rainwater runs off safely instead of pooling beside the plinth",
+        "The slab pushes against the soil and not against the house wall",
+        "The sloping edge is easier to finish neatly beside the wall"
+      ],
+      "answer": 1,
+      "explanation": "Standing water along house walls fosters rising damp, foundation soil softening, and slippery algae growth."
+    }
+  ]
+}

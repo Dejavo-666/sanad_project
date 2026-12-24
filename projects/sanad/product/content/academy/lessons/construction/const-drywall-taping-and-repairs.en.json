@@ -1,0 +1,196 @@
+{
+  "minutes": 18,
+  "recap": "In an earlier lesson you distinguished standard, moisture-resistant, and fire-rated drywall boards and saw why gypsum belongs only inside dry rooms or behind proper tanking. Now you will examine how drywall damage, joint tape, and thin compound coats restore smooth flat seams.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A bumped doorknob hole, popped drywall screw, or hairline ceiling seam looks dramatic on painted board, yet drywall is remarkably forgiving when repaired in clean thin coats. Cramming heavy filler into an unbacked open cavity simply lets it fall out behind the wall, while aggressive sanding tears fuzzy brown paper fibres that never paint smooth again.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Telling apart nail dimples, small punctures, and holes needing backing",
+      "body": "Assess the hole before picking tape or filler. Shallow picture-nail pinholes and slight screw dimples sit securely over intact gypsum backing—they need only two quick thin swipes of lightweight joint compound once loose paper burrs are smoothed flat.\n\nSmall door-handle dents that crush the plaster core without leaving wide empty spans work well with self-adhesive fibreglass mesh patches feathered wide. However, larger open punctures where your fist or furniture breaks clean through hollow stud space have zero support behind them. Those need neat square opening back carefully—checking strictly for hidden electrical cables or plumbing pipes first—and short flat timber backing battens screwed behind the sound drywall edges to carry a fresh cut patch board flush."
+    },
+    {
+      "type": "text",
+      "heading": "Comparing paper joint tape and fibreglass mesh tape",
+      "body": "Both drywall tapes reinforce seams so seasonal framing movement does not reopen cracks, yet each shines in different places. Paper drywall tape folds crisply along a central crease, resisting pulling and flexing strongly inside flat butt seams and right-angle inside corners—bed it into a wet ribbon of joint compound first, wiping excess out smoothly so zero hollow air bubbles hide behind it.\n\nSelf-adhesive fibreglass mesh tape sticks quickly onto flat repair patches and tapered seams, saving one initial step. Because open mesh stretches slightly under tension, pair it with faster chemically setting joint compound rather than soft air-drying tub paste, and avoid folding flat mesh awkwardly into tight inside wall corners where paper creases stay much sharper."
+    },
+    {
+      "type": "text",
+      "heading": "Feathering thin wide compound coats and dust-safe gentle sanding",
+      "body": "Invisible drywall patching relies on widening each successive coat with progressively broader steel taping knives—never piling one narrow thick ridge along the seam. Thin first coats embed tape cleanly, the middle coat fills faint tape thickness smoothly, and a broad final skim coat feathers edges softly outward so painted light sees one flat plane.\n\nLet every coat dry completely before sanding lightly using a fine-grit sanding block or vacuum-attached pole sander—never gouging bare kraft paper edges. Always wear a fitted dust respirator and eye protection, close doors to keep fine gypsum powder contained, and spot-prime bare sanded compound with matching drywall primer before rolling final wall paint so dull matte patches (flashing) do not show through."
+    },
+    {
+      "type": "warning",
+      "body": "Never cut or drive screws blindly into a hollow drywall wall without checking carefully for concealed live electrical cables, water lines, or heating pipes sitting inside stud cavities. Always wear a fitted dust respirator when sanding joint compound, and verify fire-rated or moisture-resistant board grades match the wall. In an older building, old compound and textured coatings may contain asbestos: do not sand or scrape them until a specialist has tested them."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match rear timber backing battens behind open holes wider than a small doorknob dent.",
+        "Fold creased paper drywall tape firmly into compound inside tight inside wall corners.",
+        "Feather each drying compound coat broader with wider knives to erase noticeable ridges.",
+        "Prime dull sanded compound patches cleanly before rolling final topcoat room paint."
+      ],
+      "bad": [
+        "Stuffing soft wet filler straight into a hollow open hole hoping it grips thin air.",
+        "Cutting blindly into a drywall partition without checking behind it for hidden live wires.",
+        "Piling one thick narrow coat straight over tape and sanding aggressively into brown paper.",
+        "Skipping primer spot-coats so shiny and dull paint patches flash loudly under daylight."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Layered sequence for taping and finishing a flat drywall repair",
+      "items": [
+        "Check hole size, verify clear stud cavity safely, and add sound backing patch if fully open.",
+        "Bed paper tape smoothly into wet compound (or stick mesh for setting compound) leaving zero bubbles.",
+        "Apply thin widening second and third coats after full drying, feathering edges smoothly outward.",
+        "Sand gently with dust protection, wipe clean, spot-prime patches, and inspect under raking light."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close daylight view of a smooth pale interior drywall patch seam being feathered wide with a clean broad stainless steel taping knife held by a gloved hand, thin uniform white compound edges blending cleanly outward, no face visible.",
+            "alt": "Broad steel taping knife feathering a thin drywall joint compound coat cleanly outward."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How widening thin coats hide seam thickness cleanly",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "coat3", "label": "Broad feathered final skim", "thickness": "thin" },
+          { "id": "coat2", "label": "Wider middle fill coat", "thickness": "thin" },
+          { "id": "tape", "label": "Embedded joint tape layer", "thickness": "thin" },
+          { "id": "board", "label": "Drywall panel and backing", "thickness": "thick" }
+        ],
+        "notes": {
+          "coat3": "Spreading wider blends tiny tape ridges invisibly under light.",
+          "board": "Large holes need flat solid backing behind edges before taping."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Comparing creased paper tape and fibreglass mesh drywall tape",
+      "picture": {
+        "brief": "Clear overhead daylight flat-lay on a clean wooden bench comparing one roll of white creased paper drywall joint tape beside one roll of open woven white fibreglass mesh tape and a wide steel taping knife, no people.",
+        "alt": "Paper drywall tape, open fibreglass mesh tape, and broad steel taping knife side by side."
+      },
+      "caption": "Paper tape stays crisp in inside corners; mesh pairs neatly with setting compound across flat seams."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Backing batten",
+          "original": "Drywall backing cleat",
+          "meaning": "A flat strip of timber screwed behind sound drywall edges to support a flush replacement patch board."
+        },
+        {
+          "term": "Feathering",
+          "original": "Feathering compound edges",
+          "meaning": "Tapering wet filler thinly across a wide border with light knife pressure so no step edge shows after drying."
+        },
+        {
+          "term": "Flashing",
+          "original": "Paint flashing",
+          "meaning": "Uneven dull or glossy patches appearing where paint absorbs differently over unprimed bare joint compound."
+        },
+        {
+          "term": "Setting compound",
+          "original": "Chemically setting mud",
+          "meaning": "Powdered drywall filler mixed with water that hardens strongly by reaction rather than shrinking slowly as it dries."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Nail dimples need light fill, small dents use mesh patches, and open holes require timber backing before taping.",
+    "Fold paper tape tightly inside corners; use open mesh across flat patches paired with setting-type compound.",
+    "Widen thin compound coats progressively with broader taping knives rather than stacking one thick narrow ridge.",
+    "Sand softly wearing a fitted dust respirator and spot-prime bare compound before final paint to prevent flashing."
+  ],
+  "exercise": {
+    "title": "Inspect interior drywall seams and plan a door-stop dent repair",
+    "steps": [
+      "Look along one painted drywall wall in your home using faint sideways daylight to spot any taped vertical seams, nail pops, or small doorknob dents.",
+      "Tap gently beside an interior drywall partition to hear hollow stud spaces versus solid masonry walls.",
+      "Draw a cross-section showing how timber backing battens sit behind an open hole and how three widening compound coats hide tape edges.",
+      "Note the dust protection and spot-priming step you would never skip before repainting."
+    ],
+    "doneWhen": "You have identified drywall seams or minor dents visually and sketched the backed multi-coat repair layers.",
+    "safety": [
+      "Observe painted walls visually only without cutting openings, pushing loose fixtures, or driving screws near sockets.",
+      "Keep dry hands clear of wall switch covers and unknown older ceiling textures.",
+      "Always wear a fitted dust respirator and goggles during any future sanding work."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What should sit behind a wide open punch-hole in hollow drywall before patching and taping flush?",
+      "options": [
+        "Flat timber backing cleats screwed behind sound surrounding edges",
+        "Setting compound packed into the cavity until it is level with the board",
+        "Two crossed layers of mesh tape over the opening",
+        "Loose insulation wool pushed in to give the first coat something to hold"
+      ],
+      "answer": 0,
+      "explanation": "Open holes lack support behind them; rigid backing cleats hold a flush replacement piece securely so tape will not crack."
+    },
+    {
+      "id": "q2",
+      "question": "Why is creased paper tape preferred over open mesh tape along tight inside wall corners?",
+      "options": [
+        "Mesh tape is too stiff to fold into a corner",
+        "Paper folds crisply and resists cracking inside corners",
+        "Paper tape sticks by itself, so a corner needs no compound under it",
+        "Paper stretches with the walls, while the open mesh stays too rigid"
+      ],
+      "answer": 1,
+      "explanation": "A crisp central fold and stronger tensile resistance keep inside corners straight and crack-free compared with stretchy mesh."
+    },
+    {
+      "id": "q3",
+      "question": "Why do drywall finishers spread each new coat of joint compound wider than the last, using broader knives?",
+      "options": [
+        "A wider coat makes the joint stronger, so tape is only needed in corners",
+        "A wider coat dries faster, so the next one can go on while it is damp",
+        "A wider coat needs no sanding or primer before the final wall paint",
+        "Gradual tapering hides tape thickness flat under side light"
+      ],
+      "answer": 3,
+      "explanation": "Broad feathered ramps spread tiny tape height smoothly across the wall so raking light cannot spot a bump."
+    },
+    {
+      "id": "q4",
+      "question": "What defect—called flashing—shows through finished paint if bare sanded joint compound is left unprimed?",
+      "options": [
+        "Fine cracks along the tape where the paint shrank as it dried",
+        "Dull, uneven sheen marks where the compound soaked up more paint",
+        "Small blisters where air trapped under the tape pushes the paint out",
+        "Yellow stains where the glue in the paper tape bleeds through"
+      ],
+      "answer": 1,
+      "explanation": "Bare compound drinks binder faster than painted paper, creating noticeably flat dull patches unless spot-primed first."
+    },
+    {
+      "id": "q5",
+      "question": "Why must you stop and check for hidden hazards before trimming a damaged drywall hole square?",
+      "options": [
+        "A cut made next to a stud always cracks the board on its other side",
+        "A square hole is weaker than a round one until the patch is fixed",
+        "Live wires or pipes may run right behind the broken face",
+        "The board may be fire-rated, and such boards must never be cut"
+      ],
+      "answer": 2,
+      "explanation": "Stud cavities routinely conceal live electrical circuits, gas routes, and water lines that must never be cut blindly."
+    }
+  ]
+}

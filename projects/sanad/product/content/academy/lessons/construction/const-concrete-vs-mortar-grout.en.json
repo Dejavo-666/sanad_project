@@ -1,0 +1,186 @@
+{
+  "minutes": 15,
+  "recap": "In the previous lesson you saw how Portland cement reacts chemically with clean water to bind sand and stone together. You also learned to tell apart fine plastering sand, sharp masonry sand, and coarse crushed stone, and why extra water or salty contamination ruins strength.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "On a building site, four grey pastes sit side by side in buckets—concrete, mortar, plaster, and grout—yet each serves a completely different structural or finishing job. Using wall plaster to patch a stepped concrete kerb or stiff stone-filled concrete between thin bricks guarantees cracking and early failure. Understanding their particle sizes and binders lets you grab the right sack every time.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Matching concrete, mortar, plaster, and grout to the right job",
+      "body": "Concrete is the only one of the four built with coarse crushed stone alongside sharp sand, cement, and water. Those angular stones give it compressive bulk strength for ground slabs, steps, fence post bases, and reinforced columns or beams.\n\nMortar leaves out coarse gravel and blends cement, sharp masonry sand, water, and often lime or plasticiser so it cushions and bonds bricks, blocks, and stone cleanly in thin horizontal and vertical beds. Plaster—called render outdoors—blends cement or gypsum with finer sand to coat bare walls flat and seal textures without sagging downward. Finally, grout is a much finer flowable blend of cement, optional fine sand, and colour pigments formulated strictly to fill narrow seams between set ceramic, porcelain, or stone tiles."
+    },
+    {
+      "type": "text",
+      "heading": "Why swapping one mix for another leads to early failure",
+      "body": "Mortar carries good crushing strength between flat blocks yet lacks coarse stone skeleton when poured thick into a slab or step; it shrinks heavily and maps with deep cracks as soon as vehicles or heavy foot traffic press it. Conversely, stone-filled concrete cannot squeeze neatly into narrow masonry joints or skim across a rough bathroom wall.\n\nInterior gypsum plaster is smooth and quick for dry living-room walls, yet it dissolves softly when exposed to rain or bathroom splashes—never use gypsum outside or inside showers. Likewise, exterior render or cosmetic surface plaster carries almost zero tensile or bending grip, so smearing it into a crumbling concrete step corner or cracked beam only hides active damage briefly before flaking free."
+    },
+    {
+      "type": "text",
+      "heading": "Reading pre-bagged dry mixes and polymer-modified sack labels",
+      "body": "Modern hardware shops sell pre-blended dry sacks formulated precisely for small home repairs so you skip guessing ratios by shovel. Read the front application icons and back technical panel before buying: check whether the bag says general concrete, masonry mortar, exterior cement render, structural repair mortar, or flexible tile grout.\n\nPolymer-modified mixes carry synthetic resin additives baked into the dry powder. They boost stickiness on dense modern blocks, flex slightly against gentle thermal movement, and reduce shrinkage—vital for porcelain tile adhesives, thin concrete patch coats, and waterproof cement coatings. Always obey the bag's substrate suitability, indoor versus outdoor rating, and thickness limit rather than assuming every grey sack behaves identically."
+    },
+    {
+      "type": "warning",
+      "body": "Never substitute decorative wall plaster, gypsum filler, or tile grout for concrete or structural repair mortar on steps, lintels, slabs, or load-bearing walls. Always verify whether a bagged mix is rated for structural use, wet rooms, or outdoor weather on the manufacturer's datasheet before opening it."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Pick coarse stone-bearing concrete for pads, footings, kerb bases, and post surrounds.",
+        "Select masonry mortar for laying blocks or bricks and exterior cement render for outdoor walls.",
+        "Reserve interior gypsum plaster for dry indoor walls well away from shower splashes.",
+        "Use polymer-modified tile adhesive and flexible grout when setting dense porcelain tiles."
+      ],
+      "bad": [
+        "Filling a cracked outdoor concrete step corner with soft white interior gypsum filler.",
+        "Pouring leftover masonry mortar as a wide patio slab hoping extra sand saves money.",
+        "Using gravel-filled concrete mix to fill narrow joints between bathroom wall tiles.",
+        "Applying standard indoor cement powder onto smooth porcelain where polymer bond is specified."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing particle sizes across four common mixes",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "grout", "label": "Grout: cement and ultra-fine sand", "thickness": "thin" },
+          { "id": "plaster", "label": "Plaster: fine sand wall coat", "thickness": "thin" },
+          { "id": "mortar", "label": "Mortar: sharp sand block bedding", "thickness": "medium" },
+          { "id": "concrete", "label": "Concrete: sharp sand plus stone", "thickness": "thick" }
+        ],
+        "notes": {
+          "grout": "Fits tight tile seams cleanly without scratching soft glaze.",
+          "concrete": "Coarse crushed stone supplies thick compressive strength."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Side-by-side texture of concrete, mortar, render, and grout",
+      "picture": {
+        "brief": "Clear daylight top-down comparison of four dry-mixed small sample trays neatly spaced on a workbench: grey concrete showing crushed gravel stones, gritty brown-grey masonry mortar, smooth fine cement render, and pale fine tile grout powder, no people.",
+        "alt": "Four trays comparing coarse concrete, masonry mortar, fine render, and smooth tile grout textures."
+      },
+      "caption": "Grain size alone helps spot which blend suits thick slabs, block joints, wall coats, or narrow tile seams."
+    },
+    {
+      "type": "image",
+      "heading": "Checking pre-bagged dry mix sacks in a hardware shop",
+      "picture": {
+        "brief": "Medium daylight shot of plain stacked paper building-supply sacks resting neatly on wooden pallets inside a tidy dry warehouse aisle, clean uncluttered lighting, no readable writing, no people.",
+        "alt": "Plain stacked dry building-mix bags resting off the floor on wooden pallets."
+      },
+      "caption": "Verify application ratings, wet-area limits, and thickness limits on the sack before loading your vehicle."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Concrete",
+          "original": "Concrete",
+          "meaning": "Cement, clean water, sharp sand, and coarse crushed stone used for thick load-bearing pads, steps, and slabs."
+        },
+        {
+          "term": "Mortar",
+          "original": "Masonry mortar",
+          "meaning": "Cement, sharp sand, water, and often lime blended without coarse stone to bed and bond bricks or blocks."
+        },
+        {
+          "term": "Render",
+          "original": "Exterior cement render",
+          "meaning": "A weather-resistant cement-and-fine-sand wall coat applied outdoors instead of moisture-sensitive gypsum."
+        },
+        {
+          "term": "Polymer-modified",
+          "original": "Polymer-modified mix",
+          "meaning": "Dry cement blends enriched with synthetic resins that improve bond grip, flexibility, and shrinkage control."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Only concrete contains coarse crushed stone; mortar beds blocks, plaster coats walls, and grout fills narrow tile seams.",
+    "Never use interior gypsum plaster outdoors or in wet zones because moisture softens it rapidly.",
+    "Swapping mortar for concrete or plaster for structural patching invites shrinkage cracking and premature failure.",
+    "Polymer-modified pre-bagged mixes improve adhesion and flexibility—always match sack ratings to indoor, wet, or exterior use."
+  ],
+  "exercise": {
+    "title": "Map four real home surfaces to their exact building mix",
+    "steps": [
+      "Walk around your home and identify four surfaces: a concrete step or driveway slab, a block or brick wall seam, an interior painted wall, and a tiled bathroom or kitchen joint.",
+      "Write down which of the four materials—concrete, mortar, plaster/render, or grout—belongs in each spot and why.",
+      "Inspect any spare dry repair bag or box already stored at home and note whether it is indoor-only, exterior-rated, or polymer-modified.",
+      "Explain in two sentences why swapping gypsum plaster onto a rainy exterior wall fails rapidly."
+    ],
+    "doneWhen": "You have matched four household surfaces accurately to concrete, mortar, plaster, or grout with clear reasons.",
+    "safety": [
+      "Observe walls, joints, and closed bags visually only without cutting sacks or disturbing loose masonry pieces.",
+      "Store opened mineral repair powders sealed tightly inside dry containers away from children and pets.",
+      "Use gloves and a dust mask whenever handling dry powders during future repair jobs."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which ingredient separates true concrete from ordinary bricklaying mortar and exterior wall render?",
+      "options": [
+        "Lime or plasticiser that keeps the mix soft and easy to spread",
+        "Sharp washed sand whose rough grains lock tightly together",
+        "Coarse crushed angular stone pebbles giving bulk strength",
+        "Synthetic resin powder that makes the mix grip and flex a little"
+      ],
+      "answer": 2,
+      "explanation": "Coarse aggregate turns mortar into concrete, enabling thick slabs, steps, and foundations to carry heavy loads with less shrinkage."
+    },
+    {
+      "id": "q2",
+      "question": "What happens if you patch a cracked outdoor garden wall or shower stall with standard interior gypsum plaster?",
+      "options": [
+        "It sets harder than cement render but takes longer to dry outside",
+        "It absorbs moisture steadily, softens, and flakes away cleanly",
+        "It holds well as long as the wall is painted once the patch is dry",
+        "It shrinks a little at the edges but keeps water out of the wall"
+      ],
+      "answer": 1,
+      "explanation": "Standard gypsum is formulated for dry interior rooms; rain and shower spray break down its bond and structure quickly."
+    },
+    {
+      "id": "q3",
+      "question": "Why should ordinary masonry mortar not be poured thick to replace concrete in a driveway slab or kerb?",
+      "options": [
+        "Because the lime in it keeps a thick layer soft and slow to set",
+        "Without coarse stone it shrinks excessively and cracks under load",
+        "Because it holds more cement than concrete and turns too brittle",
+        "Because it only hardens when pressed between two bricks or blocks"
+      ],
+      "answer": 1,
+      "explanation": "Mortar lacks the coarse stone skeleton needed to limit shrinkage and carry concentrated traffic weight cleanly."
+    },
+    {
+      "id": "q4",
+      "question": "What practical benefit do polymer-modified dry mixes offer compared with plain cement-and-sand blends?",
+      "options": [
+        "They let you apply any thickness you like in a single coat",
+        "They bond through dust and loose paint, so cleaning can be skipped",
+        "They suit every surface, indoors and out, whatever the bag label says",
+        "Synthetic resins boost adhesion, slight flexibility, and crack control"
+      ],
+      "answer": 3,
+      "explanation": "Resin additives strengthen bond grip on dense surfaces like porcelain and handle minor movement far better than plain cement paste."
+    },
+    {
+      "id": "q5",
+      "question": "Which product belongs inside the narrow finished gaps between glazed ceramic bathroom wall tiles?",
+      "options": [
+        "Masonry mortar with sharp sand, thinned with water until it flows",
+        "Fine exterior render, because it resists rain and splashes",
+        "White interior gypsum filler, because it dries smooth and hard",
+        "Formulated tile grout matched to joint width and wet-room use"
+      ],
+      "answer": 3,
+      "explanation": "Formulated tile grout packs tightly into narrow joints with minimal shrinkage and resists bathroom moisture and staining."
+    }
+  ]
+}

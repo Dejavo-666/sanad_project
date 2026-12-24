@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you compared concrete blocks, aerated blocks, clay bricks, and facing stone, and learned how accurate measuring tools confirm plumb and level. Now you can see how masonry units interlock course by course into a stable wall.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Stacking rectangular blocks straight on top of one another like playing cards makes a tall tower of loose columns that cracks vertically at the slightest push. Real walls get their strength from staggered interlocking patterns called bonds and from fully filled, neatly tooled mortar joints that shed rain. Here are the terms and joint shapes every mason uses on every wall.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Courses, bed joints, head joints, and running or stretcher bonds",
+      "body": "Each continuous horizontal row of bricks or blocks across a wall is called a course. The flat horizontal strip of mortar carrying a course from underneath is the bed joint, while the shorter vertical mortar strip packed between two neighbouring ends inside the same row is the head joint.\n\nIn a running bond—often called stretcher bond in single-skin brickwork—every block or brick lays lengthwise with its long face (the stretcher) visible outward, offset horizontally from the course below so each head joint lands midway above a solid unit. Thicker double-skin masonry uses turning units (headers) or approved corrosion-resistant wall ties to link front and back layers securely together."
+    },
+    {
+      "type": "text",
+      "heading": "Why staggering vertical head joints resists cracking and loads",
+      "body": "If vertical head joints line up one directly above another—called stack bond—a wall turns into separate slim vertical pillars glued side by side only by thin vertical mortar strips. Gravity settlement, gentle soil shift, or sideways bumping opens straight vertical cracks cleanly from top to bottom.\n\nStaggering every course spreads concentrated downward weight from one upper block outward across two supporting units below, bridging minor loads sideways like interlocking stairs. It also locks the wall rigidly against lateral wind and push forces. Whenever decorative stack-bond patterns are designed by architects for thin facing panels, special horizontal bed-joint reinforcement and engineer detailing replace the strength lost from staggering."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting sound weathered or concave joints versus hollow crumbly gaps",
+      "body": "Mortar joints do more than glue units together—they seal horizontal ledges against driving rain and freeze-thaw cycles. Once freshly laid mortar firms slightly enough to hold a thumbprint, masons compress the outer face with a shaped steel jointer or smooth rod. Concave curved joints and gently sloped weathered joints pack surface mortar dense and shed rainwater cleanly downward away from the brick face.\n\nRaked square recessed ledges look crisp indoors, yet outdoors they collect rainwater right along the flat upper brick top. Even worse are starved hollow head joints filled only along the outer lip, brushed crumbly joints mixed too dry, or sunken gaps cracked away from block edges—those invite wind-driven rain, ants, and spalling frost damage right inside the wall core."
+    },
+    {
+      "type": "warning",
+      "body": "Never leave tall fresh courses unbraced during strong gusts, and never trust decorative stack-bond garden walls to resist soil pressure, leaning ladders, or wind without structural engineering and reinforcement."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Stagger vertical head joints over the solid middle of units below in a classic running bond.",
+        "Fill both horizontal bed joints and vertical head joints completely without hollow inner pockets.",
+        "Compress exterior joints with a concave or weathered jointer once mortar becomes thumbprint firm.",
+        "Check every outer course with a level so horizontal bed joints stay straight and uniform."
+      ],
+      "bad": [
+        "Stacking vertical joints directly above one another in an unreinforced freestanding garden wall.",
+        "Butter-smearing only the thin front face of head joints while leaving empty gaps deep inside.",
+        "Using flat horizontal recessed joints on wet rain-exposed outer stone walls where water pools.",
+        "Brushing overly soft wet mortar early so gritty smears stain every surrounding brick face."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Anatomy of staggered running bond courses and mortar joints",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "course1", "label": "Lower course laid flat", "kind": "source" },
+          { "id": "bed", "label": "Continuous bed joint", "kind": "part" },
+          { "id": "head", "label": "Staggered head joints", "kind": "control" },
+          { "id": "tool", "label": "Concave rain-shed joint", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "course1", "to": "bed", "kind": "mechanical" },
+          { "from": "bed", "to": "head", "kind": "mechanical" },
+          { "from": "head", "to": "tool", "kind": "water" }
+        ],
+        "notes": {
+          "head": "Each vertical seam rests midway over a solid block underneath.",
+          "tool": "Compressing the seam packs mortar tight against rain."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Clean staggered brick bond with concave tooled mortar joints",
+      "picture": {
+        "brief": "Straight-on daylight close-up of a neatly laid red clay brick wall in classic staggered running bond, showing crisp smooth curved concave grey mortar joints uniformly packed between every course with zero loose smears, no people.",
+        "alt": "Close-up of staggered brick running bond with clean concave tooled mortar joints."
+      },
+      "caption": "Half-unit staggering distributes weight cleanly while smooth concave tooling compacts seams against rain."
+    },
+    {
+      "type": "image",
+      "heading": "Close view comparing sound joint packing and eroded hollow gaps",
+      "picture": {
+        "brief": "Daylight angled close-up of an older weathered outdoor masonry wall section displaying recessed eroded crumbly mortar missing from between two dark stone courses alongside an intact solid joint directly below, no people.",
+        "alt": "Weathered masonry wall contrasting an eroded hollow mortar gap against a solid lower joint."
+      },
+      "caption": "Recessed crumbling joints trap rainwater inside wall cores unless raked cleanly and repointed."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Course",
+          "original": "Masonry course",
+          "meaning": "One continuous horizontal row of bricks, blocks, or stones running along the length of a wall."
+        },
+        {
+          "term": "Bed joint",
+          "original": "Bed joint",
+          "meaning": "The continuous horizontal layer of mortar separating one course from the course directly below it."
+        },
+        {
+          "term": "Head joint",
+          "original": "Head joint / perpend",
+          "meaning": "The short vertical mortar seam filling the gap between two side-by-side units inside one row."
+        },
+        {
+          "term": "Running bond",
+          "original": "Running / stretcher bond",
+          "meaning": "A classic pattern shifting each row horizontally so vertical joints sit above the solid centre of units below."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Horizontal layers are courses, flat seams are bed joints, and short vertical seams between ends are head joints.",
+    "Staggering head joints in running bond spreads loads outward and prevents straight vertical crack lines.",
+    "Fill mortar joints fully across wall depth—never butter only the visible outer rim.",
+    "Compact exterior seams with concave or sloped weathered tooling so rain runs away instead of pooling on ledges."
+  ],
+  "exercise": {
+    "title": "Read the bond pattern and joint profile on two local walls",
+    "steps": [
+      "Examine two masonry walls safely from ground level (such as a garden boundary wall, courtyard pillar, or bare garage corner).",
+      "Sketch three adjacent rows showing whether vertical head joints stagger in running bond or line up vertically.",
+      "Inspect lower and upper mortar joints visually to label each profile as concave curved, flat flush, sloped weathered, or deeply raked/eroded.",
+      "Look for any hairline vertical cracks, crumbly sandy gaps, or hollow lip edges that could let rainwater enter."
+    ],
+    "doneWhen": "You have sketched a three-course bond pattern and noted joint profiles and visible weathering defects.",
+    "safety": [
+      "Stay on flat ground beside reachable walls without leaning on old or cracked boundary fences.",
+      "Observe mortar texture gently by sight without chipping deep loose pieces away from existing walls.",
+      "Report leaning, bulging, or deeply cracked perimeter walls to a qualified structural engineer or builder."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A mason asks you to check the third course of a block wall. What should you look at?",
+      "options": [
+        "The third layer of mortar, counted up from the bottom",
+        "The third row of blocks, counted up from the bottom",
+        "The third upright joint, counted from the corner",
+        "The third block, counted from the corner"
+      ],
+      "answer": 1,
+      "explanation": "A course is one full horizontal row of units. The layer of mortar under it is the bed joint, and the short upright joints between units are head joints."
+    },
+    {
+      "id": "q2",
+      "question": "Why are vertical head joints staggered between courses instead of stacked directly one above another?",
+      "options": [
+        "Staggering uses fewer blocks to build the same height of wall",
+        "Lined-up joints are harder to fill with mortar than staggered ones",
+        "Offsetting spreads load and resists straight vertical cracks",
+        "Staggering looks better but makes no difference to strength"
+      ],
+      "answer": 2,
+      "explanation": "Interlocking units bridge downward weight across two blocks below and keep pushing forces from splitting the wall straight down."
+    },
+    {
+      "id": "q3",
+      "question": "Which exterior mortar joint shape sheds driving rain away most effectively while packing the outer face dense?",
+      "options": [
+        "A smooth concave joint compressed with a steel jointer",
+        "A deep square joint set back behind the face of the bricks",
+        "A joint filled at the front edge only, with a neat flat finish",
+        "A thick joint left standing out a little from the wall"
+      ],
+      "answer": 0,
+      "explanation": "Concave tooling compacts surface mortar tight against both edges and directs rainwater straight down off the joint."
+    },
+    {
+      "id": "q4",
+      "question": "When should a mason normally tool and compress freshly placed exterior mortar joints?",
+      "options": [
+        "Right after laying, while the mortar is still as wet as possible",
+        "The next day, once the mortar has set hard and cannot smear",
+        "At any time in the first week, as long as the joint is wetted first",
+        "Once mortar firms slightly enough to hold a light thumbprint cleanly"
+      ],
+      "answer": 3,
+      "explanation": "Tooling too early smears faces badly, while waiting too late prevents compacting the seam smoothly without cracking it."
+    },
+    {
+      "id": "q5",
+      "question": "What risk appears if a mason butters mortar only along the front edge of vertical head joints?",
+      "options": [
+        "Unfilled internal pockets invite wind-driven rain and weaken bonding",
+        "The blocks slide sideways while the next courses are being laid",
+        "The front edge sets too hard and cracks the blocks on both sides",
+        "The wall takes longer to dry, but it ends up just as strong"
+      ],
+      "answer": 0,
+      "explanation": "Full-depth filling seals water out and locks adjacent blocks together instead of leaving hidden air gaps behind a thin lip."
+    }
+  ]
+}

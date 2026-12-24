@@ -1,0 +1,202 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you traced building load paths down into footings and saw how wet concrete cures through hydration without excess water. Now you can distinguish harmless cosmetic shrinkage marks from serious structural cracks and rusty steel spalling before any repair starts.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Almost every concrete slab develops a few fine lines over time, yet not all cracks mean the same thing. Smearing ordinary mortar across flaking rust-stained concrete hiding a swollen steel bar only traps corrosion deeper inside a beam or balcony edge. Learning which marks are cosmetic surface wear—and which demand a structural engineer straight away—keeps repairs honest and safe.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Hairline shrinkage crazing versus wide, stepped, or moving cracks",
+      "body": "Concrete shrinks microscopically as it cures and expands subtly in hot sunlight. Fine shallow web-like crazing lines or narrow random hairline cracks sitting flat across a garden patio slab—without height mismatch, rust stains, widening over seasons, or damp seepage—are usually cosmetic plastic shrinkage marks affecting appearance only.\n\nBy contrast, serious structural warning cracks open clearly wider, step diagonally across masonry blocks or lintels, show one side dropping lower than the other (differential settlement), run steadily across reinforced beams or balcony soffits, or actively grow wider between dated photo checks. Never cover an active structural crack with filler—hiding the clue simply delays engineering support while damage continues underneath."
+    },
+    {
+      "type": "text",
+      "heading": "How sound surface spalls are cleaned, primed, and patched (overview)",
+      "body": "Minor shallow edge chipping on a sound non-structural outdoor step—far away from columns, suspended slabs, or embedded steel—occurs commonly from dropped tools or frost. When a competent worker repairs that harmless chip, weak flaky crumbs are brushed clean down to firm rough concrete, dust is cleared thoroughly, and the patch edge is cut slightly square rather than feathered paper-thin so repair mortar keys cleanly instead of flaking.\n\nNext, the clean sound base is pre-dampened or primed with the exact bonding slurry recommended on the repair mortar bag, followed by polymer-modified repair mortar packed firmly within the sack's maximum layer thickness. Finally, the patch stays covered and damp during full curing so fresh mortar bonds permanently instead of shrinking away around its rim."
+    },
+    {
+      "type": "text",
+      "heading": "Why exposed rusty reinforcement steel always halts home repairs",
+      "body": "Concrete normally protects steel bars inside with high alkaline chemistry. Once rainwater, carbonation, or salty air penetrates thin cover, embedded steel begins to rust—and rust swells to several times the volume of sound steel. That silent outward expansion cracks and blows off concrete chunks in a defect called concrete spalling.\n\nChipping off loose rust streaks and plastering new cement over exposed orange rebar fails quickly and dangerously: active hidden corrosion keeps expanding behind the patch, weakening the beam, column, or balcony permanently. Any rust staining, hollow sounding overhead concrete, or visible steel bars immediately halts home repairs and goes to a licensed structural engineer for specialist treatment."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: never chip into cracked columns, beams, balconies, lintels, or suspended ceilings, and never patch over exposed rusty reinforcement steel. Overhead loose concrete can fall without warning—keep people safely clear underneath and call a licensed structural engineer promptly."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Track suspicious cracks using dated photos alongside a small ruler held safely against the wall.",
+        "Keep balconies, columns, and ceilings showing rust stains clear until an engineer inspects them.",
+        "Separate cosmetic non-moving patio chips from wide stepped, diagonal, or height-shifted cracks.",
+        "Verify repair mortar thickness limits and matching bonding primers straight from the sack label."
+      ],
+      "bad": [
+        "Smearing soft cosmetic filler straight across a wide diagonal crack running beside a window lintel.",
+        "Painting thick waterproof coatings directly over crumbling concrete blown off by rusty rebar.",
+        "Feathering concrete patch mortar paper-thin across smooth dusty patio edges where it peels fast.",
+        "Ignoring damp concrete slabs overhead showing reddish rust streaks and hollow flaking underside."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Separating harmless surface wear from structural steel spalling",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "hair", "label": "Shallow flat crazing", "kind": "source" },
+            { "id": "watch", "label": "Dry stable no rust", "kind": "part" },
+            { "id": "care", "label": "Monitor or light care", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "hair", "to": "watch", "kind": "signal" },
+            { "from": "watch", "to": "care", "kind": "signal" }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "spall", "label": "Rust stain or wide crack", "kind": "source" },
+            { "id": "hide", "label": "Cover with filler", "kind": "control" },
+            { "id": "fail", "label": "Hidden steel swells", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "spall", "to": "hide", "kind": "mechanical" },
+            { "from": "hide", "to": "fail", "kind": "mechanical" }
+          ]
+        },
+        "reason": "Cosmetic crazing stays flat and stable, whereas expanding rusty bars and moving cracks require an engineer."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Shallow cosmetic craze cracking on a flat outdoor concrete slab",
+      "picture": {
+        "brief": "Close overhead daylight view of an aged flat dry grey garden concrete patio showing fine shallow web-like hairline crazing cracks with no rust stains, no stepped drop, and no crumbling edges, no people.",
+        "alt": "Flat garden concrete slab with fine harmless hairline crazing lines and no rust or shifting."
+      },
+      "caption": "Flat, dry, rust-free crazing marks reflect early surface shrinkage rather than structural collapse."
+    },
+    {
+      "type": "image",
+      "heading": "Serious concrete spalling exposing rusty reinforcement steel",
+      "picture": {
+        "brief": "Daylight ground-level caution view of a weathered exterior concrete beam corner where a chunk has spalled off, exposing heavily rusted orange steel reinforcing bar underneath with brown staining along the edge, no people.",
+        "alt": "Damaged concrete beam edge showing spalled cover and exposed rusted orange steel bar."
+      },
+      "caption": "Exposed rusty bars mean hidden steel expansion is underway—halt home work and call a structural engineer."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Crazing",
+          "original": "Shrinkage crazing",
+          "meaning": "Fine shallow web-like surface hairline cracks formed during early drying without affecting deeper strength."
+        },
+        {
+          "term": "Spalling",
+          "original": "Concrete spalling",
+          "meaning": "Flaking or breaking away of outer concrete cover caused by rusting expanding steel or freeze-thaw wear."
+        },
+        {
+          "term": "Carbonation",
+          "original": "Carbonation",
+          "meaning": "Slow reaction of air with concrete alkalinity over years, lowering the natural shield protecting embedded steel."
+        },
+        {
+          "term": "Differential settlement",
+          "original": "Differential settlement",
+          "meaning": "Uneven sinking where one side of a slab or wall drops lower than its neighbour, producing stepped cracks."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Shallow dry crazing lines without height shifts or rust stains are usually minor surface shrinkage.",
+    "Wide stepped cracks, uneven drops, growing gaps, and cracking beams or balconies signal structural review.",
+    "Rusting steel expands sharply inside concrete, blowing off cover chunks in a defect called spalling.",
+    "Never plaster over exposed rusty bars—monitor safely with dated photos and call a licensed structural engineer."
+  ],
+  "exercise": {
+    "title": "Document and classify exterior concrete marks safely",
+    "steps": [
+      "Walk at ground level beside exterior paths, patio slabs, or garden step corners looking visually for fine hairline crazing, small dry chips, or reddish rust stains.",
+      "Record each mark on paper with location, orientation (flat, diagonal, or stepped), presence of height shift, and whether moisture or rust appears nearby.",
+      "Describe which observations look like harmless surface shrinkage versus warning signs needing a structural engineer.",
+      "Write one sentence explaining why covering exposed orange steel bars with plain mortar fails quickly."
+    ],
+    "doneWhen": "You have logged exterior concrete marks visually with clear separation between cosmetic wear and engineer-only defects.",
+    "safety": [
+      "Observe all beams, balconies, steps, and slabs strictly from firm safe ground well clear of any loose overhead chunks.",
+      "Inspect marks visually only without touching loose concrete flakes or scraping rusty steel surfaces.",
+      "Alert a licensed structural engineer immediately for any hollow ceiling patches, widening cracks, or visible rusty steel."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does rusting steel reinforcement crack and blow chunks off surrounding concrete cover over time?",
+      "options": [
+        "Expanding rust pushes strongly outward with far greater volume",
+        "Rusting steel shrinks and pulls the concrete around it inward",
+        "Rust soaks into the concrete and slowly turns it soft and sandy",
+        "Steel heats up as it rusts, and the heat dries the concrete out"
+      ],
+      "answer": 0,
+      "explanation": "Corrosion products take up far more room than bare steel, generating strong outward bursting pressure that spalls cover concrete."
+    },
+    {
+      "id": "q2",
+      "question": "Which set of clues indicates harmless shallow shrinkage crazing rather than a serious structural problem?",
+      "options": [
+        "One narrow diagonal line that has grown a little since last winter",
+        "A thin line with one side of the slab slightly lower than the other",
+        "Fine dry lines under a balcony edge with a faint brown stain near them",
+        "Fine shallow web lines remaining flat, dry, stable, and rust-free"
+      ],
+      "answer": 3,
+      "explanation": "Random tight hairline surface webs without movement, water leaks, or rust generally reflect cosmetic early drying only."
+    },
+    {
+      "id": "q3",
+      "question": "What should you do when you spot exposed orange rusty rebar along the underside of a concrete beam or balcony?",
+      "options": [
+        "Keep the area clear and request prompt structural engineer inspection",
+        "Brush the rust off, seal the bar with metal paint, then patch over it",
+        "Fill the gap with strong repair mortar to keep the rain off the steel",
+        "Take a dated photo and look again after the winter before deciding"
+      ],
+      "answer": 0,
+      "explanation": "Exposed corroding reinforcement threatens structural safety and requires engineered assessment and specialist concrete repair."
+    },
+    {
+      "id": "q4",
+      "question": "Why is a feathered paper-thin mortar edge avoided when professionals patch a sound non-structural concrete chip?",
+      "options": [
+        "Thin edges set so hard that they crack the old concrete beside them",
+        "Thin edges hold water on the surface and leave a slippery step",
+        "Paper-thin edges dry out too fast and flake loose cleanly under wear",
+        "Thin edges use up more mortar than square ones do"
+      ],
+      "answer": 2,
+      "explanation": "Cutting shallow patch borders squarely gives repair mortar solid thickness to bond and resist shrinking or chipping off."
+    },
+    {
+      "id": "q5",
+      "question": "What is the best practical way for a homeowner to check whether a suspicious concrete crack is actively moving?",
+      "options": [
+        "Fill the crack with hard mortar and wait to see if it opens again",
+        "Take clear dated photographs beside a small ruler across seasons",
+        "Tap along both sides each month and listen for a hollow sound",
+        "Press on each side by hand and feel whether the wall moves"
+      ],
+      "answer": 1,
+      "explanation": "Dated comparison photos with scale let an engineer track widening or shifting accurately without disturbing the damaged concrete."
+    }
+  ]
+}

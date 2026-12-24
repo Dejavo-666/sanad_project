@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "In the first lesson you learned how wet cement causes delayed alkaline burns and why masonry dust damages lungs over time. You also matched waterproof gloves, goggles, fitted dust respirators, and rinse water to safe home work zones.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Learning which jobs are safe for a beginner—and which belong strictly to licensed crews and structural engineers—keeps a small home project from turning into a life-changing accident. Surface plastering, grouting, or neat garden paving can be learned steadily at ground level. Knocking out walls, digging deep trenches, working off roofs, or climbing shaky scaffolds never belong to untrained hands.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Safe surface maintenance versus structural, demolition, and trench work",
+      "body": "Safe homeowner and apprentice work focuses on non-load-bearing finishes at ground level: patching shallow surface plaster, regrouting loose bathroom lines, sealing dry interior seams, laying small garden slabs, or inspecting visible cracks safely. None of these jobs carry the roof or floor overhead.\n\nStructural work is completely different. Columns, reinforced beams, lintels above doors and windows, concrete floor slabs, load-bearing masonry walls, and underground foundations hold the whole building upright against gravity and earthquakes. Removing even a narrow notch from a load-bearing wall, weakening a concrete beam for a pipe, or chipping loose cover off structural columns can trigger progressive cracking or collapse. Likewise, digging narrow soil trenches deeper than waist height creates sudden cave-in danger—heavy wet earth pins a person instantly with no warning crack."
+    },
+    {
+      "type": "text",
+      "heading": "Why falls from roofs, ladders, and scaffolds injure so severely",
+      "body": "Falls from height remain one of the leading causes of severe injury and death in construction worldwide—and short home falls onto hard concrete patios or stone stairs can cause severe injuries too. Fragile roof sheets, slippery dust, wet rungs, overreaching sideways with a heavy bucket, or stepping onto unbraced planks break balance in a fraction of a second.\n\nSafe scaffolding requires engineered base support, tied frames, full decking, guardrails, toe boards, and inspection by a competent certified person before anyone steps aboard. Never substitute oil drums, stacked hollow blocks, wobbly chairs, or makeshift wooden boards between ladders for proper access equipment. Even inspecting elevated gutters or parapet tops should stay grounded with a camera zoom or binoculars whenever you are not trained and equipped for safe height work."
+    },
+    {
+      "type": "text",
+      "heading": "Hidden services and warning signs that require a licensed professional",
+      "body": "Inside masonry walls and beneath garden soil sit live electrical cables, pressurised water lines, gas pipes, and sewage drains. Never strike, chip, or drill blindly into any wall or ground patch without locating services first with reliable records, proper detectors, or licensed utility checks. Striking a live cable or gas pipe turns a quiet repair into an emergency immediately.\n\nStop and call a structural engineer, building authority, or licensed trade contractor whenever you see wide diagonal or stepped cracks across walls, doors or windows suddenly sticking hard out of square, sagging ceilings or bowing walls, exposed rusty steel reinforcement inside concrete, damp soil slipping beside foundations, or cracked roof parapets. Take dated photographs from safe distance, keep people clear of the area, and wait for a professional assessment before attempting any patch."
+    },
+    {
+      "type": "warning",
+      "body": "Never alter, notch, chip into, or remove a wall, column, beam, lintel, slab, or roof member without written sign-off from a licensed structural engineer. Never work on roofs, unguarded balconies, or makeshift scaffolds, and never enter an unsupported soil trench. If you smell gas, hear crackling, see sudden structural shifting, or spot falling masonry, leave immediately and call emergency services."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep beginner work limited to ground-level finishes such as patching paint-depth plaster or regrouting.",
+        "Photograph high roof parapets, gutters, or tall cracks safely from ground level with clear daylight.",
+        "Call a structural engineer promptly for wide stepped cracks, bowing walls, or exposed rusty bars.",
+        "Check hidden power, water, and gas routes before authorising any work inside walls or soil."
+      ],
+      "bad": [
+        "Cutting a doorway or deep pipe channel into a masonry wall before knowing whether it carries load.",
+        "Standing across hollow concrete blocks bridged by a loose plank to reach a high ceiling corner.",
+        "Stepping out onto a flat roof edge without guardrails just to glance at a blocked rainwater outlet.",
+        "Covering an expanding diagonal concrete crack with cosmetic filler to hide it from occupants."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Clear boundary between beginner tasks and licensed work",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "safe", "label": "Ground-level finish care", "kind": "source" },
+          { "id": "check", "label": "Watch for red-flag signs", "kind": "control" },
+          { "id": "stop", "label": "Pause and photo safely", "kind": "part" },
+          { "id": "pro", "label": "Engineer or licensed crew", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "safe", "to": "check", "kind": "signal" },
+          { "from": "check", "to": "stop", "kind": "signal" },
+          { "from": "stop", "to": "pro", "kind": "signal" }
+        ],
+        "notes": {
+          "check": "Structural, height, trench, and hidden-service risks stop DIY work.",
+          "pro": "Only qualified specialists approve alterations or height access."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Inspecting exterior masonry warning signs from safe ground",
+      "picture": {
+        "brief": "Wide daylight ground-level view of an ordinary concrete and rendered house wall showing a clear stepped diagonal crack beside a window corner with a paved dry patio safely beneath, no ladders, no people.",
+        "alt": "House wall seen from safe ground level displaying a stepped diagonal crack near a window."
+      },
+      "caption": "Observation and dated photos from firm ground give an engineer clear facts without putting anyone at risk."
+    },
+    {
+      "type": "image",
+      "heading": "Warning signs of an unsafe improvised work platform",
+      "picture": {
+        "brief": "Medium daylight outdoor view of stacked loose hollow concrete blocks supporting a single worn wooden plank next to an unfinished plastered wall—clearly empty and unused as a caution example, no people.",
+        "alt": "Unstable makeshift plank resting on loose hollow blocks shown as an unsafe example."
+      },
+      "caption": "Loose hollow blocks and unbraced planks crumble or tip suddenly; safe access requires certified equipment."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Load-bearing wall",
+          "original": "Load-bearing wall",
+          "meaning": "A wall that supports weight from upper floors, beams, or the roof down into the foundations below."
+        },
+        {
+          "term": "Lintel",
+          "original": "Lintel",
+          "meaning": "The solid horizontal beam resting above a door or window opening to carry overhead masonry safely to both sides."
+        },
+        {
+          "term": "Trench cave-in",
+          "original": "Excavation collapse",
+          "meaning": "A sudden inward fall of soil walls inside an unsupported dug channel, capable of burying a person instantly."
+        },
+        {
+          "term": "Hidden services",
+          "original": "Concealed utilities",
+          "meaning": "Live electrical conduits, water pipes, gas lines, or sewers buried silently inside walls, floors, or soil."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Surface finishes at ground level differ completely from load-bearing walls, columns, beams, lintels, roofs, and trenches.",
+    "Falls from short heights, unbraced planks, fragile roofs, and wet ladders are leading causes of severe injury.",
+    "Hidden power, gas, and water lines inside walls and soil turn blind work into immediate emergencies.",
+    "Photograph warning signs like wide stepped cracks, bowing walls, sticking doors, or rusty exposed bars safely and call a professional."
+  ],
+  "exercise": {
+    "title": "Observe and log home safety boundaries from ground level",
+    "steps": [
+      "Walk calmly around your home at ground level and list three ordinary non-structural finish tasks such as tile grout care or small wall paint touch-ups.",
+      "Look up toward roof edges, window lintels, and outer walls from firm ground and note which areas belong strictly to licensed professionals or certified access crews.",
+      "List where water meters, main electrical panels, or outdoor sewer covers sit so you know likely paths of hidden lines.",
+      "Write a short stop-work checklist naming four red-flag signs that mean pausing immediately and contacting a structural engineer."
+    ],
+    "doneWhen": "You have a written ground-level boundary map separating routine surface care from specialist work.",
+    "safety": [
+      "Complete this entire walk from firm flat ground only, keeping away from roof edges, unguarded balconies, and steep slopes.",
+      "Observe walls and openings visually only without touching electrical panels, meter covers, or loose masonry pieces.",
+      "Step clear and report any falling fragments, severe leaning, or strong gas smells straight to emergency professionals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which building repair falls safely inside ordinary ground-level beginner work rather than specialist structural work?",
+      "options": [
+        "Cutting a shallow groove in a block wall for a cable",
+        "Refreshing loose grout between sound wall tiles",
+        "Replacing a cracked lintel over a narrow window",
+        "Taking out a thin wall that sounds hollow"
+      ],
+      "answer": 1,
+      "explanation": "Regrouting sound tiles at ground level leaves the building frame untouched, whereas lintels, columns, and trenches carry major safety risks."
+    },
+    {
+      "id": "q2",
+      "question": "Why are stacked hollow concrete blocks with a loose plank across them never acceptable as a work platform?",
+      "options": [
+        "They stand too low to reach the top of most walls",
+        "They are fine for short jobs but not for a whole day",
+        "They crack the floor tiles underneath them",
+        "Loose blocks and planks tip or crush under load"
+      ],
+      "answer": 3,
+      "explanation": "Hollow blocks are not designed for point stacking as scaffolds and can overturn or fracture sharply without warning."
+    },
+    {
+      "id": "q3",
+      "question": "Which combination of signs calls for pausing home repairs and contacting a licensed structural engineer?",
+      "options": [
+        "Fine web-like lines in dry old plaster",
+        "Wide stepped cracks paired with sticking doors",
+        "Loose grout and a musty smell in a tiled shower",
+        "Paint that peels beside a damp bathroom window"
+      ],
+      "answer": 1,
+      "explanation": "Growing stepped cracks and suddenly binding frames point to possible structural movement that must be evaluated by an engineer."
+    },
+    {
+      "id": "q4",
+      "question": "What should you do before anyone breaks into a plastered wall or garden soil patch for approved work?",
+      "options": [
+        "Make a small test hole and look inside for pipes",
+        "Switch off the lights in that room and start carefully",
+        "Locate hidden power, water, gas, and drain lines first",
+        "Ask a neighbour where the pipes run in a similar house"
+      ],
+      "answer": 2,
+      "explanation": "Concealed live cables, gas pipes, and pressurised water lines must be mapped properly before disturbing walls or soil."
+    },
+    {
+      "id": "q5",
+      "question": "What makes narrow unbraced soil trenches dangerous even when they do not look extremely deep?",
+      "options": [
+        "Narrow trenches fill with groundwater before anyone can climb out",
+        "The loose soil at the bottom makes it hard to stand level",
+        "The soil dries out once it is dug, so the garden sinks",
+        "Unsupported walls cave in abruptly and pin a worker"
+      ],
+      "answer": 3,
+      "explanation": "Heavy soil collapses rapidly without warning signs, creating crushing entrapment hazards unless engineered shoring protects the walls."
+    }
+  ]
+}

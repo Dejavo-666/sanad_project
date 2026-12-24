@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In the opening lesson you learned how wet cement causes chemical burns and why fine silica dust damages lungs silently. You also saw how waterproof gloves, safety goggles, fitted respirators, and nearby clean rinse water protect you during ordinary masonry work.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Trying to plaster a wall with a narrow brick trowel or mix thick mortar with a bent spoon turns simple repairs into frustrating, messy work. Each masonry hand tool evolved for one clear job—scooping, spreading, compacting, smoothing, or pressing joints tight. Learning what every blade and float does, and how to clean them before cement turns rock hard, keeps cheap tools useful for years.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Telling apart trowels, hawks, and floats by blade shape",
+      "body": "A brick trowel carries a wide triangular pointed steel blade joined to the handle by a cranked metal neck, built to scoop mortar from a board, spread an even bed, and tap bricks lightly with the handle end. A pointing trowel looks like a miniature version with a slim sharp blade for tucking fresh mortar into narrow wall cracks and tight brick joints without smearing surrounding faces.\n\nA plastering or finishing trowel swaps the point for a broad flat rectangular steel plate held from a central grip, letting you lay render and skim coats evenly across walls and ceilings. To keep mud close without stooping constantly, plasterers hold a lightweight flat square plate with a bottom handle called a hawk. Once render begins stiffening slightly, a wooden, plastic, or rubber sponge float—flat rectangular pads with top grips—smooths trowel ridges, closes tiny pinholes, and brings uniform sand texture to the surface."
+    },
+    {
+      "type": "text",
+      "heading": "Matching buckets, mixing tools, mallets, and small mixers",
+      "body": "Heavy-duty flexible plastic tubs or rigid mortar buckets tolerate hard scraping and pop dried crumbs loose easily once tapped from outside; thin household kitchen buckets split sharply under wet sand and stone. For small patch batches, a stiff square-mouthed shovel, a masonry mixing hoe with holes in its blade, or a sturdy paddle held on a properly rated low-speed mixer pulls dry corners into an even wet paste without splashing.\n\nA soft rubber mallet seats loose pavers, kerb stones, and wall tiles cleanly without chipping brittle glazed corners—never strike finished brick, concrete slabs, or ceramic tiles with a bare steel carpenter's hammer. Keep a stiff-bristled masonry brush for sweeping dry joints before dampening, a rubber grout float for spreading tile grout diagonally, and a thick clean tiling sponge for haze wiping."
+    },
+    {
+      "type": "text",
+      "heading": "Cleaning, rinsing, and storing blades before cement sets",
+      "body": "Fresh cement mortar, tile adhesive, and plaster bond stubbornly onto bare steel once dry, forcing people to chip blades with hammers and ruin flat edges permanently. Wash every trowel, float, hawk, bucket, and sponge immediately inside a dedicated rinse bucket—never dump cement slurry directly down household sinks, toilets, or outdoor storm drains, where settled grit turns solid inside pipes and blocks plumbing.\n\nOnce coarse mud settles at the bottom of the rinse bucket, pour clear top water onto bare soil away from plants or drains and dispose of settled solids inside a rubbish bag once dry. Scrub metal blades briskly with clean water and a stiff brush, dry them thoroughly with a rag, and wipe a whisper-thin film of light oil across carbon-steel faces before hanging them dry so rust cannot pit the smooth finishing surface."
+    },
+    {
+      "type": "warning",
+      "body": "Never rinse cement, plaster, tile adhesive, or grout slurry into household sinks, bathtubs, or rainwater drains—cement hardens underwater and quickly creates permanent blockages. Always scrape excess material into a waste bag first and rinse tools inside a separate bucket."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match a pointed brick trowel to bed spreading and a rectangular steel trowel to wall plastering.",
+        "Use a soft rubber mallet to settle bricks, pavers, or tiles gently without chipping edges.",
+        "Scrape excess mortar into a rubbish sack and wash tools inside a separate outdoor rinse bucket.",
+        "Dry clean steel trowel blades and apply a very light protective oil wipe before dry storage."
+      ],
+      "bad": [
+        "Swirling leftover tile adhesive or wet plaster straight down a kitchen or bathroom sink drain.",
+        "Tapping delicate glazed tiles or paving corners directly with a hard steel framing hammer.",
+        "Leaving steel trowels crusted in drying mortar overnight to chip clean with a chisel later.",
+        "Mixing heavy dense concrete inside a thin brittle household bucket meant for light cleaning."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Cleaning masonry hand tools immediately after a batch",
+      "items": [
+        "Scrape thick wet mortar or adhesive off blades back into the mixing tub or a lined waste bag.",
+        "Soak and scrub blades, floats, and rubber pads thoroughly inside a dedicated outdoor rinse bucket.",
+        "Wipe clean carbon-steel edges completely dry with an old rag so surface flash rust cannot form.",
+        "Let dirty rinse water settle undisturbed, decant clear water safely, and bin hardened sediment dry."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close daylight view of clean masonry hand tools neatly arranged on a dry wooden table: a pointed brick trowel, a slim pointing trowel, a flat rectangular plastering trowel, a square metal hawk, and a yellow sponge float, no people.",
+            "alt": "Brick trowel, pointing trowel, plastering trowel, hawk, and sponge float arranged on a bench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching masonry tools to job stages",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "mix", "label": "Tub, hoe, or paddle mixer", "kind": "source" },
+          { "id": "hold", "label": "Hawk holds wet render close", "kind": "part" },
+          { "id": "spread", "label": "Brick or flat steel trowel", "kind": "control" },
+          { "id": "finish", "label": "Wood, rubber, or sponge float", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "mix", "to": "hold", "kind": "mechanical" },
+          { "from": "hold", "to": "spread", "kind": "mechanical" },
+          { "from": "spread", "to": "finish", "kind": "mechanical" }
+        ],
+        "notes": {
+          "spread": "Pointed blades lay mortar; flat plates smooth plaster coats.",
+          "finish": "Floats level fine ridges and give uniform surface texture."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Heavy flexible mixing tub and separate rinse bucket",
+      "picture": {
+        "brief": "Medium daylight outdoor shot of a sturdy black flexible rubber mixing tub next to a blue plastic rinse bucket holding clean water, a stiff scrubbing brush, a masonry mixing hoe, and a soft rubber mallet on dry paving stones, no people.",
+        "alt": "Rubber mixing tub, blue rinse bucket, scrubbing brush, mixing hoe, and rubber mallet."
+      },
+      "caption": "Keeping a separate rinse bucket prevents wet mortar slurry from entering household plumbing."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Hawk",
+          "original": "Plasterer's hawk",
+          "meaning": "A flat square plate with a central underside handle used to carry a neat scoop of plaster beside the wall."
+        },
+        {
+          "term": "Pointing trowel",
+          "original": "Pointing trowel",
+          "meaning": "A narrow pointed mini-trowel shaped for pushing fresh mortar into tight cracks and masonry joints."
+        },
+        {
+          "term": "Sponge float",
+          "original": "Sponge float",
+          "meaning": "A flat handle pad backed with dense sponge for rubbing slight dampness across render to smooth lines evenly."
+        },
+        {
+          "term": "Slurry",
+          "original": "Cement slurry",
+          "meaning": "Thin watery cement wash formed when mixing or rinsing tools that hardens inside household drains if poured down."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Pointed brick and pointing trowels scoop and pack mortar; wide rectangular steel trowels and hawks spread and smooth plaster.",
+    "Wooden, plastic, and sponge floats refine stiffening surfaces without digging ridges into fresh coats.",
+    "Use flexible heavy tubs, mixing hoes, and soft rubber mallets rather than brittle buckets or bare steel hammers.",
+    "Rinse tools inside a separate bucket—never down sinks or drains—then dry and lightly oil carbon-steel blades."
+  ],
+  "exercise": {
+    "title": "Sort and plan a simple home tool and rinse station",
+    "steps": [
+      "Look at any basic household tools you already own (bucket, brush, sponge, trowel, scraper, or rubber mallet) and group each by mixing, spreading, smoothing, or cleaning.",
+      "Identify which ordinary home items—like thin food bowls or steel hammers—you would keep away from wet cement or tile edges.",
+      "Sketch a two-bucket rinse station showing where thick waste goes, where rinsing happens, and where settled clear water goes safely.",
+      "Write down one quick care habit for preventing rust on flat steel blades after rinsing."
+    ],
+    "doneWhen": "You have grouped available tools by purpose and documented a drain-safe tool cleaning routine.",
+    "safety": [
+      "Handle metal trowel edges carefully during cleaning because worn blades can slice skin unexpectedly.",
+      "Inspect wooden handles and metal collars for splinters or loose heads before using any tool.",
+      "Never pour mortar, plaster, or tile adhesive rinse water into household drains."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which hand tool is specifically shaped to pack fresh mortar cleanly into tight brick cracks and narrow wall joints?",
+      "options": [
+        "A wide triangular brick trowel that taps units level with its handle",
+        "A flat rectangular plastering trowel that is held by a central grip",
+        "A flat wooden float that closes pinholes in render as it stiffens",
+        "A narrow pointed pointing trowel built for recessed narrow gaps"
+      ],
+      "answer": 3,
+      "explanation": "A slim pointing trowel slips neatly into tight joints and cracks without smearing wet mortar across adjacent brick faces."
+    },
+    {
+      "id": "q2",
+      "question": "What happens if leftover plaster or tile adhesive rinse water is poured straight down a bathroom sink?",
+      "options": [
+        "The rinse water is too thin to set hard, so it runs away like any other dirty water",
+        "Heavy cement particles settle in traps and harden into solid blockages",
+        "The cement stays soft as long as the pipe is kept full of water",
+        "The cement sets, but hot water poured in later loosens it again"
+      ],
+      "answer": 1,
+      "explanation": "Cement cures even underwater inside drain traps, creating stubborn solid plugs that often require dismantling plumbing."
+    },
+    {
+      "id": "q3",
+      "question": "Why does a mason use a soft rubber mallet instead of a steel claw hammer to seat pavers or tiles?",
+      "options": [
+        "A steel hammer is too light to push a unit down into its bed",
+        "Steel sticks to wet mortar and lifts the unit back off its bed",
+        "Soft rubber cushions blows so brittle corners do not chip or crack",
+        "A rubber mallet levels each unit, so there is no need to check it with a level"
+      ],
+      "answer": 2,
+      "explanation": "A cushioned rubber face settles units firmly into mortar beds without shattering crisp brick edges or tile glaze."
+    },
+    {
+      "id": "q4",
+      "question": "Why do plasterers carry a hawk beside the wall while smoothing fresh render?",
+      "options": [
+        "It presses the wet coat flat against the wall before trowelling",
+        "It catches falling mix so that it can be used later in the day",
+        "It keeps the mix from drying out by shading it from the wind",
+        "It keeps a steady scoop of wet mix handy right beside the trowel"
+      ],
+      "answer": 3,
+      "explanation": "A lightweight hawk saves constant stooping to the mixing tub and lets the trowel reload cleanly in one motion."
+    },
+    {
+      "id": "q5",
+      "question": "What prevents smooth carbon-steel finishing trowels from developing rough rust pits during storage?",
+      "options": [
+        "Rinsing clean, drying thoroughly, and wiping a whisper-thin oil film",
+        "Leaving the blades to soak in the rinse bucket until the next job",
+        "Leaving a thin skin of mortar on the steel to keep the air out",
+        "Wrapping the rinsed blades in plastic while they are still damp"
+      ],
+      "answer": 0,
+      "explanation": "Clean dry storage with a light oil wipe blocks oxygen and moisture from corroding flat finishing blades."
+    }
+  ]
+}
