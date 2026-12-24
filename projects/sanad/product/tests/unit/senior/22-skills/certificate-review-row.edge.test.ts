@@ -70,9 +70,12 @@ vi.mock('@/server/auth', () => ({
   requirePageUser: async () => ({ id: 'holder-1' }),
 }));
 
+vi.mock('next/headers', () => ({
+  headers: async () => new Headers(),
+}));
+
 vi.mock('@/server/rate-limit', () => ({
-  getClientAddressKey: () => 'test-address',
-  rateLimit: async () => ({ allowed: true }),
+  addressRateLimit: async () => ({ allowed: true }),
 }));
 
 vi.mock('@/modules/skills/service', () => ({
