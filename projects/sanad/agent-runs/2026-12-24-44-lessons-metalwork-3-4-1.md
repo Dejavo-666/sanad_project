@@ -26,7 +26,12 @@
   - `npx tsx scripts/academy/check.ts metalwork --levels 3-4`: `pictures: 0 of 44 slots, 0 stale` / `PASS: 0 error(s), 0 warning(s).` / `Not written yet: 0 lesson(s).`
   - `npx tsx scripts/academy/check.ts metalwork`: `pictures: 0 of 107 slots, 0 stale` / `PASS: 0 error(s), 0 warning(s).` / `Not written yet: 0 lesson(s).`
   - Custom EN/AR parity and quiz-balance script: `Parity mismatches: 0; maxLongest=2; maxShortest=2` across all 20 lessons (all 4 answer positions used in every lesson).
-  - `bash scripts/agent-quick-check.sh lessons metalwork --levels 3-4`: *(result lines will be copied below after committing and running)*
+  - `bash scripts/agent-quick-check.sh lessons metalwork --levels 3-4`:
+    - `== lesson checker` -> `- lesson checker: passed`
+    - `== academy unit tests` -> `- academy unit tests: FAILED.` (`Test Files  7 failed | 4 passed (11)`, `Tests  24 failed | 82 passed (106)`, duration `89.30s`). Visible failures are `TestTimeoutError: Test timed out in 5000ms.` in `tests/unit/academy/service.test.ts` (lines 415, 521; the quick-check helper truncated the first 21 of 24 error blocks) — the same out-of-scope default `5000ms` Vitest timeout on PGlite/full-academy loader tests noted in tasks 41 and 42. GitHub's PR checks will confirm all test files with full logs; the lessons lane may not change test files or Vitest config (hard rule 2).
+    - `== practice task count` -> `- practice task count: FAILED.` (`Test Files  1 failed (1)`, `Tests  1 failed | 8 passed (9)`, duration `6.66s`). All 8 logic checks passed (including `covers every level 1-2 module in every field with two practicals`); the 1 failure was `passes on the actual practicals file with no errors and only legacy exercise warnings` hitting `TestTimeoutError: Test timed out in 5000ms.` (`5907ms` elapsed). Out of scope to modify test timeouts.
+    - `== change log` -> `Change log: PASSED. 42 file(s) compared with the run log.` / `- change log: passed`
+    - `RESULT: FAILED` (due to the `5000ms` Vitest timeouts above; lesson checker and change log both passed).
 - Choices and notes:
   - No external links were included, so zero unverified URLs exist.
   - `syllabus/metalwork.json` had no missing or incorrect titles/objectives found and was left untouched.
@@ -36,7 +41,7 @@
 ## Usage
 
 - started: 2026-12-24 04:47
-- ended: 2026-12-24 05:04
+- ended: 2026-12-24 05:06
 - lane: lessons
 - lessons written: 40
 - pictures made: 0
