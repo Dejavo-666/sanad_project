@@ -4,6 +4,7 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **24 Dec 2026, 06:09** (Cost log): The cost of reviewing the basic construction lessons was added to the cost log (about 7.87 dollars at API prices, paid by the Claude plan). **Why:** Every Claude use is recorded. [See the change](https://github.com/Dejavo-666/sanad_project/commit/2a95a96beb99c44de6d427002f184a0d3f34a893)
 - **24 Dec 2026, 06:04** (Cost log): Added what Claude used to review the 20 advanced metalwork lessons. **Why:** Every use of Claude is kept in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/b4eec876c473a37fb9eaf2606d7e7cf14454b6a4)
 - **24 Dec 2026, 05:48** (Notes): Lesson tester findings for agent pull request #27. [See the change](https://github.com/Dejavo-666/sanad_project/commit/f5f647f9f1902e5625631a701e601363a6cd8e96)
 - **24 Dec 2026, 05:35** (Notes): Lesson tester findings for agent pull request #26. [See the change](https://github.com/Dejavo-666/sanad_project/commit/4d481d2228f0f591f90ad5cc11aa23e9257ec1e8)
