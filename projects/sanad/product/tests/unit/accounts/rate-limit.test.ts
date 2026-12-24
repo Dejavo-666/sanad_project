@@ -256,8 +256,10 @@ describe('rateLimit', () => {
     process.env.APP_URL = 'http://localhost:3000';
     resetEnvForTests();
     resetAuthForTests();
-    // The route uses this database too. A fixed clock keeps all requests in one window.
-    await createTestDb();
+    // The route uses this database, not the one in DATA_DIR. A fixed clock keeps all requests in one window.
+    const store = globalThis as Record<string, unknown>;
+    const db = await createTestDb();
+    store.__sanadDbConnectionPromise__ = Promise.resolve({ db, close: async () => {} });
     vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-14T12:00:00.000Z') });
     try {
       const send = async (action: string, address: string) => {
@@ -289,6 +291,7 @@ describe('rateLimit', () => {
     } finally {
       vi.useRealTimers();
       resetAuthForTests();
+      delete store.__sanadDbConnectionPromise__;
     }
   });
 

@@ -52,7 +52,7 @@
     "passwordChanged": {
       "subject": "Your password for {appName} was changed",
       "text": "Your password was changed with a link from an email, and all devices were signed out.",
-      "note": "If this was not you, someone may be able to read your email. Change your email password first, then ask for a new password here."
+      "note": "If this was not you, someone may be able to read your email. Change your email password first, then use “Forgot your password?” on the sign-in page of {appName}."
     }
   },
   "signUp": {

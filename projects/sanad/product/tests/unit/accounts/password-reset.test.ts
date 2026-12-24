@@ -128,6 +128,7 @@ describe('password reset by email', () => {
     const [changed] = await mails();
     expect(changed).toContain(`To: ${EMAIL}`);
     expect(changed).toContain('was changed');
+    expect(changed).toContain('on the sign-in page of Sanad');
     expect(
       await db.select().from(auditLog).where(eq(auditLog.action, 'auth.password_reset')),
     ).toMatchObject([{ actorId: userId, target: userId, data: {} }]);
@@ -253,6 +254,44 @@ describe('password reset by email', () => {
     const rows = await read();
     expect(rows).toHaveLength(2);
     for (const row of rows) expect(row).toMatchObject({ status: 'failed', payload: {} });
+  });
+
+  it('keeps the token and the address out of the log when the database fails', async () => {
+    await signUp();
+    await ask(EMAIL);
+    const token = tokenIn((await mails())[0]);
+    await db.execute(sql`alter table verification rename to verification_away`);
+    logged = [];
+    const tried = await reset(token);
+    const asked = await ask(EMAIL);
+    await db.execute(sql`alter table "user" rename to user_away`);
+    const askedAgain = await ask(EMAIL);
+    for (const response of [tried, asked, askedAgain]) {
+      expect(response.status).toBe(500);
+      expect(await response.json()).toMatchObject({ code: 'internal' });
+    }
+    expect(logged).toHaveLength(3);
+    for (const line of logged) {
+      expect(JSON.parse(line)).toMatchObject({ event: 'auth.request_failed', reason: 'db_42p01' });
+    }
+    for (const secret of [EMAIL, token, 'reset-password:']) {
+      expect(logged.join('\n')).not.toContain(secret);
+    }
+  });
+
+  it('stops an open link when the person changes the password while signed in', async () => {
+    await signUp();
+    await ask(EMAIL);
+    const token = tokenIn((await mails())[0]);
+    const session = await auth('/sign-in/email', { email: EMAIL, password: OLD });
+    const cookie = session.headers.getSetCookie().map((value) => value.split(';')[0]).join('; ');
+    const change = (currentPassword: string) =>
+      auth('/change-password', { currentPassword, newPassword: 'a-third-password-3' }, { cookie });
+    expect((await change('not-the-password')).status).toBe(400);
+    expect(await db.select().from(verification)).toHaveLength(1);
+    expect((await change(OLD)).status).toBe(200);
+    expect((await reset(token)).status).toBe(400);
+    expect(await signIn('a-third-password-3')).toBe(200);
   });
 
   it('leaves nothing behind when the account is deleted', async () => {
