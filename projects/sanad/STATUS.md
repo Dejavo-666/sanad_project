@@ -4,7 +4,7 @@
 
 ## Now
 
-- **28-hardening**: worker run failed; round 1; Opus fixes used 0 of 3; last change 2026-12-24 03:16
+- **28-hardening**: worker run failed; round 1; Opus fixes used 0 of 3; last change 2026-12-24 03:16. **Waiting:** the worker run failed on GitHub after its restarts. It needs the supervisor.
 - **Approved and merged last** (UTC): 40-lessons-agriculture-3-4 (2026-12-23 23:38), 42-lessons-carpentry-3-4 (2026-12-23 21:40), 39-lessons-agriculture-2 (2026-12-23 20:48), 37-lessons-electrical-3-4 (2026-12-23 16:07), 35-lessons-appliances-3-4 (2026-12-23 15:16)
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
