@@ -64,6 +64,7 @@ import {
   type GenerateOptions,
 } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import { consume, refundJobCharges } from '@/modules/plans/service';
 import { logEvent } from '@/server/log';
 import {
@@ -129,6 +130,8 @@ import {
   GUIDE_MAX_PLAN_PASSAGES,
   GUIDE_MAX_STEPS,
   GUIDE_PLAN_PURPOSE,
+  GUIDE_RATE_LIMIT,
+  GUIDE_RATE_WINDOW_SECONDS,
   GUIDE_REPAIR_PURPOSE,
   GUIDE_STEPS_PER_WRITE_CALL,
   GUIDE_WRITE_PURPOSE,
@@ -1427,7 +1430,7 @@ async function executeGuideGeneration(
       } catch (error) {
         resume.reuseFailed = true;
         resume.reuseFailedReason =
-          error instanceof Error ? error.message : 'adapt_failed';
+          error instanceof Error ? error.name : 'adapt_failed';
         resumeDirty = true;
       }
       if (adaptedContent) {
@@ -1522,7 +1525,6 @@ async function executeGuideGeneration(
             projectId,
             guideId: saved.id,
             fixId: candidate.fixId,
-            label: candidate.label,
           });
           return {
             guideId: saved.id,
@@ -2015,6 +2017,13 @@ export async function generateGuide(
   projectId: string,
   options: RequestGuideOptions & GuideServiceOptions = {},
 ): Promise<GuideJobResult> {
+  const rateDb = options.db ?? (await getDb());
+  await enforceRateLimit(
+    getGuideRequestRateLimitKey(userId),
+    GUIDE_RATE_LIMIT,
+    GUIDE_RATE_WINDOW_SECONDS,
+    { db: rateDb, now: options.now },
+  );
   const handle: JobHandle = {
     jobId: 'direct',
     userId,
@@ -2379,6 +2388,10 @@ export async function saveGuideVersion(
   });
 }
 
+export function getGuideRequestRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('guides', userId);
+}
+
 export async function requestGuide(
   userId: string,
   projectId: string,
@@ -2419,6 +2432,12 @@ export async function requestGuide(
     }
   }
   assertAiAvailable(opts);
+  await enforceRateLimit(
+    getGuideRequestRateLimitKey(userId),
+    GUIDE_RATE_LIMIT,
+    GUIDE_RATE_WINDOW_SECONDS,
+    { db },
+  );
   setGuideJobDepsForTests({
     db: opts.db,
     ai: opts.ai,

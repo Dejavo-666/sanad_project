@@ -5,6 +5,7 @@ import { getDb, type Db } from '@/db/client';
 import { reports, studioPieces, moderationCases } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { audit } from '@/server/audit';
+import { enforceReportRateLimit } from '@/server/rate-limit';
 import { resolveStudioActor, type StudioActor } from './review-actions';
 import { lockPiece, statusAfterShow } from './status';
 
@@ -36,6 +37,7 @@ export async function reportStudioPiece(
       : (optionsInput ?? {});
   const db = options.db ?? (await getDb());
   const now = options.now ?? new Date();
+  await enforceReportRateLimit(userId, { db, now });
   const [piece] = await db
     .select()
     .from(studioPieces)

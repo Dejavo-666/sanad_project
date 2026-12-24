@@ -100,8 +100,8 @@ export async function uploadCommunityVideo(
       await deleteUpload(userId, posterUploadId, serviceOpts).catch((cleanupError) => {
         logEvent('error', 'community.video_cleanup_failed', {
           uploadId: posterUploadId,
-          message:
-            cleanupError instanceof Error ? cleanupError.message : String(cleanupError),
+          reason:
+            cleanupError instanceof Error ? cleanupError.name : 'unknown',
         });
       });
     }

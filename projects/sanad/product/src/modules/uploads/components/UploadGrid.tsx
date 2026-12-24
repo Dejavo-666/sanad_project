@@ -79,6 +79,8 @@ export function UploadGrid({
                 <img
                   src={previewSrc}
                   alt={upload.originalName}
+                  width={400}
+                  height={400}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-150 group-hover:scale-[1.02]"
                 />
@@ -111,6 +113,8 @@ export function UploadGrid({
                   <img
                     src={previewSrc}
                     alt={upload.originalName}
+                    width={400}
+                    height={400}
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />

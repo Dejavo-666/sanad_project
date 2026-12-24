@@ -290,8 +290,7 @@ async function importLessonPicturesInternal(
       result.failed.push({ lesson: item.lessonSlug, file: item.entry.file, reason });
       logEvent('warn', 'academy.picture_import_failed', {
         lesson: item.lessonSlug,
-        file: item.entry.file,
-        reason,
+        reason: 'read_failed',
       });
       markHandled();
       continue;
@@ -340,9 +339,8 @@ async function importLessonPicturesInternal(
           await deleteUpload(options.actorUserId, saved.id, { db });
         } catch (error) {
           logEvent('warn', 'academy.picture_import_cleanup_failed', {
-            file: item.entry.file,
             uploadId: saved.id,
-            reason: error instanceof Error ? error.message : String(error),
+            reason: error instanceof Error ? error.name : 'unknown',
           });
         }
         continue;
@@ -356,8 +354,7 @@ async function importLessonPicturesInternal(
       result.failed.push({ lesson: item.lessonSlug, file: item.entry.file, reason });
       logEvent('warn', 'academy.picture_import_failed', {
         lesson: item.lessonSlug,
-        file: item.entry.file,
-        reason,
+        reason: error instanceof Error ? error.name : 'unknown',
       });
       markHandled();
     }

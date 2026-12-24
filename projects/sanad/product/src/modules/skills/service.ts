@@ -62,6 +62,10 @@ export {
   listReviewQueue,
   listReviewHistory,
 } from './service-review-view';
-export { runSkillsPrecheckJob, parseStoredPrecheck } from './service-precheck';
+export {
+  runSkillsPrecheckJob,
+  parseStoredPrecheck,
+  getSkillsPrecheckRateLimitKey,
+} from './service-precheck';
 export { exportUserSkillData } from './service-export';
 export * from './types';

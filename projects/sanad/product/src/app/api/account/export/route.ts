@@ -10,7 +10,8 @@ export const GET = apiRoute({ auth: 'user' }, async ({ user }) => {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Content-Disposition': 'attachment; filename="sanad-account-export.json"',
-      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'private, no-store',
     },
   });
 });

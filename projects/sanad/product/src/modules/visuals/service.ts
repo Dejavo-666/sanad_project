@@ -55,6 +55,7 @@ import {
 } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import { getStorage, type Storage } from '@/server/storage';
 import {
   buildIllustrationCheckSystemPrompt,
@@ -69,6 +70,8 @@ import {
   VISUAL_CHECK_PURPOSE,
   VISUAL_ILLUSTRATE_JOB_TYPE,
   VISUAL_ILLUSTRATE_PURPOSE,
+  VISUAL_ILLUSTRATION_RATE_LIMIT,
+  VISUAL_ILLUSTRATION_RATE_WINDOW_SECONDS,
   VISUAL_KINDS,
   VISUAL_PLAN_JOB_TYPE,
   VISUAL_PLAN_PURPOSE,
@@ -1211,6 +1214,7 @@ export async function runVisualsPlanJob(
           }
           const alt =
             asString(item.alt) ||
+            step.visualHint.trim() ||
             asString(item.label) ||
             `${step.title} (${brief})`.slice(0, 300);
           spec = {
@@ -1812,7 +1816,7 @@ export async function runVisualsIllustrateJob(
           spec: {
             brief:
               step.visualHint || step.goal || step.title,
-            alt: step.title,
+            alt: step.visualHint || step.goal || step.title,
             locale,
           },
           label: step.title,
@@ -1928,7 +1932,11 @@ async function ensureStepIllustration(
     step.visualHint.trim() ||
     step.goal.trim() ||
     step.title.trim();
-  const alt = input.alt?.trim() || step.title;
+  const alt =
+    input.alt?.trim() ||
+    step.visualHint.trim() ||
+    step.goal.trim() ||
+    step.title.trim();
   if (existing) {
     if (existing.status === 'ready' && existing.uploadId) {
       return existing;
@@ -1997,6 +2005,10 @@ async function ensureStepIllustration(
     throw new AppError('internal', 500);
   }
   return inserted;
+}
+
+export function getVisualIllustrationRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('visuals-illustrations', userId);
 }
 
 export async function requestIllustration(
@@ -2213,6 +2225,20 @@ export async function requestIllustration(
       guideRow.id,
       step.key,
     );
+    if (existingBefore && existingBefore.status === 'ready' && existingBefore.uploadId) {
+      return {
+        visualId: existingBefore.id,
+        jobId: null,
+        status: 'ready',
+        visual: toVisualView(existingBefore),
+      };
+    }
+    await enforceRateLimit(
+      getVisualIllustrationRateLimitKey(ownerId),
+      VISUAL_ILLUSTRATION_RATE_LIMIT,
+      VISUAL_ILLUSTRATION_RATE_WINDOW_SECONDS,
+      { db, now },
+    );
     const row = await ensureStepIllustration(
       db,
       projectRow,
@@ -2385,6 +2411,12 @@ export async function requestVisualsPlan(
     throw new AppError('not_found', 404);
   }
   assertAiAvailable(options);
+  await enforceRateLimit(
+    getVisualIllustrationRateLimitKey(userId),
+    VISUAL_ILLUSTRATION_RATE_LIMIT,
+    VISUAL_ILLUSTRATION_RATE_WINDOW_SECONDS,
+    { db, now: options.now },
+  );
   mergeVisualsJobDeps(options);
   registerVisualJobs();
   const payload: VisualsPlanJobPayload = {
@@ -2444,6 +2476,12 @@ export async function enqueueToolPictureJob(
   const options = normalizeServiceOptions(optionsInput);
   const db = options.db ?? (await getDb());
   await requireOwnedProject(db, userId, projectId);
+  await enforceRateLimit(
+    getVisualIllustrationRateLimitKey(userId),
+    VISUAL_ILLUSTRATION_RATE_LIMIT,
+    VISUAL_ILLUSTRATION_RATE_WINDOW_SECONDS,
+    { db, now: options.now },
+  );
   assertAiAvailable(options);
   const toolKey = input.toolKey.trim();
   const toolName = input.toolName.trim();
