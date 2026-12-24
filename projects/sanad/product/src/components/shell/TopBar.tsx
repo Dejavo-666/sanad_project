@@ -13,7 +13,7 @@ export function TopBar({ brandName, user, showSearch = false }: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur-sm print:hidden lg:hidden">
       <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-2 px-4 py-2">
-        <div className="flex min-h-12 items-center justify-between gap-3">
+        <div className="flex min-h-12 flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
             className="inline-flex min-h-11 items-center gap-2.5 rounded-control pe-2 text-lg font-semibold text-ink transition-colors duration-150 hover:text-primary"

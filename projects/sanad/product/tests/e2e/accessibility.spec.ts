@@ -293,9 +293,57 @@ test('200% text size on a phone does not cause sideways page scrolling', async (
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth,
       }));
+      let hint = '';
+      if (overflow.scrollWidth > overflow.clientWidth + 1) {
+        const offenders = await page.evaluate(() => {
+          const width = document.documentElement.clientWidth;
+          const isClipped = (element: Element): boolean => {
+            let parent = element.parentElement;
+            while (parent && parent !== document.body) {
+              const style = getComputedStyle(parent);
+              if (
+                style.overflowX !== 'visible' &&
+                style.overflowX !== 'clip' &&
+                parent.getBoundingClientRect().right <= width + 1
+              ) {
+                return true;
+              }
+              if (
+                style.overflowX === 'clip' &&
+                parent.getBoundingClientRect().right <= width + 1
+              ) {
+                return true;
+              }
+              parent = parent.parentElement;
+            }
+            return false;
+          };
+          return Array.from(document.querySelectorAll('body *'))
+            .map((element) => ({
+              element,
+              rect: element.getBoundingClientRect(),
+            }))
+            .filter(
+              ({ element, rect }) =>
+                rect.width > 0 &&
+                (rect.right > width + 1 || rect.left < -1) &&
+                !isClipped(element),
+            )
+            .slice(0, 6)
+            .map(({ element, rect }) => {
+              const className = element.getAttribute('class') ?? '';
+              const text = (element.textContent ?? '')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .slice(0, 30);
+              return `<${element.tagName.toLowerCase()} class="${className.slice(0, 80)}" left=${Math.round(rect.left)} right=${Math.round(rect.right)} width=${Math.round(rect.width)}>${text}`;
+            });
+        });
+        hint = `; offenders: ${offenders.join(' | ')}`;
+      }
       expect(
         overflow.scrollWidth,
-        `${url} sideways scrolling at 200% text`,
+        `${url} sideways scrolling at 200% text${hint}`,
       ).toBeLessThanOrEqual(overflow.clientWidth + 1);
     }
   } finally {

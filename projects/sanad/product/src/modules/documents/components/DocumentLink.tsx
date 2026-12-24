@@ -59,7 +59,7 @@ export function DocumentLink({
         data-document-id={documentId}
         data-page={String(normalizedPage)}
         className={cn(
-          'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-line bg-card px-3 py-2 text-start text-sm font-medium text-primary transition-colors duration-150 hover:border-primary hover:bg-primary-soft',
+          'inline-flex min-h-11 max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-control border border-line bg-card px-3 py-2 text-start text-sm font-medium text-primary transition-colors duration-150 hover:border-primary hover:bg-primary-soft',
           className,
         )}
       >

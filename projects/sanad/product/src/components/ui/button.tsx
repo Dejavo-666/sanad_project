@@ -41,7 +41,7 @@ export function getButtonClasses({
   className?: string;
 }): string {
   return cn(
-    'relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-control border font-medium transition-colors duration-150 select-none disabled:cursor-not-allowed',
+    'relative inline-flex max-w-full cursor-pointer items-center justify-center gap-2 rounded-control border font-medium transition-colors duration-150 select-none disabled:cursor-not-allowed',
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     fullWidth && 'w-full',
@@ -84,7 +84,7 @@ export function Button({
     >
       <span
         className={cn(
-          'inline-flex items-center justify-center gap-2',
+          'inline-flex min-w-0 items-center justify-center gap-2',
           loading && 'opacity-0',
         )}
       >

@@ -125,6 +125,13 @@ html[data-ar-font="almarai"] {
   margin: 16mm;
 }
 
+/* Tailwind's break-words uses break-word, which leaves long unbroken tokens
+   as the min-content width of inline-flex links and causes sideways scrolling
+   at large text sizes. Keep the stronger anywhere wrapping everywhere. */
+.break-words {
+  overflow-wrap: anywhere;
+}
+
 @media print {
   body {
     background: #fff;

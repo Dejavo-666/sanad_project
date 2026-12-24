@@ -41,14 +41,14 @@ export async function ProjectCard({
           ) : null}
         </div>
 
-        <h3 className="min-w-0 text-lg font-semibold text-ink">
+        <h2 className="min-w-0 text-lg font-semibold text-ink">
           <Link
             href={`/projects/${project.id}`}
             className="inline-flex min-h-11 items-center rounded-control text-ink transition-colors duration-150 hover:text-primary"
           >
             <span className="break-words">{project.title}</span>
           </Link>
-        </h3>
+        </h2>
 
         {project.goal ? (
           <p className="line-clamp-2 max-w-[68ch] text-sm text-muted">
