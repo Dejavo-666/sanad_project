@@ -141,9 +141,9 @@
       "id": "q1",
       "question": "Which hand tool is specifically shaped to pack fresh mortar cleanly into tight brick cracks and narrow wall joints?",
       "options": [
-        "A wide rectangular finishing trowel with a broad flat steel plate",
-        "A square plasterer's hawk held flat beneath the work area",
-        "A dense yellow sponge float designed for damp wall smoothing",
+        "A wide triangular brick trowel that taps units level with its handle",
+        "A flat rectangular plastering trowel that is held by a central grip",
+        "A flat wooden float that closes pinholes in render as it stiffens",
         "A narrow pointed pointing trowel built for recessed narrow gaps"
       ],
       "answer": 3,
@@ -153,10 +153,10 @@
       "id": "q2",
       "question": "What happens if leftover plaster or tile adhesive rinse water is poured straight down a bathroom sink?",
       "options": [
-        "Cold tap water dissolves all mineral binders safely into soft silt",
+        "The rinse water is too thin to set hard, so it runs away like any other dirty water",
         "Heavy cement particles settle in traps and harden into solid blockages",
-        "Hot soapy dish liquid prevents cement solids from bonding in pipes",
-        "Plastic drain bends flex slightly and push dried lumps straight outside"
+        "The cement stays soft as long as the pipe is kept full of water",
+        "The cement sets, but hot water poured in later loosens it again"
       ],
       "answer": 1,
       "explanation": "Cement cures even underwater inside drain traps, creating stubborn solid plugs that often require dismantling plumbing."
@@ -165,10 +165,10 @@
       "id": "q3",
       "question": "Why does a mason use a soft rubber mallet instead of a steel claw hammer to seat pavers or tiles?",
       "options": [
-        "Steel heads leave dark rust pools across wet cement beds right away",
-        "Rubber mallets weigh much more and drive units deep with one tap",
+        "A steel hammer is too light to push a unit down into its bed",
+        "Steel sticks to wet mortar and lifts the unit back off its bed",
         "Soft rubber cushions blows so brittle corners do not chip or crack",
-        "Wood handles swell rapidly when steel hammers rest near wet sand"
+        "A rubber mallet levels each unit, so there is no need to check it with a level"
       ],
       "answer": 2,
       "explanation": "A cushioned rubber face settles units firmly into mortar beds without shattering crisp brick edges or tile glaze."
@@ -177,24 +177,24 @@
       "id": "q4",
       "question": "Why do plasterers carry a hawk beside the wall while smoothing fresh render?",
       "options": [
-        "It keeps a steady scoop of wet mix handy right beside the trowel",
-        "It scrapes dried bumps flat before applying the final sponge coat",
-        "It holds dry bagged sand upright while measuring proportions on site",
-        "It checks exact wall verticality without carrying a separate level"
+        "It presses the wet coat flat against the wall before trowelling",
+        "It catches falling mix so that it can be used later in the day",
+        "It keeps the mix from drying out by shading it from the wind",
+        "It keeps a steady scoop of wet mix handy right beside the trowel"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "A lightweight hawk saves constant stooping to the mixing tub and lets the trowel reload cleanly in one motion."
     },
     {
       "id": "q5",
       "question": "What prevents smooth carbon-steel finishing trowels from developing rough rust pits during storage?",
       "options": [
-        "Wrapping damp blades tightly inside sealed thick plastic grocery bags",
-        "Leaving a thin film of dry cement dust over the plate to block air",
-        "Soaking the metal plate inside a bucket of salty water between jobs",
-        "Rinsing clean, drying thoroughly, and wiping a whisper-thin oil film"
+        "Rinsing clean, drying thoroughly, and wiping a whisper-thin oil film",
+        "Leaving the blades to soak in the rinse bucket until the next job",
+        "Leaving a thin skin of mortar on the steel to keep the air out",
+        "Wrapping the rinsed blades in plastic while they are still damp"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Clean dry storage with a light oil wipe blocks oxygen and moisture from corroding flat finishing blades."
     }
   ]

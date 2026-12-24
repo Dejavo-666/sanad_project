@@ -17,7 +17,7 @@
     {
       "type": "text",
       "heading": "Why erecting, altering, inspecting, and tagging scaffolds need certified personnel",
-      "body": "Scaffolding looks simple like giant metal shelving, yet wind loading, tie-in wall anchors, base soil bearing, plank spans, and safe load ratings depend strictly on training and manufacturer calculations. Removing just one diagonal brace or tie bar so a plasterer reaches a window faster can destabilise an entire wall elevation.\n\nCompetent certified scaffolders assemble, modify, and inspect scaffolds at scheduled intervals and after severe storms—affixing a visible weatherproof inspection tag (commonly green for safe, red for do-not-use) near every entry ladder. Never alter a frame yourself, never step onto untagged or red-tagged platforms, and cordon the ground area below if anything looks bent, rusted, loose, or incomplete."
+      "body": "Scaffolding looks simple like giant metal shelving, yet wind loading, tie-in wall anchors, base soil bearing, plank spans, and safe load ratings depend strictly on training and manufacturer calculations. Removing just one diagonal brace or tie bar so a plasterer reaches a window faster can destabilise an entire wall elevation.\n\nCompetent certified scaffolders assemble, modify, and inspect scaffolds at scheduled intervals and after severe storms—fixing a visible weatherproof inspection tag near every entry ladder. Tag colours differ between sites, so read the tag itself and check the site’s own colour key. Never alter a frame yourself, never step onto platforms that have no tag or are tagged do-not-use, and cordon the ground area below if anything looks bent, rusted, loose, or incomplete."
     },
     {
       "type": "warning",
@@ -35,7 +35,7 @@
         "Ignoring missing mid-rails, absent toe boards, or missing wooden sole boards resting on soft garden earth.",
         "Allowing anyone to loosen diagonal bracing tubes temporarily just to pass heavy tools past a corner.",
         "Setting a metal extension ladder on wet smooth courtyard tiles directly beneath overhead power cables.",
-        "Approaching or stepping onto an unfinished or red-tagged scaffold awaiting certified safety inspection."
+        "Approaching or stepping onto an unfinished or do-not-use-tagged scaffold awaiting certified safety inspection."
       ]
     },
     {
@@ -127,22 +127,22 @@
       "id": "q1",
       "question": "Why are flat timber sole boards placed directly underneath metal scaffold base plates on earth or garden paving?",
       "options": [
-        "Raising lowest steel tubes cleanly above damp morning dew drops",
-        "Spreading vertical leg loads wider so feet cannot sink or shift",
-        "Insulating heavy horizontal ledgers smoothly against wind noise",
-        "Marking exact paint colour boundaries beside lower garden beds"
+        "Keeping the steel plates dry so that they do not rust on wet soil",
+        "Making up for sloping ground so that the platform comes out level",
+        "Stopping the metal legs from scratching or staining the paving",
+        "Spreading vertical leg loads wider so feet cannot sink or shift"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Sole boards prevent concentrated scaffold leg pressure from punching downward into softer ground or cracking paving slabs."
     },
     {
       "id": "q2",
       "question": "What critical job do diagonal cross-bracing tubes perform inside a metal scaffold frame?",
       "options": [
-        "Holding weather sheets clear of open windows",
-        "Supporting bright safety tags visibly beside bottom entry stairs",
+        "Carrying the weight of the platform boards and the workers on them",
+        "Giving workers a sloping bar to climb between the platforms",
         "Stopping the frame from swaying or racking sideways under load",
-        "Providing smooth gripping rails for carrying heavy plaster tubs"
+        "Holding the guardrails in place along the edge of each deck"
       ],
       "answer": 2,
       "explanation": "Triangular diagonal bracing locks vertical and horizontal tubes rigidly so sideways push or wind cannot fold the structure."
@@ -151,34 +151,34 @@
       "id": "q3",
       "question": "What is the main safety role of upright toe boards fitted along every open edge of a scaffold platform?",
       "options": [
+        "Showing workers where the edge of the platform is in poor light",
+        "Keeping the platform boards from sliding apart under load",
         "Stopping tools or debris sliding off onto people below",
-        "Guiding tape measures beside tall plaster",
-        "Replacing upper guardrails cleanly along sunny sheltered roof edges",
-        "Helping painters carry dry aluminium ladders across upper floors"
+        "Taking the place of a guardrail on low platforms"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Toe boards guard people passing below against falling bricks, hammers, and slips at deck height."
     },
     {
       "id": "q4",
       "question": "Who is authorised to remove a tie bar, replace a plank, or sign off a scaffold as safe after a strong storm?",
       "options": [
-        "Any homeowner looking up from the patio",
-        "The painter finishing exterior window trim before sunset arrives",
-        "The delivery driver stacking fresh bags neatly beside the frame",
-        "A certified scaffolder trained to inspect and tag frames"
+        "A certified scaffolder trained to inspect and tag frames",
+        "The site supervisor, after looking at it carefully from the ground",
+        "Any experienced builder who has used that scaffold before",
+        "The worker who needs the change, if it is put back later"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Altering or approving access scaffolds requires certified competence and formal inspection tags before anyone uses the deck."
     },
     {
       "id": "q5",
       "question": "Why does resting a ladder across loose blocks or carrying heavy buckets up with one hand create severe risk?",
       "options": [
-        "Wet metal rungs expand wider during breezy bright garden mornings",
-        "Unstable footing tips and breaks steady three-point contact",
-        "Heavy buckets scratch dull paint along soft upper window frames",
-        "Aluminium legs absorb excess ground moisture inside muddy soil"
+        "The extra weight bends the rungs until the ladder gives way",
+        "The footing can tip, and steady three-point contact is lost",
+        "The ladder stands too high, so its top no longer rests on the wall",
+        "The climb takes longer, and tiredness is the main danger"
       ],
       "answer": 1,
       "explanation": "Sudden footing collapse or losing three-point contact causes immediate falls onto hard ground even at modest heights."

@@ -123,7 +123,7 @@
     "safety": [
       "Tap walls gently on finished painted spots only without breaking surfaces or disturbing loose outlets.",
       "Keep dry fingers clean and avoid testing walls near damaged switches or damp electrical sockets.",
-      "Never remove older textured ceilings or unknown boards without checking specialist advice if dust looks fibrous."
+      "Never scrape, break, or remove older textured ceilings or unknown boards: they may contain asbestos, which cannot be recognised by eye. Ask a specialist."
     ]
   },
   "quiz": [
@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "What does green-faced moisture-resistant drywall still need before tiles are set inside a direct shower enclosure?",
       "options": [
-        "Two heavy coats of ordinary interior bedroom ceiling emulsion",
+        "Two coats of exterior masonry paint over the paper face of the board",
         "A continuous waterproofing membrane applied beneath tile adhesive",
-        "A thin wipe of dry gypsum filler spread across every paper face",
-        "Extra bright bathroom lighting to evaporate standing shower spray"
+        "A skim of smooth gypsum filler over all of the board joints",
+        "Nothing more, because green-faced board is already fully waterproof"
       ],
       "answer": 1,
       "explanation": "Moisture-resistant drywall tolerates room humidity longer, yet direct shower zones require a continuous waterproof tanking layer."
@@ -143,33 +143,33 @@
       "id": "q2",
       "question": "Why should ordinary smooth interior gypsum plaster never be trowelled onto an exterior rainy garden wall?",
       "options": [
-        "Exterior paint cannot bond onto dry pale gypsum surfaces indoors",
-        "Cement sand turns gypsum bright orange after a sunny afternoon",
-        "Rain softens gypsum plaster so coats crumble and peel",
-        "Hard gypsum shrinks tight enough to crack solid concrete blocks"
+        "Gypsum sets too slowly outdoors and slides off the blocks",
+        "Gypsum lets vapour through, so the wall behind dries too fast",
+        "Gypsum is too smooth for exterior paint to grip",
+        "Rain softens gypsum plaster so coats crumble and peel"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Gypsum loses strength when repeatedly damp; exterior facades require weather-resistant cement render or suitable lime."
     },
     {
       "id": "q3",
       "question": "How should a buyer verify that drywall sheets meet fire-rated or moisture-resistant specs instead of guessing?",
       "options": [
+        "Go by the colour of the paper, which is the same for every maker",
         "Check printed edge stamps and datasheets on delivery",
-        "Judge solely from which stack sits nearest the warehouse shutter",
-        "Flex one corner sheet slightly by hand to hear its internal tone",
-        "Compare sheet weight against ordinary unpainted pine floorboards"
+        "Compare the weight of two sheets, as rated boards are heavier",
+        "Wet a corner and watch whether the core goes soft"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Outer paper tints vary across makers; printed stamps and technical sheets confirm exact tested fire or moisture ratings."
     },
     {
       "id": "q4",
       "question": "Why do restoration specialists prefer breathable lime plaster over hard cement render on old soft stone walls?",
       "options": [
-        "Cement powder costs more and sets too slowly on rough stone",
-        "Hard lime turns glossy black when facing seasonal garden winds",
-        "Lime sets waterproof underwater without needing clean fresh water",
+        "Lime sets harder than cement and holds a weak wall together",
+        "Lime blocks all moisture, so the stone stays dry behind it",
+        "Lime sticks to dusty stone, so the wall needs no cleaning",
         "Breathable lime lets vapour escape instead of peeling stone"
       ],
       "answer": 3,
@@ -177,14 +177,14 @@
     },
     {
       "id": "q5",
-      "question": "How should flat drywall boards be stored safely on site before installation starts?",
+      "question": "How should drywall boards be stored safely on site before installation starts?",
       "options": [
-        "Leaning steeply upright against damp concrete corner walls outdoors",
         "Stacked flat indoors off bare concrete floors on dry level supports",
-        "Laid loosely across outdoor pallets exposed to morning dew daily",
-        "Propped diagonally inside humid unventilated bathroom shower bays"
+        "Leaning upright against a wall, so that air reaches both faces of each board",
+        "Flat on the concrete floor, so that every sheet is fully supported",
+        "Outdoors under a plastic sheet, close to the door they go in by"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Standing boards upright or exposing them to damp floors bows sheets permanently and encourages hidden paper mould."
     }
   ]

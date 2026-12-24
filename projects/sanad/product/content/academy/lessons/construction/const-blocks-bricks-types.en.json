@@ -108,7 +108,7 @@
           "meaning": "Chalky white crystalline salt deposits left behind on dry masonry faces as dissolved moisture evaporates."
         },
         {
-          "term": "Solid web",
+          "term": "Shell and web",
           "original": "Block shell and web",
           "meaning": "The outer walls and internal cross-ribs of a hollow block that carry downward load between open cores."
         }
@@ -141,24 +141,24 @@
       "id": "q1",
       "question": "Why does a mason lightly dampen very dry clay bricks before pressing them into fresh mortar?",
       "options": [
-        "So bright red dust rinses clean before plaster touches the outer face",
+        "So the loose surface dust is rinsed off before mortar presses onto the face",
+        "So the bricks swell a little and close any fine firing cracks before laying",
         "So porous bricks stop stealing hydration water out of the mortar bed",
-        "So wet mortar stays soft overnight inside sunny summer garden walls",
-        "So heavy bricks slide freely sideways during the first alignment check"
+        "So the wet bricks add the water that a stiff mortar mix is missing"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Dry absorbent bricks pull moisture straight out of fresh mortar, starving cement hydration and weakening bond grip."
     },
     {
       "id": "q2",
-      "question": "What happens if dense low-absorption bricks or wet concrete blocks are soaked in water right before laying?",
+      "question": "What happens if dense low-absorption bricks or concrete blocks are soaked in water right before laying?",
       "options": [
-        "The lime mortar expands outward across the face and hides clean edges",
-        "Excess trapped water pulls bright white salt blooms inside two minutes",
+        "The stored water keeps the mortar curing longer, so the joint ends up stronger",
         "Units float and skate sideways on watery mortar instead of gripping firmly",
-        "Cured mortar turns permanently chalky before joints can be tooled neat"
+        "The units pull water from the bed faster, so the mortar stiffens too early",
+        "The units swell while wet, so the joints close up tightly as the wall dries"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Dense units barely drink water, so soaking coats them in a slippery film that stops mortar from stiffening cleanly in place."
     },
     {
@@ -166,9 +166,9 @@
       "question": "Which masonry unit is lightest to handle and provides good thermal insulation, yet needs special wall anchors?",
       "options": [
         "Autoclaved aerated concrete blocks packed with tiny air cells",
-        "Heavy solid dense concrete blocks moulded without open cores",
-        "High-density fired clay engineering bricks for outdoor steps",
-        "Thick dressed natural limestone blocks laid with stone mortar"
+        "Hollow concrete blocks with open cores that trim the lifting weight",
+        "Fired clay bricks whose small size makes each one easy to lift",
+        "Dressed limestone facing pieces cut thin to clad outside walls"
       ],
       "answer": 0,
       "explanation": "Aerated blocks insulate well and trim weight, yet their soft cellular body requires anchors designed specifically for AAC."
@@ -177,24 +177,24 @@
       "id": "q4",
       "question": "What usually causes chalky white powdery streaks (efflorescence) to appear on an exterior brick wall?",
       "options": [
-        "Fine dry wood sawdust drifting off nearby roof framing boards",
-        "Direct afternoon sun bleaching natural terracotta clay pigments pale",
-        "Unwashed rubber mallets rubbing grey dust across wet brick faces",
-        "Dissolved salts moving outward with drying moisture from inside"
+        "Leftover cement dust from laying that turns white after the first rain",
+        "Dissolved salts moving outward with drying moisture from inside",
+        "White mould feeding on the damp mortar where the wall stays in shade",
+        "Strong sun slowly bleaching the clay colour out of the brick faces"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "As trapped moisture evaporates through exterior faces, soluble salts carried by water crystallise as white surface blooms."
     },
     {
       "id": "q5",
       "question": "What does a dull flat thud instead of a clear ring often suggest when tapping two fired clay bricks together?",
       "options": [
-        "The fired brick holds extra dense core strength suited to lower courses",
         "The clay unit may contain hidden firing cracks or soft weak structure",
-        "The brick absorbs rain slowly and needs extra soaking before laying",
-        "The smooth face glaze was sprayed cleanly before leaving the kiln yard"
+        "The brick is extra dense inside and suits the lowest courses best",
+        "The brick was fired for longer than usual, so it is harder than most",
+        "The brick has low suction and can be laid without any dampening"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Sound well-fired clay bricks ring sharply when tapped together, whereas hairline cracks or poor firing dull the sound."
     }
   ]

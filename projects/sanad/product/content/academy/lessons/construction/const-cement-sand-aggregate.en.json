@@ -2,7 +2,7 @@
   "minutes": 15,
   "recap": "In earlier lessons you learned why wet cement burns skin and how fitted dust respirators and rinse buckets protect you during mixing. You also saw which trowels, floats, tubs, and buckets suit small home masonry batches.",
   "objectiveBlocks": [0, 1, 2],
-  "intro": "Strong concrete and smooth durable plaster start from humble ingredients: grey powder, sand, stone, and plain clean water. Yet swapping soft dusty fill sand for sharp washed sand, adding extra water simply to make stirring easier, or mixing near salty puddle water silently halves strength. Here is what each raw ingredient actually does inside the mix.",
+  "intro": "Strong concrete and smooth durable plaster start from humble ingredients: grey powder, sand, stone, and plain clean water. Yet swapping soft dusty fill sand for sharp washed sand, adding extra water simply to make stirring easier, or mixing near salty puddle water can quietly ruin its strength. Here is what each raw ingredient actually does inside the mix.",
   "blocks": [
     {
       "type": "text",
@@ -141,60 +141,60 @@
       "id": "q1",
       "question": "What actually causes ordinary Portland cement mixed with water to turn into hard stone?",
       "options": [
-        "Sunlight evaporating trapped air out of soft limestone mud",
         "A chemical hydration reaction growing crystals around grains",
-        "Hot wind melting sand edges slowly into one smooth glass layer",
-        "Gravity pressing gravel particles together until friction locks them"
+        "The mixing water evaporating and leaving the powder packed tight",
+        "Air reaching the wet paste and drying it from the surface inward",
+        "Heavy sand and stone settling and squeezing the paste into a solid mass"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Cement hydrates chemically with clean water, binding sand and aggregate firmly even where air cannot dry the surface."
     },
     {
       "id": "q2",
       "question": "What is the main long-term harm of adding extra water to make stiff concrete easier to spread?",
       "options": [
-        "Water prevents fine sand from sinking toward the bottom formwork",
-        "Surplus water dyes light grey cement into dark charcoal streaks",
-        "Extra water leaves microscopic pores, shrinking and weakening the slab",
-        "Wet mixes stop coarse stone pebbles from wetting completely inside"
+        "The concrete cures too slowly and stays soft for the first few weeks only",
+        "The extra water reacts with more cement and makes the slab too brittle",
+        "The surface dries darker than the rest, but the strength stays the same",
+        "Extra water leaves microscopic pores, shrinking and weakening the slab"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Surplus water evaporates later, leaving weak porous concrete prone to dusting, cracking, and surface wear."
     },
     {
       "id": "q3",
       "question": "Why should clay-contaminated muddy sand be kept out of mortar and concrete mixes?",
       "options": [
+        "Clay makes the mix set so fast that it cannot be spread in time",
+        "Clay stains the finished face brown, though the strength is unchanged",
         "Clay coats sand grains like a film, preventing strong cement grip",
-        "Fine clay stops wooden hawks from sliding cleanly across walls",
-        "Muddy grains force steel trowels to wear sharp edges twice as fast",
-        "Clay hardens instantly before clean water reaches the dry powder"
+        "Clay keeps all the mixing water out, so the cement never gets wet"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Slick clay layers interrupt bonding between cement paste and aggregate while driving up shrinkage cracking."
     },
     {
       "id": "q4",
-      "question": "How can you tell an unopened old paper cement bag has likely spoiled before opening it for a job?",
+      "question": "You check an old paper bag of cement before a job. What shows that it has spoiled?",
       "options": [
-        "The outside paper turns slightly dusty along its folded seam",
-        "The printed sack feels lighter on humid breezy winter mornings",
-        "The side wall looks neat and flat when lifted off a dry pallet",
-        "The bag holds hard stony lumps that refuse to crumble in your hand"
+        "The powder has settled and feels packed until the bag is rolled over",
+        "It holds hard stony lumps that do not crumble between your gloved fingers",
+        "The powder looks a lighter grey than the powder in a newer bag",
+        "A few soft lumps fall apart into powder at a light squeeze"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Air moisture starts hydration inside the sack, turning reactive powder into useless hardened clumps."
     },
     {
       "id": "q5",
       "question": "Which sand choice is best suited for spreading smooth final interior render coats without coarse drag marks?",
       "options": [
-        "Clean washed fine plastering sand with soft rounded texture",
-        "Unwashed quarry crusher dust packed with flaky gravel fines",
-        "Coarse angular aggregate mixed loosely with salty coastal sand",
-        "Sharp river gravel screened directly from an outdoor drain edge"
+        "Sharp gritty masonry sand, because its grains lock together",
+        "Clean washed fine plastering sand that feels soft and smooth",
+        "Unwashed fine sand, because the clay in it makes spreading easier",
+        "Fine beach sand, because the waves have already washed it smooth"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Fine plastering sand floats cleanly under a sponge or steel trowel, whereas coarse stone or salt ruins thin wall finishes."
     }
   ]

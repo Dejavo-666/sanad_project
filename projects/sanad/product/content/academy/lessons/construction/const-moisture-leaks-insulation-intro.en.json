@@ -29,7 +29,7 @@
         "Trace whether stains worsen after rain, during shower use, or on cold winter nights before repairing.",
         "Improve bathroom exhaust fans, window airing, and furniture clearance along cold outer walls.",
         "Keep waterproofing intact above roof insulation so trapped rainwater never soaks dry air pockets.",
-        "Dry the real moisture source fully before applying fresh plaster, paint, or thermal lining."
+        "Stop the moisture source and let the wall dry fully before applying fresh plaster, paint, or thermal lining."
       ],
       "bad": [
         "Sealing damp bubbling interior plaster behind thick oil paint without fixing the leak source.",
@@ -89,7 +89,7 @@
         },
         {
           "term": "Capillary action",
-          "original": "Rising damp",
+          "original": "Capillary action / rising damp",
           "meaning": "Upward wicking of ground moisture through tiny connected pores inside lower brick, block, or mortar bases."
         },
         {
@@ -122,7 +122,7 @@
     "doneWhen": "You have mapped visible moisture clues in three rooms to their likeliest source without painting over wet spots.",
     "safety": [
       "Observe walls and ceilings visually only without scraping mould patches or disturbing flaky damp coatings.",
-      "Wear a fitted dust respirator and gloves if wiping tiny harmless window moisture beads, and avoid household bleach mixing.",
+      "Wear gloves when wiping window droplets, and never mix bleach with any other cleaner.",
       "Seek professional moisture assessment promptly for widespread dark mould, wet electrical zones, or ceiling sagging."
     ]
   },
@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "What usually causes dark mould spots in a dry upper bedroom corner behind a wardrobe on cold winter mornings?",
       "options": [
-        "Hidden outdoor rainwater pipes bursting only after sunny afternoons",
+        "Rain coming in through the roof and running down inside the wall",
         "Humid indoor air condensing on a cold uninsulated outer wall corner",
-        "Salt crystals migrating downward smoothly from dry concrete roof tiles",
-        "Paint rollers dropping dry chalky primer flakes during original work"
+        "Ground damp climbing slowly up through the blocks from the wet soil below",
+        "A supply pipe leaking slowly inside the wall behind the wardrobe"
       ],
       "answer": 1,
       "explanation": "Poor airflow behind furniture traps warm damp air against a cold wall corner, forming steady condensation droplets."
@@ -143,33 +143,33 @@
       "id": "q2",
       "question": "Why does painting thick oil paint straight over blistering damp lower-wall plaster fail so quickly?",
       "options": [
-        "Darker paint pigments dissolve gently inside clean alkaline cement",
-        "Fresh rollers flatten concrete pores permanently across lower rooms",
         "Trapped moisture pushes behind the new film and lifts paint right off",
-        "Cold indoor air stops shiny paint from gripping even dry gypsum"
+        "Oil paint needs a rough surface, and damp plaster is too smooth",
+        "Oil paint dries too slowly on a wall that stays cool near the floor",
+        "One coat is too thin, and a second coat would hold the damp back"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Until the water source stops and masonry dries out completely, vapour pressure forces new coatings to bubble and peel again."
     },
     {
       "id": "q3",
       "question": "Which clue points strongly toward steady plumbing seepage rather than rainwater entry from an exterior storm?",
       "options": [
+        "Ceiling rings that spread within hours of a heavy winter storm",
         "Damp marks staying active near a shower wall even through dry summers",
-        "Ceiling rings expanding noticeably right after heavy winter downpours",
-        "Droplets collecting along aluminium window glass only at chilly dawn",
-        "Light powdery dust brushing cleanly off an old dry garden brick post"
+        "Droplets that form on window glass only on cold early mornings",
+        "Damp at a window corner that shows only when strong wind drives the rain in"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Continuous dampness beside supply or drain routes during bone-dry weather signals plumbing leakage rather than rain."
     },
     {
       "id": "q4",
       "question": "What happens to the energy-saving performance of fibrous thermal insulation when trapped water soaks through it?",
       "options": [
-        "Heavy wet wool traps cooler shade and boosts comfort during summer",
-        "Water freezes into thin crystals that permanently block winter drafts",
-        "Damp fibres puff gently wider to seal cracks around concrete beams",
+        "It drops a little but returns in full while the water is still inside",
+        "It stays the same, because the fibres and not the air stop the heat",
+        "It improves in summer, because the water keeps the roof space cool",
         "Liquid water replaces still air pockets and conducts heat rapidly"
       ],
       "answer": 3,
@@ -179,12 +179,12 @@
       "id": "q5",
       "question": "How does moisture from damp soil climb upward above garden ground level inside porous masonry walls?",
       "options": [
-        "Wind pressure forces heavy rain puddles straight up inside pipes",
-        "Capillary action wicks groundwater through connected tiny pores",
-        "Metal wall ties draw cool garden dew steadily upward past floors",
-        "Warm ceiling air evaporates dry plaster dust down toward skirting"
+        "Water pressure in the soil pushes it up, as it does in a garden hose",
+        "Warm indoor air sucks it upward whenever the heating is running",
+        "Vapour rises from the soil and turns to liquid higher in the wall",
+        "Capillary action wicks groundwater through connected tiny pores"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Tiny connected pores act like wicks, pulling moisture upward from wet soil whenever damp-proof barriers fail or get bridged."
     }
   ]

@@ -21,7 +21,7 @@
     },
     {
       "type": "warning",
-      "body": "Never fill active widening cracks, damp wet leaks, or hollow bulging plaster sheets without resolving the underlying cause first. Switch off and confirm dead power—or stay clear—whenever patching near wall switches, sockets, or buried cables, and wear eye protection, waterproof gloves, and a fitted dust respirator."
+      "body": "Never fill active widening cracks, damp wet leaks, or hollow bulging plaster sheets without resolving the underlying cause first. Switch off and confirm dead power—or stay clear—whenever patching near wall switches, sockets, or buried cables, and wear eye protection, waterproof gloves, and a fitted dust respirator. In an older building, have old paint tested for lead before you scrape it."
     },
     {
       "type": "compare",
@@ -133,12 +133,12 @@
       "id": "q1",
       "question": "What happens when someone packs one heavy thick lump of wet render into a deep wall hole in a single coat?",
       "options": [
-        "Thick paste bonds tightly faster than two separate thin coats",
-        "Extra moisture seals porous bricks inside dry hallway rooms",
+        "It holds, but it takes so long to dry that painting has to wait weeks",
         "Heavy wet render sags downward and shrinks with deep cracking",
-        "Dry room air freezes outer edges into polished marble glaze"
+        "It sets stronger than thin coats, since there are no layers to separate",
+        "It bonds well, and only the face needs sanding"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Exceeding sack thickness limits lets gravity slump the patch belly downward while uneven drying opens shrinkage cracks."
     },
     {
@@ -146,9 +146,9 @@
       "question": "Why are shallow horizontal grooves scratched into the first render coat before it hardens completely?",
       "options": [
         "Grooves provide physical grip so the next coat locks tightly",
-        "Open lines let bright daylight dry inner brick mortar fast",
-        "Deep marks cut down total paint volume needed on top later",
-        "Scratches widen narrow wall holes evenly for electrical boxes"
+        "Grooves let the first coat dry right through",
+        "Grooves stop the wall behind from drawing water out of the render",
+        "Grooves show how thick the coat is, so the next one can be thinner"
       ],
       "answer": 0,
       "explanation": "Scoring a scratch coat gives mechanical key so the finishing layer bonds cleanly instead of sliding off a slick face."
@@ -157,36 +157,36 @@
       "id": "q3",
       "question": "What does holding a torch nearly flat against a wall (raking light) reveal right away?",
       "options": [
-        "Whether hidden steel pipes sit close behind wooden door trim",
-        "Whether interior gypsum powder meets local fire-rating codes",
-        "Whether lower block courses stay fully dry during winter rain",
-        "Subtle humps, dips, and rough trowel ridges hidden straight on"
+        "Damp patches inside the wall that have not reached the surface yet",
+        "Hollow areas where the plaster has come away from the blocks behind",
+        "Subtle humps, dips, and rough trowel ridges hidden straight on",
+        "Fine cracks that go right through the blocks"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Sideways grazing shadows exaggerate tiny height differences across plasterwork before expensive final paint goes on."
     },
     {
       "id": "q4",
       "question": "Why must a sponge float be barely damp rather than dripping wet when feathering a cement render patch?",
       "options": [
-        "Dry dense sponges strip white emulsion paint off solid timber",
-        "Excess water washes fine cement paste loose and weakens faces",
-        "Sopping pads freeze wet mortar hard against aluminium bars",
-        "Damp foam drags heavy gravel outward over window aluminium"
+        "Excess water makes the render set before the edges can be blended",
+        "Excess water makes the sponge leave ridges",
+        "Excess water makes the patch swell and stand proud of the wall",
+        "Excess water washes fine cement paste loose and weakens faces"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Too much water lifts surface binder away, leaving dusty sandy grit that flakes once dried."
     },
     {
       "id": "q5",
       "question": "Why is bridging a long straightedge across both sides of a fresh patch better than eyeballing flushness?",
       "options": [
-        "Straight bars verify exact alkalinity levels inside fresh mix",
-        "Aluminium bars replace bonding primers on smooth bare blocks",
         "Spanning sound wall trims high spots smoothly to one true plane",
-        "Short steel blades flatten deep cracks without needing any dust mask"
+        "The bar presses the patch harder, so it sticks better to the wall",
+        "The bar shows whether the whole wall is plumb from floor to ceiling",
+        "The bar smooths the surface, so no sponge floating is needed after"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Resting a rigid bar on untouched wall either side establishes exact existing plane so patches disappear under paint."
     }
   ]

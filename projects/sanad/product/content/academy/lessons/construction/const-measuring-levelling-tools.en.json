@@ -7,17 +7,17 @@
     {
       "type": "text",
       "heading": "Measuring lengths and proving true right angles",
-      "body": "A locking steel tape measure carries most length checks, and its loose sliding end hook is intentional rather than broken. It shifts by the thickness of the hook metal so inside measurements pushed against a wall and outside measurements hooked over a brick edge stay accurate. Always read the blade straight on at eye level, keep dust and grit out of the recoil slot, and wipe wet cement off immediately before rust stains the markings.\n\nA rigid metal builder's square checks short corners quickly, yet small corners hide growing errors over long patios or tiled rooms. To verify a full rectangle is truly square, stretch the tape diagonally from one opposite corner to the next, then repeat across the other pair. When opposite side walls match in length and both diagonal readings match exactly, the corner holds a reliable right angle; if one diagonal runs longer, shift the layout corner toward the shorter diagonal until both match."
+      "body": "A locking steel tape measure carries most length checks, and its loose sliding end hook is intentional rather than broken. It shifts by the thickness of the hook metal so inside measurements pushed against a wall and outside measurements hooked over a brick edge stay accurate. Always read the blade straight on at eye level, keep dust and grit out of the recoil slot, and wipe wet cement off immediately before rust stains the markings.\n\nA rigid metal builder's square checks short corners quickly, yet small corners hide growing errors over long patios or tiled rooms. To verify a full rectangle is truly square, stretch the tape diagonally from one opposite corner to the next, then repeat across the other pair. When opposite side walls match in length and both diagonal readings match exactly, the corner holds a reliable right angle; if one diagonal runs longer, push the two corners at its ends slightly inward until both match."
     },
     {
       "type": "text",
       "heading": "Checking level, plumb, and flat planes cleanly",
-      "body": "Horizontal flatness is called level, while true vertical alignment is called plumb. A sturdy box-beam spirit level reads both using sealed glass vials filled with liquid and one air bubble: centred between both fine lines means true alignment. Short pocket levels suit single bricks or bathroom niches, whereas spanning a longer straightedge beneath a spirit level reveals humps and hollows across plaster walls and floor screeds that a short level quietly rocks over.\n\nOn windy outdoor corners or tall vertical lines where holding a level gets awkward, a traditional brass or steel plumb bob hanging from braided cord relies on gravity alone—always trustworthy once it stops swinging. Keep the cord clear of gusting air and never rest the pointed bob lightly against the wall face, since friction pushes it out of line."
+      "body": "Horizontal flatness is called level, while true vertical alignment is called plumb. A sturdy box-beam spirit level reads both using sealed glass vials filled with liquid and one air bubble: centred between both fine lines means true alignment. Short pocket levels suit single bricks or bathroom niches, whereas spanning a longer straightedge beneath a spirit level reveals humps and hollows across plaster walls and floor screeds that a short level quietly rocks over.\n\nOn tall vertical lines where holding a level gets awkward, a traditional brass or steel plumb bob hanging from braided cord relies on gravity alone—always trustworthy once it stops swinging. Keep the cord clear of gusting air and never rest the pointed bob lightly against the wall face, since friction pushes it out of line."
     },
     {
       "type": "text",
       "heading": "Testing a spirit level before trusting it and knowing when lasers help",
-      "body": "Dropped spirit levels bend slightly inside their frames without cracking the bubble tube, fooling you into laying an entire slanted wall. Before starting any job, perform a simple reversal check on a solid wall or bench: note where the bubble sits, turn the level end-for-end across the exact same pencil marks, and look again. If the bubble shifts toward the other side instead of mirroring identically, retire the level or mark it defective.\n\nCross-line laser levels project crisp horizontal and vertical reference lines across wide rooms for tile datums, suspended ceilings, and wall cabinets—freeing both hands on indoor layouts. Bright midday outdoor sunlight hides most red beams, so outdoor patios still rely on taut string lines, spirit levels, or shaded receivers. Never stare into a laser aperture, and test its reading against a verified spirit level on a short span."
+      "body": "Dropped spirit levels bend slightly inside their frames without cracking the bubble tube, fooling you into laying an entire slanted wall. Before starting any job, perform a simple reversal check on a solid wall or bench: note where the bubble sits, turn the level end-for-end across the exact same pencil marks, and look again. A sound level leans toward the same side of the bench both times and by the same amount. If the bubble settles anywhere else, retire the level or mark it defective.\n\nCross-line laser levels project crisp horizontal and vertical reference lines across wide rooms for tile datums, suspended ceilings, and wall cabinets—freeing both hands on indoor layouts. Bright midday outdoor sunlight hides most red beams, so outdoor patios still rely on taut string lines, spirit levels, or shaded receivers. Never stare into a laser aperture, and test its reading against a verified spirit level on a short span."
     },
     {
       "type": "warning",
@@ -75,8 +75,8 @@
           { "from": "diag2", "to": "square", "kind": "mechanical" }
         ],
         "notes": {
-          "diag2": "If diagonals differ, shift the frame toward the shorter one.",
-          "square": "Small errors vanish when full spans are checked across corners."
+          "diag2": "If diagonals differ, push the longer one’s corners inward.",
+          "square": "Small errors show up when full spans are checked across corners."
         }
       }
     },
@@ -141,60 +141,60 @@
       "id": "q1",
       "question": "Why does the metal hook on the front of a steel tape measure slide slightly back and forth?",
       "options": [
-        "The tiny rivets stretch outward slowly after heavy daily use",
-        "It shifts by its own thickness so inside and outside readings match",
-        "It springs loose intentionally so dust falls cleanly out of the slot",
-        "It lets the hook bend flat when measuring tightly around pipes"
+        "It works loose with use, which shows that the tape needs replacing",
+        "It lets the blade lie flat when a length is measured around a corner",
+        "It cushions the end of the blade when the tape snaps back quickly",
+        "It shifts by its own thickness so inside and outside readings match"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Hook thickness is offset automatically when pushing against an inner wall or hooking over an outer corner."
     },
     {
       "id": "q2",
       "question": "You measure a rectangular patio layout and see matching opposite sides, yet one corner diagonal is longer. What does this tell you?",
       "options": [
-        "The patio slopes downward slightly toward one garden wall",
-        "The tape measure hook is jammed inside the plastic housing",
+        "The layout is square, and the longer diagonal is a reading mistake",
         "The opposite sides are parallel yet corners sit out of square",
-        "The ground sub-base is too soft underneath the shorter diagonal"
+        "The two long sides are not parallel",
+        "The ground is not level, so one diagonal follows a longer slope"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Matching opposite sides can still form a leaning parallelogram; unequal diagonals prove the corners are not right angles."
     },
     {
       "id": "q3",
       "question": "How do you run a quick accuracy check on a spirit level before trusting it on a real wall?",
       "options": [
-        "Hold it tightly beside a steel builder's square in bright sunlight",
-        "Place it directly across a tiled floor that was laid last year",
-        "Shake the glass vial lightly until the floating bubble centres itself",
-        "Flip the level end-for-end on the same marks and compare"
+        "Flip the level end-for-end on the same marks and compare",
+        "Hold it against a builder's square and see if the edges line up",
+        "Check that the bubble is centred on a floor",
+        "Slide it along the bench and check that the bubble does not move"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "An accurate level repeats the exact same bubble lean relative to the surface when reversed end-for-end on identical marks."
     },
     {
       "id": "q4",
       "question": "Why does a mason lay a long straightedge across a plastered wall when checking flatness?",
       "options": [
+        "Short spirit levels can only read floors and not upright walls",
+        "A long straightedge shows whether the wall is plumb without a level",
         "Short spirit levels follow wide dips without showing them",
-        "Spirit level bubbles freeze and stick on cool interior plasterwork",
-        "Straightedges remove dusty high bumps safely while sliding vertically",
-        "Long aluminium bars measure surface dampness beneath fresh paint"
+        "A short level gives false readings on plaster that is still curing"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Bridging across wide spans reveals gentle humps and hollows that a short level easily follows unnoticed."
     },
     {
       "id": "q5",
       "question": "Where is a red cross-line laser level usually least visible without special accessories?",
       "options": [
-        "Inside an unpainted concrete basement room with dim overhead lamps",
-        "Across an open outdoor courtyard under bright midday sunlight",
-        "Across a shaded hallway lined with pale drywall before painting",
-        "Beside interior doorway jambs inside a closed tiled bathroom"
+        "In a dim room, where the line has no light to reflect from",
+        "On a pale wall, where a red line blends into the surface",
+        "In a shaded corridor, where the line runs over a long distance",
+        "Across an open outdoor courtyard under bright midday sunlight"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Direct midday sunlight overwhelms ordinary visible laser beams outdoors, making string lines and spirit levels more reliable there."
     }
   ]

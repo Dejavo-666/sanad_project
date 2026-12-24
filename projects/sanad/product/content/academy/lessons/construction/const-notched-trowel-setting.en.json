@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Verifying flat, clean, dry, and primed substrates before adhesive",
-      "body": "Tile adhesive is designed for uniform thin-bed bonding, never to double as thick crooked floor levelling. Before opening a bag, span a long straightedge across walls and floors to verify humps and dips stay within the adhesive sack's flatness limit. Grind or fill deep dips cleanly first using rated levelling compounds.\n\nBrush away every speck of sawdust, sand, dry plaster crumbs, paint flakes, and oily soap residue. Make sure new concrete slabs or wet-room tanking membranes have cured fully per manufacturer guides, and brush the exact matching primer recommended on the adhesive sack so porous render does not suck water out of thin ridges prematurely."
+      "body": "Tile adhesive is designed for uniform thin-bed bonding, never to double as thick crooked floor levelling. Before opening a bag, span a long straightedge across walls and floors to verify humps and dips stay within the adhesive sack's flatness limit. Grind down humps and fill deep dips first using rated levelling compounds.\n\nBrush away every speck of sawdust, sand, dry plaster crumbs, paint flakes, and oily soap residue. Make sure new concrete slabs or wet-room tanking membranes have cured fully per manufacturer guides, and brush the exact matching primer recommended on the adhesive sack so porous render does not suck water out of thin ridges prematurely."
     },
     {
       "type": "text",
@@ -150,34 +150,34 @@
       "id": "q1",
       "question": "Why should notched-trowel adhesive ridges be combed straight and parallel instead of curved wavy swirls?",
       "options": [
+        "Straight ridges use more adhesive, so the tile sits higher and firmer",
         "Straight channels let trapped air escape cleanly as tiles press flat",
-        "Curved swirl arcs take double the mixing water inside plastic buckets",
-        "Parallel metal ridges speed drying time under sealed basement floors",
-        "Wavy paste forces bright plastic spacers straight upward out of gaps"
+        "Straight ridges dry faster, so the floor can be walked on sooner",
+        "Straight ridges show where the grout lines will run between the tiles"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Swirled rings trap sealed air bubbles underneath the tile, while straight parallel grooves vent air smoothly out the sides."
     },
     {
       "id": "q2",
       "question": "What does 'back-buttering' achieve when installing large porcelain or ribbed-back wall tiles?",
       "options": [
-        "It seals outer porous stone against staining during final grouting",
-        "It secures fuller wet adhesive transfer across dense tile backs",
-        "It eliminates the need to wipe loose dust off bare floor screeds",
-        "It softens thick ceramic glaze ahead of straight manual scoring"
+        "It lets you skip the adhesive on the floor and coat only the tile",
+        "It makes up for dips in the floor, so no levelling is needed first",
+        "It keeps the adhesive wet longer, so a whole room can be spread at once",
+        "It secures fuller wet adhesive transfer across dense tile backs"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "A thin flat wipe across the underside helps eliminate dry gaps and strengthens bonding to dense or recessed porcelain backs."
     },
     {
       "id": "q3",
       "question": "What should you do if combed adhesive ridges feel dry and fail to stick onto a gloved fingertip before tiling?",
       "options": [
-        "Press the next tile down extra hard with a heavy rubber mallet",
-        "Mist cold hose water lightly across the crusted ridges with a broom",
+        "Press the tile down harder and tap it until the ridges flatten out",
+        "Mist the ridges with water until they feel sticky again, then tile",
         "Scrape off the skinned paste cleanly and comb fresh adhesive down",
-        "Spread extra grout thickly along edges afterward to lock them flat"
+        "Comb a thin new layer over the dry ridges and tile right away"
       ],
       "answer": 2,
       "explanation": "Skinned-over adhesive past its open time loses grip drastically; pressing tiles onto dry crust leads to loose hollow failures."
@@ -186,9 +186,9 @@
       "id": "q4",
       "question": "How do tilers verify quickly that their chosen trowel notch size gives solid adhesive coverage underneath?",
       "options": [
-        "Listening closely to echoes across adjacent doorway trim pieces",
-        "Measuring dry powder depth inside the unopened bag beside walls",
-        "Checking whether wet grout haze wipes clean after morning drying",
+        "Tapping each tile the next day and listening for a hollow sound",
+        "Checking that adhesive squeezes up into the joints on every side",
+        "Laying a straightedge over the tiles to see that they sit level",
         "Pulling up an early pressed tile briefly to inspect transfer contact"
       ],
       "answer": 3,
@@ -199,9 +199,9 @@
       "question": "What is 'tile lippage' across a newly tiled kitchen or hallway floor?",
       "options": [
         "A visible step where one tile edge sits higher than its neighbour",
-        "A chalky white salt bloom creeping up unsealed porous baseboards",
-        "A faint diagonal shade line between separate kiln-fired cartons",
-        "A flexible silicone seam placed cleanly inside shower corner walls"
+        "A hollow spot under a tile where the adhesive did not reach the back",
+        "A joint that gets wider from one end of the room to the other",
+        "A difference in shade between tiles that came from two cartons"
       ],
       "answer": 0,
       "explanation": "Lippage creates uncomfortable catching edges and chipping risks; fix it immediately while adhesive remains wet."

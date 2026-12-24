@@ -126,10 +126,10 @@
       "id": "q1",
       "question": "Which ingredient separates true concrete from ordinary bricklaying mortar and exterior wall render?",
       "options": [
-        "Clean cool potable water blended inside a flexible tub",
-        "Fine sifted plastering sand that wipes smooth under floats",
+        "Lime or plasticiser that keeps the mix soft and easy to spread",
+        "Sharp washed sand whose rough grains lock tightly together",
         "Coarse crushed angular stone pebbles giving bulk strength",
-        "Synthetic colour pigment added to match nearby brickwork"
+        "Synthetic resin powder that makes the mix grip and flex a little"
       ],
       "answer": 2,
       "explanation": "Coarse aggregate turns mortar into concrete, enabling thick slabs, steps, and foundations to carry heavy loads with less shrinkage."
@@ -138,48 +138,48 @@
       "id": "q2",
       "question": "What happens if you patch a cracked outdoor garden wall or shower stall with standard interior gypsum plaster?",
       "options": [
-        "It cures rock hard quickly and resists heavy freezing cycles",
-        "It expands evenly to seal hairline masonry leaks permanently",
-        "It bonds strictly to smooth porcelain tiles rather than concrete",
-        "It absorbs moisture steadily, softens, and flakes away cleanly"
+        "It sets harder than cement render but takes longer to dry outside",
+        "It absorbs moisture steadily, softens, and flakes away cleanly",
+        "It holds well as long as the wall is painted once the patch is dry",
+        "It shrinks a little at the edges but keeps water out of the wall"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Standard gypsum is formulated for dry interior rooms; rain and shower spray break down its bond and structure quickly."
     },
     {
       "id": "q3",
       "question": "Why should ordinary masonry mortar not be poured thick to replace concrete in a driveway slab or kerb?",
       "options": [
+        "Because the lime in it keeps a thick layer soft and slow to set",
         "Without coarse stone it shrinks excessively and cracks under load",
-        "Mortar fails to cure when poured horizontally across gravel bases",
-        "Lime inside mortar pulls steel tools downward into wet soil",
-        "Sharp masonry sand stays permanently soft beside outdoor sunlight"
+        "Because it holds more cement than concrete and turns too brittle",
+        "Because it only hardens when pressed between two bricks or blocks"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Mortar lacks the coarse stone skeleton needed to limit shrinkage and carry concentrated traffic weight cleanly."
     },
     {
       "id": "q4",
       "question": "What practical benefit do polymer-modified dry mixes offer compared with plain cement-and-sand blends?",
       "options": [
-        "They remain safe to apply with bare skin without wearing gloves",
-        "Synthetic resins boost adhesion, slight flexibility, and crack control",
-        "They eliminate the need to clean dust or loose paint off walls",
-        "They turn gypsum wall filler waterproof for outdoor swimming pools"
+        "They let you apply any thickness you like in a single coat",
+        "They bond through dust and loose paint, so cleaning can be skipped",
+        "They suit every surface, indoors and out, whatever the bag label says",
+        "Synthetic resins boost adhesion, slight flexibility, and crack control"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Resin additives strengthen bond grip on dense surfaces like porcelain and handle minor movement far better than plain cement paste."
     },
     {
       "id": "q5",
       "question": "Which product belongs inside the narrow finished gaps between glazed ceramic bathroom wall tiles?",
       "options": [
-        "General coarse stone concrete designed for outdoor garden kerbs",
-        "Thick exterior sand-cement render intended for bare block walls",
-        "Formulated tile grout matched to joint width and wet-room use",
-        "Plain unblended dry cement powder brushed lightly into seams"
+        "Masonry mortar with sharp sand, thinned with water until it flows",
+        "Fine exterior render, because it resists rain and splashes",
+        "White interior gypsum filler, because it dries smooth and hard",
+        "Formulated tile grout matched to joint width and wet-room use"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Formulated tile grout packs tightly into narrow joints with minimal shrinkage and resists bathroom moisture and staining."
     }
   ]

@@ -21,7 +21,7 @@
     },
     {
       "type": "warning",
-      "body": "Never cut or drive screws blindly into a hollow drywall wall without checking carefully for concealed live electrical cables, water lines, or heating pipes sitting inside stud cavities. Always wear a fitted dust respirator when sanding joint compound, and verify fire-rated or moisture-resistant board grades match the wall."
+      "body": "Never cut or drive screws blindly into a hollow drywall wall without checking carefully for concealed live electrical cables, water lines, or heating pipes sitting inside stud cavities. Always wear a fitted dust respirator when sanding joint compound, and verify fire-rated or moisture-resistant board grades match the wall. In an older building, old compound and textured coatings may contain asbestos: do not sand or scrape them until a specialist has tested them."
     },
     {
       "type": "compare",
@@ -137,9 +137,9 @@
       "question": "What should sit behind a wide open punch-hole in hollow drywall before patching and taping flush?",
       "options": [
         "Flat timber backing cleats screwed behind sound surrounding edges",
-        "Wadded damp newspaper sheets pressed tight inside the empty bay",
-        "Thick soft interior oil putty smeared wide across broken paper",
-        "Two strips of wide masking tape stretched flat across both sides"
+        "Setting compound packed into the cavity until it is level with the board",
+        "Two crossed layers of mesh tape over the opening",
+        "Loose insulation wool pushed in to give the first coat something to hold"
       ],
       "answer": 0,
       "explanation": "Open holes lack support behind them; rigid backing cleats hold a flush replacement piece securely so tape will not crack."
@@ -148,48 +148,48 @@
       "id": "q2",
       "question": "Why is creased paper tape preferred over open mesh tape along tight inside wall corners?",
       "options": [
-        "Open mesh turns yellow beside glossy latex paints",
+        "Mesh tape is too stiff to fold into a corner",
         "Paper folds crisply and resists cracking inside corners",
-        "Paper tape adheres solidly dry without needing any wet compound",
-        "Mesh fabric clogs steel taping knives faster on flat wall seams"
+        "Paper tape sticks by itself, so a corner needs no compound under it",
+        "Paper stretches with the walls, while the open mesh stays too rigid"
       ],
       "answer": 1,
       "explanation": "A crisp central fold and stronger tensile resistance keep inside corners straight and crack-free compared with stretchy mesh."
     },
     {
       "id": "q3",
-      "question": "Why do drywall finishers widen each drying coat of joint compound further outward with broader knives?",
+      "question": "Why do drywall finishers spread each new coat of joint compound wider than the last, using broader knives?",
       "options": [
-        "Wider blades leave heavy grooves for thick wall paint to grip",
-        "Spreading wider eliminates waiting time for wet layers to dry",
-        "Gradual tapering hides tape thickness flat under side light",
-        "Extra mud strengthens damaged hollow framing studs deep behind"
+        "A wider coat makes the joint stronger, so tape is only needed in corners",
+        "A wider coat dries faster, so the next one can go on while it is damp",
+        "A wider coat needs no sanding or primer before the final wall paint",
+        "Gradual tapering hides tape thickness flat under side light"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Broad feathered ramps spread tiny tape height smoothly across the wall so raking light cannot spot a bump."
     },
     {
       "id": "q4",
       "question": "What defect—called flashing—shows through finished paint if bare sanded joint compound is left unprimed?",
       "options": [
-        "Soft chalky gypsum bubbles out violently onto wooden baseboards",
-        "Dark grey mineral streaks widen outward along dry stud timber",
-        "Fine ceiling cracks turn wider every time indoor heaters switch on",
-        "Dull uneven sheen marks appear where compound absorbs extra paint"
+        "Fine cracks along the tape where the paint shrank as it dried",
+        "Dull, uneven sheen marks where the compound soaked up more paint",
+        "Small blisters where air trapped under the tape pushes the paint out",
+        "Yellow stains where the glue in the paper tape bleeds through"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Bare compound drinks binder faster than painted paper, creating noticeably flat dull patches unless spot-primed first."
     },
     {
       "id": "q5",
       "question": "Why must you stop and check for hidden hazards before trimming a damaged drywall hole square?",
       "options": [
+        "A cut made next to a stud always cracks the board on its other side",
+        "A square hole is weaker than a round one until the patch is fixed",
         "Live wires or pipes may run right behind the broken face",
-        "Drywall paper tears sturdy rubber gloves easily",
-        "Cold hollow wall drafts dry mixed joint compound solid mid-cut",
-        "Moisture-resistant boards release heavy salt dust near windows"
+        "The board may be fire-rated, and such boards must never be cut"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Stud cavities routinely conceal live electrical circuits, gas routes, and water lines that must never be cut blindly."
     }
   ]

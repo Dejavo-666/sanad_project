@@ -21,7 +21,7 @@
     },
     {
       "type": "warning",
-      "body": "Fresh cement never waits once hydration accelerates—never re-temper stiffening mortar by pouring extra water back in and remixing, because doing so permanently breaks early crystal bonds and halves durability. Wear waterproof gloves, eye protection, and a fitted dust respirator throughout dry pouring and placing."
+      "body": "Fresh cement never waits once hydration accelerates—never re-temper stiffening mortar by pouring extra water back in and remixing, because doing so breaks early crystal bonds and permanently weakens the mix. Wear waterproof gloves, eye protection, and a fitted dust respirator throughout dry pouring and placing."
     },
     {
       "type": "compare",
@@ -51,7 +51,7 @@
         {
           "step": 2,
           "picture": {
-            "brief": "Close daylight outdoor view of a freshly placed small concrete patch inside straight wooden edge boards, a gloved hand pushing a sturdy straight wooden board back and forth across the flat top surface to level it evenly, no face visible.",
+            "brief": "Close daylight outdoor view of a freshly placed small concrete patch inside straight wooden edge boards, two gloved hands pushing a sturdy straight wooden board back and forth across the flat top surface to level it evenly, no face visible.",
             "alt": "Gloved hands levelling fresh concrete flat along wooden edge formwork with a straight board."
           }
         }
@@ -141,60 +141,60 @@
       "id": "q1",
       "question": "Why must you avoid pouring extra water into stiffening mortar to make it spread smoothly again?",
       "options": [
-        "Fresh water stops stone gravel from sticking inside wooden forms",
         "Breaking early hydration bonds leaves weak crumbly concrete behind",
-        "Additional water makes the mix set instantly inside the plastic tub",
-        "Extra moisture pulls brown soil stains straight up through the base"
+        "The mix sets faster with each splash, so there is no time to spread it",
+        "The mix stays soft for several days, although it ends up just as strong",
+        "The new water only makes the finished face look pale"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Re-tempering breaks crystal bonds that already started forming, permanently reducing strength and raising shrinkage cracking."
     },
     {
       "id": "q2",
       "question": "What happens if you steel-trowel shiny wet bleed water directly back into the surface of a newly poured slab?",
       "options": [
-        "The top layer gains waterproof glaze suited to rainy rooftops",
-        "Trapped air turns coarse crushed gravel into smooth flat terrazzo",
-        "The overworked skin becomes weak, chalky, and prone to peeling",
-        "The concrete cures twice as fast without needing any cover sheet"
+        "The surface gets denser and harder, so it needs no curing afterwards",
+        "The water fills the small pores and makes the slab more waterproof",
+        "The surface dries faster and can be walked on sooner",
+        "The overworked skin becomes weak, chalky, and prone to peeling"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Mixing rising bleed water back into the surface dilutes cement paste, producing dusty flaking laitance under foot traffic."
     },
     {
       "id": "q3",
       "question": "What is the purpose of covering a newly set outdoor concrete pad with damp cloth or weighted plastic sheeting?",
       "options": [
-        "Keeping hydration moisture inside to prevent early shrinkage cracks",
-        "Trapping bright sunlight underneath to bake the surface dry fast",
-        "Softening the top edges cleanly so wooden forms pop free sideways",
-        "Stopping tiny pebbles from rising upward onto the floating face"
+        "Holding the heat of the day in so the water can dry out more quickly",
+        "Keeping dust and leaves off until the surface is ready for painting",
+        "Pressing the surface flat while the concrete below is still soft",
+        "Keeping hydration moisture inside to prevent early shrinkage cracks"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Retaining moisture lets chemical hydration proceed steadily across the full slab depth while preventing premature surface cracking."
     },
     {
       "id": "q4",
       "question": "What defect occurs when wet concrete is dropped far into forms or left uncompacted inside tight corners?",
       "options": [
-        "Efflorescence blooms immediately across bright metal tool handles",
-        "Fine silt turns the whole concrete batch permanently flexible",
-        "Bleed water freezes upward into smooth mirror-flat glass ridges",
-        "Stone separates from paste, leaving weak honeycombed air pockets"
+        "The mix sets from the bottom up, leaving the top soft for weeks",
+        "Stone separates from paste, leaving weak honeycombed air pockets",
+        "The paste is packed too tightly, so the slab swells and lifts the forms",
+        "Extra bleed water rises and leaves a smooth but slippery top surface"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "High drops separate coarse stone (segregation), and skipped tamping traps air pockets that weaken the hardened slab."
     },
     {
       "id": "q5",
       "question": "Where do you find the reliable water limit and open working time for a pre-bagged repair mortar?",
       "options": [
-        "Copied from the consistency of leftover interior drywall filler",
-        "Guessed by pouring hose water slowly until the tub looks glossy",
         "Printed directly on the product sack label and technical sheet",
-        "Taken from the wet-soil feel beside an outdoor garden footpath"
+        "In the usual recipe for concrete, since all bagged mixes are much alike",
+        "In the feel of the mix, adding water until it spreads without effort",
+        "On the label of any other repair mortar sold in the same bag size"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Each bagged formula has exact water limits and pot life calibrated by the manufacturer—guessing weakens strength rapidly."
     }
   ]

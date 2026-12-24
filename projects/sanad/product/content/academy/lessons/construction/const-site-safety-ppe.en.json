@@ -17,7 +17,7 @@
     {
       "type": "text",
       "heading": "Setting up a safe work zone and responding to cement splashes",
-      "body": "Before opening bags or lifting buckets, clear walkways of loose hoses, stacked offcuts, and scattered tools so nobody trips while carrying heavy wet loads. Work outdoors or beside wide open windows with cross-ventilation moving dust away from your face, and keep children and pets well outside the barrier. Stage a bucket of clean cool running-quality water and a clean towel right beside your mixing area before wetting any powder.\n\nIf wet cement or plaster splashes onto bare skin, stop immediately, remove soiled clothing or gloves, and rinse the area thoroughly under clean cool water for an extended period until the slippery soapy feeling disappears completely. If powder or slurry ever enters an eye, hold the eyelids gently open and flush steadily with clean water while arranging urgent medical care straight away—never rub the eye, and carry the bag wrapper so clinicians see the exact ingredients."
+      "body": "Before opening bags or lifting buckets, clear walkways of loose hoses, stacked offcuts, and scattered tools so nobody trips while carrying heavy wet loads. Work outdoors or beside wide open windows with cross-ventilation moving dust away from your face, and keep children and pets well outside the barrier. Set a bucket of clean cool water and a clean towel right beside your mixing area, and know where the nearest running tap is, before wetting any powder.\n\nIf wet cement or plaster splashes onto bare skin, stop immediately, remove soiled clothing or gloves, and rinse the area thoroughly under clean cool water for an extended period until the slippery soapy feeling disappears completely. If powder or slurry ever enters an eye, hold the eyelids gently open and flush steadily with clean running water for at least 20 minutes while someone arranges urgent medical care—never rub the eye, and carry the bag wrapper so clinicians see the exact ingredients."
     },
     {
       "type": "warning",
@@ -141,10 +141,10 @@
       "id": "q1",
       "question": "Why are thin cotton gardening gloves a poor choice when working with fresh wet mortar?",
       "options": [
-        "They tear sharply against clean smooth plastic mixing tubs",
-        "They trap dry heat and make metal trowels slip from your grip",
+        "They tear easily on rough blocks, so they need changing often",
+        "They let fine dry dust through, although they do keep liquids out",
         "They soak up alkaline slurry and press it directly onto skin",
-        "They leave dark dye stains across wet cement wall finishes"
+        "They get stiff as they dry and make it hard to hold a trowel"
       ],
       "answer": 2,
       "explanation": "Porous cotton absorbs caustic cement water and keeps it locked against bare skin, accelerating painful chemical burns."
@@ -154,9 +154,9 @@
       "question": "Which step cuts airborne dust the most when emptying a dry cement or plaster bag indoors?",
       "options": [
         "Opening the bag low near the tub while rooms stay cross-ventilated",
-        "Shaking the bag vigorously from shoulder height to clear corners",
-        "Turning a fast floor fan directly toward the open paper sack",
-        "Sweeping spilled dry powder quickly with a stiff dry broom"
+        "Emptying the bag quickly from waist height to get it over with sooner",
+        "Closing the windows first so that no draught can lift the powder",
+        "Pointing a floor fan at the bag to blow the dust across the room"
       ],
       "answer": 0,
       "explanation": "Lowering the bag into the tub and letting steady airflow draw dust away keeps fine silica particles out of your breathing zone."
@@ -165,36 +165,36 @@
       "id": "q3",
       "question": "What should you do first if fresh cement plaster splashes into your eye during mixing?",
       "options": [
-        "Close the eye tightly and wait until the mixture finishes drying",
-        "Rub the eyelid gently with a dry cloth to lift out stray grit",
-        "Apply soothing household cream over the lashes before washing",
-        "Flush steadily with clean cool water and seek urgent medical care"
+        "Rinse for a few seconds, then carry on if the stinging has stopped",
+        "Flush steadily with clean cool water and seek urgent medical care",
+        "Keep the eye closed and covered until you can reach a doctor",
+        "Rub the eye gently with a clean damp cloth to lift out the grit first"
       ],
-      "answer": 3,
-      "explanation": "Alkaline splashes injure eyes quickly; steady flushing with clean water plus prompt medical review limits permanent damage."
+      "answer": 1,
+      "explanation": "Alkaline splashes injure eyes quickly. A short rinse, rubbing, or covering the eye leaves cement in place, so flush for at least 20 minutes and get urgent medical care."
     },
     {
       "id": "q4",
       "question": "Why do loose thin paper dust masks fail to protect lungs well around silica dust?",
       "options": [
-        "Paper dissolves rapidly in dry warm room air during mixing",
-        "Airborne fine particles leak around wide gaps beside the nose and cheeks",
-        "Loose straps let dry dust harden into heavy lumps on the chin",
-        "Paper filters allow safe fresh air through while trapping only water vapour"
+        "The paper gets damp from breathing and then stops all air getting through",
+        "The paper stops fine dust well but lets the larger grains straight through",
+        "The mask holds the dust, so you breathe it all in when you take it off",
+        "Airborne fine particles leak around wide gaps beside the nose and cheeks"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "A fitted particulate respirator seals tightly against your face so air passes through the filter media rather than leaking through gaps."
     },
     {
       "id": "q5",
       "question": "Why do people often discover wet cement burns hours after finishing a small home repair?",
       "options": [
-        "Dry air cools fresh cement sharply only after sunset arrives",
-        "Clean water activates the skin burn only during evening showers",
-        "Alkaline slurry numbs pain slowly while damaging tissue underneath",
-        "Hardened mortar pulls tiny hairs loose whenever sleeves are rolled up"
+        "Cement only becomes harmful to the skin once it has dried and set hard",
+        "The burn comes from heat that builds up while the mortar is setting",
+        "Washing the hands afterwards is what starts the burn on the skin",
+        "Alkaline slurry numbs pain slowly while damaging tissue underneath"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Fresh cement destroys surface skin silently before sharp stinging appears, so prompt washing and waterproof gloves are essential."
     }
   ]

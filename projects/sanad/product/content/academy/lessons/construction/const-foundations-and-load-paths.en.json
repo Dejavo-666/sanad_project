@@ -64,7 +64,7 @@
         "brief": "Daylight ground-level side view of a neat exterior rendered house wall base showing a clean gutter downpipe discharging rainwater onto a sloped paved apron leading away from the building foundation, dry tidy yard, no people.",
         "alt": "Downpipe directing roof rainwater across sloped paving safely away from the house wall base."
       },
-      "caption": "Keeping roof water away from soil next to foundations stops swelling, erosion, and uneven settlement."
+      "caption": "Keeping roof water away from soil next to foundations helps prevent swelling, erosion, and uneven settlement."
     },
     {
       "type": "image",
@@ -113,7 +113,7 @@
       "Walk slowly around the outside perimeter of your home on firm flat paths and sketch one simple downward path from roof edge to visible ground wall.",
       "Observe every gutter downpipe and outdoor tap, noting whether water runs cleanly away from the wall base or puddles beside concrete edges.",
       "Inspect the horizontal seam where outdoor patios meet the house plinth for widened dropping gaps or soil washout marks.",
-      "Record one note explaining why a basement ceiling or neighbouring house wall plan never replaces soil checks by an engineer."
+      "Record one note explaining why the plan of a basement or a neighbouring house never replaces soil checks by an engineer."
     ],
     "doneWhen": "You have traced a simple load path diagram and logged exterior drainage risks around your home's outer base.",
     "safety": [
@@ -127,48 +127,48 @@
       "id": "q1",
       "question": "What is the main structural purpose of widening a concrete strip footing underneath a heavy masonry wall?",
       "options": [
+        "Keeping ground moisture from climbing up into the lowest courses",
+        "Making the wall above it stiff enough to stand without any mortar",
         "Spreading wall weight across wider firm soil to curb sinking",
-        "Saving concrete thickness along decorative interior floor tiles",
-        "Raising window sills slightly above seasonal rainwater puddles",
-        "Anchoring loose plastic gutter downpipes flush against plaster"
+        "Letting the footing sit on top of loose soil without any digging"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A wider concrete footing lowers pressure per area on the earth underneath, reducing uneven settlement and wall cracking."
     },
     {
       "id": "q2",
       "question": "How does a suspended concrete floor differ from a ground-bearing concrete patio slab?",
       "options": [
-        "Suspended floors skip steel bars and rest directly on soft clay",
-        "Ground-bearing slabs bridge open basements without gravel bases",
+        "Suspended floors rest on gravel and need no steel inside them",
         "Suspended floors span open space on beams, walls, or columns",
-        "Ground-bearing slabs carry roof weight downward into upper storeys"
+        "Suspended floors are thinner, so they can be drilled more freely",
+        "Suspended floors carry only their own weight and no furniture"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Suspended slabs carry weight across empty spans using engineered beams and reinforcement, never plain earth support underneath."
     },
     {
       "id": "q3",
       "question": "Why should a homeowner direct rainwater downpipes and yard slopes away from the base of outer walls?",
       "options": [
-        "Dry exterior paint dries lighter when soil stays bone dry outside",
+        "Standing water makes the footing concrete dissolve over a few winters",
+        "Standing water presses the soil tighter, so the wall is pushed upward",
         "Standing water softens, swells, or erodes bearing soil near footings",
-        "Concrete walls absorb rain upward into upper ceiling lamps fast",
-        "Gravel aprons lose grey colour when splashed by clean roof runoff"
+        "Standing water only stains the plinth, which then needs new paint"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Persistent water next to footings changes soil strength and volume, leading to differential settlement and cracked masonry."
     },
     {
       "id": "q4",
       "question": "Why is copying a neighbour's footing layout unsuitable even for a similar small masonry extension nearby?",
       "options": [
-        "Concrete colour fades slightly faster on north-facing garden sides",
-        "Neighbours always install wider rainwater gutters than standard plans",
-        "Pre-bagged cement sacks expire differently across neighbouring streets",
-        "Soil depth, clay content, moisture, and loads differ from plot to plot"
+        "Soil depth, clay content, moisture, and loads differ from plot to plot",
+        "A small extension needs no footing if the first house has not moved",
+        "The older house has already pressed all the soil in the area firm",
+        "Footing sizes depend only on the wall height, which may be different"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Underground soil conditions and building loads vary sharply across short distances, requiring site-specific structural engineering."
     },
     {
@@ -176,9 +176,9 @@
       "question": "What happens when one link inside a continuous structural load path—such as a bearing wall—is weakened?",
       "options": [
         "Nearby elements pick up extra load they were not sized to carry",
-        "Gravity pressure stops neatly right at the upper ceiling edge",
-        "Exterior paint turns chalky white across every bedroom window",
-        "Strip footings thicken automatically as upper mortar compresses"
+        "The wall settles a little, then carries the same load as before",
+        "Only the floor finish cracks, while the structure stays unaffected",
+        "The load goes straight into the soil beneath and skips the footing"
       ],
       "answer": 0,
       "explanation": "Forces shift immediately to adjacent walls, beams, or slabs, causing sagging, sticking frames, and diagonal cracking."

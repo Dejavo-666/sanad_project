@@ -12,7 +12,7 @@
     {
       "type": "text",
       "heading": "Why falls from roofs, ladders, and scaffolds injure so severely",
-      "body": "Falls from height remain one of the leading causes of severe injury and death in construction worldwide—and short home falls onto hard concrete patios or stone stairs injure just as badly as high roof falls. Fragile roof sheets, slippery dust, wet rungs, overreaching sideways with a heavy bucket, or stepping onto unbraced planks break balance in a fraction of a second.\n\nSafe scaffolding requires engineered base support, tied frames, full decking, guardrails, toe boards, and inspection by a competent certified person before anyone steps aboard. Never substitute oil drums, stacked hollow blocks, wobbly chairs, or makeshift wooden boards between ladders for proper access equipment. Even inspecting elevated gutters or parapet tops should stay grounded with a camera zoom or binoculars whenever you are not trained and equipped for safe height work."
+      "body": "Falls from height remain one of the leading causes of severe injury and death in construction worldwide—and short home falls onto hard concrete patios or stone stairs can cause severe injuries too. Fragile roof sheets, slippery dust, wet rungs, overreaching sideways with a heavy bucket, or stepping onto unbraced planks break balance in a fraction of a second.\n\nSafe scaffolding requires engineered base support, tied frames, full decking, guardrails, toe boards, and inspection by a competent certified person before anyone steps aboard. Never substitute oil drums, stacked hollow blocks, wobbly chairs, or makeshift wooden boards between ladders for proper access equipment. Even inspecting elevated gutters or parapet tops should stay grounded with a camera zoom or binoculars whenever you are not trained and equipped for safe height work."
     },
     {
       "type": "text",
@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "Which building repair falls safely inside ordinary ground-level beginner work rather than specialist structural work?",
       "options": [
-        "Widening a doorway beneath a window lintel",
+        "Cutting a shallow groove in a block wall for a cable",
         "Refreshing loose grout between sound wall tiles",
-        "Notching a concrete column neatly to hide a narrow water pipe",
-        "Deepening a soil trench beside an old stone wall footing alone"
+        "Replacing a cracked lintel over a narrow window",
+        "Taking out a thin wall that sounds hollow"
       ],
       "answer": 1,
       "explanation": "Regrouting sound tiles at ground level leaves the building frame untouched, whereas lintels, columns, and trenches carry major safety risks."
@@ -143,48 +143,48 @@
       "id": "q2",
       "question": "Why are stacked hollow concrete blocks with a loose plank across them never acceptable as a work platform?",
       "options": [
-        "Hollow blocks stain planks with cement dust",
-        "Rough concrete edges catch trousers slightly during turning",
-        "Loose blocks and planks tip or crush under load",
-        "Low platforms always block natural daylight from the lower wall"
+        "They stand too low to reach the top of most walls",
+        "They are fine for short jobs but not for a whole day",
+        "They crack the floor tiles underneath them",
+        "Loose blocks and planks tip or crush under load"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Hollow blocks are not designed for point stacking as scaffolds and can overturn or fracture sharply without warning."
     },
     {
       "id": "q3",
       "question": "Which combination of signs calls for pausing home repairs and contacting a licensed structural engineer?",
       "options": [
-        "Minor scuff marks beside a light switch",
-        "Slightly faded exterior paint facing strong afternoon sun",
-        "Tiny soap haze lingering inside a tiled shower corner joint",
-        "Wide stepped cracks paired with sticking doors"
+        "Fine web-like lines in dry old plaster",
+        "Wide stepped cracks paired with sticking doors",
+        "Loose grout and a musty smell in a tiled shower",
+        "Paint that peels beside a damp bathroom window"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Growing stepped cracks and suddenly binding frames point to possible structural movement that must be evaluated by an engineer."
     },
     {
       "id": "q4",
       "question": "What should you do before anyone breaks into a plastered wall or garden soil patch for approved work?",
       "options": [
+        "Make a small test hole and look inside for pipes",
+        "Switch off the lights in that room and start carefully",
         "Locate hidden power, water, gas, and drain lines first",
-        "Soak the surface well so plaster lifts off",
-        "Chip away a narrow sample corner quickly while listening for pipes",
-        "Switch off one nearby room lamp while keeping the main supply active"
+        "Ask a neighbour where the pipes run in a similar house"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Concealed live cables, gas pipes, and pressurised water lines must be mapped properly before disturbing walls or soil."
     },
     {
       "id": "q5",
       "question": "What makes narrow unbraced soil trenches dangerous even when they do not look extremely deep?",
       "options": [
-        "Dry topsoil absorbs surrounding air and slows breathing gently",
-        "Unsupported walls cave in abruptly and pin a worker",
-        "Loose damp soil at the bottom easily twists an ankle stepping out",
-        "Loose gravel makes ordinary spirit levels slip out of alignment"
+        "Narrow trenches fill with groundwater before anyone can climb out",
+        "The loose soil at the bottom makes it hard to stand level",
+        "The soil dries out once it is dug, so the garden sinks",
+        "Unsupported walls cave in abruptly and pin a worker"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Heavy soil collapses rapidly without warning signs, creating crushing entrapment hazards unless engineered shoring protects the walls."
     }
   ]

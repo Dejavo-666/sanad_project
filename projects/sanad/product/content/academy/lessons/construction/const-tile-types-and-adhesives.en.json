@@ -134,60 +134,60 @@
       "id": "q1",
       "question": "Why does dense low-porosity porcelain tile usually require powdered polymer-modified adhesive instead of plain tub paste?",
       "options": [
+        "Tub paste holds too much water, which makes porcelain swell and lift",
         "Ready-mixed paste dries only in air and grips dense porcelain weakly",
-        "Porcelain reacts chemically with white plastic lids inside ready tubs",
-        "Polymer powders turn grey grout seams permanently glossy and smooth",
-        "Tub paste shrinks fast enough to shatter thick stone floor slabs"
+        "Powdered adhesive dries in the air faster than ready-mixed paste does",
+        "Tub paste stains the back of the tile and shows through the glaze"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Dense porcelain backs barely absorb moisture, so air-drying wall paste stays soft and lacks chemical grip compared with polymer powder."
     },
     {
       "id": "q2",
       "question": "What long-term risk comes from setting floor tiles with five isolated blobs of mortar ('dot-and-dab') behind each piece?",
       "options": [
-        "Excess grout stains the front ceramic glaze along bright sunny walls",
         "Hollow pockets leave corners unsupported so tiles snap under weight",
-        "Continuous mortar bonds hold tiles too tightly for gentle removal",
-        "Adhesive ridges shrink upward and tilt the floor flat toward drains"
+        "The floor ends up a little higher than one that is laid on a full combed bed",
+        "The thick blobs never set, so the tiles stay loose for months",
+        "The five blobs show up later as dark round marks in the glaze"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Unsupported corners flex slightly over hollow air pockets under footsteps or dropped pans, cracking brittle tiles cleanly."
     },
     {
       "id": "q3",
       "question": "Why should natural marble or limestone floors never be cleaned with sharp acidic vinegar or harsh descalers?",
       "options": [
-        "Acids soften the underlying concrete screed slab right underneath",
-        "Mild household acids leave sticky rubber residue across flat grout",
         "Calcareous natural stone etches and dulls rapidly on acid contact",
-        "Natural stone absorbs clear acid fumes and turns bright terracotta"
+        "Acids soak into the stone and loosen the adhesive underneath it",
+        "Acids leave a sticky film that makes the floor slippery to walk on",
+        "Acids only harm the grout, while the stone itself is not affected"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Marble and limestone react directly with acids, permanently etching polished faces dull unless neutral stone cleaners are used."
     },
     {
       "id": "q4",
       "question": "Why do installers check dye-lot batch codes printed on tile cartons before beginning a full floor layout?",
       "options": [
-        "Different batches ship with incompatible sharp ceramic backing ribs",
-        "Older carton ink predicts how fast wet adhesive cures in winter",
-        "Carton codes tell you which tile edges require acidic acid washing",
-        "Mixing separate kiln firings leaves visible shade shifts across rooms"
+        "The code tells which adhesive has to be used with those tiles",
+        "Mixing separate kiln firings leaves visible shade shifts across rooms",
+        "The code shows how much weight each tile can safely carry",
+        "The code proves that the tiles are safe to use on the floor of a wet shower"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Slight kiln firing changes alter tile tone and exact sizing; blending matched batch codes keeps one room visually uniform."
     },
     {
       "id": "q5",
       "question": "What makes smooth glossy indoor wall ceramic tiles unsafe when installed directly onto a wet sloped shower floor?",
       "options": [
-        "Smooth glaze turns dangerously slick underfoot under soapy wet water",
-        "Porcelain wall adhesives fail to bond flat ceramic across warm rooms",
-        "Shower water strips red clay straight up out of thick glossy faces",
-        "Narrow wall tiles hide clogged floor drain grilles beneath bright light"
+        "Wall tiles soak up so much shower water that they swell and lift",
+        "Wall tiles are too small for the slope of the floor to drain well",
+        "The glaze wears away in weeks and lets water reach the drain edges",
+        "Smooth glaze turns dangerously slick underfoot under soapy wet water"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Floor tiles carry tested slip-resistance ratings suited to soapy wet footing—glossy wall glaze creates severe fall danger."
     }
   ]

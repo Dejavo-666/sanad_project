@@ -129,24 +129,24 @@
   "quiz": [
     {
       "id": "q1",
-      "question": "What is the correct name for the continuous horizontal mortar strip carrying each row of blocks?",
+      "question": "A mason asks you to check the third course of a block wall. What should you look at?",
       "options": [
-        "A vertical head joint dividing unit ends",
-        "A horizontal bed joint carrying the course above",
-        "A concave coping seam capping the top edge of a parapet wall",
-        "A staggered stretcher bond locking corner turns together firmly"
+        "The third layer of mortar, counted up from the bottom",
+        "The third row of blocks, counted up from the bottom",
+        "The third upright joint, counted from the corner",
+        "The third block, counted from the corner"
       ],
       "answer": 1,
-      "explanation": "The horizontal bed joint supports each course, while head joints fill short vertical gaps between adjacent units."
+      "explanation": "A course is one full horizontal row of units. The layer of mortar under it is the bed joint, and the short upright joints between units are head joints."
     },
     {
       "id": "q2",
       "question": "Why are vertical head joints staggered between courses instead of stacked directly one above another?",
       "options": [
-        "Staggered courses let rain soak into brick cores",
-        "Aligned vertical seams require twice as much sand in dry weather",
+        "Staggering uses fewer blocks to build the same height of wall",
+        "Lined-up joints are harder to fill with mortar than staggered ones",
         "Offsetting spreads load and resists straight vertical cracks",
-        "Staggering eliminates the need to check horizontal rows with a level"
+        "Staggering looks better but makes no difference to strength"
       ],
       "answer": 2,
       "explanation": "Interlocking units bridge downward weight across two blocks below and keep pushing forces from splitting the wall straight down."
@@ -156,9 +156,9 @@
       "question": "Which exterior mortar joint shape sheds driving rain away most effectively while packing the outer face dense?",
       "options": [
         "A smooth concave joint compressed with a steel jointer",
-        "A deep flat square raked ledge recessed straight behind brick faces",
-        "A hollow unfilled seam buttered lightly across only the outside edge",
-        "An uneven rough overflow left projecting outward beneath each course"
+        "A deep square joint set back behind the face of the bricks",
+        "A joint filled at the front edge only, with a neat flat finish",
+        "A thick joint left standing out a little from the wall"
       ],
       "answer": 0,
       "explanation": "Concave tooling compacts surface mortar tight against both edges and directs rainwater straight down off the joint."
@@ -167,9 +167,9 @@
       "id": "q4",
       "question": "When should a mason normally tool and compress freshly placed exterior mortar joints?",
       "options": [
-        "Immediately while wet slurry still drips freely across the brick faces",
-        "Only after waiting until winter frost fully freezes the outer surface",
-        "Right after heavy interior gypsum skim plaster completely covers them",
+        "Right after laying, while the mortar is still as wet as possible",
+        "The next day, once the mortar has set hard and cannot smear",
+        "At any time in the first week, as long as the joint is wetted first",
         "Once mortar firms slightly enough to hold a light thumbprint cleanly"
       ],
       "answer": 3,
@@ -179,12 +179,12 @@
       "id": "q5",
       "question": "What risk appears if a mason butters mortar only along the front edge of vertical head joints?",
       "options": [
-        "Bright white lime stains wash downward evenly across window frames",
         "Unfilled internal pockets invite wind-driven rain and weaken bonding",
-        "Horizontal bed joints tilt upward slightly beside every corner lead",
-        "Excessive mortar weight crushes hollow concrete blocks flat overnight"
+        "The blocks slide sideways while the next courses are being laid",
+        "The front edge sets too hard and cracks the blocks on both sides",
+        "The wall takes longer to dry, but it ends up just as strong"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Full-depth filling seals water out and locks adjacent blocks together instead of leaving hidden air gaps behind a thin lip."
     }
   ]
