@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import { gzipSync } from 'node:zlib';
 import type { ChildProcess } from 'node:child_process';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
@@ -6,6 +7,7 @@ import {
   HARDENING_ACCOUNTS,
   HARDENING_ORIGIN,
   HARDENING_PASSWORD,
+  HARDENING_PORT,
   createHardeningContext,
   makeHardeningTempDir,
   resetHardeningSessionCache,
@@ -293,9 +295,11 @@ test('untrusted script text is shown as text, not run', async ({ browser }) => {
     await page.goto(`/en/expert/${seeds.conversationId}`, {
       waitUntil: 'load',
     });
-    await expect(page.getByText('The label reads', { exact: false })).toContainText(
-      marker,
-    );
+    await expect(
+      page
+        .getByTestId('expert-user-message')
+        .filter({ hasText: 'The label reads' }),
+    ).toContainText(marker);
     expect(await page.evaluate(() => (window as { __sanadXss?: number }).__sanadXss)).toBeUndefined();
     expect(issues).toEqual([]);
   } finally {
@@ -329,7 +333,7 @@ test('PDF viewer, photo preview, audio playback and the suggestion frame work', 
     await page
       .getByTestId('upload-card-image')
       .first()
-      .getByRole('button')
+      .getByRole('button', { name: /^View photo/ })
       .click();
     const viewerImage = page.getByTestId('photo-viewer-image');
     await expect(viewerImage).toBeVisible();
@@ -396,7 +400,9 @@ test('PDF viewer, photo preview, audio playback and the suggestion frame work', 
         .click(),
     ]);
     expect(popup).toBeDefined();
-    expect(popup.url()).toContain('google.com/search');
+    await expect.poll(() => popup.url(), { timeout: 10_000 }).toContain(
+      'google.com/search',
+    );
     await popup.close();
 
     expect(await cspViolations(page)).toEqual([]);
@@ -472,3 +478,69 @@ test('home page first load sends under 250 KB of scripts', async ({ browser }) =
     await context.close();
   }
 });
+
+test('manifest and icons are served with static headers and no language redirect', async ({ browser }) => {
+  const context = await browser.newContext({ baseURL: HARDENING_ORIGIN });
+  try {
+    const response = await context.request.get('/manifest.webmanifest', { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    const headers = response.headers();
+    expect(headers['content-type']).toMatch(/application\/(manifest\+)?json/);
+    expect(headers['location']).toBeUndefined();
+    expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    expect(headers['permissions-policy']).toContain('screen-wake-lock=(self)');
+    const manifest = (await response.json()) as {
+      name?: string;
+      icons?: Array<{ src: string; type?: string }>;
+    };
+    expect(manifest.name).toBe('Sanad');
+    expect(manifest.icons?.length).toBeGreaterThanOrEqual(4);
+    for (const icon of manifest.icons ?? []) {
+      const iconResponse = await context.request.get(icon.src, { maxRedirects: 0 });
+      expect(iconResponse.status(), icon.src).toBe(200);
+      expect(iconResponse.headers()['location'], icon.src).toBeUndefined();
+      expect(iconResponse.headers()['x-content-type-options'], icon.src).toBe('nosniff');
+      expect(iconResponse.headers()['content-type'], icon.src).toContain(
+        icon.type ?? 'image/',
+      );
+    }
+    const signInHtml = await (await context.request.get('/en/sign-in')).text();
+    const link = /<link[^>]*rel="apple-touch-icon"[^>]*>/.exec(signInHtml)?.[0] ?? '';
+    const applePath = /href="([^"]+)"/.exec(link)?.[1]?.replaceAll('&amp;', '&') ?? '';
+    expect(applePath, 'apple touch icon link').not.toBe('');
+    const apple = await context.request.get(applePath, { maxRedirects: 0 });
+    expect(apple.status()).toBe(200);
+    expect(apple.headers()['content-type']).toContain('image/png');
+    expect(apple.headers()['x-content-type-options']).toBe('nosniff');
+  } finally {
+    await context.close();
+  }
+});
+
+test('answers on localhost and not on any network address', async () => {
+  const local = await fetch(`${HARDENING_ORIGIN}/api/health`, {
+    signal: AbortSignal.timeout(5000),
+  });
+  expect(local.status).toBe(200);
+  const probes = ['127.0.0.2'];
+  for (const entries of Object.values(os.networkInterfaces())) {
+    for (const entry of entries ?? []) {
+      if (entry.family === 'IPv4' && !entry.internal) probes.push(entry.address);
+    }
+  }
+  for (const address of probes) {
+    let answered = false;
+    try {
+      const response = await fetch(
+        `http://${address}:${HARDENING_PORT}/api/health`,
+        { signal: AbortSignal.timeout(3000) },
+      );
+      answered = response.ok;
+    } catch {
+      answered = false;
+    }
+    expect(answered, `${address} must not reach Sanad`).toBe(false);
+  }
+});
+

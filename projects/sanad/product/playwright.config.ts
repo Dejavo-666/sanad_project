@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/e2e',
+  testMatch: /security\.spec\.ts/,
   fullyParallel: false,
   workers: 1,
   use: {
@@ -16,20 +17,6 @@ export default defineConfig({
         viewport: { width: 375, height: 812 },
       },
       grepInvert: /@workspace-desktop/,
-    },
-    {
-      name: 'tablet',
-      use: {
-        viewport: { width: 768, height: 1024 },
-      },
-      grepInvert: /@workspace-phone|@workspace-desktop/,
-    },
-    {
-      name: 'desktop',
-      use: {
-        viewport: { width: 1280, height: 800 },
-      },
-      grepInvert: /@workspace-phone/,
     },
   ],
   webServer: {

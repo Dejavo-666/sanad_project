@@ -104,6 +104,21 @@ export async function expectNineMenuItems(
       await expect(link, `more menu link ${href}`).toBeVisible();
       await link.click();
     }
+    await expect
+      .poll(
+        () => {
+          const pathname = new URL(page.url()).pathname;
+          const homeLink =
+            href === `/${locale}` ||
+            href === `/${locale}/` ||
+            href === '/' ||
+            href === '';
+          const expected = homeLink ? `/${locale}/home` : href;
+          return pathname === expected || pathname === `${expected}/`;
+        },
+        { message: `menu item ${href} navigates`, timeout: 20_000 },
+      )
+      .toBe(true);
     await expect(
       page.locator('h1').first(),
       `menu item ${href} opens a page`,

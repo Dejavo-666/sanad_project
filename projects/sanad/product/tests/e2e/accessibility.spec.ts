@@ -163,7 +163,7 @@ test('axe finds no serious violation in parts that appear after a press', async 
       await page
         .getByTestId('upload-card-image')
         .first()
-        .getByRole('button')
+        .getByRole('button', { name: /^View photo/ })
         .click();
       await expect(page.getByTestId('photo-viewer-image')).toBeVisible();
       expect(
