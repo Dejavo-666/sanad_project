@@ -4,6 +4,7 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **24 Dec 2026, 21:59** (Cost log): The measured Claude usage of task 28's first review was added to the cost log. **Why:** the owner wants every Claude use in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/3c1fc7f7c51a0e807d1160a7eb3a56bb72066267)
 - **24 Dec 2026, 18:35** (Task files): The instructions for the review of task 28 were saved. **Why:** the review of the whole task starts now. [See the change](https://github.com/Dejavo-666/sanad_project/commit/602c0b4e54721a4a60d9adcf9e1b6e509bc2d4b7)
 - **24 Dec 2026, 18:34** (Cost log): The Claude usage for preparing and following task 28 was added to the cost log. **Why:** the owner wants every Claude use in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/97cad65ae6c8e18b49f3ad64b4704acfeea72b35)
 - **24 Dec 2026, 18:31** (Cost log): The Claude usage of the sign-up limit fix and the password reset work is in the cost log. **Why:** Every use of Claude is logged, so you can see where it goes. [See the change](https://github.com/Dejavo-666/sanad_project/commit/1cefd804adcaf1ddae55b280af968a425ad89fd3)
