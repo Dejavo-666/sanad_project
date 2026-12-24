@@ -35,7 +35,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | Claude | workflow change | 10 | 0 | 57,501,618 | 54,788,770 | 447,851 | 40.72 | 4% |
 | Claude | records and merge | 1 | 0 | 18,300,000 | 14,030,000 | 85,500 | 38.68 | 4% |
 | OpenCode models | building | 102 | 37 | 2,947,376,114 | 2,922,955,520 | 9,931,206 | 37.72 | 4% |
-| OpenCode models | testing | 82 | 21 | 944,806,158 | 928,669,820 | 6,260,611 | 17.93 | 2% |
+| OpenCode models | testing | 83 | 21 | 950,902,467 | 934,539,132 | 6,365,478 | 18.16 | 2% |
 | Claude | following a build | 1 | 0 | 609,945 | 606,951 | 490 | 0.16 | 0% |
 | Claude | wake-up | 1 | 0 | 614,182 | 612,235 | 372 | 0.14 | 0% |
 | Gemini | writing | 42 | 42 | 0 | 0 | 0 | 0.00 | 0% |
@@ -92,6 +92,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 42-lessons-carpentry-3-4 | 4 | 16,801,590 | 225,521 | 0.00 | 6.87 | 40 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Claude plan, Google AI plan (Antigravity), OpenCode Go plan |
 | 43-lessons-metalwork-1-2 | 4 | 39,765,670 | 257,442 | 0.17 | 14.55 | 55 | 0 | 212 | 0 | 0 | 0 | Claude plan, DeepSeek API, Google AI plan (Antigravity) |
 | 44-lessons-metalwork-3-4 | 1 | 7,006,387 | 78,196 | 0.00 | 0.21 | 11 | 0 | 0 | 0 | 0 | 0 | OpenCode Go plan |
+| 45-lessons-construction-1-2 | 1 | 6,096,309 | 104,867 | 0.00 | 0.23 | 14 | 0 | 0 | 0 | 0 | 0 | OpenCode Go plan |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 60-arabic-font | 2 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
@@ -523,6 +524,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 43-lessons-metalwork-1-2 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-22 03:20 UTC | ~15 | 212 |  | ~26600000 | ~97000 |  | Claude plan | ~12.72 | APPROVED |
 | 43-lessons-metalwork-1-2 | 1 |  | lesson review | claude-opus-5-6 | 2026-12-22 05:06 UTC (logged) | ~7 |  |  | ~2000000 | ~15000 |  | Claude plan | ~1.48 | merged; records, merge with carpentry, combined-tree tests and cost log; estimate (steps x conversation size) |
 | 44-lessons-metalwork-3-4 |  | PR 26 | lesson tester (agent PR) | opencode-go/deepseek-v4.1-flash | 2026-12-24 05:24 UTC | 11 | 0 |  | 7006387 | 78196 |  | OpenCode Go plan | 0.2135 | verdict FAIL (exit code 1) |
+| 45-lessons-construction-1-2 |  | PR 27 | lesson tester (agent PR) | opencode-go/deepseek-v4.1-flash | 2026-12-24 05:34 UTC | 14 | 0 |  | 6096309 | 104867 |  | OpenCode Go plan | 0.2292 | verdict FAIL (exit code 1) |
 | 59-lesson-kit | 1 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:19 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished |
 | 59-lesson-kit | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
 | 59-lesson-kit | 2 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:44 UTC | 1 |  |  |  |  |  | OpenCode Go plan |  | finished |
