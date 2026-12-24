@@ -230,3 +230,7 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - Sterile or treated sample bottles from a lab are never rinsed. [40]
 - Acidosis: the pH falls and acidity rises; in Arabic ترتفع الحموضة, never تنخفض. [40]
 - Never tell a learner to feel a motor by hand for heat, least of all near water. [40]
+- A sliding gate's track is level along its length; drain the water sideways, never by sloping the track. [44]
+- WPQR and PQR record a procedure's test; a welder's own test is a WPQ or WQTR. [44]
+- Pickling is التخليل, passivation is التخميل; pilot flames are الشعلات الدليلية, never شعلات الإرشاد. [44]
+- After a chemical splash, rinse at once; reading the data sheet comes second. [44]
