@@ -33,7 +33,7 @@ type AuthErrorPayload = {
   };
 };
 
-export function SignInForm() {
+export function SignInForm({ resetByEmail }: { resetByEmail: boolean }) {
   const locale = (useLocale() === 'ar' ? 'ar' : 'en') as AppLocale;
   const t = useTranslations('accounts');
   const tErrors = useTranslations('errors');
@@ -155,6 +155,15 @@ export function SignInForm() {
               />
             </Field>
 
+            {resetByEmail ? (
+              <Link
+                href="/forgot-password"
+                className="inline-flex min-h-11 items-center self-start text-sm font-medium text-primary underline-offset-4 hover:underline"
+              >
+                {t('forgotPassword.title')}
+              </Link>
+            ) : null}
+
             <Button
               type="submit"
               variant="action"
@@ -178,11 +187,13 @@ export function SignInForm() {
         </CardFooter>
       </Card>
 
-      <Notice tone="info" title={t('signIn.resetNoteTitle')}>
-        {t.rich('signIn.resetNoteBody', {
-          codepath: (chunks) => <Tech mono>{chunks}</Tech>,
-        })}
-      </Notice>
+      {resetByEmail ? null : (
+        <Notice tone="info" title={t('signIn.resetNoteTitle')}>
+          {t.rich('signIn.resetNoteBody', {
+            codepath: (chunks) => <Tech mono>{chunks}</Tech>,
+          })}
+        </Notice>
+      )}
     </div>
   );
 }

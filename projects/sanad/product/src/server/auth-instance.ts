@@ -12,6 +12,7 @@ import {
   verification,
 } from '@/db/schema';
 import { getAuthSecret, getEnv } from '@/lib/env';
+import { passwordResetOptions } from '@/modules/accounts/password-reset';
 
 export const ADULT_CONFIRMED_INTERNAL_HEADER = 'x-sanad-adult-confirmed';
 
@@ -34,11 +35,14 @@ export function createAuthInstance(db: Db) {
       enabled: true,
       minPasswordLength: 10,
       maxPasswordLength: 128,
+      ...passwordResetOptions,
     },
     session: {
       expiresIn: SESSION_DURATION_SECONDS,
       updateAge: SESSION_UPDATE_AGE_SECONDS,
     },
+    // Addresses are not confirmed by email in this release.
+    disabledPaths: ['/send-verification-email'],
     rateLimit: {
       enabled: false,
     },

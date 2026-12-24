@@ -7,6 +7,10 @@ import { getDb } from '@/db/client';
 import { user, userProfiles, type LocaleCode } from '@/db/schema';
 import { isAppError, type ErrorCode } from '@/lib/errors';
 import {
+  handlePasswordResetRequest,
+  isPasswordResetRequest,
+} from '@/modules/accounts/password-reset-requests';
+import {
   ADULT_CONFIRMED_INTERNAL_HEADER,
   getAuth,
 } from '@/server/auth-instance';
@@ -88,6 +92,10 @@ export async function POST(req: Request): Promise<Response> {
 
     const auth = await getAuth();
     const handler = toNextJsHandler(auth);
+
+    if (isPasswordResetRequest(req)) {
+      return await handlePasswordResetRequest(req, handler.POST);
+    }
 
     if (pathname.endsWith('/sign-up/email')) {
       const addressLimit = await checkSignUpRateLimit({
@@ -220,10 +228,16 @@ export async function POST(req: Request): Promise<Response> {
     return handler.POST(req);
   } catch (error) {
     if (isAppError(error)) {
+      const { retryAfterSeconds } = (error.details ?? {}) as {
+        retryAfterSeconds?: number;
+      };
       return authErrorJson(
         error.status,
         error.code,
         getLocalizedErrorMessage(locale, error.code),
+        retryAfterSeconds
+          ? { 'Retry-After': String(retryAfterSeconds) }
+          : undefined,
       );
     }
     throw error;

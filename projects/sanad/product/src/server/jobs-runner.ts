@@ -15,6 +15,7 @@ import '../modules/search/jobs';
 import '../modules/skills/jobs';
 import '../modules/studio/jobs';
 import '../modules/visuals/jobs';
+import './email/jobs';
 import { getSpentTodayMicros } from './ai/budget';
 import { sweepFailedJobCharges } from '../modules/plans/service';
 import { createJobRunner, type JobRunner } from './jobs';

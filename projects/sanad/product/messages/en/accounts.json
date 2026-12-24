@@ -19,6 +19,42 @@
     "resetNoteTitle": "Forgot your password?",
     "resetNoteBody": "This local release does not send emails. Ask your administrator to reset your password using <codepath>scripts/reset-password.ts</codepath>."
   },
+  "forgotPassword": {
+    "title": "Forgot your password?",
+    "text": "Enter your email address and we will send you a link to choose a new password.",
+    "submit": "Send the link",
+    "emailProblem": "Enter a full email address, for example you@example.com.",
+    "sentTitle": "Check your email",
+    "sentText": "If there is an account with this address, a link is on its way. It works once and for one hour. Look in your spam folder too.",
+    "offTitle": "This app does not send emails yet",
+    "offText": "Ask your administrator to reset your password using <codepath>scripts/reset-password.ts</codepath>.",
+    "tooMany": "There were too many tries. Wait an hour and try again.",
+    "failed": "That did not work. Please try again.",
+    "back": "Go to sign-in"
+  },
+  "resetPassword": {
+    "title": "Choose a new password",
+    "text": "All devices will be signed out.",
+    "submit": "Save the new password",
+    "doneTitle": "Your new password is saved",
+    "doneText": "Sign in with it now.",
+    "expiredTitle": "This link does not work",
+    "expiredText": "A link works once and for one hour. Ask for a new one.",
+    "askAgain": "Ask for a new link"
+  },
+  "emails": {
+    "resetPassword": {
+      "subject": "Choose a new password for {appName}",
+      "text": "Someone asked for a new password for your account. Press the button to choose one.",
+      "button": "Choose a new password",
+      "note": "The link works once and for one hour. If you did not ask for it, you can ignore this email: your password stays the same."
+    },
+    "passwordChanged": {
+      "subject": "Your password for {appName} was changed",
+      "text": "Your password was changed with a link from an email, and all devices were signed out.",
+      "note": "If this was not you, someone may be able to read your email. Change your email password first, then ask for a new password here."
+    }
+  },
   "signUp": {
     "title": "Create an account",
     "subtitle": "Set up your {brand} account to save projects, documents, and progress.",
