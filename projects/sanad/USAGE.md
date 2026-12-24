@@ -122,6 +122,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 27-studio-plans | 1 | opencode opencode-go/deepseek-v4.1-flash (GitHub) | worker | 22 Dec 16:04 | 21:20 | 316 | no Gemini | no Gemini | no Gemini | no Gemini | none | exit code 124 |
 | 27-studio-plans | 2 | cloud reviewer (Claude) | reviewer fix | 23 Dec 07:02 | 07:02 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 27-studio-plans | 3 | cloud reviewer (Claude) | reviewer fix | 23 Dec 08:14 | 08:14 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 28-hardening | 1 | opencode opencode-go/deepseek-v4.1-flash (GitHub) | worker | 24 Dec 00:44 | 03:15 | 151 | no Gemini | no Gemini | no Gemini | no Gemini | none | failed: The worker stopped with exit code 124. |
 
 ## Totals per task
 
@@ -157,6 +158,7 @@ so the column adds up to more than the real total.
 | 25-community | 0 | 0 | 0% | 2 |
 | 26-moderation | 0 | 0 | 0% | 3 |
 | 27-studio-plans | 0 | 0 | 0% | 3 |
+| 28-hardening | 0 | 0 | 0% | 1 |
 | 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
@@ -190,6 +192,7 @@ because use is counted against the plan's allowance instead.
 | 25-community | 5 | 182,688,989 | 3,024,733 | 0.0000 |
 | 26-moderation | 6 | 327,093,111 | 4,936,055 | 0.0000 |
 | 27-studio-plans | 6 | 752,368,479 | 6,425,695 | 0.0000 |
+| 28-hardening | 8 | 760,221,469 | 6,023,453 | 0.0000 |
 | 29-fix-library | 8 | 168,835,703 | 2,546,423 | 1.2612 |
 | 64-lesson-pictures | 4 | 106,364,865 | 1,531,969 | 0.7880 |
 | 65-lesson-picture-slots | 5 | 37,055,029 | 1,428,277 | 0.4578 |

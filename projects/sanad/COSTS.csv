@@ -320,13 +320,14 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 27-studio-plans,3,,Opus reviewer,claude-opus-5-6,2026-12-23 08:14 UTC,6,~600000,~14000,~470000,,Claude plan (Project Sanad thread),~1.41,APPROVED,REVIEW.md,0,,Claude: review
 28-hardening,0,,brief sharpening,claude-opus-5-6,2026-12-22 05:12 UTC (logged),~5,~1700000,~24000,~1500000,,Claude plan (Project Sanad thread),~2.38,builder notes and content brief added; estimate (steps x conversation size),CLAUDE-RUNS.csv,,,Claude: task start
 28-hardening,0,,workflow change,claude-opus-5-6,2026-12-22 15:54 UTC (logged),,6171573,56498,5896746,,Claude plan,4.51,"Two builders for task 28: role files, scripts, tests, pull request 16 (measured; conversation: Split Sanad task 28 between builders)",CLAUDE-RUNS.csv,,,Claude: workflow change
-28-hardening,1,1 (builder 2),worker,opencode-go/deepseek-v4.1-flash,2026-12-23 14:15 UTC,151,226006151,457553,224753920,,OpenCode Go plan,2.2733,stopped (exit code 124),running on GitHub,0.3,,OpenCode models: building
-28-hardening,1,1 (builder 1),worker,opencode-go/deepseek-v4.1-flash,2026-12-23 14:15 UTC,120,84764915,425312,84337664,,OpenCode Go plan,1.1446,finished,running on GitHub,0.1,,OpenCode models: building
-28-hardening,1,1 (builder 2),worker,opencode-go/deepseek-v4.1-flash,2026-12-23 16:15 UTC,3,1213851,14130,1111296,,OpenCode Go plan,0.0544,finished,running on GitHub,0.1,,OpenCode models: building
-28-hardening,1,1 (builder 1),worker,opencode-go/deepseek-v4.1-flash,2026-12-23 16:46 UTC,130,128374030,229600,127699968,,OpenCode Go plan,1.2439,finished,running on GitHub,0.1,,OpenCode models: building
-28-hardening,1,1 (builder 1),worker,opencode-go/deepseek-v4.1-flash,2026-12-23 18:57 UTC,43,5970896,32792,5829632,,OpenCode Go plan,0.1167,finished,running on GitHub,0.1,,OpenCode models: building
-28-hardening,1,1,worker,opencode-go/deepseek-v4.1-flash,2026-12-23 19:41 UTC,151,88601969,152515,88050688,,OpenCode Go plan,0.8767,stopped (exit code 124),running on GitHub,0.1,,OpenCode models: building
-28-hardening,1,1,worker,opencode-go/deepseek-v4.1-flash,2026-12-23 22:13 UTC,151,125895684,235550,125312768,,OpenCode Go plan,1.2094,stopped (exit code 124),running on GitHub,0.2,,OpenCode models: building
+28-hardening,1,1 (builder 2),worker,opencode-go/deepseek-v4.1-flash,2026-12-23 14:15 UTC,151,226006151,457553,224753920,,OpenCode Go plan,2.2733,stopped (exit code 124),RUN.log,0.3,,OpenCode models: building
+28-hardening,1,1 (builder 1),worker,opencode-go/deepseek-v4.1-flash,2026-12-23 14:15 UTC,120,84764915,425312,84337664,,OpenCode Go plan,1.1446,finished,RUN.log,0.1,,OpenCode models: building
+28-hardening,1,1 (builder 2),worker,opencode-go/deepseek-v4.1-flash,2026-12-23 16:15 UTC,3,1213851,14130,1111296,,OpenCode Go plan,0.0544,finished,RUN.log,0.1,,OpenCode models: building
+28-hardening,1,1 (builder 1),worker,opencode-go/deepseek-v4.1-flash,2026-12-23 16:46 UTC,130,128374030,229600,127699968,,OpenCode Go plan,1.2439,finished,RUN.log,0.1,,OpenCode models: building
+28-hardening,1,1 (builder 1),worker,opencode-go/deepseek-v4.1-flash,2026-12-23 18:57 UTC,43,5970896,32792,5829632,,OpenCode Go plan,0.1167,finished,RUN.log,0.1,,OpenCode models: building
+28-hardening,1,1,worker,opencode-go/deepseek-v4.1-flash,2026-12-23 19:41 UTC,151,88601969,152515,88050688,,OpenCode Go plan,0.8767,stopped (exit code 124),RUN.log,0.1,,OpenCode models: building
+28-hardening,1,1,worker,opencode-go/deepseek-v4.1-flash,2026-12-23 22:13 UTC,151,125895684,235550,125312768,,OpenCode Go plan,1.2094,stopped (exit code 124),RUN.log,0.2,,OpenCode models: building
+28-hardening,1,1,worker,opencode-go/deepseek-v4.1-flash,2026-12-24 00:44 UTC,151,97626406,220115,97102080,,OpenCode Go plan,1.0040,stopped (exit code 124),RUN.log,0.1,,OpenCode models: building
 29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,~1.12,CHANGES REQUIRED,REVIEW.md,~194,,Claude: review
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),RUN.log,0.1,,OpenCode models: building
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 21:18 UTC,30,24014851,130899,23779456,0.1852,DeepSeek API,0.3704,finished; checks FAILED,RUN.log,0.1,,OpenCode models: building
