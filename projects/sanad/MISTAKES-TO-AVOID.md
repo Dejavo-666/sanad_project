@@ -240,3 +240,7 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - Tiles move across the ridges: عموديًا على الخطوط, never بعكس الخطوط. [45]
 - Scaffold tag colours differ between sites: say to read the tag and the site's colour key. [45]
 - A practical may only be marked on what its photos show or its instructions ask for. [45]
+- A limit on AI calls must never stop work that can be done without the AI, above all safety rules and saving. [28]
+- Give every page its own browser title, and check it with a test that opens every page. [28]
+- Check text at 200% on every page, not on a few chosen ones. [28]
+- Do not cure one layout problem with a rule for the whole page; fix the component. [28]

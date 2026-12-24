@@ -124,6 +124,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 27-studio-plans | 3 | cloud reviewer (Claude) | reviewer fix | 23 Dec 08:14 | 08:14 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 28-hardening | 1 | opencode opencode-go/deepseek-v4.1-flash (GitHub) | worker | 24 Dec 00:44 | 03:15 | 151 | no Gemini | no Gemini | no Gemini | no Gemini | none | failed: The worker stopped with exit code 124. |
 | 28-hardening | 2 | opencode opencode-go/deepseek-v4.1-flash (GitHub) | worker | 24 Dec 10:44 | 17:10 | 386 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 28-hardening | 3 | cloud reviewer (Claude) | reviewer fix | 24 Dec 21:57 | 21:57 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 
 ## Totals per task
 
@@ -159,7 +160,7 @@ so the column adds up to more than the real total.
 | 25-community | 0 | 0 | 0% | 2 |
 | 26-moderation | 0 | 0 | 0% | 3 |
 | 27-studio-plans | 0 | 0 | 0% | 3 |
-| 28-hardening | 0 | 0 | 0% | 2 |
+| 28-hardening | 0 | 0 | 0% | 3 |
 | 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
