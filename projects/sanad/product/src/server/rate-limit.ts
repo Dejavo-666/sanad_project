@@ -73,28 +73,46 @@ export function getClientAddressKey(headers?: Headers): string {
   return hashRateLimitSubject(getAddressNetwork(address));
 }
 
-/** One home or company usually has a whole IPv6 /64, so it counts as one visitor. */
+/**
+ * One home or company usually has a whole IPv6 /64, so it counts as one visitor.
+ * An IPv4 address inside IPv6 (::ffff:9.9.9.9, also written ::ffff:909:909)
+ * counts as that IPv4 address.
+ */
 function getAddressNetwork(address: string): string {
-  const ipv4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(address)?.[1];
-  if (ipv4) {
-    return ipv4;
-  }
   if (isIP(address) !== 6) {
     return address;
   }
-  const [head = '', tail] = address.split('::');
-  const groups = head === '' ? [] : head.split(':');
+  const [head = '', tail] = address.replace(/%.*$/, '').split('::');
+  const groups = parseIpv6Groups(head);
   if (tail !== undefined) {
-    const end = tail === '' ? [] : tail.split(':');
+    const end = parseIpv6Groups(tail);
     while (groups.length + end.length < 8) {
-      groups.push('0');
+      groups.push(0);
     }
     groups.push(...end);
   }
+  const [high = 0, low = 0] = groups.slice(6);
+  if (groups.slice(0, 5).every((group) => group === 0) && groups[5] === 0xffff) {
+    return [high >> 8, high & 255, low >> 8, low & 255].join('.');
+  }
   return groups
     .slice(0, 4)
-    .map((group) => Number.parseInt(group, 16).toString(16))
+    .map((group) => group.toString(16))
     .join(':');
+}
+
+/** The numbers in one half of an IPv6 address; an IPv4 ending makes two of them. */
+function parseIpv6Groups(half: string): number[] {
+  if (half === '') {
+    return [];
+  }
+  return half.split(':').flatMap((group) => {
+    if (!group.includes('.')) {
+      return [Number.parseInt(group, 16)];
+    }
+    const [a = 0, b = 0, c = 0, d = 0] = group.split('.').map(Number);
+    return [a * 256 + b, c * 256 + d];
+  });
 }
 
 export function getAuthRateLimitConfig(): AuthRateLimitConfig {
