@@ -18,7 +18,12 @@ function BucketTable({
   t: Translate;
 }) {
   return (
-    <div className="overflow-x-auto">
+    <div
+      className="overflow-x-auto"
+      role="region"
+      aria-label={keyHeader}
+      tabIndex={0}
+    >
       <table className="w-full min-w-[520px] border-collapse text-sm">
         <thead>
           <tr className="border-b border-line text-start">

@@ -8,7 +8,10 @@ import {
   ShareForm,
   type SharePhotoOption,
 } from '@/modules/community/components/ShareForm';
-import { listOwnProjectPosts } from '@/modules/community/service';
+import {
+  getCommunitySetupState,
+  listOwnProjectPosts,
+} from '@/modules/community/service';
 import { getProject, listProjects } from '@/modules/projects/service';
 import { getProjectPhotoRoles } from '@/modules/records/service';
 import { requirePageUser } from '@/server/auth';
@@ -38,9 +41,10 @@ export default async function NewCommunityPostPage({
   const query = await searchParams;
   const t = await getTranslations('community');
 
-  const [projectList, earlierPosts] = await Promise.all([
+  const [projectList, earlierPosts, setup] = await Promise.all([
     listProjects(user.id, {}),
     listOwnProjectPosts(user.id),
+    getCommunitySetupState(user.id),
   ]);
   const listedProjects = projectList.items.slice(0, 20);
   const details = await Promise.all(
@@ -113,6 +117,8 @@ export default async function NewCommunityPostPage({
         initialKind={initialKind}
         initialProjectId={initialProjectId}
         initialParentId={initialParentId}
+        initialProfileRequired={setup.profileRequired}
+        initialRulesRequired={setup.rulesRequired}
       />
     </div>
   );

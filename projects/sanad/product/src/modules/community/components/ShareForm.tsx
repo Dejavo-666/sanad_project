@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, Notice } from '@/components/ui';
 import { RulesPrompt } from '@/modules/moderation/components/RulesPrompt';
@@ -11,7 +11,6 @@ import {
 import { limitErrorFromPayload } from '@/modules/plans/limit-error';
 import { readJsonSafe } from '../http-client';
 import type {
-  CommunityMediaView,
   CommunityProfileDto,
   ShareChoices,
   ShareSnapshot,
@@ -23,6 +22,7 @@ import { useSharePreview } from './useSharePreview';
 import {
   mapShareError,
   previewSections,
+  selectedSharePhotos,
   type ShareProjectOption,
   type SharePhotoOption,
 } from './share-form-utils';
@@ -40,6 +40,8 @@ export type ShareFormProps = {
   initialKind: 'project' | 'video' | 'tip' | 'progress';
   initialProjectId: string;
   initialParentId: string;
+  initialProfileRequired: boolean;
+  initialRulesRequired: boolean;
 };
 
 export function ShareForm({
@@ -49,6 +51,8 @@ export function ShareForm({
   initialKind,
   initialProjectId,
   initialParentId,
+  initialProfileRequired,
+  initialRulesRequired,
 }: ShareFormProps) {
   const locale = useLocale();
   const t = useTranslations('community');
@@ -74,6 +78,11 @@ export function ShareForm({
   const [submitted, setSubmitted] = useState(false);
   const [profileRequired, setProfileRequired] = useState(false);
   const [rulesRequired, setRulesRequired] = useState(false);
+  const setupRef = useRef({
+    profileRequired: initialProfileRequired,
+    rulesRequired: initialRulesRequired,
+  });
+  const skipSetupCheckRef = useRef(false);
   const [savedProfile, setSavedProfile] = useState<CommunityProfileDto | null>(null);
   const [uploadedVideo, setUploadedVideo] = useState<{
     videoUploadId: string;
@@ -163,6 +172,17 @@ export function ShareForm({
     }
     setSubmitting(true);
     try {
+      if (!skipSetupCheckRef.current) {
+        if (setupRef.current.profileRequired) {
+          setProfileRequired(true);
+          return;
+        }
+        if (setupRef.current.rulesRequired) {
+          setRulesRequired(true);
+          return;
+        }
+      }
+      skipSetupCheckRef.current = false;
       let body: Record<string, unknown>;
       if (kind === 'project') {
         body = {
@@ -241,44 +261,12 @@ export function ShareForm({
     void submitPost();
   };
 
-  const selectedPhotos = useMemo(() => {
-    if (kind !== 'project' || !projectId) return [];
-    const photos = projectPhotos[projectId] ?? [];
-    const media: CommunityMediaView[] = [];
-    if (choices.beforePhotos) {
-      photos
-        .filter((photo) => photo.role === 'before')
-        .forEach((photo, position) =>
-          media.push({
-            id: photo.id,
-            role: 'before',
-            position,
-            url: photo.url,
-            thumbUrl: photo.thumbUrl,
-            mime: photo.mime,
-            width: photo.width,
-            height: photo.height,
-          }),
-        );
-    }
-    if (choices.afterPhotos) {
-      photos
-        .filter((photo) => photo.role === 'after')
-        .forEach((photo, position) =>
-          media.push({
-            id: photo.id,
-            role: 'after',
-            position,
-            url: photo.url,
-            thumbUrl: photo.thumbUrl,
-            mime: photo.mime,
-            width: photo.width,
-            height: photo.height,
-          }),
-        );
-    }
-    return media;
-  }, [kind, projectId, projectPhotos, choices.beforePhotos, choices.afterPhotos]);
+  const selectedPhotos = selectedSharePhotos(
+    kind,
+    projectId,
+    projectPhotos,
+    choices,
+  );
 
   const previewSnapshot: ShareSnapshot | null =
     kind === 'project'
@@ -304,6 +292,12 @@ export function ShareForm({
           onSaved={(profile) => {
             setSavedProfile(profile);
             setProfileRequired(false);
+            setupRef.current.profileRequired = false;
+            if (setupRef.current.rulesRequired) {
+              setRulesRequired(true);
+              return;
+            }
+            skipSetupCheckRef.current = true;
             void submitPost();
           }}
           onCancel={() => setProfileRequired(false)}
@@ -313,6 +307,8 @@ export function ShareForm({
         <RulesPrompt
           onAccepted={() => {
             setRulesRequired(false);
+            setupRef.current = { profileRequired: false, rulesRequired: false };
+            skipSetupCheckRef.current = true;
             void submitPost();
           }}
           onCancel={() => setRulesRequired(false)}

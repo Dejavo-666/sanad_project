@@ -75,11 +75,12 @@ export async function runLearningJourney(
       ...(viewport ? { viewport } : {}),
     });
     contexts.push(learnerContext);
-    const learnerPage: Page = await learnerContext.newPage();
-    const learnerWatch: PageWatch = watchPage(learnerPage);
+    let learnerPage: Page = await learnerContext.newPage();
+    let learnerWatch: PageWatch = watchPage(learnerPage);
 
     const learner = await signUp(learnerPage, { locale: 'en' });
 
+    await learnerPage.close();
     await stopSkillsServer(server);
     server = null;
     await seedApprovedSubmissionsForLearner(
@@ -90,6 +91,8 @@ export async function runLearningJourney(
     );
     server = startSkillsServer(dataDir, LEARN_PORT);
     await waitForSkillsHealth(LEARN_ORIGIN);
+    learnerPage = await learnerContext.newPage();
+    learnerWatch = watchPage(learnerPage);
 
     // Learn: open a written lesson and pass its quiz.
     await passLessonQuiz(learnerPage, 'en', LESSON_SLUG);
