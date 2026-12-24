@@ -142,12 +142,18 @@ export function Compare({
           <img
             src={second.src}
             alt={second.alt}
+            width={800}
+            height={600}
+            loading="lazy"
             className="block aspect-[4/3] w-full object-cover"
           />
           <div className="absolute inset-0" style={clipStyle}>
             <img
               src={first.src}
               alt={first.alt}
+              width={800}
+              height={600}
+              loading="lazy"
               className="block aspect-[4/3] h-full w-full object-cover"
             />
           </div>
@@ -221,6 +227,9 @@ export function Compare({
           <img
             src={side.src}
             alt={side.alt}
+            width={800}
+            height={600}
+            loading="lazy"
             className="block aspect-[4/3] w-full rounded-control object-cover"
           />
           <span className="text-center text-sm font-medium text-ink">

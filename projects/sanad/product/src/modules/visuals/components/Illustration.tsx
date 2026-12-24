@@ -35,7 +35,9 @@ export function Illustration({
           <img
             src={getUploadUrl(uploadId)}
             alt={alt?.trim() || t('illustration.altFallback')}
-            loading="lazy"
+            width={800}
+            height={600}
+            loading="eager"
             className="block aspect-[4/3] w-full object-cover"
           />
         </div>

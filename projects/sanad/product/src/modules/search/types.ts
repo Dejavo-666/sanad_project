@@ -1,5 +1,5 @@
 // Pure search types and schemas usable in both browser and server; intentionally omits 'server-only'.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { Db } from '@/db/client';
 import type { LocaleCode, LocalizedText, TrustLevel } from '@/db/schema';
 
@@ -227,6 +227,7 @@ export type PhotoUnderstanding = z.infer<typeof photoUnderstandingSchema>;
 export const searchPhotoJobPayloadSchema = z
   .object({
     uploadId: z.string().trim().min(1).max(200),
+    locale: z.enum(['en', 'ar']).optional(),
   })
   .strict();
 

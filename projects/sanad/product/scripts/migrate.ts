@@ -1,14 +1,7 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { closeDb, getDb } from '../src/db/client';
 import { getEnv } from '../src/lib/env';
-
-function loadLocalEnv(): void {
-  const envPath = path.join(process.cwd(), '.env');
-  if (fs.existsSync(envPath)) {
-    process.loadEnvFile(envPath);
-  }
-}
+import { loadLocalEnv } from './lib/env';
 
 async function main(): Promise<void> {
   loadLocalEnv();

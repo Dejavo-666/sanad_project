@@ -675,7 +675,7 @@ export async function loadAcademyContent(
     }
   } catch (error) {
     logEvent('warn', 'academy.search_index_enqueue_failed', {
-      reason: error instanceof Error ? error.message : 'unknown',
+      reason: error instanceof Error ? error.name : 'unknown',
     });
   }
 

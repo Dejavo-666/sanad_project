@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { LocalizedText, RiskLevel } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import type { LessonContent } from '@/modules/academy/types';

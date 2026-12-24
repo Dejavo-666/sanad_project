@@ -341,6 +341,15 @@ describe('photo search, cleanup and account data', () => {
     ).rejects.toMatchObject({ code: 'rate_limited', status: 429 });
   });
 
+  it('stores the page locale in the photo search job payload', async () => {
+    await startPhotoSearch(userA, uploadId, { db, now, locale: 'ar' });
+    const [job] = await db
+      .select()
+      .from(schema.jobs)
+      .where(eq(schema.jobs.type, 'search.photo'));
+    expect(job?.payload).toMatchObject({ uploadId, locale: 'ar' });
+  });
+
   it('runs the photo job function directly and fails cleanly when AI is off', async () => {
     await expect(
       runSearchPhotoJob(

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import type { LocaleCode } from '../src/db/schema';
 import type { Ai } from '../src/server/ai/types';
+import { loadLocalEnv } from './lib/env';
 
 export const JUDGE_CATEGORIES = [
   'missing_step',
@@ -252,10 +253,7 @@ function renderJudgeMarkdown(
 }
 
 async function main(): Promise<void> {
-  const envPath = path.join(process.cwd(), '.env');
-  if (fs.existsSync(envPath)) {
-    process.loadEnvFile(envPath);
-  }
+  loadLocalEnv();
   const { targetPath } = parseJudgeArgs(process.argv.slice(2));
   const resolved = path.resolve(process.cwd(), targetPath);
   if (!fs.existsSync(resolved)) {

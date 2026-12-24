@@ -89,7 +89,12 @@ export async function runSearchPhotoJob(
     .from(userProfiles)
     .where(eq(userProfiles.userId, handle.userId))
     .limit(1);
-  const locale: LocaleCode = profile?.locale === 'ar' ? 'ar' : 'en';
+  const locale: LocaleCode =
+    parsedPayload.locale === 'ar' || parsedPayload.locale === 'en'
+      ? parsedPayload.locale
+      : profile?.locale === 'ar'
+        ? 'ar'
+        : 'en';
 
   const status = deps.aiStatusOverride ?? aiStatus();
   const aiAvailable = deps.ai
@@ -155,6 +160,7 @@ export async function runSearchPhotoJob(
     ai: deps.ai,
     aiStatusOverride: deps.aiStatusOverride,
     now,
+    locale,
   });
 
   await handle.setProgress(100, 'done');

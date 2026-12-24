@@ -1,6 +1,6 @@
 // Pure visual types, schemas and validation helpers shared by browser and server.
 // Intentionally omits 'server-only'.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type {
   LocaleCode,
   VisualKind,
@@ -28,6 +28,8 @@ export const VISUAL_STATUSES = ['pending', 'ready', 'failed'] as const satisfies
 
 export const VISUAL_PLAN_JOB_TYPE = 'visuals.plan';
 export const VISUAL_ILLUSTRATE_JOB_TYPE = 'visuals.illustrate';
+export const VISUAL_ILLUSTRATION_RATE_LIMIT = 30;
+export const VISUAL_ILLUSTRATION_RATE_WINDOW_SECONDS = 60 * 60;
 export const VISUAL_PLAN_PURPOSE = 'visuals.plan';
 export const VISUAL_ILLUSTRATE_PURPOSE = 'visuals.illustrate';
 export const VISUAL_CHECK_PURPOSE = 'visuals.check';

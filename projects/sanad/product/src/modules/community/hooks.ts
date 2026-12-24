@@ -21,7 +21,7 @@ async function loadModerationRegistration(): Promise<void> {
     await import('@/modules/moderation/register');
   } catch (error) {
     logEvent('error', 'community.moderation_register_failed', {
-      message: error instanceof Error ? error.message : String(error),
+      reason: error instanceof Error ? error.name : 'unknown',
     });
   }
 }
@@ -37,7 +37,7 @@ export async function runPostSubmittedHooks(
     } catch (error) {
       logEvent('error', 'community.post_submitted_hook_failed', {
         postId: post.id,
-        message: error instanceof Error ? error.message : String(error),
+        reason: error instanceof Error ? error.name : 'unknown',
       });
     }
   }
@@ -54,7 +54,7 @@ export async function runCommentSubmittedHooks(
     } catch (error) {
       logEvent('error', 'community.comment_submitted_hook_failed', {
         commentId: comment.id,
-        message: error instanceof Error ? error.message : String(error),
+        reason: error instanceof Error ? error.name : 'unknown',
       });
     }
   }
