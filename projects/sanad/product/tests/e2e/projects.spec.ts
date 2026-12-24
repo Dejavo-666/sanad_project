@@ -15,6 +15,7 @@ type FlowTexts = {
   goalLabel: string;
   createButton: string;
   suggestedField: string;
+  suggestionConfidence: string;
   useSuggestion: string;
   statusDraft: string;
   savedNote: string;
@@ -48,6 +49,7 @@ const EN_TEXTS: FlowTexts = {
   goalLabel: 'Describe the work',
   createButton: 'Create project',
   suggestedField: 'Plumbing',
+  suggestionConfidence: 'Very likely',
   useSuggestion: 'Use this field',
   statusDraft: 'Draft',
   savedNote: 'Your project is saved. Ask the AI expert about it.',
@@ -80,6 +82,7 @@ const AR_TEXTS: FlowTexts = {
   goalLabel: 'صف العمل',
   createButton: 'إنشاء المشروع',
   suggestedField: 'السباكة',
+  suggestionConfidence: 'مرجّح جدًا',
   useSuggestion: 'استخدم هذا المجال',
   statusDraft: 'مسودة',
   savedNote: 'مشروعك محفوظ. اسأل الخبير الذكي عنه.',
@@ -164,6 +167,9 @@ async function runProjectsFlow(page: Page, texts: FlowTexts) {
   const suggestion = page.getByTestId('category-suggestion');
   await expect(suggestion).toBeVisible({ timeout: 30_000 });
   await expect(suggestion).toContainText(texts.suggestedField);
+  // The fixture says 0.86: shown as 86% and its band, not "Unsure 1%".
+  await expect(suggestion).toContainText('86%');
+  await expect(suggestion).toContainText(texts.suggestionConfidence);
   await page.getByRole('button', { name: texts.useSuggestion }).click();
 
   // The project page shows the saved project with the honest empty note.
