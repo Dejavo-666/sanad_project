@@ -26,7 +26,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 
 | Who | What for | Runs | No numbers | Tokens in | of which cached | Tokens out | List price ($) | Share |
 |---|---|---|---|---|---|---|---|---|
-| Claude | review | 134 | 68 | 207,149,305 | 130,150,958 | 2,389,111 | 425.52 | 46% |
+| Claude | review | 135 | 69 | 207,149,305 | 130,150,958 | 2,389,111 | 425.52 | 46% |
 | Claude | one-off jobs (older rows, not split) | 12 | 0 | 36,400,000 | 0 | 622,000 | 158.04 | 17% |
 | Claude | fixes | 49 | 33 | 21,805,036 | 3,181,837 | 467,099 | 85.27 | 9% |
 | Claude | orchestrating (older rows, not split) | 3 | 0 | 75,813,359 | 72,573,601 | 226,037 | 44.96 | 5% |
@@ -38,7 +38,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | OpenCode models | testing | 83 | 21 | 950,902,467 | 934,539,132 | 6,365,478 | 18.16 | 2% |
 | Claude | following a build | 1 | 0 | 609,945 | 606,951 | 490 | 0.16 | 0% |
 | Claude | wake-up | 1 | 0 | 614,182 | 612,235 | 372 | 0.14 | 0% |
-| Gemini | writing | 43 | 43 | 0 | 0 | 0 | 0.00 | 0% |
+| Gemini | writing | 44 | 44 | 0 | 0 | 0 | 0.00 | 0% |
 | GitHub | checks | 49 | 0 | 0 | 0 | 0 | 0.00 | 0% |
 
 ## Totals per task
@@ -92,7 +92,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 42-lessons-carpentry-3-4 | 4 | 16,801,590 | 225,521 | 0.00 | 6.87 | 40 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Claude plan, Google AI plan (Antigravity), OpenCode Go plan |
 | 43-lessons-metalwork-1-2 | 4 | 39,765,670 | 257,442 | 0.17 | 14.55 | 55 | 0 | 212 | 0 | 0 | 0 | Claude plan, DeepSeek API, Google AI plan (Antigravity) |
 | 44-lessons-metalwork-3-4 | 4 | 12,014,246 | 182,923 | 0.00 | 7.06 | 30 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Claude plan, Google AI plan (Antigravity), OpenCode Go plan |
-| 45-lessons-construction-1-2 | 2 | 12,466,584 | 191,709 | 0.00 | 8.10 | 14 | 0 | 0 | 0 | 0 | 0 | Claude plan, OpenCode Go plan |
+| 45-lessons-construction-1-2 | 4 | 12,466,584 | 191,709 | 0.00 | 8.10 | 41 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Claude plan, Google AI plan (Antigravity), OpenCode Go plan |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 60-arabic-font | 2 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
@@ -528,8 +528,10 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 44-lessons-metalwork-3-4 |  | PR 26 | lesson tester (agent PR) | opencode-go/deepseek-v4.1-flash | 2026-12-24 05:24 UTC | 11 | 0 |  | 7006387 | 78196 |  | OpenCode Go plan | 0.2135 | verdict FAIL (exit code 1) |
 | 44-lessons-metalwork-3-4 | 0 |  | review | claude-opus-5-6 | 2026-12-24 06:03 UTC (logged) |  |  |  | 5007859 | 104727 |  | Claude plan | 6.85 | Opus review of the advanced metalwork lessons, levels 3-4; last turn not included (measured; conversation: Review Sanad advanced metalwork lessons) |
 | 44-lessons-metalwork-3-4 | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 45-lessons-construction-1-2 |  | 2026-12-24-45-lessons-construction-1-2-1 | Gemini agent (lessons) | Gemini (Google Antigravity) | 2026-12-24 04:48 UTC | 27 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 52; quota not visible (read Antigravity Settings > Models) |
 | 45-lessons-construction-1-2 |  | PR 27 | lesson tester (agent PR) | opencode-go/deepseek-v4.1-flash | 2026-12-24 05:34 UTC | 14 | 0 |  | 6096309 | 104867 |  | OpenCode Go plan | 0.2292 | verdict FAIL (exit code 1) |
 | 45-lessons-construction-1-2 | 0 |  | review | claude-opus-5-6 | 2026-12-24 06:08 UTC (logged) |  |  |  | 6370275 | 86842 |  | Claude plan | 7.87 | Opus review of the basic construction lessons, levels 1-2; last turn not included (measured; conversation: Review Sanad basic construction lessons) |
+| 45-lessons-construction-1-2 | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
 | 59-lesson-kit | 1 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:19 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished |
 | 59-lesson-kit | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
 | 59-lesson-kit | 2 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:44 UTC | 1 |  |  |  |  |  | OpenCode Go plan |  | finished |
