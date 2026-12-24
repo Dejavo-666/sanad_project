@@ -330,6 +330,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 28-hardening,1,1,worker,opencode-go/deepseek-v4.1-flash,2026-12-24 00:44 UTC,151,97626406,220115,97102080,,OpenCode Go plan,1.0040,stopped (exit code 124),RUN.log,0.1,,OpenCode models: building
 28-hardening,2,1,worker,opencode-go/deepseek-v4.1-flash,2026-12-24 03:18 UTC,151,20733600,67066,20509696,,OpenCode Go plan,0.2707,stopped (exit code 124),running on GitHub,0.1,,OpenCode models: building
 28-hardening,2,1,worker,opencode-go/deepseek-v4.1-flash,2026-12-24 05:49 UTC,143,26580282,95063,26289664,,OpenCode Go plan,0.3590,finished,running on GitHub,0.1,,OpenCode models: building
+28-hardening,2,1,worker,opencode-go/deepseek-v4.1-flash,2026-12-24 08:13 UTC,151,25522852,91439,25274880,,OpenCode Go plan,0.3358,stopped (exit code 124),running on GitHub,0.1,,OpenCode models: building
 29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,~1.12,CHANGES REQUIRED,REVIEW.md,~194,,Claude: review
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),RUN.log,0.1,,OpenCode models: building
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 21:18 UTC,30,24014851,130899,23779456,0.1852,DeepSeek API,0.3704,finished; checks FAILED,RUN.log,0.1,,OpenCode models: building

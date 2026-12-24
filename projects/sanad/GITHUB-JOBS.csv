@@ -434,5 +434,10 @@ run_id,branch,job,created,started,completed,result,variant
 51520998155,cloud/sanad/28-hardening/r2-a1/start,tester,2026-12-24T08:12:58Z,2026-12-24T08:12:58Z,2026-12-24T08:12:57Z,skipped,
 51520998155,cloud/sanad/28-hardening/r2-a1/start,checks,2026-12-24T08:12:58Z,2026-12-24T08:12:58Z,2026-12-24T08:12:57Z,skipped,full
 51520998155,cloud/sanad/28-hardening/r2-a1/start,(run),2026-12-24T05:49:22Z,2026-12-24T05:49:22Z,2026-12-24T08:13:17Z,cancelled,
-51543198733,cloud/sanad/28-hardening/r2-a1/start,worker,2026-12-24T08:13:17Z,2026-12-24T08:13:24Z,,in_progress,
-51543198733,cloud/sanad/28-hardening/r2-a1/start,(run),2026-12-24T08:13:13Z,2026-12-24T08:13:13Z,,in_progress,
+51543198733,cloud/sanad/28-hardening/r2-a1/start,worker,2026-12-24T08:13:17Z,2026-12-24T08:13:24Z,2026-12-24T10:44:18Z,success,
+51543198733,cloud/sanad/28-hardening/r2-a1/start,publish,2026-12-24T10:44:18Z,2026-12-24T10:44:24Z,2026-12-24T10:44:37Z,success,
+51543198733,cloud/sanad/28-hardening/r2-a1/start,tester,2026-12-24T10:44:18Z,2026-12-24T10:44:18Z,2026-12-24T10:44:18Z,skipped,
+51543198733,cloud/sanad/28-hardening/r2-a1/start,checks,2026-12-24T10:44:18Z,2026-12-24T10:44:18Z,2026-12-24T10:44:18Z,skipped,full
+51543198733,cloud/sanad/28-hardening/r2-a1/start,(run),2026-12-24T08:13:13Z,2026-12-24T08:13:13Z,2026-12-24T10:44:38Z,cancelled,
+51568350151,cloud/sanad/28-hardening/r2-a1/start,worker,2026-12-24T10:44:38Z,2026-12-24T10:44:44Z,,in_progress,
+51568350151,cloud/sanad/28-hardening/r2-a1/start,(run),2026-12-24T10:44:33Z,2026-12-24T10:44:33Z,,in_progress,
