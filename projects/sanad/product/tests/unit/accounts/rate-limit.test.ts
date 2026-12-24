@@ -1,7 +1,10 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { like } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { POST } from '@/app/api/auth/[...all]/route';
-import { createTestDb } from '@/db/client';
+import { closeDb, createTestDb } from '@/db/client';
 import { rateLimits } from '@/db/schema';
 import { getEnv, resetEnvForTests } from '@/lib/env';
 import { resetAuthForTests } from '@/server/auth-instance';
@@ -34,6 +37,8 @@ describe('rateLimit', () => {
     'RELAX_AUTH_LIMITS',
     'CLIENT_IP_HEADER',
     'APP_URL',
+    'DATA_DIR',
+    'DATABASE_URL',
   ] as const;
 
   beforeEach(() => {
@@ -254,12 +259,13 @@ describe('rateLimit', () => {
   it('the auth route counts sign-ups and sign-ins per visitor', async () => {
     process.env.CLIENT_IP_HEADER = 'x-real-ip';
     process.env.APP_URL = 'http://localhost:3000';
+    // The route opens the app's own database. An empty folder keeps the counts of earlier runs out.
+    const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sanad-rate-limit-'));
+    process.env.DATA_DIR = dataDir;
     resetEnvForTests();
+    await closeDb();
     resetAuthForTests();
-    // The route uses this database, not the one in DATA_DIR. A fixed clock keeps all requests in one window.
-    const store = globalThis as Record<string, unknown>;
-    const db = await createTestDb();
-    store.__sanadDbConnectionPromise__ = Promise.resolve({ db, close: async () => {} });
+    // A fixed clock keeps all requests in one window.
     vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-14T12:00:00.000Z') });
     try {
       const send = async (action: string, address: string) => {
@@ -291,7 +297,8 @@ describe('rateLimit', () => {
     } finally {
       vi.useRealTimers();
       resetAuthForTests();
-      delete store.__sanadDbConnectionPromise__;
+      await closeDb();
+      fs.rmSync(dataDir, { recursive: true, force: true });
     }
   });
 
@@ -304,6 +311,15 @@ describe('rateLimit', () => {
     expect(key('2001:db8::1')).not.toBe(key('2001:db8:0:1::1'));
     expect(key('::ffff:9.9.9.9')).toBe(key('9.9.9.9'));
     expect(key('::ffff:9.9.9.9')).not.toBe(key('::ffff:8.8.8.8'));
+    // The same IPv4 address in its other spellings.
+    for (const spelling of ['::ffff:909:909', '::FFFF:0909:0909', '0:0:0:0:0:ffff:9.9.9.9']) {
+      expect(key(spelling), spelling).toBe(key('9.9.9.9'));
+    }
+    expect(key('::ffff:808:808')).toBe(key('8.8.8.8'));
+    expect(key('::ffff:c0a8:1ff')).toBe(key('192.168.1.255'));
+    // Only that exact prefix means IPv4.
+    expect(key('2001:db8::ffff:909:909')).toBe(key('2001:db8::1'));
+    expect(key('::1')).not.toBe(key('0.0.0.1'));
   });
 
   it('warns once, with a code only, on a live site that cannot tell its visitors apart', async () => {
