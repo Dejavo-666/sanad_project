@@ -4,6 +4,7 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **24 Dec 2026, 03:17** (Task files): The builder that joins the two parts of task 28 ran out of time during its last check. Its instructions now say exactly what is left, so that it finishes instead of starting over. **Why:** its work is nearly complete and is kept; only the last full check and the fixes from it are missing. [See the change](https://github.com/Dejavo-666/sanad_project/commit/76cd013b1f4dc0a11da91d32138ef03a8d3d4f43)
 - **23 Dec 2026, 23:32** (Cost log): The usage of the review of the 50 advanced agriculture lessons (set 40) is in the cost log. **Why:** You asked for all Claude use to be recorded. [See the change](https://github.com/Dejavo-666/sanad_project/commit/1970357bc7f362a7b678c05f309d08ce3cfbedd4)
 - **23 Dec 2026, 22:31** (Cost log): The Claude usage of the project chat of 23 December (14:07 to 22:12 UTC) was added to the cost log. **Why:** the owner wants every Claude use in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/632e0188bfb1348c3a0bf2a7dc0b8af83948f661)
 - **23 Dec 2026, 22:12** (Notes): Lesson tester findings for agent pull request #25. [See the change](https://github.com/Dejavo-666/sanad_project/commit/9f34928c7b642107c58a038208bb69551c7b770e)
