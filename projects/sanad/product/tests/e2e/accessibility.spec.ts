@@ -160,10 +160,14 @@ test('axe finds no serious violation in parts that appear after a press', async 
 
       // A photo viewer.
       await page.goto(`/${locale}/design/uploads`, { waitUntil: 'load' });
+      const viewPhotoName = message(locale, 'uploads', 'grid.openPhoto').replace(
+        '{name}',
+        'washer-drain-filter.jpg',
+      );
       await page
         .getByTestId('upload-card-image')
         .first()
-        .getByRole('button', { name: /^View photo/ })
+        .getByRole('button', { name: viewPhotoName })
         .click();
       await expect(page.getByTestId('photo-viewer-image')).toBeVisible();
       expect(

@@ -32,7 +32,7 @@ export async function seriousAxeViolations(page: Page): Promise<string[]> {
     )
     .map(
       (violation) =>
-        `${violation.id}${violation.nodes[0]?.target ? ` @ ${violation.nodes[0].target.join(' ')}` : ''}`,
+        `${violation.id}${violation.nodes[0]?.target ? ` @ ${violation.nodes[0].target.join(' ')}` : ''}${violation.nodes[0]?.failureSummary ? ` :: ${violation.nodes[0].failureSummary.replace(/\s+/g, ' ')}` : ''}`,
     );
 }
 
