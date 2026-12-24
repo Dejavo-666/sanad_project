@@ -34,7 +34,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | Claude | project chat | 6 | 0 | 70,161,833 | 66,694,765 | 170,709 | 41.88 | 5% |
 | Claude | workflow change | 10 | 0 | 57,501,618 | 54,788,770 | 447,851 | 40.72 | 4% |
 | Claude | records and merge | 1 | 0 | 18,300,000 | 14,030,000 | 85,500 | 38.68 | 4% |
-| OpenCode models | building | 100 | 37 | 2,723,854,024 | 2,700,540,672 | 9,475,541 | 35.51 | 4% |
+| OpenCode models | building | 101 | 37 | 2,849,749,708 | 2,825,853,440 | 9,711,091 | 36.72 | 4% |
 | OpenCode models | testing | 81 | 21 | 937,799,771 | 921,927,548 | 6,182,415 | 17.71 | 2% |
 | Claude | following a build | 1 | 0 | 609,945 | 606,951 | 490 | 0.16 | 0% |
 | Claude | wake-up | 1 | 0 | 614,182 | 612,235 | 372 | 0.14 | 0% |
@@ -75,7 +75,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 25-community | 10 | 189,368,610 | 842,379 | 0.00 | 33.92 | 513 | 84 | 2 | 12 | 47 | 1 | Duet credit, GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
 | 26-moderation | 14 | 361,539,854 | 1,390,257 | 0.00 | 50.79 | 757 | 87 | 144 | 19 | 51 | 21 | Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
 | 27-studio-plans | 17 | 785,491,518 | 1,939,450 | 0.00 | 65.27 | 898 | 130 | 1 | 44 | 54 | 26 | Claude plan, Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
-| 28-hardening | 8 | 542,803,385 | 1,392,400 | 0.00 | 12.60 | 603 | 0 | 1 | 0 | 0 | 0 | Claude plan, Claude plan (Project Sanad thread), OpenCode Go plan |
+| 28-hardening | 9 | 668,699,069 | 1,627,950 | 0.00 | 13.81 | 754 | 0 | 1 | 0 | 0 | 0 | Claude plan, Claude plan (Project Sanad thread), OpenCode Go plan |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 7.46 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 31-lessons-automotive-3-4 | 2 | 18,042,436 | 143,389 | 0.13 | 37.65 | 56 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
@@ -444,6 +444,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 28-hardening | 1 | 1 (builder 1) | worker | opencode-go/deepseek-v4.1-flash | 2026-12-23 16:46 UTC | 130 | 0.1 |  | 128374030 | 229600 |  | OpenCode Go plan | 1.2439 | finished |
 | 28-hardening | 1 | 1 (builder 1) | worker | opencode-go/deepseek-v4.1-flash | 2026-12-23 18:57 UTC | 43 | 0.1 |  | 5970896 | 32792 |  | OpenCode Go plan | 0.1167 | finished |
 | 28-hardening | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-23 19:41 UTC | 151 | 0.1 |  | 88601969 | 152515 |  | OpenCode Go plan | 0.8767 | stopped (exit code 124) |
+| 28-hardening | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-23 22:13 UTC | 151 | 0.2 |  | 125895684 | 235550 |  | OpenCode Go plan | 1.2094 | stopped (exit code 124) |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~194 |  | ~250000 | ~6000 |  | Duet credit | ~1.12 | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 0.1 |  | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 0.1 |  | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
