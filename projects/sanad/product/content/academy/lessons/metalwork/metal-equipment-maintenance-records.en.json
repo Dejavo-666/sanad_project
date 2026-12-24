@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Organising routine visual checks across guards, cables, hoses, and discs",
-      "body": "Routine inspections work best when grouped by tool family on a short laminated card beside the rack—always carried out with power disconnected and gas valves closed. For angle grinders and hand power tools, inspect five items: firmly mounted safety guard, fitted side handle, intact trigger release (never taped down), undamaged mains cord and plug strain relief, and clean undamaged discs or wheels (remembering that many resin-bonded wheels carry an expiry date printed on the centre ring, whereas vitrified wheels usually do not).\n\nFor stationary saws and drill presses, check emergency stop buttons, hinged guards, chuck keys removed, vise jaw grip, and floor clearance. For welding units and gas sets, examine rubber lead jackets, tight earth return clamps, dry twist-lock sockets, clear cooling vents, and intact gas hoses with flashback arrestors where fitted—checking regulator gauges and hoses per the maker's guidance without soapy oil mixtures."
+      "body": "Routine inspections work best when grouped by tool family on a short laminated card beside the rack—always carried out with power disconnected and gas valves closed. For angle grinders and hand power tools, inspect five items: firmly mounted safety guard, fitted side handle, intact trigger release (never taped down), undamaged mains cord and plug strain relief, and clean undamaged discs or wheels (remembering that many resin-bonded wheels carry an expiry date printed on the centre ring, whereas vitrified wheels usually do not).\n\nFor stationary saws and drill presses, check emergency stop buttons, hinged guards, chuck keys removed, vise jaw grip, and floor clearance. For welding units and gas sets, examine rubber lead jackets, tight earth return clamps, dry twist-lock sockets, clear cooling vents, and intact gas hoses with flashback arrestors where fitted—checking regulators and hoses the way the maker describes and never putting oil, grease, or oily mixtures on them."
     },
     {
       "type": "text",
@@ -21,7 +21,7 @@
     },
     {
       "type": "warning",
-      "body": "Never bypass safety guards, tape trigger switches open, remove another person's out-of-service lock or tag, or patch damaged mains cords and gas hoses yourself. Internal machine repairs, plug changes, and regulator servicing belong strictly to authorised technicians and licensed electricians."
+      "body": "Never bypass safety guards, tape trigger switches on, remove another person's out-of-service lock or tag, or patch damaged mains cords and gas hoses yourself. Internal machine repairs, plug changes, and regulator servicing belong strictly to authorised technicians and licensed electricians."
     },
     {
       "type": "diagram",
@@ -126,9 +126,9 @@
       "question": "What makes a physical lock-out clasp and dated warning tag far safer than simply telling coworkers 'do not use that saw'?",
       "options": [
         "It prevents the next shift from accidentally energising the faulty machine",
-        "It resets the saw motor's internal thermal overload trip switch automatically",
-        "It keeps workshop dust from settling inside the dry steel ventilation slots",
-        "It extends the expiry date stamped onto resin-bonded cutting discs nearby"
+        "It proves that the fault has been repaired before the next shift starts",
+        "It lets coworkers use the machine carefully until the technician comes",
+        "It moves responsibility for the repair to whoever uses the machine next"
       ],
       "answer": 0,
       "explanation": "Verbal warnings are easily missed across shifts; physical isolation and tags stop accidental start-up until repair."
@@ -137,10 +137,10 @@
       "id": "q2",
       "question": "Which statement accurately describes expiry dates on abrasive grinding and cutting discs?",
       "options": [
-        "Abrasive wheels never expire as long as they stay flat on a wooden shelf",
-        "Only heavy wire cup brushes carry expiry dates printed on their hubs",
+        "Wheels of any type stay good for years if they are stored flat and dry",
+        "Vitrified wheels carry an expiry date, while resin-bonded ones do not",
         "Many resin-bonded wheels carry an expiry date; vitrified usually do not",
-        "Every single stone and metal wheel expires automatically after one month"
+        "The printed date only shows when the warranty ends, not when to stop"
       ],
       "answer": 2,
       "explanation": "Organic resin bonds degrade over time, so many resin-bonded discs display expiry dates that must be checked."
@@ -149,22 +149,22 @@
       "id": "q3",
       "question": "Who is allowed to remove a lock-out clasp and out-of-service tag from a damaged welding machine?",
       "options": [
-        "Any helper needing a bracket done before closing",
+        "Any trained operator once the machine starts and runs normally",
         "Only the authorised repair technician after formal checks pass",
-        "The newest apprentice once the case looks clean and dry",
-        "The client waiting by the door for the finished gate"
+        "The shift supervisor after looking over the case and cables",
+        "Whoever needs the machine next, if the tag is over a week old"
       ],
       "answer": 1,
-      "explanation": "Removing someone else's safety tag risks severe injury; only the authorised owner clears it after formal verification."
+      "explanation": "Removing someone else's safety tag risks severe injury; only the authorised technician clears it after formal verification."
     },
     {
       "id": "q4",
-      "question": "Which repair belongs strictly inside an authorised service centre or with a licensed electrician rather than routine operator care?",
+      "question": "Which job belongs strictly inside an authorised service centre or with a licensed electrician rather than routine operator care?",
       "options": [
-        "Wiping external sawdust gently off a dry unplugged drill-press table",
-        "Recording the asset code and date inside a lined paper inspection book",
-        "Setting aside a cracked resin-bonded disc so nobody mounts it later",
-        "Replacing a split mains cord or internal inverter board"
+        "Fitting a new approved cutting disc with the tool unplugged",
+        "Cleaning dust off the outer vents of an unplugged machine",
+        "Tagging a tool with a cracked handle and noting it in the log",
+        "Replacing a split mains cord or an internal inverter board"
       ],
       "answer": 3,
       "explanation": "Mains cords, switches, internal electronics, and regulators require certified technicians and electrical safety testing."
@@ -173,10 +173,10 @@
       "id": "q5",
       "question": "What extra benefit comes from reviewing a dated equipment logbook regularly over several months?",
       "options": [
-        "It replaces the need for visual guard checks before starting each shift",
+        "It allows the daily visual checks to be skipped for good tools",
         "It reveals repeat wear patterns across tools and benches",
-        "It cancels any requirement to inspect gas hoses or cylinder valve caps",
-        "It raises the approved speed rating printed on angle-grinder guards"
+        "It shows which damaged tools are still safe for light work",
+        "It replaces the service centre's test after a repair"
       ],
       "answer": 1,
       "explanation": "Trends in dated logs show underlying layout problems so teams fix root causes instead of just replacing cords."

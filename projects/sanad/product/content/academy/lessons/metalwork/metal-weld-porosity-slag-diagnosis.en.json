@@ -151,10 +151,10 @@
       "id": "q1",
       "question": "A gas-shielded weld shows scattered pinholes evenly along its whole length outdoors. Which cause should a checklist flag first?",
       "options": [
-        "A slightly slow travel speed that allowed the bead to stay wider and cooler",
-        "An earth return clamp seated near the far end of the same bare steel frame",
+        "One small oily patch left on the steel close to the start of the joint",
+        "An earth clamp that was fixed over paint at the far end of the same frame",
         "Wind or a blocked nozzle blowing or disrupting the shielding gas envelope",
-        "Natural air cooling instead of dipping the finished steel straight into water"
+        "Cold outdoor air that made the finished bead cool down much too quickly"
       ],
       "answer": 2,
       "explanation": "Continuous gas loss from wind, low cylinder pressure, leaks, or a choked nozzle creates porosity along the full run."
@@ -164,9 +164,9 @@
       "question": "How does a tight local cluster of pores usually differ in cause from porosity spread across every bead?",
       "options": [
         "It often marks one spot of oil, paint, dampness, or an unshielded arc start",
-        "It confirms the cylinder contains the wrong type of inert gas throughout",
-        "It shows the steel is high-carbon alloy instead of ordinary mild structural steel",
-        "It means the polarity leads on the front unit sockets were swapped backwards"
+        "It shows that the cylinder ran empty before that joint had been finished",
+        "It shows that the whole bead was moved along too fast from start to end",
+        "It shows that a fan was blowing across the joint during the entire run"
       ],
       "answer": 0,
       "explanation": "Local contamination—a patch of oil, trapped moisture, or paint edge—boils gas briefly right at that spot."
@@ -175,9 +175,9 @@
       "id": "q3",
       "question": "During a multi-pass stick weld, what makes a slag inclusion most likely inside the joint?",
       "options": [
-        "Leaving the finished weld to cool slowly in calm room air between passes",
-        "Cleaning the bare steel edges bright with a wire brush prior to starting",
-        "Storing the coated stick electrode packet sealed inside a dry steel cabinet",
+        "Letting the first pass cool down fully before the next pass is started",
+        "Brushing the first pass so bright that the next one has nothing to grip",
+        "Using very dry rods, since a dry coating makes more slag than a damp one",
         "Laying the next bead over unremoved glassy crust tucked along the bead toe"
       ],
       "answer": 3,
@@ -187,10 +187,10 @@
       "id": "q4",
       "question": "Why does heavy spatter jammed inside a MIG torch nozzle cause porosity even when the gas cylinder is full?",
       "options": [
-        "It melts extra carbon directly out of the nozzle into the molten steel",
+        "It heats the shielding gas so much that the gas itself forms bubbles",
         "It disturbs smooth gas flow so outside air mixes into the arc zone",
-        "It makes the contact tip feed solid wire too quickly for the power box",
-        "It blocks the electrical return path back through the earth cable clamp"
+        "It slows down the wire, and a slow wire always leaves empty pockets",
+        "It narrows the opening, so too much gas is pressed into the puddle"
       ],
       "answer": 1,
       "explanation": "Clogged nozzles create turbulent or uneven gas flow, drawing oxygen and nitrogen into the weld pool."
@@ -199,10 +199,10 @@
       "id": "q5",
       "question": "What should you do when you notice porous beads on a cooled steel balcony gate frame?",
       "options": [
-        "Brush heavy filler paint firmly over the pinholes to keep rain out of them",
-        "Tap the bead lightly with a hammer and keep using the gate if it feels firm",
+        "Fill the pinholes with metal filler and repaint so that no water can get in",
+        "Tap the bead with a hammer and keep using the gate as long as it rings solid",
         "Document photos and site clues in a checklist for a certified welder to assess",
-        "Turn the regulator knob up slightly yourself before passing it to a welder"
+        "Grind the porous part flat and check again whether any holes are still visible"
       ],
       "answer": 2,
       "explanation": "Porosity hides lost internal strength and cannot be fixed by paint or guesswork; a certified welder must assess and repair it."

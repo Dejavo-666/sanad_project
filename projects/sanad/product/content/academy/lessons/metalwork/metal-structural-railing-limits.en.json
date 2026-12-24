@@ -43,7 +43,7 @@
         "notes": {
           "top": "People lean or fall horizontally against the rail.",
           "post": "Post height multiplies leverage sharply.",
-          "plate": "Front bolts pull straight out; rear plate presses.",
+          "plate": "Inner bolts are pulled up; outer plate edge presses.",
           "slab": "Tiles, plaster, or hollow brick cannot hold pull."
         }
       }
@@ -99,7 +99,7 @@
       "type": "image",
       "heading": "Risky anchor edge near cracked masonry cladding",
       "picture": {
-        "brief": "Close daylight view of a weathered loose steel handrail base plate bolted tightly at the very cracked outer lip of decorative stone cladding over hollow edge block, showing widening hairline fracture around the bolt corner.",
+        "brief": "Close daylight view of a weathered steel handrail base plate bolted tightly at the very cracked outer lip of decorative stone cladding over hollow edge block, showing widening hairline fracture around the bolt corner.",
         "alt": "Steel railing base plate bolted near a cracked outer decorative stone edge."
       },
       "caption": "Fasteners near crumbly corners or decorative stone tear out suddenly under sideways leaning leverage."
@@ -132,21 +132,21 @@
       "question": "Why does a sideways push at the top of a balcony handrail put far more pull-out force on the bottom bolts than someone might expect?",
       "options": [
         "The tall post acts like a lever that multiplies sideways push into upward bolt pull",
-        "The top horizontal rail absorbs moisture and becomes heavier than the bottom plate",
-        "Vertical steel pickets twist slowly inside concrete whenever sunlight heats the rail",
-        "Outdoor paint reduces friction underneath the steel plate once winter rains begin"
+        "The push travels down the post unchanged, but only one of the bolts ever takes it",
+        "The weight of the top rail is added to the push, so the bolts have to carry both",
+        "The push makes the base plate slide, and sliding loads bolts more than lifting does"
       ],
       "answer": 0,
-      "explanation": "Leverage around the front edge of a base plate turns horizontal force at top-rail height into strong tension on the anchors."
+      "explanation": "Leverage around the outer edge of a base plate turns horizontal force at top-rail height into strong tension on the anchors."
     },
     {
       "id": "q2",
       "question": "Where should a workshop get the exact allowed height and maximum baluster spacing for a new stair or balcony guard?",
       "options": [
-        "Measured off an older decorative railing built across a neighbouring flat roof",
-        "Taken from a general workshop table written for standard steel garden benches",
+        "Measured from a railing in the same street that has already passed inspection",
+        "Taken from the rail maker's catalogue, which lists the common standard sizes",
         "Confirmed from the applicable local building code and structural engineer's drawing",
-        "Chosen purely to match the height of nearby window frames for cleaner appearance"
+        "Agreed in writing with the owner, who is responsible for the finished house"
       ],
       "answer": 2,
       "explanation": "Life-safety dimensions vary by jurisdiction and building occupancy and must always come from local codes and engineering specs."
@@ -155,9 +155,9 @@
       "id": "q3",
       "question": "Which balcony railing feature typically fails a climb-resistance safety check?",
       "options": [
-        "Closely spaced smooth vertical steel pickets running cleanly bottom to top",
-        "Solid reinforced concrete base plinths anchored deep inside the floor edge",
-        "Smooth continuous rounded handrails welded without sharp exposed corner burrs",
+        "A gap under the bottom rail that is wider than the local code allows",
+        "A top rail that sits slightly below the height that the code requires",
+        "Base anchors that are set too close to a cracked edge of the slab",
         "Horizontal rails or ornate crossbars creating footholds like ladder rungs"
       ],
       "answer": 3,
@@ -167,10 +167,10 @@
       "id": "q4",
       "question": "While installing a balcony post, the team discovers decorative hollow brick right under the base plate instead of solid concrete. What must happen?",
       "options": [
-        "Add extra thick sealant around the plate edge and tighten the same anchors harder",
-        "Stop work and request revised anchor details in writing from the structural engineer",
-        "Drill slightly larger holes and insert plastic plugs packed firmly with mortar",
-        "Slide the post slightly outward toward the stone lip where tiles look more level"
+        "Use longer anchors of the same type so that they reach deeper into the brick",
+        "Stop work and request revised anchor details in writing from the engineer",
+        "Fill the hollow brick with strong mortar and fit the anchors the next morning",
+        "Add two more bolts to the base plate so that the load is shared between them"
       ],
       "answer": 1,
       "explanation": "Hollow brick cannot deliver engineered concrete pull-out capacity; changing substrates requires written engineering redesign."
@@ -181,8 +181,8 @@
       "options": [
         "Measure from the final finished floor or tile surface up to the top rail",
         "Measure from the bare rough concrete slab before any screed or tile is laid",
-        "Measure only the cut vertical length of the steel picket inside the workshop",
-        "Measure vertically from the underside of the ceiling below up to the floor edge"
+        "Measure the post on its own in the workshop, before it is fixed in place",
+        "Measure from the base plate up to the top rail, wherever the plate is fixed"
       ],
       "answer": 0,
       "explanation": "Adding screed, timber decking, or thick floor tiles raises the standing level and lowers effective barrier height if not counted."

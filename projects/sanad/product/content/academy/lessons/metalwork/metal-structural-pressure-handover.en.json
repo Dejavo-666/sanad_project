@@ -12,7 +12,7 @@
     {
       "type": "text",
       "heading": "Catastrophic failure risks of unapproved vessel and chassis repairs",
-      "body": "Unlike a garden gate that sags noisily before breaking, pressurised vessels and heavily fatigued vehicle frames fail violently in a split second. Stored compressed air or steam inside a patched receiver tank expands explosively—launching torn steel fragments straight through workshop walls. Even heating or drilling an empty fuel tank or chemical drum can ignite trapped residual vapour trapped inside seams and rust pockets.\n\nVehicle chassis rails, tow bars, steering knuckles, and suspension towers endure millions of vibration and impact cycles. An unapproved local patch creates a rigid hard heat-affected zone beside softer steel; fatigue cracks form right at the patch toe and snap cleanly at highway speed, endangering drivers and bystanders. Never try to stop a leaking seam with putty, surface sealants, or informal welding when pressure, fuel, or highway safety is involved."
+      "body": "Unlike a garden gate that sags noisily before breaking, pressurised vessels and heavily fatigued vehicle frames fail violently in a split second. Stored compressed air or steam inside a patched receiver tank expands explosively—launching torn steel fragments straight through workshop walls. Even heating or drilling an empty fuel tank or chemical drum can ignite residual vapour trapped inside seams and rust pockets.\n\nVehicle chassis rails, tow bars, steering knuckles, and suspension towers endure millions of vibration and impact cycles. An unapproved local patch creates a rigid hard heat-affected zone beside softer steel; fatigue cracks form right at the patch toe and snap cleanly at highway speed, endangering drivers and bystanders. Never try to stop a leaking seam with putty, surface sealants, or informal welding when pressure, fuel, or highway safety is involved."
     },
     {
       "type": "text",
@@ -131,9 +131,9 @@
       "id": "q1",
       "question": "A local tyre shop asks you to seal a tiny rusted pinhole on the bottom of a compressed-air receiver tank. What is the right answer?",
       "options": [
-        "Clean around the rust lightly and apply a thick two-part epoxy putty patch",
-        "Wait until the tank gauge reads zero, then tap the pinhole closed gently",
-        "Brush heavy outdoor bitumen paint along the underside to stop further rust",
+        "Empty the tank, clean the spot, and seal it with epoxy metal putty",
+        "Agree only if the tank will be run at half its usual pressure later",
+        "Fit a screw with a rubber washer as a stopgap until a new tank comes",
         "Decline politely and refer to a coded vessel firm or replacement"
       ],
       "answer": 3,
@@ -143,10 +143,10 @@
       "id": "q2",
       "question": "Why does an 'empty' steel fuel drum remain explosively dangerous even months after liquid was drained out?",
       "options": [
-        "Thin rust flakes hide damp water that boils and splits open the rim",
+        "Air pressure builds up inside it each time that the day gets hot",
         "Residual fuel vapours stay trapped in seams, pores, and scale",
-        "Open vents pull humid outdoor dust deep into the uncleaned bottom edge",
-        "Leftover coating paint releases toxic fumes even when kept completely cool"
+        "Rust inside the drum gives off an explosive gas as it slowly dries",
+        "The paint on the outside soaks up fuel and can catch fire later on"
       ],
       "answer": 1,
       "explanation": "Trace fuel trapped in rust scale and rolled seams vaporises immediately under heat and can detonate violently."
@@ -155,10 +155,10 @@
       "id": "q3",
       "question": "What failure risk makes informal patch repairs on a vehicle chassis rail dangerous even if the patch looks neat?",
       "options": [
-        "Vehicle paint stops adhering cleanly across the glossy outer edge of the frame",
-        "The chassis expands unevenly whenever parked inside a damp coastal garage",
-        "Heat-affected stress zones trigger sudden cyclic fatigue cracks at road speed",
-        "Extra steel weight drops the rear suspension height enough to wear tyres"
+        "The patch makes the rail too stiff, so the ride becomes less comfortable",
+        "The patch rusts faster than the rail and works loose after some winters",
+        "Heat-affected stress zones start fatigue cracks that snap at road speed",
+        "The patch adds weight on one side, so the vehicle slowly pulls that way"
       ],
       "answer": 2,
       "explanation": "Repeated road vibration concentrates fatigue right next to unapproved patch toes, causing sudden structural failure."
@@ -170,7 +170,7 @@
         "Withdraw it immediately from service and replace it with a certified unit",
         "Heat the bend gently and straighten it back on a heavy bench anvil",
         "Reinforce the outer spine with a flat steel strap for light loads only",
-        "Stamp a lower private weight note on the side and keep it on hand"
+        "Mark it with a lower load limit and keep it for lighter lifts only"
       ],
       "answer": 0,
       "explanation": "Stretched or cracked lifting hardware has lost its certified margin and must be retired and replaced, never straightened or patched."
@@ -180,9 +180,9 @@
       "question": "If a client offers to sign a handwritten waiver asking you to perform an unsafe pressure-tank repair, what should you do?",
       "options": [
         "Still refuse firmly and direct them to a licensed engineering or coded firm",
-        "Proceed quietly as long as the waiver specifies indoor low-pressure use only",
-        "Ask a nearby general mechanic to witness the waiver before starting work",
-        "Perform a temporary seal strictly after testing with soapy water outside"
+        "Go ahead if the waiver limits the tank to low-pressure use indoors only",
+        "Accept it if a lawyer checks the wording and both sides sign each page",
+        "Do a temporary repair only, and write on the waiver that it is temporary"
       ],
       "answer": 0,
       "explanation": "A personal waiver does not prevent explosion, injury, or legal liability; unsafe regulated work must always be declined."

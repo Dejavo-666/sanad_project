@@ -12,7 +12,7 @@
     {
       "type": "text",
       "heading": "Hobby practice, workshop competence, and third-party welder qualification",
-      "body": "Not every metalworker holds the same level of proven skill, and clear honesty prevents mismatching people to risky work. At the first level sits hobby or learner practice: safe theory study and non-structural backyard learning with zero client safety liability. At the second level sits workshop competence: experienced everyday fabricators making non-critical gates, light brackets, and shelves consistently according to shop standards and supervision.\n\nAt the third level sits third-party welder qualification (often called coded welding or WPQR testing). An independent accredited testing body watches a welder execute standardised test pieces in specific positions, metals, and processes, then sends those pieces for destructive bending or NDT checks. Crucially, a qualification certificate is never a blanket lifetime licence for everything—it covers only the named process, material family, thickness range, and positions tested, and expires if continuity logs lapse."
+      "body": "Not every metalworker holds the same level of proven skill, and clear honesty prevents mismatching people to risky work. At the first level sits hobby or learner practice: safe theory study and non-structural backyard learning with zero client safety liability. At the second level sits workshop competence: experienced everyday fabricators making non-critical gates, light brackets, and shelves consistently according to shop standards and supervision.\n\nAt the third level sits third-party welder qualification (often called coded welding, and recorded as a WPQ or WQTR). An independent accredited testing body watches a welder execute standardised test pieces in specific positions, metals, and processes, then sends those pieces for destructive bending or NDT checks. Crucially, a qualification certificate is never a blanket lifetime licence for everything—it covers only the named process, material family, thickness range, and positions tested, and expires if continuity logs lapse."
     },
     {
       "type": "text",
@@ -132,9 +132,9 @@
       "question": "What is the main purpose of a written Welding Procedure Specification (WPS) in fabrication?",
       "options": [
         "To keep essential variables consistent so joints match proven strength",
-        "To list steel yard prices and discounts for quotes",
-        "To skip visual inspection once paint covers seams",
-        "To replace building-code approvals for railings"
+        "To give welders a loose guide that they may change to suit each joint",
+        "To record the photos and repair notes once the weld has been finished",
+        "To prove that the welder has passed a test in every welding position"
       ],
       "answer": 0,
       "explanation": "A WPS documents the tested repeatable parameters needed so production joints perform like qualified lab samples."
@@ -143,10 +143,10 @@
       "id": "q2",
       "question": "A welder holds a third-party certificate for flat mild-steel MIG work. Does that automatically cover overhead stainless pipe?",
       "options": [
-        "Yes, because third-party testing acts as a lifetime licence for all metals",
-        "Yes, provided the welder adjusts the shielding gas regulator higher overhead",
+        "Yes, an outside body's test counts for every metal and position",
+        "Yes, as long as the welding process stays MIG in both of the jobs",
         "No, it covers only tested process, alloy, thickness, and position",
-        "No, because MIG equipment cannot physically operate on stainless steel tubing"
+        "No, it ends as soon as the welder starts work for another employer"
       ],
       "answer": 2,
       "explanation": "Qualification scope is tightly limited to tested essential variables; different metals or positions need separate testing."
@@ -155,10 +155,10 @@
       "id": "q3",
       "question": "Which document backs up a WPS by recording the actual mechanical lab test results of trial coupons?",
       "options": [
-        "Workshop logbook listing cords and guard checks",
+        "The welder's own certificate, listing the positions passed",
         "The Procedure Qualification Record (PQR) holding test lab data",
-        "A steel delivery receipt listing bars arrived",
-        "Continuity card tracking recent active months"
+        "The mill certificate, listing the strength of the raw steel",
+        "The continuity log, listing the months the welder was active"
       ],
       "answer": 1,
       "explanation": "The PQR documents the lab proof confirming a procedure achieved required strength before becoming an approved WPS."
@@ -167,9 +167,9 @@
       "id": "q4",
       "question": "Why does a commercial client ask for material traceability inside a handover folder?",
       "options": [
-        "To verify truck delivery speed from the yard",
-        "To estimate extra primer coats on outer rails",
-        "To confirm electrodes stayed dry before shifts",
+        "To show that the steel was delivered on time",
+        "To show which welder worked on each joint",
+        "To prove that the finished welds hold no cracks",
         "To link steel lots back to mill certificates"
       ],
       "answer": 3,
@@ -179,10 +179,10 @@
       "id": "q5",
       "question": "What keeps a valid third-party welder certificate active between full re-tests?",
       "options": [
-        "Updating the workshop's visual defect photo folder after every quarter",
-        "Passing a basic workshop induction talk led by the yard supervisor",
+        "Paying the testing body's yearly fee before the card runs out",
+        "Attending a safety talk in the workshop once in every quarter",
         "A dated continuity log confirming regular use of the process",
-        "Buying fresh sealed boxes of approved filler rods each winter season"
+        "Keeping the original test pieces in the workshop as evidence"
       ],
       "answer": 2,
       "explanation": "Continuity verification signed periodically proves the welder actively maintained proficiency in the qualified process."

@@ -146,9 +146,9 @@
       "question": "You want a long horizontal shelf rail to resist sagging downward under tool boxes using rectangular steel tube. How should it sit?",
       "options": [
         "Laid flat on its widest side so the boxes rest over a broader flat face",
-        "Tilted diagonally at forty-five degrees with open corners along the front",
+        "Turned either way, since the same steel weighs and bends the same",
         "Placed upright on its narrower edge so the deeper side carries the bend",
-        "Joined out of short left-over offcuts tied together using flat bar straps"
+        "Laid flat, but bolted down at both ends to cancel out the sagging"
       ],
       "answer": 2,
       "explanation": "Placing the deeper dimension vertically puts more steel farther from the middle axis, giving much greater bending stiffness."
@@ -158,9 +158,9 @@
       "question": "Why does simply adding up the finished lengths of every frame part often leave a buyer short of steel?",
       "options": [
         "Each saw cut removes kerf width and yard bars leave unusable short ends",
-        "Steel bars shrink noticeably in length when stored outdoors in cool weather",
-        "Mill scale must be shaved off both ends before any measuring tape reads true",
-        "Suppliers measure all raw rectangular stock strictly along diagonal corners"
+        "Steel yards deliver bars a little shorter than the length they quote",
+        "Welding shrinks every joint, so each part has to be bought longer",
+        "Finished lengths leave out the wall thickness of the tube that is used"
       ],
       "answer": 0,
       "explanation": "Saw kerf, mitre overlaps, and leftover offcuts on standard lengths consume more raw bar than the sum of finished pieces."
@@ -169,21 +169,21 @@
       "id": "q3",
       "question": "In what order should parts be nested onto standard full bar lengths to cut down waste?",
       "options": [
-        "Place the smallest filler brackets first until every bar is partly used",
+        "Place the shortest pieces first, then see which bars can take the long ones",
         "Allocate the longest rails first, then fit shorter braces into spare ends",
-        "Order one bar per individual part so every piece shares the same spare",
-        "Cut every angled corner last before measuring the remaining bar sections"
+        "Follow the order of assembly, so parts come off the bar when needed",
+        "Put the mitred pieces first, then fill the bars with the square cuts"
       ],
       "answer": 1,
       "explanation": "Assigning longest pieces first ensures they fit whole bars cleanly while shorter parts use the remaining offcuts."
     },
     {
       "id": "q4",
-      "question": "Which small item prevents hollow square steel outdoor legs from collecting hidden rainwater and rusting inside out?",
+      "question": "What stops hollow square steel outdoor legs from collecting hidden rainwater and rusting from the inside out?",
       "options": [
-        "Leaving an extra flat washer beneath the head of each side fastening bolt",
-        "Switching the rail joints from plain square butt cuts to angled mitres",
-        "Brushing two thick coats of gloss topcoat strictly over the outer faces",
+        "Painting two full coats of primer and topcoat on the outside faces",
+        "Choosing a tube with a much thicker wall so that rust takes longer",
+        "Standing the legs on rubber pads so that they never touch wet ground",
         "Fitting snug weather-resistant end caps and sealing exposed lap joints"
       ],
       "answer": 3,
@@ -193,13 +193,13 @@
       "id": "q5",
       "question": "What belongs in the consumables section of a realistic metal frame bill of materials?",
       "options": [
-        "The full count of raw steel bars ordered from the metal stockyard",
-        "Wall-bracket load ratings signed off by a local structural engineer",
-        "Saw blades, drill bits, abrasive pads, degreaser, and safety gloves",
-        "Hinge swing measurements taken across the finished outdoor doorway"
+        "Full steel bars, angle iron, flat bar, and sheet cut to size",
+        "Hinges, latches, bolts, washers, end caps, and wall anchors",
+        "Saw blades, drill bits, cutting fluid, rags, and disposable gloves",
+        "Metal primer, weather-resistant topcoat, seam sealant, and degreaser"
       ],
       "answer": 2,
-      "explanation": "Consumables cover items worn or used up while preparing, fastening, and coating the frame."
+      "explanation": "Consumables are the items worn out or used up while cutting, drilling, and cleaning the frame."
     }
   ]
 }

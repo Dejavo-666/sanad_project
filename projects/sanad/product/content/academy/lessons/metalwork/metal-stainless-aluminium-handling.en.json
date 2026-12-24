@@ -17,7 +17,7 @@
     {
       "type": "text",
       "heading": "Thermal expansion, distortion, and specialist welding differences",
-      "body": "Mild steel conducts heat relatively slowly and moves moderately when warmed. Stainless steel holds intense heat tightly in one narrow strip while expanding noticeably more than mild steel—so heated sections twist, bow, and warp severely unless carefully sequenced and clamped by experienced fabricators.\n\nAluminium conducts heat away rapidly and expands even more sharply than stainless steel, yet shows little red-orange warning glow before collapsing suddenly from solid straight to liquid. Because aluminium requires specialised alternating-current processes, strict oxide control, and dedicated shielding gases—and stainless demands controlled heat input plus post-work chemical cleaning (passivation) performed by trained pros—never assume an ordinary mild-steel job shop or hobby stick welder can fabricate either metal safely without proven alloy-specific procedures and dedicated clean bays."
+      "body": "Mild steel conducts heat moderately well and moves moderately when warmed. Stainless steel holds intense heat tightly in one narrow strip while expanding noticeably more than mild steel—so heated sections twist, bow, and warp severely unless carefully sequenced and clamped by experienced fabricators.\n\nAluminium conducts heat away rapidly and expands even more sharply than stainless steel, yet shows little red-orange warning glow before collapsing suddenly from solid straight to liquid. Because aluminium requires specialised processes (often alternating-current TIG), strict oxide control, and dedicated shielding gases—and stainless demands controlled heat input plus post-work chemical cleaning (passivation) performed by trained pros—never assume an ordinary mild-steel job shop or hobby stick welder can fabricate either metal safely without proven alloy-specific procedures and dedicated clean bays."
     },
     {
       "type": "warning",
@@ -131,9 +131,9 @@
       "id": "q1",
       "question": "A newly fitted brushed stainless steel handrail develops orange rust specks outdoors after two weeks. What is a common workshop cause?",
       "options": [
-        "The rail was rinsed gently with clean tap water before handover",
-        "Its silver surface was wiped dry using a soft unbleached cotton cloth",
-        "An anodised oxide layer grew slowly across the outer chrome film",
+        "The rail was polished too finely, so its passive film became too thin",
+        "Stainless always rusts lightly outdoors until it builds up its own film",
+        "It was stored beside aluminium, whose oxide stains stainless steel brown",
         "Carbon-steel dust from shared discs or sparks embedded iron on the rail"
       ],
       "answer": 3,
@@ -143,10 +143,10 @@
       "id": "q2",
       "question": "Why should bare aluminium sheets never be stacked tightly flat together while still slightly damp?",
       "options": [
-        "Moisture bonds the flat sheets together until wedges pry them free",
+        "The sheets rust together along their edges and have to be cut apart",
         "Trapped stagnant water forms chalky white wet-storage stains between sheets",
-        "Damp air erodes deep rust pits straight through the sheet centre line",
-        "Stacked aluminium stays wet on bottom edges while drying bright on top"
+        "The water slowly softens the metal so that the lower sheets start to bend",
+        "The water stops the oxide skin from forming, so the sheets stay unprotected"
       ],
       "answer": 1,
       "explanation": "Water trapped between stacked bare sheets blocks air circulation and creates unsightly chalky corrosion blotches."
@@ -156,9 +156,9 @@
       "question": "How does heated aluminium warn a fabricator differently from mild steel right before it melts through?",
       "options": [
         "It shows little red warning glow before suddenly collapsing to liquid",
-        "It glows bright white for several seconds while holding its shape stiffly",
-        "It sheds thick brittle slag flakes across the plate surface as it warms",
-        "It bends upward slowly toward the heat source and cools slightly harder"
+        "It glows dull red much earlier than steel, so there is time to react",
+        "It turns straw yellow and then blue, just as heated mild steel does",
+        "It sags slowly for a long time, so the change in shape is the warning"
       ],
       "answer": 0,
       "explanation": "Aluminium does not shift clearly through red-orange colours before melting, making temperature harder to judge visually."
@@ -167,10 +167,10 @@
       "id": "q4",
       "question": "What practice protects stainless steel parts sitting temporarily on a workshop's ordinary mild steel bench?",
       "options": [
-        "Wiping heavy cutting oil across the table surface directly beneath the parts",
-        "Leaving fresh grinding sparks sweeping across the far half of the table",
+        "Wiping the steel table with an oily rag so that its dust stays in place",
+        "Cleaning the table first with the wire brush that is kept for mild steel",
         "Covering the table top with clean dry timber boards, rubber mats, or card",
-        "Using the same wire wheel lightly to blend bright lines into both metals"
+        "Turning the parts over every hour so that no side rests there too long"
       ],
       "answer": 2,
       "explanation": "Clean non-ferrous barriers stop bare mild steel and stray dust from transferring free iron onto stainless steel."
@@ -179,10 +179,10 @@
       "id": "q5",
       "question": "Why does the oxide skin on aluminium matter during cleaning and specialist fabrication?",
       "options": [
-        "It washes away completely in warm soapy water before parts leave the rack",
+        "It melts first and runs over the joint, which hides the metal underneath",
         "It melts much hotter than the base metal and traps oil or dampness inside",
-        "It acts like ordinary rust flakes that peel free under a wooden scraper",
-        "It keeps aluminium sheets from expanding whenever sunlight warms a roof"
+        "It flakes off like rust, so knocking it off with a scraper is always enough",
+        "It protects the joint from oil, so no degreasing is needed before the work"
       ],
       "answer": 1,
       "explanation": "Aluminium oxide melts far above the metal underneath and must be managed properly by trained alloy fabricators."

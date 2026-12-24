@@ -25,7 +25,7 @@
     },
     {
       "type": "diagram",
-      "heading": "Four coating checks from steel profile through topcoat",
+      "heading": "Four coating layers from roughened steel to topcoat",
       "spec": {
         "type": "section",
         "direction": "top_to_bottom",
@@ -36,8 +36,8 @@
           { "id": "steel", "label": "Clean dry profiled steel", "thickness": "thick" }
         ],
         "notes": {
-          "top": "Applied strictly within TDS recoat window.",
-          "mid": "Protects against moisture, salt, and UV wear.",
+          "top": "Resists sun and weather; apply within recoat window.",
+          "mid": "Builds thickness and blocks moisture and salt.",
           "prime": "Grips roughness on clean bare metal.",
           "steel": "Warm above dew point and free of grease."
         }
@@ -127,9 +127,9 @@
       "question": "Why does a coating data sheet require the steel surface to be warmer than the surrounding dew point before painting?",
       "options": [
         "Cool steel traps an invisible moisture film that ruins primer adhesion",
-        "Cold steel shrinks enough to crack dried topcoat into vertical strips",
-        "Warm air makes the dew point turn ordinary rust into thick mill scale",
-        "Cooler metal pulls extra pigment unevenly toward the top brush edge"
+        "Cold steel makes solvents evaporate too fast for the primer to level out",
+        "Warm steel opens its pores so that the primer can soak in more deeply",
+        "Cold steel keeps its mill scale too hard for the primer to grip"
       ],
       "answer": 0,
       "explanation": "Moisture condenses onto steel near or below the dew point, trapping water under primer and causing early blistering."
@@ -138,10 +138,10 @@
       "id": "q2",
       "question": "What happens if you ignore the maximum recoat window on a glossy two-pack coating and apply the next coat weeks later without scuffing?",
       "options": [
-        "The fresh layer dries noticeably faster and bonds stronger than scheduled",
-        "The old layer dissolves completely away leaving clean bare steel beneath",
+        "The fresh coat bonds better because the old one has cured fully hard",
+        "The fresh coat softens the old one and both wrinkle up from the steel",
         "The fresh coat may peel away cleanly because chemical bonding has closed",
-        "Both coats merge evenly into a matte finish resistant to salt corrosion"
+        "The fresh coat only loses some gloss but still protects the steel fully"
       ],
       "answer": 2,
       "explanation": "Once the maximum window closes, the cured surface stops bonding chemically and needs mechanical scuffing per the TDS."
@@ -150,9 +150,9 @@
       "id": "q3",
       "question": "Which surface-prep method removes tight mill scale completely and leaves an even matte anchor profile for heavy outdoor coatings?",
       "options": [
-        "Light sweeping using a dry nylon broom before brushing fresh primer",
-        "Wiping the flat steel twice with warm soapy water and paper towels",
-        "Polishing the bare surface shiny using a worn steel rotary wire brush",
+        "Careful hand wire brushing and scraping after a degreasing wash",
+        "Power wire brushing until the whole surface shines evenly",
+        "Needle scaling of tight patches followed by hand sanding of edges",
         "Professional abrasive blasting inside controlled dust containment"
       ],
       "answer": 3,
@@ -162,10 +162,10 @@
       "id": "q4",
       "question": "Why do professional blast shops strictly prohibit ordinary silica builder's sand as a blasting medium?",
       "options": [
-        "Sand grains are too soft to peel thin peeling household enamel paint",
+        "Its rounded grains leave the steel too smooth for primers to grip",
         "Fractured silica dust causes irreversible lung disease when breathed",
-        "Ordinary sand makes cleaned mild steel rust faster in dry indoor air",
-        "Sand leaves bright oily films across aluminium sheets and castings"
+        "Its grains wear out the blasting hoses and nozzles far too quickly",
+        "Its dust is heavy and quickly clogs the extraction filters of the booth"
       ],
       "answer": 1,
       "explanation": "Fine crystalline silica released during sandblasting causes fatal silicosis and is banned in favour of approved media."
@@ -174,10 +174,10 @@
       "id": "q5",
       "question": "Where should a careful owner verify exact drying times, humidity ceilings, and required surface cleanliness before coating?",
       "options": [
-        "Copied from memory based on an unrelated household wall-paint project",
-        "Estimated from the weather forecast printed on an outdoor calendar",
-        "Read directly from the exact product's current Technical Data Sheet",
-        "Asked informally from a neighbour painting indoor timber window frames"
+        "Taken from the sheet of a similar primer made by the same brand",
+        "Taken from the short summary printed on an older tin of the paint",
+        "Taken from the current Technical Data Sheet of that exact product",
+        "Taken from what worked well on the last outdoor job in this climate"
       ],
       "answer": 2,
       "explanation": "Each coating system has unique chemistry; only its current manufacturer TDS states accurate prep and weather limits."

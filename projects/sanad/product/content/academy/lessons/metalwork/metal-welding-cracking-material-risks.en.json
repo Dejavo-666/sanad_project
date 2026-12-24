@@ -132,9 +132,9 @@
       "question": "Which three conditions combine to cause delayed cold cracking hours or even days after a weld cools?",
       "options": [
         "Rapid cooling, rigid joint restraint, and trapped hydrogen",
-        "Slow cooling, wide gaps, and heavy mill scale",
-        "Low heat, dry rods, and thin flexible plate",
-        "Fast travel, bare steel, and bright outdoor air"
+        "Slow cooling, a wide joint gap, and paint left on the edges",
+        "Low heat, very dry rods, and thin plates that bend easily",
+        "Too much heat, a long arc, and shielding gas lost in wind"
       ],
       "answer": 0,
       "explanation": "Hydrogen from dampness or rust enters brittle cooled grain under tight shrinkage stress and triggers delayed cracks."
@@ -143,10 +143,10 @@
       "id": "q2",
       "question": "A broken heavy workshop vice jaw shows a rough dimpled skin and a dull grey grainy snap face. What material is it likely made from?",
       "options": [
-        "Mild steel that bends before splitting open",
-        "Forged stainless finished over a press die",
-        "Brittle cast iron that resists ordinary welding shrinkage",
-        "Thick galvanised tube coated for outdoor rain"
+        "Mild steel that has turned brittle after many years of rust",
+        "Hardened tool steel ground too thin at the corner",
+        "Brittle cast iron that cannot stretch when a weld shrinks",
+        "Stainless steel that lost its shine through heavy daily use"
       ],
       "answer": 2,
       "explanation": "Rough sand-cast skin and a matte granular snap indicate cast iron, whose high carbon and graphite make it brittle."
@@ -155,10 +155,10 @@
       "id": "q3",
       "question": "Why should hot welded steel never be plunged straight into a bucket of cold water to save waiting time?",
       "options": [
-        "Water softens the core metal so heavy bolts slowly loosen under load",
+        "Cold water softens the steel, so the joint bends under its first load",
         "Rapid quenching hardens grains and creates crack-causing stresses",
-        "Water widens the bead crown and washes away the protective slag layer",
-        "Cold water swells the steel permanently so joints no longer sit square"
+        "Cold water gets into the bead and starts to rust it from the inside",
+        "Cold water leaves a film on the steel that no later paint can stick to"
       ],
       "answer": 1,
       "explanation": "Sudden quenching creates brittle hardened metal and extreme internal shrinkage tension that sparks delayed cracking."
@@ -167,9 +167,9 @@
       "id": "q4",
       "question": "A hairline crack appears across a steel trailer drawbar behind the tow coupling. What is the safest course of action?",
       "options": [
-        "Clean it bright and ask a general garage to lay a quick thick patch bead",
-        "Brush heavy enamel primer over the crack to block winter rainwater rust",
-        "Keep towing light loads gently until the crack grows noticeably wider",
+        "Grind the crack out and have a general garage weld a plate over it",
+        "Drill a small hole at each end of the crack and then paint over it",
+        "Tow light loads only and measure the crack again after each journey",
         "Withdraw it from service for specialist review or full replacement"
       ],
       "answer": 3,
@@ -179,9 +179,9 @@
       "id": "q5",
       "question": "What distinguishes hot cracking from cold cracking on a steel seam?",
       "options": [
-        "Hot cracks form exclusively on outdoor aluminium frames after heavy rain",
-        "Hot cracks appear strictly after months of ordinary gate swinging use",
-        "Cold cracks occur only when slag is left intact over a cooling weld",
+        "Hot cracks come from summer heat; cold cracks come from winter frost",
+        "Hot cracks stay on the surface; cold cracks are always hidden inside",
+        "Hot cracks weaken the joint; cold cracks only spoil the way it looks",
         "Hot cracks open during freezing; cold cracks can appear hours later"
       ],
       "answer": 3,

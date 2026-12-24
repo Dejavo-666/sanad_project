@@ -53,7 +53,7 @@
       "type": "compare",
       "good": [
         "Leave the fan running to cool internal parts whenever an overheat warning light comes on.",
-        "Tag out and unplug any unit showing scorched lugs, split rubber leads, or burnt odours.",
+        "Switch off at a dry, safe wall switch and tag any unit showing scorched lugs, split rubber leads, or burnt odours.",
         "Ask a licensed electrician to verify supply sockets, breakers, and plug replacements."
       ],
       "bad": [
@@ -82,7 +82,7 @@
         },
         {
           "term": "Coiled reel heating",
-          "original": "Inductive / trapped reel heat",
+          "original": "Trapped heat in a coiled reel",
           "meaning": "Dangerous heat build-up when heavy power flows through an extension cord left wound tightly on its drum."
         }
       ]
@@ -132,9 +132,9 @@
       "id": "q1",
       "question": "What should a trained user do immediately when a welder's amber overheat lamp pauses output during heavy work?",
       "options": [
-        "Flip the rear mains switch off immediately to stop electricity entering the case",
-        "Lower the output knob to its lowest mark and keep running short intermittent arcs",
-        "Blow compressed air briefly across the switch while turning the knob back up",
+        "Switch the unit off at once so that no more current can heat up the inside",
+        "Turn the output down to its lowest mark and carry on with short, light runs",
+        "Switch it off and on again, because that resets the lamp and the heat limit",
         "Leave the unit switched on without arcing so the cooling fan clears stored heat"
       ],
       "answer": 3,
@@ -144,10 +144,10 @@
       "id": "q2",
       "question": "What usually causes darkened scorched rubber and sharp heat around a front twist-lock cable socket?",
       "options": [
-        "Storing coated stick electrodes inside an open rack near damp floor air",
+        "A cooling fan that ran for too long and blew warm air over the front panel",
         "A loose plug connection or slack crimp creating high electrical resistance",
-        "Using a slightly shorter earth return cable than the holder lead cable",
-        "Allowing the cooling fan to stay running for a minute after work stops"
+        "An earth cable that is shorter than the cable to the electrode holder",
+        "Damp electrodes that draw more current through the socket than dry ones"
       ],
       "answer": 1,
       "explanation": "Loose metal contact shrinks the conductive path, turning heavy welding current directly into dangerous local heat."
@@ -156,10 +156,10 @@
       "id": "q3",
       "question": "During MIG observation, wire tangles into loops right past the drive rollers while the spool turns cleanly. What is a likely cause?",
       "options": [
-        "Empty shielding gas cylinder allowing outside air to cool the nozzle",
-        "Low mains wall supply tripping the building breaker every few minutes",
+        "A gas cylinder that is nearly empty, so nothing carries the wire along",
+        "A weak earth connection that pulls the wire back towards the machine",
         "A kinked or clogged torch liner resisting smooth forward wire feeding",
-        "Incorrect duty cycle percentage printed on the rear machine rating plate"
+        "An output setting so low that the wire cools and stiffens in the torch"
       ],
       "answer": 2,
       "explanation": "Friction or kinks inside the torch liner stop wire movement while rollers keep pushing, causing bird-nesting."
@@ -169,9 +169,9 @@
       "question": "A welder repeatedly trips the workshop circuit breaker as soon as work begins. Who should investigate and fix that issue?",
       "options": [
         "A licensed electrician checking the breaker, socket, plug, and supply sizing",
-        "The workshop helper fitting a larger breaker rated higher than the cable",
-        "Any beginner swapping the wall plug for a different shape from a shop",
-        "The operator wrapping the power cord neatly on its drum to shorten its run"
+        "The workshop owner, by fitting a larger breaker that does not trip so easily",
+        "The operator, by trying other wall sockets until one of them no longer trips",
+        "A helper, by running the machine from a long extension lead on its reel"
       ],
       "answer": 0,
       "explanation": "Mains supply sizing, breakers, and plugs involve lethal voltage and fire risk; only licensed electricians modify them."
@@ -180,10 +180,10 @@
       "id": "q5",
       "question": "Why should a damaged rubber power lead never simply be wrapped with ordinary electrical tape and kept in service?",
       "options": [
-        "Tape blocks cooling air from reaching the copper core along the flat cable",
-        "Tape traps moisture and hides damaged conductors from shock and fire hazards",
-        "Tape increases electrical resistance enough to change the machine's polarity",
-        "Tape weakens the earth clamp spring tension during heavy outdoor framing"
+        "Tape slips off in cold weather, so it has to be renewed before each new job",
+        "Tape can trap moisture and hide damaged wires that may shock or start a fire",
+        "Tape raises the resistance of the cable, so the machine loses some power",
+        "Tape is made for thin wires, so a thick cable needs two or three layers"
       ],
       "answer": 1,
       "explanation": "Ordinary tape offers poor mechanical and heat protection, letting exposed copper cause shock, arcing, or cable fires."

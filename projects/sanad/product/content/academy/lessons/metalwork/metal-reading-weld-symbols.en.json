@@ -21,7 +21,7 @@
     },
     {
       "type": "warning",
-      "body": "Observation and drawing review only: never invent missing weld sizes, drop structural symbols, or fabricate load-bearing brackets from unapproved sketches. Confirm the applicable symbol standard (ISO or AWS) in the title block—mixing the two reverses which side of a joint gets joined."
+      "body": "Observation and drawing review only: never invent missing weld sizes, drop structural symbols, or fabricate load-bearing brackets from unapproved sketches. Confirm the applicable symbol standard (ISO or AWS) in the title block—mixing the two can reverse which side of a joint gets joined."
     },
     {
       "type": "diagram",
@@ -133,8 +133,8 @@
       "options": [
         "Place a fillet joint along the exact face touched directly by the arrow tip",
         "Place a fillet joint on the opposite side away from where the arrow points",
-        "Leave the joint unwelded on both sides pending a final site inspection note",
-        "Use a thicker bolt and washer assembly instead of any permanent fusion seam"
+        "Place fillet joints on both sides of the plate, first one and then the other",
+        "Place a fillet joint on the upper edge, because the symbol is drawn above"
       ],
       "answer": 1,
       "explanation": "On AWS drawings, below the reference line is the arrow side and above the line is the opposite (other) side."
@@ -143,9 +143,9 @@
       "id": "q2",
       "question": "What does an open circle drawn at the bend between the angled arrow and horizontal reference line tell the reader?",
       "options": [
-        "Drill an open rainwater drain hole straight through the middle of the corner",
-        "Pause for inspection after finishing only the outer half of the top edge",
-        "Use stainless steel filler material instead of ordinary mild steel stock",
+        "Make the joint on site after delivery rather than inside the workshop",
+        "Grind the finished joint flush so that it looks smooth and rounded",
+        "Join only the round parts, such as pipes and bars, at the marked corner",
         "Run the specified joint continuously all around the closed part perimeter"
       ],
       "answer": 3,
@@ -155,10 +155,10 @@
       "id": "q3",
       "question": "Why should you always check the drawing title block to confirm ISO versus AWS standards before interpreting side symbols?",
       "options": [
-        "Because ISO adds a dashed line option that changes how other-side marks read",
-        "Because AWS drawings prohibit fillet joints entirely on square hollow tubing",
-        "Because ISO prints all finished frame lengths strictly in imperial inch units",
-        "Because AWS replaces every leader arrow with a solid triangular base plate"
+        "Because ISO adds a dashed line that changes how other-side marks are read",
+        "Because AWS reads symbols above the line as the arrow side, not the other",
+        "Because ISO uses a circle for a fillet weld where AWS uses a triangle",
+        "Because only AWS shows both sides, while ISO always means the arrow side"
       ],
       "answer": 0,
       "explanation": "Mixing ISO and AWS conventions can put a joint on the wrong side of a plate or beam."
@@ -167,10 +167,10 @@
       "id": "q4",
       "question": "You receive a printed PDF sheet where a critical bracket length looks slightly unclear. What should you do?",
       "options": [
-        "Measure the printed line straight off the paper using a pocket steel rule",
-        "Round up generously to the nearest convenient stockyard bar increment",
+        "Measure the printed line straight off the paper sheet using a pocket steel rule",
+        "Round the length up a little and trim the part to fit later on",
         "Ask the designer for written clarification quoting sheet code and revision",
-        "Build the part from last month's older drawing stored beside the office rack"
+        "Take the length from an earlier revision where the print is clearer"
       ],
       "answer": 2,
       "explanation": "Paper prints shrink or stretch unpredictably and old revisions contain superseded dimensions; always confirm in writing."
@@ -179,10 +179,10 @@
       "id": "q5",
       "question": "Which title-block check prevents ordering mild steel for a project that was later updated to stainless steel?",
       "options": [
-        "Checking the colour of the folder binder holding the workshop job sheets",
+        "Checking the scale and the units before measuring any length on paper",
         "Checking the latest revision table and material callout before placing orders",
-        "Counting the total number of arrow lines sketched across the corner detail",
-        "Measuring the diagonal corners of the blank margin printed around the sheet"
+        "Checking the tolerance notes before setting up the parts for assembly",
+        "Checking the sheet number and the project name before filing the drawing"
       ],
       "answer": 1,
       "explanation": "Revision tables record updated alloy grades, finishes, and changes so outdated specs are not ordered."

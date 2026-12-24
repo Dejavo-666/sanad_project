@@ -12,7 +12,7 @@
     {
       "type": "text",
       "heading": "Why mixing cleaners and working near sparks or closed rooms is dangerous",
-      "body": "Never improvise chemical mixtures in a bucket to speed up stubborn rust or paint removal. Combining an acid descaler with bleach or alkaline cleaners releases choking toxic gas instantly; mixing incompatible solvents can trigger runaway heat or violent splashing. Even ordinary rags soaked in solvents or oil-based thinners release flammable fumes if crumpled inside a plastic bin.\n\nLikewise, never carry out solvent wiping or chemical stripping inside a closed bathroom, windowless storage room, or garage sharing an open gas water heater, boiler flame, or electric heater. Vapours that sink silently along concrete floors catch fire far from the open tin itself—flashing straight back across the workbench in a single violent fireball. Always treat solvent areas as strict no-spark, no-flame zones managed only under engineered or strong outdoor natural ventilation matching the chemical label."
+      "body": "Never improvise chemical mixtures in a bucket to speed up stubborn rust or paint removal. Combining an acid descaler with bleach releases choking toxic gas instantly, and combining it with a strong alkaline cleaner causes violent heat and splashing; mixing incompatible solvents can trigger runaway heat or violent splashing. Even ordinary rags soaked in solvents or thinners release flammable fumes if crumpled inside a plastic bin, and rags with oil-based paint or oil can heat up and catch fire by themselves.\n\nLikewise, never carry out solvent wiping or chemical stripping inside a closed bathroom, windowless storage room, or garage sharing an open gas water heater, boiler flame, or electric heater. Vapours that sink silently along concrete floors catch fire far from the open tin itself—flashing straight back across the workbench in a single violent fireball. Always treat solvent areas as strict no-spark, no-flame zones managed only under engineered or strong outdoor natural ventilation matching the chemical label."
     },
     {
       "type": "text",
@@ -21,7 +21,7 @@
     },
     {
       "type": "warning",
-      "body": "Never mix chemical cleaners, acids, bleaches, or strippers, never use flammable solvents near pilot flames, heaters, or welding/grinding sparks, and never pour paint sludge or acid rinse water into household drains or soil. If a chemical splashes into eyes or skin, follow the SDS first-aid guidance immediately and seek emergency medical care."
+      "body": "Never mix chemical cleaners, acids, bleaches, or strippers, never use flammable solvents near pilot flames, heaters, or welding/grinding sparks, and never pour paint sludge or acid rinse water into household drains or soil. If a chemical splashes into eyes or onto skin, rinse at once with plenty of clean running water, follow the SDS first-aid guidance, and seek emergency medical care."
     },
     {
       "type": "diagram",
@@ -90,8 +90,8 @@
       "type": "image",
       "heading": "Sealed original containers stored in ventilated shelter",
       "picture": {
-        "brief": "Medium straight-on daylight photo of plain unbranded metal safety storage cabinet with closed doors sitting on a dry concrete floor next to a clean spill tray, sealed chemical tins upright inside, completely clear of heaters or electrical outlets.",
-        "alt": "Closed metal storage cabinet holding upright sealed containers over a spill tray."
+        "brief": "Medium straight-on daylight photo of plain unbranded metal safety storage cabinet on a dry concrete floor, both doors open to show sealed chemical tins standing upright on a clean spill tray inside, completely clear of heaters or electrical outlets.",
+        "alt": "Metal storage cabinet holding upright sealed containers over a spill tray."
       },
       "caption": "Keeping products upright inside original sealed tins away from heat and sparks reduces spills and vapours."
     },
@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "Why is using a flammable paint solvent in a closed garage containing a gas water heater especially dangerous?",
       "options": [
-        "Warm water pipes slowly absorb solvent fumes and spoil household drinking water",
-        "Closed rooms keep the metal too cold for any chemical stripper to soften paint",
+        "The vapours rise to the ceiling and only ignite if the heater is above them",
+        "The heater warms the room so that the tin swells and bursts on its own",
         "Heavy vapours creep along the floor to the pilot flame and flash back violently",
-        "Gas flames draw extra dust upward that clogs the clean bristle paint brush"
+        "The flame uses up the oxygen so the solvent cannot dry on the metal"
       ],
       "answer": 2,
       "explanation": "Denser-than-air solvent vapours travel unseen along floors to distant flames or sparks and ignite explosively."
@@ -144,9 +144,9 @@
       "question": "What major risk occurs when someone mixes an acid rust remover with household bleach or alkaline cleaner to save time?",
       "options": [
         "Immediate chemical reaction releasing toxic gas or violent splashing heat",
-        "The two liquids cancel out into harmless soapy water with no cleaning power",
-        "The mixture etches shiny pits deeply into mild steel without cutting grease",
-        "Both liquids thicken slowly into a rubbery film impossible to scrape clean"
+        "The two cancel each other out, so the rust remover simply stops working",
+        "The mixture becomes a much stronger cleaner that eats holes through the steel",
+        "The mixture stains the metal and leaves a film that primer cannot grip"
       ],
       "answer": 0,
       "explanation": "Mixing acids with bleach or strong alkalis triggers dangerous exothermic reactions and choking toxic gases."
@@ -155,10 +155,10 @@
       "id": "q3",
       "question": "Why are thin disposable household latex gloves unsafe when handling strong chemical strippers?",
       "options": [
-        "They tear easily along sharp dry rust flakes while wiping flat panels",
+        "They tear on the sharp paint flakes, but resist the chemical itself quite well",
         "Many solvents and strippers pass straight through or dissolve thin latex fast",
-        "They swell tightly around fingertips after rinsing under warm tap water",
-        "They trap sweat long enough to leave wet patches on primed steel rails"
+        "They react with the stripper and weaken it before it softens the old paint",
+        "They protect only when two pairs are worn together, one over the other"
       ],
       "answer": 1,
       "explanation": "Only chemical-resistant glove materials specified in the SDS block permeation by harsh solvents and acids."
@@ -167,9 +167,9 @@
       "id": "q4",
       "question": "How should rinsed paint-stripper sludge and leftover solvent from an old exterior metal gate be handled?",
       "options": [
-        "Washed gently down a courtyard rain drain diluted with extra garden hose water",
-        "Poured along dry gravel beside boundary walls so sunshine evaporates it away",
-        "Thrown loose inside ordinary kitchen rubbish bags after wrapping in newspaper",
+        "Diluted with plenty of water and then washed slowly into a street drain",
+        "Left in an open tray outdoors to dry, then swept up with the rubbish",
+        "Soaked up with sawdust and put into the household rubbish in a tied bag",
         "Sealed in compatible marked containers for licensed hazardous-waste disposal"
       ],
       "answer": 3,
@@ -180,9 +180,9 @@
       "question": "Which document lists the required glove material, first-aid steps, and respirator type for a stripping chemical?",
       "options": [
         "The chemical's Safety Data Sheet (SDS) published by the manufacturer",
-        "The paint colour card showing gloss finishes and matching tint codes",
-        "The supplier's delivery note listing container counts and batch totals",
-        "The general coating Technical Data Sheet covering dry times and primers"
+        "The coating's Technical Data Sheet (TDS) published by the manufacturer",
+        "The short hazard label printed on the front of the chemical's tin",
+        "The supplier's product page showing uses, pack sizes, and coverage"
       ],
       "answer": 0,
       "explanation": "The SDS is the dedicated reference for chemical hazards, PPE material compatibility, first aid, spills, and disposal."

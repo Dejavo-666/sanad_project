@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "What happens when a workshop estimates steel bars purely by dividing total finished part length by standard yard bar length?",
       "options": [
-        "Leftover bars automatically double in stiffness for heavier outdoor gates",
+        "It always orders too much steel, because offcuts can fill every gap",
         "Kerf and unusable short ends cause mid-job shortages and extra deliveries",
-        "Suppliers cut every angled mitre free of charge without adding extra cost",
-        "Surface coatings bond poorly because unused mill lengths vary each season"
+        "It gets the bar count right, as long as the parts are all the same size",
+        "It runs short only with stainless bars, because they are cut far more slowly"
       ],
       "answer": 1,
       "explanation": "Finished sums ignore kerf width, mitre overlaps, and odd-length remnants that force buying whole extra bars."
@@ -143,9 +143,9 @@
       "id": "q2",
       "question": "Which set of items belongs under written exclusions on a simple residential gate fabrication quote?",
       "options": [
-        "Square tube rails, flat-bar pickets, and matching corner gusset plates",
-        "Plastic weather end caps, door hinges, washers, and latch fasteners",
-        "Metal primer, compatible weather topcoat, and basic seam sealant",
+        "Steel bars, hinges, end caps, primer, and delivery to the site",
+        "Dry ground access, weekday working hours, and final measurements",
+        "Narrow stairs, soft wet ground, high walls, and no nearby mains power",
         "Concrete footings, mains gate wiring, permits, and plaster patching"
       ],
       "answer": 3,
@@ -155,10 +155,10 @@
       "id": "q3",
       "question": "Why should a transparent estimate list a modest contingency line separately instead of burying extra guesses inside steel counts?",
       "options": [
-        "It keeps material quantities honest while honestly budgeting minor delays",
-        "It lets the workshop buy thicker stainless bars without notifying clients",
-        "It removes any need to measure the courtyard doorway before delivery",
-        "It satisfies local building-code approval checks for overhead canopies"
+        "It keeps material quantities accurate and budgets openly for minor delays",
+        "It lets the workshop keep the money as extra profit without saying so",
+        "It covers any extra work that the client may ask for later, free of charge",
+        "It replaces the need to work out kerf and offcuts for each single bar"
       ],
       "answer": 0,
       "explanation": "Separating contingency keeps the cut list accurate and makes risk buffers clear to both parties."
@@ -167,10 +167,10 @@
       "id": "q4",
       "question": "Midway through building a courtyard rack, a client asks to add an extra top shelf and change the finish colour. What is best practice?",
       "options": [
-        "Build the extra shelf silently and surprise the client at final handover",
-        "Cut short offcuts thinner to stretch the original unadjusted steel budget",
+        "Do the extra work now and add its cost to the final bill at handover",
+        "Agree to it by phone and use the contingency line to cover the cost",
         "Issue a brief written variation agreeing cost and terms before ordering",
-        "Proceed verbally after confirming a helper remembers the doorway height"
+        "Refuse all changes, since a signed quote can never be altered later"
       ],
       "answer": 2,
       "explanation": "Written variations keep scope, steel orders, finish specs, and agreed costs clear before extra work starts."
@@ -179,10 +179,10 @@
       "id": "q5",
       "question": "Which site-access detail should an estimator confirm on paper before pricing delivery and installation?",
       "options": [
-        "Whether the client prefers brushed paint rollers or soft foam pads",
+        "The owner's budget, preferred payment dates, and contract signature",
         "Stairwell widths, vehicle reach, unpaved ground, and power availability",
-        "Whether previous outdoor timber fences needed annual linseed oil",
-        "How many spare gate keys the household expects after installation"
+        "Bar lengths, saw kerf, and the number of offcuts left after nesting",
+        "Gate height, hinge type, lock model, and the finish colour chosen"
       ],
       "answer": 1,
       "explanation": "Tight stairs, long carries, soft ground, or missing power add substantial time and handling equipment."

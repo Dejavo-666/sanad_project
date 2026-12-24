@@ -12,7 +12,7 @@
     {
       "type": "text",
       "heading": "Safe upright storage, chaining, cylinder separation, and leak reporting",
-      "body": "Compressed gas cylinders store tremendous physical and chemical energy; a sheared valve turns a heavy steel bottle into a deadly projectile. Store every cylinder strictly upright—never rolling loosely on the ground—chained or strapped securely to a stout fixed rack or wall bracket with its protective valve cap fitted whenever regulators are disconnected. Keep cylinders shaded from extreme sun heat, clear of doorways, and separated from welding arcs and electrical leads.\n\nCrucially, never store flammable fuel-gas cylinders (such as acetylene or LPG) tightly beside pure oxygen cylinders. Pure oxygen makes grease, oil, and cloth ignite violently with zero spark needed—so always keep grease and oil strictly off oxygen fittings. Store fuel and oxygen separately according to the minimum spacing or fire-rated partition wall required by your local gas safety code, and keep full and empty bottles in clearly marked separate bays. If you hear hissing, smell gas, notice frosted valves, or spot a damaged spindle, evacuate the zone, forbid switches or sparks, notify the trained supervisor or gas supplier, and leave the valve untouched unless trained."
+      "body": "Compressed gas cylinders store tremendous physical and chemical energy; a sheared valve turns a heavy steel bottle into a deadly projectile. Store every cylinder strictly upright—never rolling loosely on the ground—chained or strapped securely to a stout fixed rack or wall bracket with its protective valve cap fitted whenever regulators are disconnected. Keep cylinders shaded from extreme sun heat, clear of doorways, and separated from welding arcs and electrical leads.\n\nCrucially, never store flammable fuel-gas cylinders (such as acetylene or LPG) tightly beside pure oxygen cylinders. Pure oxygen can make grease and oil ignite violently without any spark, and it makes cloth burn far more fiercely—so always keep grease and oil strictly off oxygen fittings. Store fuel and oxygen separately according to the minimum spacing or fire-rated partition wall required by your local gas safety code, and keep full and empty bottles in clearly marked separate bays. If you hear hissing, smell gas, notice frosted valves, or spot a damaged spindle, evacuate the zone, forbid switches or sparks, notify the trained supervisor or gas supplier, and leave the valve untouched unless trained."
     },
     {
       "type": "text",
@@ -128,7 +128,7 @@
         "Tools keep throwing faint hot sparks briefly after power switches off",
         "Gas hoses retain residual pressure that can leak near nearby benches",
         "Hidden embers can smoulder quietly in dust or timber and flare up later",
-        "Portable extinguishers need fresh pressure checked directly after each use"
+        "The permit has to stay open until the metal is cool enough to touch by hand"
       ],
       "answer": 2,
       "explanation": "Delayed workshop fires start when hidden embers smoulder unseen behind benches or walls long after work ends."
@@ -137,10 +137,10 @@
       "id": "q2",
       "question": "Why must oil and grease never touch pure oxygen cylinder valves, regulators, or threads?",
       "options": [
-        "Oil loosens the steel protective valve cap threads during summer weather",
+        "Oil slowly eats into the brass fittings until the valve seat starts to leak",
         "Pure oxygen can ignite grease or oil films violently with explosive heat",
         "Oil gums up fine brass regulator seats so flow slowly drops to zero",
-        "Grease swells valve washers slightly until the cap becomes hard to turn"
+        "Grease hides small leaks, so the pressure gauge reads higher than it is"
       ],
       "answer": 1,
       "explanation": "High-purity oxygen causes ordinary oil and grease to combust spontaneously and violently under pressure."
@@ -150,9 +150,9 @@
       "question": "What silent life-safety hazard threatens anyone entering a deep pit or metal tank where argon or carbon dioxide was used?",
       "options": [
         "Heavier-than-air gas pools low and silently displaces breathable oxygen",
-        "Trapped gas builds mild static charges across dry ungrounded tank floors",
-        "Cool damp walls hide slippery oil residue along vertical access ladders",
-        "Residual fumes blur inspection lights slightly when viewed from above"
+        "The gas slowly reacts with damp steel and gives off poisonous fumes",
+        "The leftover gas stays at the top and catches fire from a hand lamp",
+        "The gas chills the air so much that the body loses its heat within minutes"
       ],
       "answer": 0,
       "explanation": "Inert gases sink into enclosed spaces and silently push oxygen out, causing rapid unconsciousness with no odour."
@@ -161,9 +161,9 @@
       "id": "q4",
       "question": "How should spare compressed gas cylinders be stored inside a workshop yard when regulators are disconnected?",
       "options": [
-        "Laid flat together on wooden pallets directly beneath an open sunny roof",
-        "Mixed loosely beside oily drum racks so empty bottles stack efficiently",
-        "Parked inside closed windowless closets to shield dust off the paint",
+        "Lying flat on pallets in the shade, wedged so that they cannot roll",
+        "Upright and chained, with oxygen and fuel gas side by side as a pair",
+        "Upright in a locked indoor cupboard, with the caps off for quick use",
         "Upright, chained, shaded, valve-capped, with fuel kept separate from oxygen"
       ],
       "answer": 3,
@@ -173,10 +173,10 @@
       "id": "q5",
       "question": "You hear a sharp hissing sound from a compressed gas cylinder valve inside the storage rack. What should you do first?",
       "options": [
-        "Brush thick soapy oil directly across the spinning valve spindle yourself",
-        "Turn on the nearest workshop fan using the wall switch to clear the smell",
+        "Tighten the valve by hand first, then report it if the hissing goes on",
+        "Switch on the extraction fan to clear the gas, then look for the leak",
         "Evacuate the zone, forbid sparks or switches, and alert trained specialists",
-        "Unchain the heavy bottle quickly and roll it into an open courtyard drain"
+        "Unchain the cylinder and move it outdoors, well away from the building"
       ],
       "answer": 2,
       "explanation": "Leaking gas can ignite or displace oxygen; keep ignition sources away, evacuate, and summon trained help."

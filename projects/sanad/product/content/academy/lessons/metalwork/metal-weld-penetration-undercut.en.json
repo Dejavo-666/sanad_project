@@ -146,9 +146,9 @@
       "id": "q2",
       "question": "Which process mistake commonly pushes molten weld metal onto cool unmelted steel to form cold lap?",
       "options": [
-        "Keeping a very tight gap while moving too quickly with a high arc angle",
-        "Cleaning thick mill scale bright on both plates before tacking the seam",
-        "Applying excessive shielding gas flow indoors beside a closed doorway",
+        "Using so much heat that the puddle melts right through the thin tube wall",
+        "Moving too fast, so that the bead stays thin and leaves the edges unfilled",
+        "Leaving a wide gap so that the puddle drops through the open root",
         "Moving too slowly so the puddle rolls ahead of the arc onto cool plate"
       ],
       "answer": 3,
@@ -159,9 +159,9 @@
       "question": "In a T-joint, what visual defect often develops if the arc points almost entirely at the flat bottom plate?",
       "options": [
         "Lack of fusion along the colder standing leg starved of direct arc heat",
-        "Deep burn-through piercing out through the back of the standing leg",
-        "Uniform surface pinholes spread evenly across the whole horizontal face",
-        "Heavy glassy slag floating neatly free on top of both joint faces"
+        "Burn-through that opens a ragged hole in the back of the standing leg",
+        "Scattered surface pinholes spread across the face of the standing leg",
+        "Cold lap that rolls up over the top edge of the standing leg"
       ],
       "answer": 0,
       "explanation": "Directing heat away from one member prevents its wall from melting properly into the shared weld pool."
@@ -170,10 +170,10 @@
       "id": "q4",
       "question": "Why does sanding a thick load-bearing weld completely flat fail to fix lack of fusion?",
       "options": [
-        "Sanding cools the steel too fast, turning a sound joint brittle inside",
-        "Abrasive pads trap moisture inside the metal after the paint dries",
+        "Sanding closes the seam only if its heat is high enough to melt it",
+        "Sanding works only on thin welds, while thick ones need a coarser disc",
         "Smoothing only hides the outer face while unfused seams remain buried",
-        "Polishing removes the thin protective zinc coating used on mild steel"
+        "The flat surface no longer holds primer, so rust weakens the joint"
       ],
       "answer": 2,
       "explanation": "Cosmetic flattening never fuses unbonded internal walls and often removes strength by thinning the weld throat."
@@ -183,9 +183,9 @@
       "question": "Which pair of site conditions most directly leads to burn-through holes in thin square steel tubing?",
       "options": [
         "Excessive heat combined with a wide uneven fit-up gap at the seam",
-        "Tightly closed square edges paired with a gentle low heat setting",
-        "Clean bright bare steel edges checked carefully with a dry square",
-        "Staggered tack placement allowing the frame to cool naturally in air"
+        "Low heat combined with a tight closed gap between the two edges",
+        "Fast travel combined with a short arc held close to the thin wall",
+        "Damp electrodes combined with mill scale left on the tube edges"
       ],
       "answer": 0,
       "explanation": "Thin tube walls have little mass to soak heat; a wide gap and high heat let molten metal drop right through."

@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Planning slope, swing arc, latch gap, drainage, and end stops",
-      "body": "Always measure the site itself—never rely on rough house plans—across the full opening and sweeping path. On a swing gate, check whether the driveway slopes upward behind the hinges: if paving rises across the swing arc, the bottom rail will jam unless rising hinges or sloped ground clearance are planned. Confirm the gate clears curbs, steps, parked vehicle noses, and pedestrian pathways cleanly, and plan a sturdy ground drop-bolt or cushioned open-stop so wind gusts cannot slam the leaf into walls or hinges.\n\nAllow consistent clearances along both hinge and latch sides so paint thickness, mild thermal expansion in hot summer sun, and slight post movement never bind the latch bolt. Along the bottom rail, drill or specify rainwater drain holes at low corners and slope sliding tracks slightly toward an open gravel or drain channel so mud and winter rain do not pool inside the groove or rust bottom edges. Both ends of a sliding track must carry bolted positive end stops so the gate leaf can never roll past the rail."
+      "body": "Always measure the site itself—never rely on rough house plans—across the full opening and sweeping path. On a swing gate, check whether the driveway slopes upward behind the hinges: if paving rises across the swing arc, the bottom rail will jam unless rising hinges or sloped ground clearance are planned. Confirm the gate clears curbs, steps, parked vehicle noses, and pedestrian pathways cleanly, and plan a sturdy ground drop-bolt or cushioned open-stop so wind gusts cannot slam the leaf into walls or hinges.\n\nAllow consistent clearances along both hinge and latch sides so paint thickness, mild thermal expansion in hot summer sun, and slight post movement never bind the latch bolt. Along the bottom rail, drill or specify rainwater drain holes at low corners and let sliding tracks shed water sideways into an open gravel or drain channel so mud and winter rain do not pool inside the groove or rust bottom edges. Keep the track itself level along its length, because a gate on a sloping track can roll away by itself. Both ends of a sliding track must carry bolted positive end stops so the gate leaf can never roll past the rail."
     },
     {
       "type": "text",
@@ -41,7 +41,7 @@
           { "from": "pinch", "to": "post", "kind": "mechanical" }
         ],
         "notes": {
-          "track": "Slope clear of mud; fit solid end stops.",
+          "track": "Level, clean, and drained; solid end stops.",
           "guide": "Captures top edge so heavy leaf cannot tip.",
           "pinch": "Protect hands and guard moving gear racks.",
           "post": "Engineer sizes footing for wind and weight."
@@ -151,10 +151,10 @@
       "id": "q1",
       "question": "A courtyard driveway rises slightly inward behind a new hinged gate. What layout check prevents the bottom rail from scraping the paving?",
       "options": [
-        "Fitting an extra flat bar gusset across the upper outer hinge corner",
+        "Measuring the clear width between the posts at the top and the bottom",
         "Checking ground slope along the swing arc for clearance or rising hinges",
-        "Coating the underside of the bottom steel rail with heavy enamel primer",
-        "Choosing a thinner lighter square tube strictly for the latch upright"
+        "Checking that both posts are plumb before the hinges are fixed to them",
+        "Adding a diagonal brace so that the latch side cannot drop with time"
       ],
       "answer": 1,
       "explanation": "Measuring across the entire swing arc catches rising paving before fabrication so clearance or rising hinges can be designed in."
@@ -163,9 +163,9 @@
       "id": "q2",
       "question": "Which safety combination prevents a heavy sliding steel gate from falling sideways off its bottom track onto someone?",
       "options": [
-        "Extra heavy cast bottom wheels paired with a thicker concrete driveway slab",
-        "A slightly tighter latch pocket set deeper inside the hollow closing pillar",
-        "Gloss weatherproof paint over the rollers alongside wider decorative pickets",
+        "Larger bottom wheels, a deeper track groove, and a thicker slab below",
+        "A deeper latch pocket, a stronger lock, and a thicker closing post",
+        "A heavier bottom rail, more track bolts, and a slower closing speed",
         "Stout upper guide rollers, anti-lift brackets, and bolted track stops"
       ],
       "answer": 3,
@@ -176,9 +176,9 @@
       "question": "Why should a designer allow a slight steady clearance gap at the latch side of an outdoor steel gate?",
       "options": [
         "For paint thickness, heat expansion, and minor post shifts",
-        "To let wind-driven rain drain quickly past the lock barrel",
-        "So wind gusts push gate leaves evenly into the latch",
-        "Because steel frames swell once primer finishes drying"
+        "So that rainwater can run off quickly past the lock barrel",
+        "So that the wind can pass through and not push on the leaf",
+        "So that the latch bolt can be swapped for a longer one later"
       ],
       "answer": 0,
       "explanation": "Coatings, thermal expansion, and tiny soil shifts slowly alter alignment; proper gap keeps latches working reliably."
@@ -187,10 +187,10 @@
       "id": "q4",
       "question": "A homeowner wants a wide solid-clad sliding gate fitted with an electric opener and safety beams. Who must handle the footing and wiring?",
       "options": [
-        "The painter handling topcoats, using standard outdoor extension reels",
-        "Any metal helper estimating post depth from a neighbour's shorter gate",
+        "The gate fabricator for the footings and for the motor wiring too",
+        "The building contractor for footings and the owner for the wiring",
         "A structural specialist for footings and a licensed electrician",
-        "The site handyman connecting photocells off a nearby garden lamp line"
+        "The motor supplier for both, using the manual that comes with it"
       ],
       "answer": 2,
       "explanation": "Solid gates act like large sails needing engineered footings, and mains automation carries lethal shock and crush risks."
@@ -199,10 +199,10 @@
       "id": "q5",
       "question": "Where is the main hand pinch hazard on a manually pulled sliding gate closing beside a rough stone pillar?",
       "options": [
-        "Along the recessed ground track where the bottom roller rides flat steel",
+        "Between the bottom roller and the ground track that it runs along",
         "Between the pull handle or closing stile and the fixed stone pillar edge",
-        "Across the broad middle pickets well clear of both fixed gate uprights",
-        "Directly under the sealed black plastic end caps atop the corner tubes"
+        "Between two of the middle pickets, where the hand rests while pulling",
+        "Between the upper guide rollers and the top rail that runs under them"
       ],
       "answer": 1,
       "explanation": "As the vertical stile closes against the fixed pillar, inadequate handle clearance traps fingers and scrapes knuckles."

@@ -53,6 +53,17 @@ function addOutlineLesson(courses: CoursesFile, slug: string, levelNumber = 1): 
   return lesson;
 }
 
+/** Lessons that a syllabus lists while neither language file exists, read straight from the files. */
+function unwrittenSlugs(dir: string): string[] {
+  const syllabus = path.join(dir, 'syllabus');
+  return fs.readdirSync(syllabus).filter((name) => name.endsWith('.json')).flatMap((name) =>
+    readJson<CoursesFile>(path.join(syllabus, name)).categories.flatMap((category) =>
+      category.levels.flatMap((level) => level.modules.flatMap((module) => module.lessons.map((lesson) => lesson.slug)))
+        .filter((slug) => !['en', 'ar'].some((locale) => fs.existsSync(path.join(dir, 'lessons', category.slug, `${slug}.${locale}.json`)))),
+    ),
+  ).sort();
+}
+
 function diagramBlock(content: LessonContent): Extract<Block, { type: 'diagram' }> {
   const block = content.blocks.find((item): item is Extract<Block, { type: 'diagram' }> => item.type === 'diagram');
   if (!block) throw new Error('Fixture diagram is missing.');
@@ -70,7 +81,24 @@ describe('academy content checks', () => {
         .map((issue) => `${issue.file}: ${issue.reason}`),
     ).toEqual([]);
     expect(result.ok).toBe(true);
-    expect(result.notWrittenYet.count).toBeGreaterThan(0);
+    // Counted from the content files, so it holds while lessons are missing and when every one is written.
+    const missing = unwrittenSlugs(path.join(process.cwd(), 'content', 'academy'));
+    expect([...result.notWrittenYet.slugs].sort()).toEqual(missing);
+    expect(result.notWrittenYet.count).toBe(missing.length);
+  });
+
+  it('reports a syllabus lesson whose files are missing as not written yet', () => {
+    fs.mkdirSync(path.join(process.cwd(), '.data'), { recursive: true });
+    const dir = fs.mkdtempSync(path.join(process.cwd(), '.data', 'academy-unwritten-content-'));
+    try {
+      fs.cpSync(fixtureRoot, dir, { recursive: true });
+      editCourses(dir, (courses) => { addOutlineLesson(courses, 'fixture-unwritten-lesson'); }, true);
+      expect(unwrittenSlugs(dir)).toEqual(['fixture-unwritten-lesson']);
+      const result = checkAcademyContent(dir);
+      expect(result.notWrittenYet).toEqual({ count: 1, slugs: ['fixture-unwritten-lesson'] });
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('accepts the good fixture and allows ordinary counts', () => {

@@ -125,10 +125,10 @@
       "id": "q1",
       "question": "Why should a visual inspection of finished metalwork always happen before primer or gloss paint is applied?",
       "options": [
-        "Primer softens cold steel enough to alter undercut angles under bright light",
-        "Wet paint reacts strongly with low-angle flashlight beams during camera photos",
+        "Paint is hard to remove later if the steel has to be measured again",
+        "Paint keeps the steel warm, so the joint cannot be touched for hours",
         "Paint hides hairline cracks, pinholes, and toe flaws from easy view",
-        "Gloss coats remove surface rust stains that otherwise prove poor plate fit-up"
+        "Paint makes small flaws look larger, so sound joints would be rejected"
       ],
       "answer": 2,
       "explanation": "Coatings bridge and disguise surface cracks, pores, and toe flaws that must be caught and logged on bare cooled metal."
@@ -138,21 +138,21 @@
       "question": "Which major flaw can hide completely inside a smooth, neat-looking cap pass and escape visual inspection?",
       "options": [
         "Buried lack of fusion or slag pockets deep inside the joint root",
-        "A missing horizontal rail left entirely off one side of a gate",
-        "Wrong overall door width cutting short of the masonry brick pillars",
-        "A blank masking tape arrow left resting on the top outer steel bar"
+        "An undercut groove that runs along the edge of the finished bead",
+        "A cold lap whose rounded lip rolls out over the unmelted plate",
+        "A row of open pinholes along the top of the bead near its end"
       ],
       "answer": 0,
       "explanation": "Visual checks examine external surfaces only; buried root flaws and internal voids require NDT methods."
     },
     {
       "id": "q3",
-      "question": "Which non-destructive test method uses high-frequency sound waves to echo off hidden internal flaws inside thick plate?",
+      "question": "Which non-destructive test method can find a flaw buried deep inside thick plate without using radiation?",
       "options": [
-        "Dye-penetrant testing applied strictly across clean outer painted rails",
-        "Shining an angled handheld pocket torch across bare cooled weld caps",
-        "Checking final frame diagonals across both outer corners with a tape",
-        "Ultrasonic testing conducted by a certified specialist inspector (UT)"
+        "Dye-penetrant testing (PT) with a coloured or fluorescent liquid",
+        "Visual testing (VT) with a bright torch held at a low angle",
+        "Radiographic testing (RT) with film placed behind the joint",
+        "Ultrasonic testing (UT) with sound waves sent through the steel"
       ],
       "answer": 3,
       "explanation": "Ultrasonic testing penetrates solid steel with sound waves to detect buried root cracks, voids, and inclusions."
@@ -161,10 +161,10 @@
       "id": "q4",
       "question": "When photographing a suspect defect for a certified inspector, why should you take both a wide shot and a close-up?",
       "options": [
-        "Wide shots enlarge microscopic pores better than close macro camera lenses",
+        "The wide shot shows the defect and the close one proves the date",
         "Wide views locate the joint while close shots show defect detail",
-        "Close shots always hide masking tape arrows needed to measure corner angles",
-        "Phone cameras focus poorly on bare steel unless two frames overlap tightly"
+        "Two photos let the inspector approve the joint without a visit",
+        "The wide shot is a spare in case the close one comes out blurred"
       ],
       "answer": 1,
       "explanation": "Without a wide context shot, an inspector cannot tell which beam, gate corner, or post the close-up depicts."
@@ -173,10 +173,10 @@
       "id": "q5",
       "question": "What safety rule applies strictly when licensed teams perform radiographic (RT) testing on site?",
       "options": [
-        "Stand right beside the camera tripod holding a torch to brighten the film",
-        "Chip surface slag nearby while the source runs to finish both jobs faster",
-        "Peel masking tape tags off the seam while the exposure light stays lit",
-        "Stay completely outside radiation exclusion barriers until cleared out"
+        "Stay behind a thick steel plate if work has to go on close by",
+        "Cross the barrier quickly, since a very short exposure does no harm",
+        "Wear a lead apron and goggles when passing through the marked zone",
+        "Stay fully outside the radiation barriers until the team clears them"
       ],
       "answer": 3,
       "explanation": "Radiographic testing uses hazardous X-ray or gamma radiation inside strictly controlled exclusion barriers."
