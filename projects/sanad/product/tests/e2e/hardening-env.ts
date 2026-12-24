@@ -84,7 +84,7 @@ export async function createHardeningContext(
     }
     await context.addInitScript(() => {
       const store = window as unknown as {
-        __sanadCspViolations?: Array<Record<string, string>>;
+        __sanadCspViolations?: Array<Record<string, string | number>>;
       };
       store.__sanadCspViolations = [];
       document.addEventListener('securitypolicyviolation', (event) => {

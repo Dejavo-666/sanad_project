@@ -17,6 +17,19 @@ export default defineConfig({
       },
       grepInvert: /@workspace-desktop/,
     },
+    {
+      name: 'tablet',
+      use: {
+        viewport: { width: 768, height: 1024 },
+      },
+      grepInvert: /@workspace-desktop/,
+    },
+    {
+      name: 'desktop',
+      use: {
+        viewport: { width: 1280, height: 800 },
+      },
+    },
   ],
   webServer: {
     command:
