@@ -28,6 +28,13 @@ import {
   getVoiceSpeakRateLimitKey,
   getVoiceTranscribeRateLimitKey,
 } from '@/modules/expert/service';
+import { getAssistantMessageRateLimitKey } from '@/modules/assistant/service';
+import { getFarmPlanRateLimitKey } from '@/modules/farm/service';
+import { getGuideRequestRateLimitKey } from '@/modules/guides/service';
+import { getIdentificationRateLimitKey } from '@/modules/identification/service';
+import { getRecordSummaryRateLimitKey } from '@/modules/records/service';
+import { getSkillsPrecheckRateLimitKey } from '@/modules/skills/service-precheck';
+import { getVisualIllustrationRateLimitKey } from '@/modules/visuals/service';
 import {
   EXPERT_MESSAGE_RATE_LIMIT,
   EXPERT_MESSAGE_RATE_WINDOW_SECONDS,
@@ -339,6 +346,24 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
       await rateLimit(getSearchPhotoRateLimitKey(userId), 20, 24 * 60 * 60, {
         db,
       });
+      const newRateLimitKeys = [
+        getAssistantMessageRateLimitKey(userId),
+        getIdentificationRateLimitKey(userId),
+        getGuideRequestRateLimitKey(userId),
+        getRecordSummaryRateLimitKey(userId),
+        getSkillsPrecheckRateLimitKey(userId),
+        getVisualIllustrationRateLimitKey(userId),
+        getFarmPlanRateLimitKey(userId),
+      ];
+      for (const key of newRateLimitKeys) {
+        await rateLimit(key, 30, 60 * 60, { db });
+      }
+      const seededNewKeys = await db
+        .select({ key: schema.rateLimits.key })
+        .from(schema.rateLimits);
+      for (const key of newRateLimitKeys) {
+        expect(seededNewKeys.some((row) => row.key === key)).toBe(true);
+      }
       // Seed one row of each kind of regional data and the regional rate-limit rows.
       const hashedRegionalKeys = await seedRegionalUserData(db, userId);
 
@@ -633,6 +658,9 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
       const hashedSpeakKey = getVoiceSpeakRateLimitKey(userId).toLowerCase();
       const hashedPlanInviteKey = getGroupInviteRateLimitKey(userId).toLowerCase();
       const hashedPlanJoinKey = getGroupJoinRateLimitKey(userId).toLowerCase();
+      const hashedNewRateLimitKeys = newRateLimitKeys.map((key) =>
+        key.toLowerCase(),
+      );
 
       for (const [tableName, columns] of columnsByTable.entries()) {
         const quotedTable = `"${tableName.replaceAll('"', '""')}"`;
@@ -698,6 +726,12 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
               expect(
                 serialized.includes(regionalKey),
                 `Deleted user regional rate-limit key leaked in ${tableName}.${columnName}`,
+              ).toBe(false);
+            }
+            for (const newKey of hashedNewRateLimitKeys) {
+              expect(
+                serialized.includes(newKey),
+                `Deleted user hardening rate-limit key leaked in ${tableName}.${columnName}`,
               ).toBe(false);
             }
           }

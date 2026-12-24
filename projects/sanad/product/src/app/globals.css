@@ -89,6 +89,7 @@ html[data-ar-font="almarai"] {
     line-height: 1.6;
     color: var(--color-ink);
     background-color: var(--color-page);
+    overflow-wrap: anywhere;
   }
 
   [lang="ar"] {

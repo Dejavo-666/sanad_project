@@ -1,5 +1,5 @@
 // Pure regional types, schemas and helpers; usable in browser and server.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type {
   LocalizedText,
   LocaleCode,

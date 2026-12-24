@@ -49,7 +49,10 @@ export function useSharePreview(
         if (requestError instanceof DOMException && requestError.name === 'AbortError') {
           return;
         }
-        console.error('community.preview_failed', requestError);
+        console.error(
+          'community.preview_failed',
+          requestError instanceof Error ? requestError.name : 'UnknownError',
+        );
         setState({
           key: previewKey,
           snapshot: null,

@@ -56,7 +56,7 @@ export function CommunityFeedControls({
         <label className="sr-only" htmlFor="community-search-input">
           {t('feed.searchLabel')}
         </label>
-        <div className="min-w-[12rem] flex-1">
+        <div className="min-w-0 flex-1">
           <Input
             id="community-search-input"
             name="q"

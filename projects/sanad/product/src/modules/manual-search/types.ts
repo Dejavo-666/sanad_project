@@ -1,5 +1,5 @@
 // Pure types, schemas and helpers for manual search; usable in browser and server.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { SearchAnswer, SearchCitation } from '@/server/ai/types';
 import { normalizeDigits } from '@/modules/claims/units';
 import type { DocumentView } from '@/modules/documents/types';

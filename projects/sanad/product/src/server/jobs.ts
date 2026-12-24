@@ -90,6 +90,10 @@ export function isJobRegistered(type: string): boolean {
   return getRegistryState().handlers.has(type);
 }
 
+export function getRegisteredJobTypes(): string[] {
+  return Array.from(getRegistryState().handlers.keys()).sort();
+}
+
 export function clearJobsRegistryForTests(): void {
   getRegistryState().handlers.clear();
 }

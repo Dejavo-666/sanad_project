@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { LocalizedText, ProjectKind, ProjectStatus } from '@/db/schema';
 import type { Upload } from '@/modules/uploads/types';
 

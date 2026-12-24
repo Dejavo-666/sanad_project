@@ -1,5 +1,5 @@
 // Pure fix-library types and helpers usable in browser and server; intentionally omits 'server-only'.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type {
   LocaleCode,
   RiskLevel,

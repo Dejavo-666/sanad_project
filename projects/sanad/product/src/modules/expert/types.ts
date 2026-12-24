@@ -1,5 +1,5 @@
 // Pure types and schemas usable in both browser and server; intentionally omits 'server-only'.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type {
   JobStatus,
   LocaleCode,

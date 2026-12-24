@@ -13,15 +13,15 @@ export type ButtonSize = 'md' | 'lg';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   action:
-    'border-transparent bg-action text-on-solid hover:bg-action-hover disabled:bg-action/50',
+    'border-transparent bg-action text-on-solid hover:bg-action-hover disabled:bg-muted',
   primary:
-    'border-transparent bg-primary text-on-solid hover:bg-primary-hover disabled:bg-primary/50',
+    'border-transparent bg-primary text-on-solid hover:bg-primary-hover disabled:bg-muted',
   secondary:
-    'border-line bg-card text-ink hover:border-primary hover:bg-primary-soft hover:text-primary disabled:opacity-50',
+    'border-line bg-card text-ink hover:border-primary hover:bg-primary-soft hover:text-primary disabled:bg-page disabled:text-muted',
   quiet:
-    'border-transparent bg-transparent text-ink hover:bg-primary-soft hover:text-primary disabled:opacity-50',
+    'border-transparent bg-transparent text-ink hover:bg-primary-soft hover:text-primary disabled:text-muted',
   danger:
-    'border-transparent bg-danger text-on-solid hover:bg-danger-hover disabled:bg-danger/50',
+    'border-transparent bg-danger text-on-solid hover:bg-danger-hover disabled:bg-muted',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

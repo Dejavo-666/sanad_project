@@ -97,8 +97,11 @@ export function startSkillsServer(
     'bin',
     'next',
   );
-  return spawn(process.execPath, [nextBin, 'start', '-p', String(port)], {
-    cwd: process.cwd(),
+  return spawn(
+    process.execPath,
+    [nextBin, 'start', '-H', '127.0.0.1', '-p', String(port)],
+    {
+      cwd: process.cwd(),
     env: {
       ...process.env,
       DATA_DIR: dataDir,
