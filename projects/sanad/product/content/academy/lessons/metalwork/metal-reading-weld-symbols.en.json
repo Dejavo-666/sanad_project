@@ -1,0 +1,191 @@
+{
+  "minutes": 16,
+  "recap": "In earlier modules you learned to distinguish butt, lap, corner, and T-joint geometries and build a coded bill of materials from a clean frame sketch. Fabrication drawings carry those joint choices one step further by using compact symbols instead of long sentences. Next you will learn how to read basic weld symbols, check drawing revisions and tolerances, and stop to ask the designer when information is missing.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A shop drawing packed with arrows, dashed lines, triangles, and small circles can look like a secret code the first time you see it. Yet misunderstanding which side of a bracket receives a fillet bead—or ordering stock from an outdated drawing revision—wastes steel and leaves joints unsafe. Learning the basic symbol anatomy lets you read fabrication sheets accurately and catch missing notes before work starts.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading the reference line, arrow side, other side, and core symbols",
+      "body": "Both international (ISO) and American (AWS) welding symbols sit around a horizontal reference line with an angled leader arrow pointing straight at the joint. The most important rule is which side of the horizontal line carries the joint symbol. Under the widely used AWS convention, anything drawn below the reference line applies to the arrow side—the exact face the arrow tip touches. Anything drawn above the line belongs on the other side, opposite where the arrow points. Note that ISO drawings place a dashed identification line alongside the solid line to indicate the other side, so always check the drawing title block to confirm which standard the sheet uses.\n\nThree everyday shapes cover most light fabrication sheets. A right-angle triangle sitting perpendicular on the line represents a fillet weld (used for T-joints, lap joints, and corner fillets). Paired straight lines, a V-shape, or a bevel mark represent groove welds prepared between shaped edges. A small open circle right at the bend between the arrow and reference line means weld all around the entire closed perimeter—such as a post sealed completely onto its base plate."
+    },
+    {
+      "type": "text",
+      "heading": "Checking revisions, material callouts, and tolerances before ordering",
+      "body": "Before copying a single length into a stock order or marking steel, check the drawing title block and revision table. Fabrication designs change often after architect or client feedback: a gate width shifts, a wall thickness changes grade, or a bolt hole moves. Cutting from Revision A when Revision C is already issued wastes an entire batch of steel.\n\nVerify three extra callouts on every sheet: exact material grade and finish (such as mild steel versus stainless steel or hot-dip galvanised delivery), units and scale (metric versus imperial, and never scale directly off a printed PDF with a ruler), and general tolerances listed in the corner notes. Tight fit-up tolerances require far more careful fixture checks than casual courtyard fencing."
+    },
+    {
+      "type": "text",
+      "heading": "Asking the designer for written clarification instead of guessing",
+      "body": "Drawings prepared in a hurry sometimes miss a side mark, show a conflicting note beside the symbol, or omit the required weld size or intermittent spacing. Never guess what a designer probably meant, and never rely on a quick verbal shrug in the yard. If a symbol lacks a size, points ambiguously between two plates, clashes with a later note, or omits the drawing standard (ISO versus AWS), pause work immediately.\n\nSend a short written Request for Information (RFI) quoting the sheet code, revision letter, part tag, and a clear photo or circled snip asking for written confirmation. Attach the designer's signed reply directly to the job folder before anyone prepares or joins steel. Written clarification protects both the fabricator and the building owner if questions arise later during inspection."
+    },
+    {
+      "type": "warning",
+      "body": "Observation and drawing review only: never invent missing weld sizes, drop structural symbols, or fabricate load-bearing brackets from unapproved sketches. Confirm the applicable symbol standard (ISO or AWS) in the title block—mixing the two can reverse which side of a joint gets joined."
+    },
+    {
+      "type": "diagram",
+      "heading": "Anatomy of a basic fabrication weld symbol",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "arrow", "label": "Leader arrow to joint", "kind": "source" },
+          { "id": "bend", "label": "Corner circle: all around", "kind": "control" },
+          { "id": "line", "label": "Ref line: below / above", "kind": "part" },
+          { "id": "sym", "label": "Fillet, groove, or tail", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "arrow", "to": "bend", "kind": "signal" },
+          { "from": "bend", "to": "line", "kind": "signal" },
+          { "from": "line", "to": "sym", "kind": "signal" }
+        ],
+        "notes": {
+          "arrow": "Points strictly to the arrow-side joint edge.",
+          "bend": "Open circle specifies full closed perimeter.",
+          "line": "Verify ISO dashed-line or AWS standard first.",
+          "sym": "Triangle = fillet; V/bevel = groove; tail = note."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirm the drawing revision letter, standard (ISO or AWS), material grade, and units first.",
+        "Read arrow-side and other-side placement carefully relative to the reference line.",
+        "Pause and request written designer clarification whenever a symbol is missing or contradictory."
+      ],
+      "bad": [
+        "Assuming every symbol below the line works the same way without checking ISO versus AWS.",
+        "Measuring lengths straight off a shrunken printed drawing using a pocket tape measure.",
+        "Ordering stock from an old printed sheet before confirming it matches the latest revision."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Reference line",
+          "original": "Reference line",
+          "meaning": "The horizontal base line carrying joint symbols above or below it, joined to an angled leader arrow."
+        },
+        {
+          "term": "All-around symbol",
+          "original": "Weld-all-around circle",
+          "meaning": "An open circle at the arrow bend instructing the joint to run continuously around the whole perimeter."
+        },
+        {
+          "term": "Fillet symbol",
+          "original": "Fillet weld triangle",
+          "meaning": "A right-angled triangle seated on the reference line showing a triangular bead across an inside corner."
+        },
+        {
+          "term": "Revision block",
+          "original": "Drawing revision table",
+          "meaning": "The dated list of issued changes on a drawing confirming which version is approved for workshop use."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Workshop drawing desk reviewing bracket sheet",
+      "picture": {
+        "brief": "Overhead angled daylight view of an adult fabricator's hand pointing a wooden pencil at a folded white technical engineering sketch showing simple angled T-joint lines next to a stainless steel rule on a clean dry timber desk.",
+        "alt": "Hand reviewing a simple T-joint technical sketch beside a steel rule on a desk."
+      },
+      "caption": "Always cross-check title blocks, revisions, and side arrows on paper before marking raw stock."
+    },
+    {
+      "type": "image",
+      "heading": "All-around base plate seam on a square steel post",
+      "picture": {
+        "brief": "Close low-angle daylight view of a cooled bare mild steel square post welded neatly all around all four sides onto a thick flat steel base plate on a dry bench, clean continuous corner fillets visible.",
+        "alt": "Continuous weld running all four sides around a square post base plate."
+      },
+      "caption": "An open circle at the arrow bend indicates a continuous seam wrapping completely around the post."
+    }
+  ],
+  "keyPoints": [
+    "Check the title block first to confirm whether a sheet follows ISO (dashed reference line) or AWS conventions.",
+    "Triangles mark fillet joints, V or bevel marks indicate groove joints, and an open corner circle means weld all around.",
+    "Always verify the latest drawing revision, material grade, units, and tolerances before ordering stock—never scale off paper prints.",
+    "Request written designer clarification whenever any symbol, size, or side instruction is missing or contradictory."
+  ],
+  "exercise": {
+    "title": "Symbol reading and clarification note (paper only)",
+    "steps": [
+      "Sketch three blank reference lines with angled leader arrows pointing to a T-joint corner on paper.",
+      "Draw a simple fillet triangle below line one, a fillet triangle above line two, and an open circle at the bend of line three; note what each means under the AWS convention.",
+      "List four title-block items to check before ordering material: revision, symbol standard, material grade, and drawing units.",
+      "Draft one polite two-sentence written clarification note asking a designer to confirm a missing side instruction on a base plate."
+    ],
+    "doneWhen": "Your three symbols explain placement clearly and your note requests written confirmation rather than guessing.",
+    "safety": [
+      "Complete this on paper away from workshop bays, energized equipment, and heavy steel racks.",
+      "Never sign off or alter structural fabrication drawings unless formally authorised as the designer or engineer.",
+      "Always verify the drawing standard on every new project sheet before relying on arrow-side rules."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Under the AWS convention, what does a fillet triangle drawn strictly above the horizontal reference line indicate?",
+      "options": [
+        "Place a fillet joint along the exact face touched directly by the arrow tip",
+        "Place a fillet joint on the opposite side away from where the arrow points",
+        "Place fillet joints on both sides of the plate, first one and then the other",
+        "Place a fillet joint on the upper edge, because the symbol is drawn above"
+      ],
+      "answer": 1,
+      "explanation": "On AWS drawings, below the reference line is the arrow side and above the line is the opposite (other) side."
+    },
+    {
+      "id": "q2",
+      "question": "What does an open circle drawn at the bend between the angled arrow and horizontal reference line tell the reader?",
+      "options": [
+        "Make the joint on site after delivery rather than inside the workshop",
+        "Grind the finished joint flush so that it looks smooth and rounded",
+        "Join only the round parts, such as pipes and bars, at the marked corner",
+        "Run the specified joint continuously all around the closed part perimeter"
+      ],
+      "answer": 3,
+      "explanation": "The open circle at the reference-line bend is the standard all-around symbol wrapping the whole perimeter."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you always check the drawing title block to confirm ISO versus AWS standards before interpreting side symbols?",
+      "options": [
+        "Because ISO adds a dashed line that changes how other-side marks are read",
+        "Because AWS reads symbols above the line as the arrow side, not the other",
+        "Because ISO uses a circle for a fillet weld where AWS uses a triangle",
+        "Because only AWS shows both sides, while ISO always means the arrow side"
+      ],
+      "answer": 0,
+      "explanation": "Mixing ISO and AWS conventions can put a joint on the wrong side of a plate or beam."
+    },
+    {
+      "id": "q4",
+      "question": "You receive a printed PDF sheet where a critical bracket length looks slightly unclear. What should you do?",
+      "options": [
+        "Measure the printed line straight off the paper sheet using a pocket steel rule",
+        "Round the length up a little and trim the part to fit later on",
+        "Ask the designer for written clarification quoting sheet code and revision",
+        "Take the length from an earlier revision where the print is clearer"
+      ],
+      "answer": 2,
+      "explanation": "Paper prints shrink or stretch unpredictably and old revisions contain superseded dimensions; always confirm in writing."
+    },
+    {
+      "id": "q5",
+      "question": "Which title-block check prevents ordering mild steel for a project that was later updated to stainless steel?",
+      "options": [
+        "Checking the scale and the units before measuring any length on paper",
+        "Checking the latest revision table and material callout before placing orders",
+        "Checking the tolerance notes before setting up the parts for assembly",
+        "Checking the sheet number and the project name before filing the drawing"
+      ],
+      "answer": 1,
+      "explanation": "Revision tables record updated alloy grades, finishes, and changes so outdated specs are not ordered."
+    }
+  ]
+}

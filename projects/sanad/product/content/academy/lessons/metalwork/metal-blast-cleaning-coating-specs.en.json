@@ -1,0 +1,186 @@
+{
+  "minutes": 15,
+  "recap": "Earlier you explored rust converters, zinc-rich primers, alkyd enamels, and epoxy coatings and learned why sealing exposed edges matters outdoors. Even a premium epoxy fails rapidly when painted over invisible morning dew, greasy films, or smooth un-roughened mill scale. Next you will learn how to read coating data sheets, compare surface-prep methods, and spot jobs requiring specialist blast contractors.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Paint and industrial coatings do not simply glue themselves onto shiny metal—they grip microscopic peaks and valleys cut into clean dry steel. Reading the manufacturer's Technical Data Sheet (TDS) before opening a single tin tells you whether weather conditions, cleaning quality, and recoat timing will actually produce a durable shield or peel off in strips after one winter.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading coating data sheets for cleanliness, recoat, humidity, and dew point",
+      "body": "Every professional primer and industrial topcoat publishes a Technical Data Sheet (TDS). Always download or read the exact sheet for your chosen product and batch rather than guessing from an older tin. Focus on four practical sections first.\n\nFirst is surface preparation grade: it states how clean the steel must be (oil-free, loose scale removed, or blasted to uniform bright metal) and whether a rough surface profile is required for mechanical grip. Second is recoat window: the minimum wait before the next coat can go on without lifting the first, plus the maximum wait after which the surface cures too glossy and must be scuffed before recoating. Third is relative humidity limit, because trapped damp air clouds finishes and ruins adhesion or curing chemistry. Fourth is dew-point margin: invisible condensation forms whenever steel sits cooler than or close to the surrounding dew point—such as early mornings or shaded metal tanks. Always keep the steel warmed above the dew point by the exact safety margin stated on the TDS before painting."
+    },
+    {
+      "type": "text",
+      "heading": "Comparing hand prep, power-tool prep, and abrasive blasting",
+      "body": "Coating life depends more on surface cleanliness than on paint brand price. Hand-tool preparation (scrapers, wire brushes, and abrasive pads) removes loose flaking rust and peeling paint with low dust and noise, yet leaves tight dark mill scale and fine pitting untouched—making it suited to dry indoor racks or light maintenance touch-ups with forgiving primers.\n\nPower-tool preparation (wire wheels or needle scalers operated by trained users) reaches tighter patches faster, though excessive rotary wire brushing can polish bare steel shiny and actually reduce coating grip. Professional abrasive blasting propels clean angular media under compressed air inside controlled bays or containment tents, stripping mill scale, rust, and old coatings completely while leaving a crisp uniform roughness (anchor profile) ideal for zinc-rich primers, coastal gates, and industrial tanks. Never assume a multi-decade industrial warranty can be achieved over hand-brushed steel."
+    },
+    {
+      "type": "text",
+      "heading": "Industrial coating jobs requiring specialist containment and contractors",
+      "body": "Abrasive blasting and heavy two-pack epoxy or polyurethane spraying create extreme respiratory, eye, noise, static-spark, and environmental hazards. Old industrial paint may contain lead, chromates, or hazardous additives, and crystalline silica dust from ordinary sand causes irreversible lung disease—which is why professional blast shops strictly prohibit silica sand and use approved non-silica blast media inside ventilated extraction booths.\n\nWhenever a job involves large steel canopies, storage tanks, bridges, submerged metalwork, coastal frames needing full blast cleanliness, or unknown historic coatings, hire a specialist coating contractor equipped with full containment enclosures, blast-approved air-fed helmets, environmental dust recovery, moisture testing instruments, and documented film-thickness checks."
+    },
+    {
+      "type": "warning",
+      "body": "Never perform open abrasive blasting with ordinary builder's sand, which releases lethal silica dust, and never spray two-pack industrial epoxies or urethanes without specialist breathing apparatus, extraction, and containment. Suspected lead or unknown historic coatings require tested specialist abatement contractors."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four coating layers from roughened steel to topcoat",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "top", "label": "Weather-resistant topcoat", "thickness": "thin" },
+          { "id": "mid", "label": "Compatible build / barrier coat", "thickness": "medium" },
+          { "id": "prime", "label": "Zinc or adhesion primer", "thickness": "thin" },
+          { "id": "steel", "label": "Clean dry profiled steel", "thickness": "thick" }
+        ],
+        "notes": {
+          "top": "Resists sun and weather; apply within recoat window.",
+          "mid": "Builds thickness and blocks moisture and salt.",
+          "prime": "Grips roughness on clean bare metal.",
+          "steel": "Warm above dew point and free of grease."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Check the current product TDS for cleanliness grade, humidity limit, dew-point margin, and recoat window.",
+        "Match surface prep (hand, power, or professional blast) to the real service life needed.",
+        "Hire licensed containment contractors for abrasive blasting, unknown old paints, or large tanks."
+      ],
+      "bad": [
+        "Painting cold damp steel at dawn without checking invisible condensation or the dew point.",
+        "Waiting weeks past the maximum recoat window and rolling new gloss directly over cured epoxy.",
+        "Assuming hand wire-brushing rusty coastal steel matches the durability of abrasive blasting."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Dew point",
+          "original": "Dew point temperature",
+          "meaning": "The temperature at which air moisture condenses as an invisible water film onto cooler metal surfaces."
+        },
+        {
+          "term": "Recoat window",
+          "original": "Overcoating / Recoat interval",
+          "meaning": "The approved minimum and maximum wait time between coats so layers bond chemically without peeling."
+        },
+        {
+          "term": "Surface profile",
+          "original": "Anchor pattern / Surface profile",
+          "meaning": "Microscopic roughness cut into clean steel that gives primer mechanical tooth to grip tightly."
+        },
+        {
+          "term": "Technical data sheet",
+          "original": "TDS (Technical Data Sheet)",
+          "meaning": "The manufacturer's instruction sheet detailing surface prep, mixing, weather limits, and curing times."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Hand-brushed steel beside uniformly blasted profile",
+      "picture": {
+        "brief": "Close overhead daylight comparison of two clean bare mild steel test plates side by side on a dry bench: left partially hand-brushed showing shiny streaks and dark mill scale patches, right uniformly matte grey and evenly roughened from abrasive blasting.",
+        "alt": "Hand-brushed steel plate beside uniformly matte abrasive-blasted steel."
+      },
+      "caption": "Abrasive blasting removes stubborn mill scale and builds an even matte profile for long-life primers."
+    },
+    {
+      "type": "image",
+      "heading": "Morning condensation beading on shaded steel",
+      "picture": {
+        "brief": "Close angled photo at cool morning daylight showing fine glistening moisture mist and tiny condensation droplets along the shaded cool underside of a bare grey steel beam sitting outdoors above damp ground.",
+        "alt": "Fine condensation mist clinging to a shaded cool outdoor steel beam."
+      },
+      "caption": "Invisible dew-point moisture traps water beneath fresh primer and triggers early blistering."
+    }
+  ],
+  "keyPoints": [
+    "Always read the product TDS for surface cleanliness, minimum and maximum recoat windows, humidity limits, and dew-point margin.",
+    "Never paint cold shaded steel at or near the dew point—invisible moisture destroys coating adhesion instantly.",
+    "Hand prep suits light dry maintenance, whereas professional abrasive blasting creates the clean anchor profile needed outdoors or industrially.",
+    "Silica sand blasting is lethally hazardous; large structures, old suspect coatings, and industrial spraying require specialist contractors."
+  ],
+  "exercise": {
+    "title": "TDS reading sheet for an outdoor coating plan (paper only)",
+    "steps": [
+      "Pick any publicly published manufacturer Technical Data Sheet (TDS) for a metal primer or look at an empty clean paint datasheet checklist on paper.",
+      "Copy the four decision headings onto a sheet: required surface cleanliness, minimum and maximum recoat window, maximum relative humidity, and dew-point steel margin.",
+      "Write two plain sentences comparing what you can expect from hand brushing versus contracted abrasive blasting on a coastal steel gate.",
+      "Note three signs that tell you to stop and hire a specialist containment contractor before starting prep."
+    ],
+    "doneWhen": "Your sheet maps all four TDS parameters without guessing numbers and clearly separates DIY prep from contractor blasting.",
+    "safety": [
+      "Complete this exercise on paper or by reading published digital data sheets without opening solvent tins.",
+      "Never dry-blast steel with builder's sand or disturb old peeling industrial paint without testing and containment.",
+      "Keep all chemical and paint safety data sheets accessible alongside any stored product."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a coating data sheet require the steel surface to be warmer than the surrounding dew point before painting?",
+      "options": [
+        "Cool steel traps an invisible moisture film that ruins primer adhesion",
+        "Cold steel makes solvents evaporate too fast for the primer to level out",
+        "Warm steel opens its pores so that the primer can soak in more deeply",
+        "Cold steel keeps its mill scale too hard for the primer to grip"
+      ],
+      "answer": 0,
+      "explanation": "Moisture condenses onto steel near or below the dew point, trapping water under primer and causing early blistering."
+    },
+    {
+      "id": "q2",
+      "question": "What happens if you ignore the maximum recoat window on a glossy two-pack coating and apply the next coat weeks later without scuffing?",
+      "options": [
+        "The fresh coat bonds better because the old one has cured fully hard",
+        "The fresh coat softens the old one and both wrinkle up from the steel",
+        "The fresh coat may peel away cleanly because chemical bonding has closed",
+        "The fresh coat only loses some gloss but still protects the steel fully"
+      ],
+      "answer": 2,
+      "explanation": "Once the maximum window closes, the cured surface stops bonding chemically and needs mechanical scuffing per the TDS."
+    },
+    {
+      "id": "q3",
+      "question": "Which surface-prep method removes tight mill scale completely and leaves an even matte anchor profile for heavy outdoor coatings?",
+      "options": [
+        "Careful hand wire brushing and scraping after a degreasing wash",
+        "Power wire brushing until the whole surface shines evenly",
+        "Needle scaling of tight patches followed by hand sanding of edges",
+        "Professional abrasive blasting inside controlled dust containment"
+      ],
+      "answer": 3,
+      "explanation": "Controlled abrasive blasting clears tight scale and creates the uniform roughness specified for industrial coatings."
+    },
+    {
+      "id": "q4",
+      "question": "Why do professional blast shops strictly prohibit ordinary silica builder's sand as a blasting medium?",
+      "options": [
+        "Its rounded grains leave the steel too smooth for primers to grip",
+        "Fractured silica dust causes irreversible lung disease when breathed",
+        "Its grains wear out the blasting hoses and nozzles far too quickly",
+        "Its dust is heavy and quickly clogs the extraction filters of the booth"
+      ],
+      "answer": 1,
+      "explanation": "Fine crystalline silica released during sandblasting causes fatal silicosis and is banned in favour of approved media."
+    },
+    {
+      "id": "q5",
+      "question": "Where should a careful owner verify exact drying times, humidity ceilings, and required surface cleanliness before coating?",
+      "options": [
+        "Taken from the sheet of a similar primer made by the same brand",
+        "Taken from the short summary printed on an older tin of the paint",
+        "Taken from the current Technical Data Sheet of that exact product",
+        "Taken from what worked well on the last outdoor job in this climate"
+      ],
+      "answer": 2,
+      "explanation": "Each coating system has unique chemistry; only its current manufacturer TDS states accurate prep and weather limits."
+    }
+  ]
+}

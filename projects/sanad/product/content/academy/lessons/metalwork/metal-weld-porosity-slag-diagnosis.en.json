@@ -1,0 +1,211 @@
+{
+  "minutes": 16,
+  "recap": "In earlier modules you learned how to recognise common weld defects by sight on cooled steel and how MIG wire feeders and shielding gas cylinders protect a molten puddle. You also saw how stick electrodes use a dry flux coating to shield the arc and form protective slag. Now you can diagnose why pinholes, wormholes, and trapped slag form and write a clear checklist for a certified welder.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A weld that looks like a sponge or hides dark glassy seams inside the joint is much weaker than solid steel, even if it holds together when tapped lightly. Most porosity and slag defects trace back to contamination, shielding loss, or rushed cleaning rather than a mysterious machine fault. This theory-only lesson helps you read visual clues on cooled welds and record accurate notes for a qualified welder.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Linking porosity and wormholes to gas, wind, and contamination",
+      "body": "Porosity looks like scattered pinholes, tight bubble clusters, or elongated wormholes frozen into a weld face. They form when gas gets trapped before the steel solidifies, reducing load capacity and starting rust or cracks.\n\nFive common causes explain most porosity. First, wind or open fans blow away the shielding gas cloud in MIG or TIG work. Second, poor gas supply happens when a cylinder runs low, a hose leaks, or spatter clogs the torch nozzle so air enters unevenly.\n\nThird, oil, grease, wet paint, or fresh primer boils into gas under arc heat. Fourth, moisture—rainwater, morning dew, or unsealed damp stick electrodes—breaks down into hydrogen inside the puddle. Fifth, flaky rust or heavy mill scale traps moisture along the fusion edge. Scattered pores across a whole run suggest gas loss or damp rods, while a tight cluster usually marks one oily patch, a paint edge, or an unshielded start."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting trapped slag inclusions between multi-pass runs",
+      "body": "In stick and flux-cored welding, melted flux floats upward and cools into a brittle glassy crust called slag. Slag protects hot steel as it cools, but it is weak and non-metallic. A slag inclusion happens when part of that crust gets trapped inside the weld metal or corner instead of floating free.\n\nMulti-pass welds on thick plate or heavy brackets face the highest risk. Skipping chipping and wire-brushing along the toes of the first pass lets the next arc ride straight over dark residue and bury it underneath. Steep narrow grooves, sharp undercut edges, and uneven beads also pin slag before it can rise.\n\nOn cooled steel you may notice dark pockets peeking along a seam edge, glassy flecks inside a broken joint, or a narrow hollow track between beads. Often, however, slag stays completely hidden beneath a tidy cap pass. Thorough inter-pass cleaning keeps every layer fused to solid metal."
+    },
+    {
+      "type": "text",
+      "heading": "Preparing a structured fault checklist for a certified welder",
+      "body": "When a finished gate, frame, or bracket shows porous beads or suspected slag traps, guessing settings wastes material and leaves weak joints in service. Prepare a fact-based checklist on paper before the certified welder arrives to assess and re-work the joint.\n\nRecord six plain items: joint location (indoor bay, doorway, or windy yard), metal type and visible surface condition, process and consumable storage (sealed dry box versus open rack), draughts or fans crossing the bay, whether inter-pass cleaning occurred between multi-pass runs, and daylight photos next to tape markers. Never grind open, repair, or pressure-test a suspect structural weld yourself—hand the checklist and photos to the qualified fabricator to verify cylinder flow, hoses, nozzle condition, polarity, and approved consumables."
+    },
+    {
+      "type": "warning",
+      "body": "Theory and observation only: never energise a welding machine, adjust compressed gas regulators, strike an arc, or remove slag from hot steel unless formally trained and wearing full face, eye, breathing, and thermal protection. Suspect welds on railings, gates, trailer frames, racks, or pressurised items must be assessed and repaired strictly by certified welders."
+    },
+    {
+      "type": "diagram",
+      "heading": "Troubleshooting path for porosity and slag defects",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "clue", "label": "Cooled defect clue", "kind": "sensor" },
+          { "id": "gas", "label": "Shielding & draughts", "kind": "control" },
+          { "id": "clean", "label": "Surface & moisture", "kind": "part" },
+          { "id": "log", "label": "Checklist for welder", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "clue", "to": "gas", "kind": "signal" },
+          { "from": "gas", "to": "clean", "kind": "signal" },
+          { "from": "clean", "to": "log", "kind": "signal" }
+        ],
+        "notes": {
+          "clue": "Note scattered pores, cluster, or dark slag pocket.",
+          "gas": "Ask about wind, blocked nozzle, or empty cylinder.",
+          "clean": "Check rust, oil, damp rods, or uncleaned inter-pass.",
+          "log": "Hand photos and notes to a certified welder."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Logical sequence for documenting a porous or slag-trapped weld",
+      "items": [
+        "Confirm the metal is fully cooled and the work bay is isolated before stepping close to inspect.",
+        "Note the exact joint position, surrounding wind exposure, and whether any fans or open doors faced it.",
+        "Photograph the cooled weld in bright angled light so pinholes, clusters, or dark valleys appear clearly.",
+        "Record what you know about base-metal cleanliness, recent rain, paint edges, and consumable storage.",
+        "Attach the notes to a written handover checklist for a certified welder to verify machine and gas supply."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close angled daylight view of a cooled mild steel fillet weld sitting on a dry shop bench showing scattered tiny surface porosity pinholes and a narrow dark rough edge beside clean brushed bare steel.",
+            "alt": "Cooled steel weld with visible surface porosity pinholes on a dry bench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Shield outdoor work zones from cross-winds and inspect nozzles and hoses before certified startup.",
+        "Clean rust, oil, moisture, and old paint from mild steel edges and keep coated rods sealed dry.",
+        "Chip and wire-brush every pass clean down to bright steel before starting the next multi-pass bead."
+      ],
+      "bad": [
+        "Running gas-shielded MIG directly in front of a strong shop fan or across an open windy yard.",
+        "Striking over oily cutting residue, morning dew, or unsealed damp electrodes left on wet concrete.",
+        "Laying a new bead straight over cooled glassy slag crust to save a few minutes of cleaning."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Porosity",
+          "original": "Porosity / Pinholes",
+          "meaning": "Small rounded gas pockets or wormholes trapped inside a solidifying weld bead."
+        },
+        {
+          "term": "Wormhole",
+          "original": "Elongated porosity / Wormhole",
+          "meaning": "A tube-shaped gas cavity caused when escaping gas moves upward as the molten pool cools."
+        },
+        {
+          "term": "Slag inclusion",
+          "original": "Slag inclusion",
+          "meaning": "Non-metallic flux crust trapped inside or between weld passes instead of floating clear to the surface."
+        },
+        {
+          "term": "Inter-pass cleaning",
+          "original": "Inter-pass cleaning",
+          "meaning": "Removing every bit of slag, spatter, and oxide between successive beads in a multi-pass weld."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Blocked torch nozzle beside a clean nozzle",
+      "picture": {
+        "brief": "Close straight-on comparison on a dry wooden workbench of two detached unpowered MIG torch copper nozzles side by side: left clean shiny and hollow, right heavily clogged with dark rough metal spatter droplets, natural daylight.",
+        "alt": "Clean detached MIG nozzle beside one clogged heavily with dark spatter."
+      },
+      "caption": "Heavy spatter blocks smooth shielding gas flow, pulling outside air into the molten pool."
+    },
+    {
+      "type": "image",
+      "heading": "Buried slag crust edge on a multi-pass plate",
+      "picture": {
+        "brief": "Close side-angle macro photo of a cooled thick bare mild steel multi-pass test plate resting on a dry bench, showing a dark glassy slag seam pinched inside the valley between two uneven parallel weld beads, daylight.",
+        "alt": "Dark glassy slag line trapped inside the groove between two weld beads."
+      },
+      "caption": "Unremoved crust trapped along a bead valley turns into a weak hidden pocket under the next layer."
+    }
+  ],
+  "keyPoints": [
+    "Scattered porosity points to shielding gas loss, cross-winds, a blocked nozzle, or damp consumables; tight clusters often mark local oil, rust, or paint.",
+    "Slag inclusions happen when glassy flux residue is not cleaned out before the next pass or gets trapped inside tight sharp bead valleys.",
+    "Hidden internal porosity and buried slag reduce load capacity and start cracks even when a cooled weld cap looks tidy.",
+    "Document site conditions, storage, cleanliness, and photos in a clear checklist for a certified welder to verify settings and equipment."
+  ],
+  "exercise": {
+    "title": "Porosity and slag handover checklist (paper only)",
+    "steps": [
+      "On a clean sheet of paper, draw a two-column table with symptom patterns on the left (scattered pores, tight pinhole cluster, trapped glassy seam) and likely root causes on the right.",
+      "List the six site details you should record before calling a certified welder: wind exposure, metal condition, process and storage, draughts, inter-pass cleaning, and cooled photos.",
+      "Write two plain sentences explaining why painting over visible surface pinholes on a gate frame hides a safety fault instead of solving it.",
+      "Add one short note stating which gas, hose, and consumable checks belong only to the qualified welder during inspection."
+    ],
+    "doneWhen": "Your table links each visual defect to its real causes and forms a complete six-item handover checklist.",
+    "safety": [
+      "Finish this exercise on paper away from active bays, compressed cylinders, and power cables.",
+      "Stay well clear of hot steel, flying slag chips, and unshielded welding arcs.",
+      "Do not open gas valves, swap torch tips, or chip welds without formal training and eye protection."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A gas-shielded weld shows scattered pinholes evenly along its whole length outdoors. Which cause should a checklist flag first?",
+      "options": [
+        "One small oily patch left on the steel close to the start of the joint",
+        "An earth clamp that was fixed over paint at the far end of the same frame",
+        "Wind or a blocked nozzle blowing or disrupting the shielding gas envelope",
+        "Cold outdoor air that made the finished bead cool down much too quickly"
+      ],
+      "answer": 2,
+      "explanation": "Continuous gas loss from wind, low cylinder pressure, leaks, or a choked nozzle creates porosity along the full run."
+    },
+    {
+      "id": "q2",
+      "question": "How does a tight local cluster of pores usually differ in cause from porosity spread across every bead?",
+      "options": [
+        "It often marks one spot of oil, paint, dampness, or an unshielded arc start",
+        "It shows that the cylinder ran empty before that joint had been finished",
+        "It shows that the whole bead was moved along too fast from start to end",
+        "It shows that a fan was blowing across the joint during the entire run"
+      ],
+      "answer": 0,
+      "explanation": "Local contamination—a patch of oil, trapped moisture, or paint edge—boils gas briefly right at that spot."
+    },
+    {
+      "id": "q3",
+      "question": "During a multi-pass stick weld, what makes a slag inclusion most likely inside the joint?",
+      "options": [
+        "Letting the first pass cool down fully before the next pass is started",
+        "Brushing the first pass so bright that the next one has nothing to grip",
+        "Using very dry rods, since a dry coating makes more slag than a damp one",
+        "Laying the next bead over unremoved glassy crust tucked along the bead toe"
+      ],
+      "answer": 3,
+      "explanation": "Any unremoved flux crust left in grooves or along bead edges gets buried inside the new molten layer as a weak pocket."
+    },
+    {
+      "id": "q4",
+      "question": "Why does heavy spatter jammed inside a MIG torch nozzle cause porosity even when the gas cylinder is full?",
+      "options": [
+        "It heats the shielding gas so much that the gas itself forms bubbles",
+        "It disturbs smooth gas flow so outside air mixes into the arc zone",
+        "It slows down the wire, and a slow wire always leaves empty pockets",
+        "It narrows the opening, so too much gas is pressed into the puddle"
+      ],
+      "answer": 1,
+      "explanation": "Clogged nozzles create turbulent or uneven gas flow, drawing oxygen and nitrogen into the weld pool."
+    },
+    {
+      "id": "q5",
+      "question": "What should you do when you notice porous beads on a cooled steel balcony gate frame?",
+      "options": [
+        "Fill the pinholes with metal filler and repaint so that no water can get in",
+        "Tap the bead with a hammer and keep using the gate as long as it rings solid",
+        "Document photos and site clues in a checklist for a certified welder to assess",
+        "Grind the porous part flat and check again whether any holes are still visible"
+      ],
+      "answer": 2,
+      "explanation": "Porosity hides lost internal strength and cannot be fixed by paint or guesswork; a certified welder must assess and repair it."
+    }
+  ]
+}

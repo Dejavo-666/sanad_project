@@ -1,0 +1,185 @@
+{
+  "minutes": 14,
+  "recap": "In earlier modules you identified mandatory guards, side handles, and undamaged discs on power tools, spotted external faults on welders, and learned when to take damaged machines out of service. Turning those individual checks into dated written records stops faults slipping between different users. Now you will organise routine inspection logs, conceptual lock-out and tag-out steps, and repair referrals.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A cracked grinder cord, a missing saw guard, or a stiff gas hose rarely breaks on its very first shift—it worsens quietly until someone else grabs it in a hurry. Keeping a plain dated maintenance log alongside clear out-of-service tags stops damaged gear from quietly re-entering work and proves who inspected every tool and when.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Organising routine visual checks across guards, cables, hoses, and discs",
+      "body": "Routine inspections work best when grouped by tool family on a short laminated card beside the rack—always carried out with power disconnected and gas valves closed. For angle grinders and hand power tools, inspect five items: firmly mounted safety guard, fitted side handle, intact trigger release (never taped down), undamaged mains cord and plug strain relief, and clean undamaged discs or wheels (remembering that many resin-bonded wheels carry an expiry date printed on the centre ring, whereas vitrified wheels usually do not).\n\nFor stationary saws and drill presses, check emergency stop buttons, hinged guards, chuck keys removed, vise jaw grip, and floor clearance. For welding units and gas sets, examine rubber lead jackets, tight earth return clamps, dry twist-lock sockets, clear cooling vents, and intact gas hoses with flashback arrestors where fitted—checking regulators and hoses the way the maker describes and never putting oil, grease, or oily mixtures on them."
+    },
+    {
+      "type": "text",
+      "heading": "Applying lock-out and tag-out conceptually so damaged gear stays unused",
+      "body": "Simply setting a faulty grinder back on a lower shelf with a casual verbal warning ('do not use that one') guarantees someone else will plug it straight in tomorrow. Lock-out and tag-out (LOTO) closes that gap in five plain conceptual steps. First, stop the machine and wait until every moving part rests completely still. Second, isolate its energy source—unplugging portable cords or shutting off the dedicated switch or valve.\n\nThird, apply a physical lockout clasp or locked cabinet barrier wherever fitted so nobody can re-energise the tool accidentally, and attach a bright durable out-of-service tag listing date, tool code, visible fault, and inspector name. Fourth, confirm zero energy or stored risk remains (leaving internal repair strictly to authorised pros). Fifth, never remove another person's lock or tag—only the authorised repair technician clears the lock once formal repair and testing finish."
+    },
+    {
+      "type": "text",
+      "heading": "Dated equipment logs and authorised service boundaries",
+      "body": "A simple bound logbook or spreadsheet turns scattered tags into a trustworthy maintenance history. Record six columns for every asset: unique tool code, inspection date, inspector name, pass or fail tick, exact fault observed, and action path (returned to rack versus sent for authorised service). Review the log regularly to catch repeat patterns—such as the same grinder cord tearing from sharp bench edges or a specific welder overheating weekly.\n\nDefine clear service limits inside the front cover: operators may clean external dust, replace approved consumables, and record visual faults. Electrical cord replacements, internal inverter boards, safety switches, gas regulators, and damaged stationary guards strictly belong to licensed electricians or authorised service centres."
+    },
+    {
+      "type": "warning",
+      "body": "Never bypass safety guards, tape trigger switches on, remove another person's out-of-service lock or tag, or patch damaged mains cords and gas hoses yourself. Internal machine repairs, plug changes, and regulator servicing belong strictly to authorised technicians and licensed electricians."
+    },
+    {
+      "type": "diagram",
+      "heading": "Conceptual lock-out and tag-out workflow",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "stop", "label": "Stop & full standstill" },
+          { "id": "iso", "label": "Unplug / isolate supply" },
+          { "id": "lock", "label": "Lock & dated fault tag" },
+          { "id": "log", "label": "Log & authorised repair" }
+        ],
+        "notes": {
+          "stop": "Wait for blades, discs, and fans to halt.",
+          "iso": "Separate cord, breaker, or cylinder valve.",
+          "lock": "Record tool code, date, fault, and name.",
+          "log": "Only authorised service clears tag after fix."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Attach a durable dated out-of-service tag and isolate damaged gear physically inside locked storage.",
+        "Log asset code, date, inspector name, pass/fail result, fault note, and service referral cleanly.",
+        "Check resin-bonded abrasive discs for cracks, damp storage, and printed expiry dates before use."
+      ],
+      "bad": [
+        "Leaving a faulty power saw unplugged on the regular rack with only a verbal note to coworkers.",
+        "Using resin-bonded cutting discs past expiry date or running grinders without fitted side handles.",
+        "Pulling someone else's warning tag off an idle machine because it looks fine from outside."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Lock-out / tag-out",
+          "original": "LOTO (Lock-out / Tag-out)",
+          "meaning": "Physically isolating faulty equipment and attaching a warning tag so nobody starts it before repair."
+        },
+        {
+          "term": "Asset code",
+          "original": "Equipment ID / Asset code",
+          "meaning": "A unique short tag distinguishing each grinder, saw, or welder inside the workshop inspection log."
+        },
+        {
+          "term": "Resin-bonded disc",
+          "original": "Resin-bonded abrasive wheel",
+          "meaning": "Thin organic-bonded cutting or grinding wheels, many of which carry an expiry date printed on the ring."
+        },
+        {
+          "term": "Authorised service",
+          "original": "Authorised service centre",
+          "meaning": "A maker-approved technician or licensed electrician certified to repair and test internal machine faults."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Out-of-service red padlock and blank tag on a cord",
+      "picture": {
+        "brief": "Close daylight photo on a clean dry workbench showing an unplugged black power-tool plug sealed inside a red plastic lockout clasp with a small brass padlock and a plain blank yellow plastic warning tag attached neatly.",
+        "alt": "Unplugged tool cord secured with a red lockout clasp, padlock, and blank tag."
+      },
+      "caption": "Physical isolation paired with a dated tag prevents accidental plug-in during the next shift."
+    },
+    {
+      "type": "image",
+      "heading": "Bound inspection logbook beside tidy unplugged hand tools",
+      "picture": {
+        "brief": "Overhead tidy daylight flat lay on a light wooden desk displaying an open plain blank lined logbook, ballpoint pen, stainless ruler, and a small dry unplugged grinder lying cleanly behind with guard fitted.",
+        "alt": "Open lined inspection logbook and pen beside a clean unplugged angle grinder."
+      },
+      "caption": "Dated written logs trace repeat wear and confirm authorised repairs before tools return to service."
+    }
+  ],
+  "keyPoints": [
+    "Group routine visual inspections by tool family—guards, cords, switches, leads, hoses, and abrasive disc condition or expiry.",
+    "Always pair physical isolation with a durable out-of-service lock and tag rather than relying on casual verbal warnings.",
+    "Never remove another person's warning tag; only an authorised technician releases gear once repairs and testing pass.",
+    "Maintain a six-column dated logbook separating routine visual checks from licensed electrical and internal repairs."
+  ],
+  "exercise": {
+    "title": "Six-column tool inspection log template (paper only)",
+    "steps": [
+      "Draw a six-column maintenance log sheet on paper: asset code, inspection date, inspector name, pass/fail, fault noted, and action taken.",
+      "Fill in three sample fictional entries: one passing bench drill press, one unplugged grinder with a cracked mains cord tagged for electrician repair, and one resin-bonded disc box past its expiry date set aside.",
+      "Write two plain sentences explaining why a verbal warning on a shared rack fails compared with lock-out and tag-out.",
+      "Note which checks belong inside routine operator inspection versus authorised repair centres."
+    ],
+    "doneWhen": "Your six-column log captures all three example rows cleanly and enforces strict lock-out/tag-out boundaries.",
+    "safety": [
+      "Complete this template purely on paper away from energised sockets, rotating discs, and gas hoses.",
+      "Do not test faulty switches or damaged power leads by plugging them back in to see what happens.",
+      "Leave all electrical, guard-replacement, and regulator repairs strictly to authorised technicians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What makes a physical lock-out clasp and dated warning tag far safer than simply telling coworkers 'do not use that saw'?",
+      "options": [
+        "It prevents the next shift from accidentally energising the faulty machine",
+        "It proves that the fault has been repaired before the next shift starts",
+        "It lets coworkers use the machine carefully until the technician comes",
+        "It moves responsibility for the repair to whoever uses the machine next"
+      ],
+      "answer": 0,
+      "explanation": "Verbal warnings are easily missed across shifts; physical isolation and tags stop accidental start-up until repair."
+    },
+    {
+      "id": "q2",
+      "question": "Which statement accurately describes expiry dates on abrasive grinding and cutting discs?",
+      "options": [
+        "Wheels of any type stay good for years if they are stored flat and dry",
+        "Vitrified wheels carry an expiry date, while resin-bonded ones do not",
+        "Many resin-bonded wheels carry an expiry date; vitrified usually do not",
+        "The printed date only shows when the warranty ends, not when to stop"
+      ],
+      "answer": 2,
+      "explanation": "Organic resin bonds degrade over time, so many resin-bonded discs display expiry dates that must be checked."
+    },
+    {
+      "id": "q3",
+      "question": "Who is allowed to remove a lock-out clasp and out-of-service tag from a damaged welding machine?",
+      "options": [
+        "Any trained operator once the machine starts and runs normally",
+        "Only the authorised repair technician after formal checks pass",
+        "The shift supervisor after looking over the case and cables",
+        "Whoever needs the machine next, if the tag is over a week old"
+      ],
+      "answer": 1,
+      "explanation": "Removing someone else's safety tag risks severe injury; only the authorised technician clears it after formal verification."
+    },
+    {
+      "id": "q4",
+      "question": "Which job belongs strictly inside an authorised service centre or with a licensed electrician rather than routine operator care?",
+      "options": [
+        "Fitting a new approved cutting disc with the tool unplugged",
+        "Cleaning dust off the outer vents of an unplugged machine",
+        "Tagging a tool with a cracked handle and noting it in the log",
+        "Replacing a split mains cord or an internal inverter board"
+      ],
+      "answer": 3,
+      "explanation": "Mains cords, switches, internal electronics, and regulators require certified technicians and electrical safety testing."
+    },
+    {
+      "id": "q5",
+      "question": "What extra benefit comes from reviewing a dated equipment logbook regularly over several months?",
+      "options": [
+        "It allows the daily visual checks to be skipped for good tools",
+        "It reveals repeat wear patterns across tools and benches",
+        "It shows which damaged tools are still safe for light work",
+        "It replaces the service centre's test after a repair"
+      ],
+      "answer": 1,
+      "explanation": "Trends in dated logs show underlying layout problems so teams fix root causes instead of just replacing cords."
+    }
+  ]
+}

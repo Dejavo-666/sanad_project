@@ -1,0 +1,191 @@
+{
+  "minutes": 16,
+  "recap": "In the previous lesson you compared lack of fusion, cold lap, undercut, and burn-through and saw why grinding cannot hide internal flaws. Earlier in the course you also learned to distinguish mild steel from other common metals using visual and magnet clues. Now you can recognise why cast iron, high-carbon steel, and restrained or damp joints crack and which broken parts must never receive hobby repairs.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A crack in metal is far worse than an ugly bead—it keeps growing quietly every time a gate swings, a trailer hits a pothole, or a hook lifts weight. Mild steel tolerates ordinary fabrication fairly well, yet cast housings, hardened tools, and thick restrained frames can shatter unexpectedly when cooled fast or exposed to hydrogen. Knowing material limits keeps you from ordering an unsafe repair.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Distinguishing mild steel, cast iron, high-carbon steel, and hardened parts",
+      "body": "Before anyone even considers repairing a cracked bracket or housing, confirm what metal it is. Mild steel (low-carbon steel) bends rather than snapping cleanly; you see it in everyday gate tubing, flat bar, angles, and light brackets. It generally tolerates ordinary fabrication well under approved procedures.\n\nCast iron behaves very differently. Used in engine blocks, pump bodies, heavy vice jaws, ornate heritage castings, and machine bases, it shows a rough dimpled sand-cast skin and a dull grey granular fracture face when broken. It contains high carbon and graphite flakes, making it brittle—it cannot stretch safely when a hot weld pulls tight.\n\nHigh-carbon and hardened tool steels appear in trailer springs, mower blades, chisels, crowbars, hammers, and high-grade bolts. Unlike mild steel, they are heat-treated for hardness and edge retention. Heating them locally turns the neighbouring zone glass-hard and prone to sudden brittle snapping under shock."
+    },
+    {
+      "type": "text",
+      "heading": "How rapid cooling, restraint, and hydrogen trigger weld cracks",
+      "body": "Cracks generally fall into two families: hot cracking and cold cracking. Hot cracking splits down the centre of the bead while the metal is still cooling and partly liquid—often triggered when thick steel pulls sharply apart (restraint) across a deep narrow weld, or when sulphur, zinc, oil, or copper contaminates the pool.\n\nCold cracking—often called delayed or hydrogen cracking—is sneakier because the joint can look perfect when cooled, only to snap silently hours or even days later. Three conditions combine to trigger it: brittle hard grain structure formed by rapid cooling (such as welding cold thick steel or pouring water on a hot joint), tight internal stress from clamped or rigid heavy sections (restraint), and hydrogen absorbed from damp electrodes, workshop humidity, rust, or greasy edges.\n\nThat explains why coded fabricators never quench glowing structural steel in cold water buckets and why they follow written procedure sheets specifying dry heated consumables, controlled warming before welding, and slow insulated cooling afterward."
+    },
+    {
+      "type": "text",
+      "heading": "Parts that must be replaced or referred to specialists",
+      "body": "Knowing when to say no separates responsible craft from dangerous guesswork. Never ask a general workshop to patch a cracked vehicle axle, steering arm, suspension link, trailer drawbar, tow hitch, lifting eye, chain hook, crane lug, or high-stress cast housing. A hidden crack running past a rough patch weld on any moving or overhead item can fail suddenly with fatal consequences.\n\nFor cracked cast-iron machine bases, pump bodies, or specialist alloy parts, talk to a qualified specialist foundry or coded welding shop that can confirm whether brazing, controlled preheat procedures, or full replacement is safest. For certified trailer, axle, and lifting hardware, replacement with a documented new part—never a patch weld—is almost always the only approved path."
+    },
+    {
+      "type": "warning",
+      "body": "Stop immediately if you see any hairline crack spreading from a bead, bolt hole, hinge pin, axle, drawbar, lifting ring, or cast vice body. Never dip hot welded steel in water, never strike or load cracked lifting gear, and refer every safety-critical fracture to a qualified engineer or certified specialist."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three conditions that combine to cause cold cracking",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "cool", "label": "Rapid cooling & alloy", "kind": "source" },
+          { "id": "stress", "label": "Rigid joint restraint", "kind": "control" },
+          { "id": "hydro", "label": "Moisture / hydrogen", "kind": "sensor" },
+          { "id": "crack", "label": "Delayed cold crack", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "cool", "to": "crack", "kind": "mechanical" },
+          { "from": "stress", "to": "crack", "kind": "mechanical" },
+          { "from": "hydro", "to": "crack", "kind": "signal" }
+        ],
+        "notes": {
+          "cool": "Quenching or high-carbon metal turns brittle.",
+          "stress": "Thick clamped parts pull hard as metal shrinks.",
+          "hydro": "Damp rods, rust, or oil feed trapped hydrogen.",
+          "crack": "Can appear hours or days after cooling."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Verify whether a broken part is mild steel, cast iron, or hardened tool steel before planning action.",
+        "Allow finished joints to cool calmly in dry air and insist on sealed dry consumables.",
+        "Replace cracked axles, drawbars, springs, and lifting hooks instead of ordering patch repairs."
+      ],
+      "bad": [
+        "Assuming every grey magnetic piece behaves like ordinary mild steel tubing.",
+        "Dunking hot finished steel into a water bucket to speed up inspection or painting.",
+        "Asking a local garage to patch-weld a cracked cast vice jaw, leaf spring, or tow eye."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Hot cracking",
+          "original": "Solidification / Hot cracking",
+          "meaning": "A split opening along the bead centre while metal is still freezing, driven by high pull stress or impurities."
+        },
+        {
+          "term": "Cold cracking",
+          "original": "Hydrogen / Delayed cracking",
+          "meaning": "A crack forming hours or days after cooling from hydrogen, brittle hardened steel, and joint restraint."
+        },
+        {
+          "term": "Restraint",
+          "original": "Joint restraint",
+          "meaning": "Resistance from thick shapes or heavy clamps preventing a cooling weld from shrinking freely."
+        },
+        {
+          "term": "Cast iron",
+          "original": "Cast iron",
+          "meaning": "High-carbon poured iron with a rough sand-cast skin and brittle granular break that resists ordinary repair."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Rough granular fracture on broken cast iron",
+      "picture": {
+        "brief": "Close overhead daylight photo on a clean dry bench comparing a smooth bent mild steel bar beside a snapped grey cast-iron bracket fragment showing rough dimpled outer skin and matte granular grey fracture face.",
+        "alt": "Bent mild steel bar compared with a brittle snapped cast-iron piece."
+      },
+      "caption": "Unlike mild steel that bends visibly before tearing, cast iron snaps cleanly with a dull grainy face."
+    },
+    {
+      "type": "image",
+      "heading": "Centreline hot crack along a thick weld bead",
+      "picture": {
+        "brief": "Extreme close angled view of a cooled heavy bare mild steel weld bead on a thick plate resting on a dry shop table showing a jagged narrow dark crack running right down the middle of the bead crown, bright daylight.",
+        "alt": "Narrow jagged crack splitting straight down the centre of a cooled weld."
+      },
+      "caption": "High shrinkage tension and contamination can split the centre of a bead as the metal cools."
+    }
+  ],
+  "keyPoints": [
+    "Mild steel bends under overload, while cast iron and hardened high-carbon steels crack brittlely under welding heat.",
+    "Hot cracks open during freezing from pull stress or contaminants; cold cracks appear hours or days later from rapid cooling, restraint, and hydrogen.",
+    "Never quench hot welded steel in water, and keep dampness, rust, and grease away from critical seams.",
+    "Always replace or refer cracked axles, drawbars, springs, lifting eyes, and cast housings rather than accepting patch fixes."
+  ],
+  "exercise": {
+    "title": "Material risk and replacement decision card (paper only)",
+    "steps": [
+      "Draw a three-column decision table on paper for four everyday broken items: a mild steel garden gate slat, a cast-iron bench vice jaw, a trailer drawbar tongue, and a lifting chain eye.",
+      "In column two, record the likely metal family (mild steel, cast iron, or hardened/critical alloy) and visual clue.",
+      "In column three, write the safe action: certified repair only, specialist evaluation, or full replacement.",
+      "List the three combined triggers of delayed cold cracking in one short sentence below your table."
+    ],
+    "doneWhen": "Each broken item is assigned its correct material clue and safe referral or replacement path.",
+    "safety": [
+      "Perform this review strictly on paper; keep broken heavy items braced safely away from walkways.",
+      "Never test a cracked lifting eye, drawbar, or vice jaw by placing weight or clamp pressure on it.",
+      "Leave all fracture assessment on vehicles and load gear strictly to qualified engineers."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which three conditions combine to cause delayed cold cracking hours or even days after a weld cools?",
+      "options": [
+        "Rapid cooling, rigid joint restraint, and trapped hydrogen",
+        "Slow cooling, a wide joint gap, and paint left on the edges",
+        "Low heat, very dry rods, and thin plates that bend easily",
+        "Too much heat, a long arc, and shielding gas lost in wind"
+      ],
+      "answer": 0,
+      "explanation": "Hydrogen from dampness or rust enters brittle cooled grain under tight shrinkage stress and triggers delayed cracks."
+    },
+    {
+      "id": "q2",
+      "question": "A broken heavy workshop vice jaw shows a rough dimpled skin and a dull grey grainy snap face. What material is it likely made from?",
+      "options": [
+        "Mild steel that has turned brittle after many years of rust",
+        "Hardened tool steel ground too thin at the corner",
+        "Brittle cast iron that cannot stretch when a weld shrinks",
+        "Stainless steel that lost its shine through heavy daily use"
+      ],
+      "answer": 2,
+      "explanation": "Rough sand-cast skin and a matte granular snap indicate cast iron, whose high carbon and graphite make it brittle."
+    },
+    {
+      "id": "q3",
+      "question": "Why should hot welded steel never be plunged straight into a bucket of cold water to save waiting time?",
+      "options": [
+        "Cold water softens the steel, so the joint bends under its first load",
+        "Rapid quenching hardens grains and creates crack-causing stresses",
+        "Cold water gets into the bead and starts to rust it from the inside",
+        "Cold water leaves a film on the steel that no later paint can stick to"
+      ],
+      "answer": 1,
+      "explanation": "Sudden quenching creates brittle hardened metal and extreme internal shrinkage tension that sparks delayed cracking."
+    },
+    {
+      "id": "q4",
+      "question": "A hairline crack appears across a steel trailer drawbar behind the tow coupling. What is the safest course of action?",
+      "options": [
+        "Grind the crack out and have a general garage weld a plate over it",
+        "Drill a small hole at each end of the crack and then paint over it",
+        "Tow light loads only and measure the crack again after each journey",
+        "Withdraw it from service for specialist review or full replacement"
+      ],
+      "answer": 3,
+      "explanation": "Cracked axles, drawbars, and lifting eyes are life-safety parts that must be withdrawn and replaced or engineered properly."
+    },
+    {
+      "id": "q5",
+      "question": "What distinguishes hot cracking from cold cracking on a steel seam?",
+      "options": [
+        "Hot cracks come from summer heat; cold cracks come from winter frost",
+        "Hot cracks stay on the surface; cold cracks are always hidden inside",
+        "Hot cracks weaken the joint; cold cracks only spoil the way it looks",
+        "Hot cracks open during freezing; cold cracks can appear hours later"
+      ],
+      "answer": 3,
+      "explanation": "Solidification (hot) cracking splits the seam as it freezes, while hydrogen (cold) cracking often appears well after cooling."
+    }
+  ]
+}
