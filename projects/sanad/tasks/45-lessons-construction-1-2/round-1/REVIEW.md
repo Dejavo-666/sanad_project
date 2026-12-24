@@ -24,8 +24,8 @@ pull request's head `49fcdc0` merged with main, no helper.
 
 ## Findings and fixes (all made in this review)
 1. Quiz rule: all 780 wrong options (English and Arabic counted separately) are now real beginner mistakes. The right
-   answers no longer sit in one repeating order, and their length does not give them away. Three questions that named
-   their own answer were rewritten.
+   answers no longer sit in one repeating order, and their length does not give them away. Five questions were reworded, some
+   because they named their own answer.
 2. Eye splash (safety): the lesson now says at least 20 minutes under clean running water, and why a short rinse, rubbing
    or covering the eye is wrong.
 3. Asbestos and lead (safety): old textured ceilings, boards and joint compound may contain asbestos, which nobody can
