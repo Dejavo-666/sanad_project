@@ -72,9 +72,18 @@ vi.mock('next/navigation', () => ({
   },
 }));
 
+vi.mock('next/headers', () => ({
+  headers: async () => new Headers({ 'x-real-ip': state.addressKey }),
+}));
+
 vi.mock('@/server/rate-limit', () => ({
-  getClientAddressKey: () => state.addressKey,
-  rateLimit: async (key: string, limit: number, windowSeconds: number) => {
+  addressRateLimit: async (
+    name: string,
+    limit: number,
+    windowSeconds: number,
+    options: { headers?: Headers },
+  ) => {
+    const key = `${name}:${options.headers?.get('x-real-ip')}`;
     state.rateLimitCalls.push({ key, limit, windowSeconds });
     return {
       allowed: state.allowed,

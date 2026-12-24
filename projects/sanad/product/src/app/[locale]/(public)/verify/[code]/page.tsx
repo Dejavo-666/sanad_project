@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui';
+import { headers } from 'next/headers';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -10,7 +11,7 @@ import {
   SKILLS_VERIFY_RATE_LIMIT,
   SKILLS_VERIFY_WINDOW_SECONDS,
 } from '@/modules/skills/types';
-import { getClientAddressKey, rateLimit } from '@/server/rate-limit';
+import { addressRateLimit } from '@/server/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,10 +29,11 @@ export default async function VerifyCertificatePage({
   setRequestLocale(locale);
   const pageLocale = locale as LocaleCode;
 
-  const limit = await rateLimit(
-    `skills-verify:${getClientAddressKey()}`,
+  const limit = await addressRateLimit(
+    'skills-verify',
     SKILLS_VERIFY_RATE_LIMIT,
     SKILLS_VERIFY_WINDOW_SECONDS,
+    { headers: await headers() },
   );
   if (!limit.allowed) {
     notFound();
