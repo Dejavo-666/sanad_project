@@ -244,3 +244,5 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - Give every page its own browser title, and check it with a test that opens every page. [28]
 - Check text at 200% on every page, not on a few chosen ones. [28]
 - Do not cure one layout problem with a rule for the whole page; fix the component. [28]
+- When the AI cannot be asked (limit, budget, failure), keep the stricter safety level it gave earlier; only a new answer may lower it. Test the second assessment, not only the first. [28]
+- A name in a guide must be on a screen, not only in a message file: unused texts look right in a test. Follow the guide on the running app as a new, ordinary user, not as an administrator. [28]
