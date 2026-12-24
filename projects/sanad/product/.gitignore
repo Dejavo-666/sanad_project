@@ -8,3 +8,7 @@ playwright-report
 next-env.d.ts
 *.tsbuildinfo
 .env
+backups/
+# local probes from development (never shipped)
+public/icons/*-test.txt
+src/app/apple-icon.tsx
