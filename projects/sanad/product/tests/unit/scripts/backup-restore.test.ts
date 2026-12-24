@@ -13,6 +13,7 @@ import {
 } from '../../../scripts/lib/backup-format';
 import {
   assertEnoughDiskSpace,
+  isPathInside,
   runBackup,
 } from '../../../scripts/lib/backup';
 import { RestoreCancelledError, runRestore } from '../../../scripts/lib/restore';
@@ -240,6 +241,120 @@ describe('backup and restore', () => {
     const links = await db.select().from(schema.projectDocuments);
     expect(links.map((l) => l.id)).toEqual(['pd-1']);
     await closeDb();
+  });
+
+  it('takes the files of the database as they are after it was closed, and refuses an empty data folder', async () => {
+    const base = makeBase();
+    bases.push(base);
+    const dataDir = path.join(base, 'data');
+    await seedRealData(dataDir);
+    const backupDir = path.join(base, 'backup');
+    const result = await runBackup({
+      cwd: PRODUCT_ROOT,
+      dataDir,
+      targetDir: backupDir,
+      requireDatabase: true,
+    });
+    for (const file of result.manifest.files) {
+      const source = path.join(dataDir, ...file.path.split('/'));
+      expect(await sha256File(source), file.path).toBe(file.sha256);
+    }
+    if (process.platform !== 'win32') {
+      expect(fs.statSync(backupDir).mode & 0o077).toBe(0);
+    }
+
+    const emptyDir = path.join(base, 'never-started');
+    fs.mkdirSync(path.join(emptyDir, 'files'), { recursive: true });
+    const emptyTarget = path.join(base, 'empty-backup');
+    await expect(
+      runBackup({
+        cwd: PRODUCT_ROOT,
+        dataDir: emptyDir,
+        targetDir: emptyTarget,
+        requireDatabase: true,
+      }),
+    ).rejects.toThrow(/No Sanad database was found/);
+    expect(fs.existsSync(emptyTarget)).toBe(false);
+  });
+
+  it('stops when a file changes while it is being copied', async () => {
+    const base = makeBase();
+    bases.push(base);
+    const dataDir = path.join(base, 'data');
+    fs.mkdirSync(path.join(dataDir, 'files'), { recursive: true });
+    fs.writeFileSync(path.join(dataDir, 'files', 'a.txt'), 'first');
+    const backupDir = path.join(base, 'backup');
+    await expect(
+      runBackup({
+        cwd: PRODUCT_ROOT,
+        dataDir,
+        targetDir: backupDir,
+        hooks: {
+          onStep: (step) => {
+            if (step === 'copy:files/a.txt') {
+              fs.writeFileSync(path.join(dataDir, 'files', 'b.txt'), 'new');
+            }
+          },
+        },
+      }),
+    ).rejects.toThrow(/data changed while/i);
+    expect(fs.existsSync(backupDir)).toBe(false);
+    expect(fs.existsSync(`${backupDir}.partial`)).toBe(false);
+  });
+
+  it('refuses a backup that would open as an empty Sanad', async () => {
+    const base = makeBase();
+    bases.push(base);
+    const { dataDir, backupDir } = await makeSimpleBackup(base);
+    const refuse = async (
+      dir: string,
+      databaseUrl: string | null,
+      pattern: RegExp,
+    ): Promise<void> => {
+      await expect(
+        runRestore({ cwd: PRODUCT_ROOT, dataDir, backupDir: dir, databaseUrl, yes: true }),
+      ).rejects.toThrow(pattern);
+      expect(
+        fs.readFileSync(path.join(dataDir, 'files', 'present-marker.txt'), 'utf8'),
+      ).toBe('present');
+    };
+    await refuse(backupDir, null, /has no database in it/);
+    await refuse(backupDir, 'postgres://example.invalid/sanad', /Remove DATABASE_URL/);
+    const postgres = copyBackup(backupDir, path.join(base, 'postgres'));
+    editManifest(postgres, (manifest) => {
+      manifest.database = 'postgres';
+    });
+    await refuse(postgres, null, /made with a PostgreSQL database/);
+  });
+
+  it('restores onto a computer that has no data yet and keeps no lock behind', async () => {
+    const base = makeBase();
+    bases.push(base);
+    const { dataDir, backupDir } = await makeSimpleBackup(base);
+    const first = await runRestore({ cwd: PRODUCT_ROOT, dataDir, backupDir, yes: true });
+    expect(first.oldDataDir).not.toBeNull();
+    expect(fs.existsSync(path.join(first.oldDataDir as string, 'db.lock'))).toBe(false);
+    expect(fs.existsSync(path.join(dataDir, 'db.lock'))).toBe(false);
+
+    const freshDir = path.join(base, 'new computer', 'data');
+    const fresh = await runRestore({
+      cwd: PRODUCT_ROOT,
+      dataDir: freshDir,
+      backupDir,
+      yes: true,
+    });
+    expect(fresh.oldDataDir).toBeNull();
+    expect(fs.readdirSync(path.dirname(freshDir))).toEqual(['data']);
+    expect(fs.readFileSync(path.join(freshDir, 'files', 'keep.txt'), 'utf8')).toBe(
+      'keep this file',
+    );
+  });
+
+  it('knows a folder inside the data folder from one that only starts with two dots', () => {
+    expect(isPathInside('/data/sanad', '/data/sanad/backup')).toBe(true);
+    expect(isPathInside('/data/sanad', '/data/sanad/..backup')).toBe(true);
+    expect(isPathInside('/data/sanad', '/data/sanad-backup')).toBe(false);
+    expect(isPathInside('/data/sanad', '/data')).toBe(false);
   });
 
   it('refuses every damaged backup before touching the present data', async () => {

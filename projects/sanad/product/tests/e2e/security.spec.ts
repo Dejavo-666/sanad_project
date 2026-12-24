@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import { gzipSync } from 'node:zlib';
 import type { ChildProcess } from 'node:child_process';
-import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { expect, test, type BrowserContext } from '@playwright/test';
 import {
   HARDENING_ACCOUNTS,
   HARDENING_ORIGIN,
@@ -15,19 +15,28 @@ import {
   startHardeningServer,
   stopHardeningServer,
   waitForHardeningHealth,
-  type HardeningRole,
   type HardeningSeeds,
 } from './hardening-helpers';
-import { getPageList } from './page-list';
-
-const CSP_MESSAGE_PATTERN =
-  /content security policy|securitypolicyviolation|refused to (load|execute|evaluate|apply|connect|frame|run|behave)|csp/i;
+import { cspViolations, watchCspConsole } from './csp-watch';
 
 let server: ChildProcess | null = null;
 let seeds: HardeningSeeds;
 let dataDir = '';
 
-test.beforeAll(async () => {
+// What the server sends does not depend on the size of the window, so this file
+// runs once. The page sweep in accessibility.spec.ts, which runs at every size,
+// also checks each page for a refused script, style or picture.
+const RUNS_ON = 'phone';
+
+test.beforeEach(({}, testInfo) => {
+  test.skip(
+    testInfo.project.name !== RUNS_ON,
+    'Headers, file answers and scripts are the same at every size: checked once.',
+  );
+});
+
+test.beforeAll(async ({}, testInfo) => {
+  if (testInfo.project.name !== RUNS_ON) return;
   test.setTimeout(240_000); // wf-ok: server startup and test database seed need time
   resetHardeningSessionCache();
   dataDir = makeHardeningTempDir();
@@ -45,27 +54,6 @@ test.afterAll(async () => {
     fs.rmSync(dataDir, { recursive: true, force: true });
   }
 });
-
-async function cspViolations(page: Page): Promise<unknown[]> {
-  return await page.evaluate(() => {
-    const store = window as unknown as { __sanadCspViolations?: unknown[] };
-    return store.__sanadCspViolations ?? [];
-  });
-}
-
-function watchCspConsole(page: Page, issues: string[]): void {
-  page.on('console', (message) => {
-    const text = message.text();
-    if (CSP_MESSAGE_PATTERN.test(text)) {
-      issues.push(`${page.url()} console.${message.type()}: ${text}`);
-    }
-  });
-  page.on('pageerror', (error) => {
-    if (CSP_MESSAGE_PATTERN.test(error.message)) {
-      issues.push(`${page.url()} pageerror: ${error.message}`);
-    }
-  });
-}
 
 test('security headers, redirects and file responses are correct', async ({
   browser,
@@ -198,54 +186,6 @@ test('security headers, redirects and file responses are correct', async ({
   }
 });
 
-test('every page opens in both languages with no CSP error', async ({
-  browser,
-}) => {
-  test.setTimeout(900_000); // wf-ok: all pages in both languages for CSP
-  const viewport = test.info().project.use.viewport ?? undefined;
-  for (const locale of ['en', 'ar'] as const) {
-    const contexts = new Map<HardeningRole, BrowserContext>();
-    const pages = new Map<HardeningRole, Page>();
-    const issues: string[] = [];
-    try {
-      for (const role of [
-        'guest',
-        'user',
-        'unonboarded',
-        'reviewer',
-        'admin',
-      ] as const) {
-        const context = await createHardeningContext(
-          browser,
-          role,
-          locale,
-          viewport,
-        );
-        contexts.set(role, context);
-        const page = await context.newPage();
-        watchCspConsole(page, issues);
-        pages.set(role, page);
-      }
-
-      for (const entry of getPageList(locale, seeds)) {
-        issues.length = 0;
-        const page = pages.get(entry.access)!;
-        await page.goto(entry.url, { waitUntil: 'load' });
-        await expect(
-          page.locator('h1').first(),
-          `${locale} ${entry.url}`,
-        ).toBeVisible({ timeout: 20_000 });
-        expect(await cspViolations(page), `${locale} ${entry.url}`).toEqual([]);
-        expect(issues, `${locale} ${entry.url}`).toEqual([]);
-      }
-    } finally {
-      for (const context of contexts.values()) {
-        await context.close();
-      }
-    }
-  }
-});
-
 test('unknown addresses with a dot show their not-found page without a CSP error', async ({
   browser,
 }) => {
@@ -311,6 +251,10 @@ test('PDF viewer, photo preview, audio playback and the suggestion frame work', 
   browser,
 }) => {
   const userContext = await createHardeningContext(browser, 'user', 'en');
+  // The suggestion opens Google in a new window. The test needs no internet.
+  await userContext.route(/^https:\/\/www\.google\.com\//, (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<title>Search</title>' }),
+  );
   const page = await userContext.newPage();
   const issues: string[] = [];
   watchCspConsole(page, issues);

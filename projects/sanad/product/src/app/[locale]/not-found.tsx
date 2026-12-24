@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { DocumentTitle } from '@/components/ui/document-title';
 import { Link } from '@/i18n/navigation';
 
 export default async function NotFoundPage() {
@@ -7,6 +8,7 @@ export default async function NotFoundPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[1120px] items-center justify-center p-6">
       <section className="w-full max-w-[68ch] rounded-card border border-line bg-card p-6 text-start sm:p-8">
+        <DocumentTitle parts={[t('notFound.title')]} />
         <p className="font-mono text-sm font-medium text-muted">
           <bdi dir="ltr">{t('notFound.code')}</bdi>
         </p>

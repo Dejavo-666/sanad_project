@@ -2,7 +2,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { eq } from 'drizzle-orm';
+import { count, eq } from 'drizzle-orm';
+import sharp from 'sharp';
 import { closeDb, getDb, type Db } from '../src/db/client';
 import { toSearchVector } from '../src/db/text';
 import {
@@ -142,16 +143,22 @@ export async function seedPerformanceData(
   for (const rows of batch(projectRows, 100)) await db.insert(projects).values(rows).onConflictDoNothing();
   const firstProjectId = projectIds[0] ?? crypto.randomUUID();
 
+  const photo = await sharp({
+    create: { width: 64, height: 64, channels: 3, background: '#0b5563' },
+  })
+    .webp()
+    .toBuffer();
+  const photoSha256 = crypto.createHash('sha256').update(photo).digest('hex');
   const uploadIds: string[] = [];
   const uploadRows: Array<typeof uploads.$inferInsert> = [];
   for (let i = 0; i < photoCount; i += 1) {
     const id = crypto.randomUUID();
     uploadIds.push(id);
     uploadRows.push({
-      id, userId, kind: 'image', mime: 'image/webp', size: 64,
+      id, userId, kind: 'image', mime: 'image/webp', size: photo.byteLength,
       storageKey: `${userId}/${id}/photo.webp`, thumbKey: null,
-      originalName: `performance-photo-${i}.webp`, width: 16, height: 16,
-      sha256: crypto.createHash('sha256').update(`performance-photo-${i}`).digest('hex'),
+      originalName: `performance-photo-${i}.webp`, width: 64, height: 64,
+      sha256: photoSha256,
       createdAt: now, updatedAt: now,
     });
   }
@@ -168,10 +175,10 @@ export async function seedPerformanceData(
   for (const rows of batch(links, 100)) await db.insert(projectUploads).values(rows).onConflictDoNothing();
   try {
     const filesRoot = path.join(path.resolve(process.env.DATA_DIR ?? '.data'), 'files', userId);
-    for (const uploadId of uploadIds.slice(0, 50)) {
+    for (const uploadId of uploadIds) {
       const dir = path.join(filesRoot, uploadId);
       fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(path.join(dir, 'photo.webp'), Buffer.from('RIFF0000WEBP'));
+      fs.writeFileSync(path.join(dir, 'photo.webp'), photo);
     }
   } catch (error) {
     console.warn('Performance photo files were not written:', error instanceof Error ? error.name : 'unknown');
@@ -265,8 +272,18 @@ export async function runPerformanceDataScript(): Promise<void> {
   if (fs.existsSync(envPath)) process.loadEnvFile(envPath);
   const db = await getDb();
   try {
-    const result = await seedPerformanceData(db);
-    console.log(`Created ${result.projects} projects, ${result.passages} passages and ${result.posts} posts for ${result.userId}.`);
+    // The made-up posts are public and nothing here removes them again.
+    const [existing] = await db.select({ value: count() }).from(user);
+    if ((existing?.value ?? 0) > 0) {
+      throw new Error(
+        'This data folder already has accounts. Set DATA_DIR to a new, empty folder first.',
+      );
+    }
+    const email = 'performance@example.invalid';
+    const result = await seedPerformanceData(db, { email });
+    console.log(`Created ${result.projects} projects, ${result.passages} passages and ${result.posts} posts for ${email}.`);
+    console.log(`Project to measure: /en/projects/${result.projectId}`);
+    console.log(`To sign in, set a password first: npx tsx scripts/reset-password.ts ${email}`);
   } finally {
     await closeDb();
   }

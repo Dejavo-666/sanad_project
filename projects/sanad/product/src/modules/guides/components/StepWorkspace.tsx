@@ -24,6 +24,7 @@ import {
   Card,
   Checkbox,
   ConfirmDialog,
+  DocumentTitle,
   Field,
   Notice,
   RiskBadge,
@@ -1046,6 +1047,12 @@ export function StepWorkspace({
         </div>
       </div>
 
+      <DocumentTitle
+        parts={[
+          t('steps.stepProgress', { current: stepIndex + 1, total: totalSteps }),
+          flattenTokens(step.title, facts, tClaims('checkManual')),
+        ]}
+      />
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <p
@@ -1646,7 +1653,7 @@ export function StepWorkspace({
                     height={320}
                     unoptimized
                     className="aspect-square w-full object-cover"
-                    loading="eager"
+                    loading="lazy"
                   />
                 </li>
               ))}

@@ -31,7 +31,7 @@ export default async function PublicLayout({ children }: PublicLayoutProps) {
       <TestModeBanner />
 
       <header className="border-b border-line bg-card">
-        <div className="mx-auto flex min-h-14 w-full max-w-[1120px] items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
+        <div className="mx-auto flex min-h-14 w-full max-w-[1120px] flex-wrap items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
           <Link
             href="/"
             className="inline-flex min-h-11 items-center gap-2.5 rounded-control pe-2 text-lg font-semibold text-ink transition-colors duration-150 hover:text-primary"

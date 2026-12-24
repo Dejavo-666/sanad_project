@@ -776,13 +776,13 @@ export async function startIdentification(
 ): Promise<{ jobId: string }> {
   const db = opts.db ?? (await getDb());
   await requireOwnedProjectRow(db, userId, projectId);
+  assertAiAvailable(opts);
   await enforceRateLimit(
     getIdentificationRateLimitKey(userId),
     IDENTIFICATION_RATE_LIMIT,
     IDENTIFICATION_RATE_WINDOW_SECONDS,
     { db },
   );
-  assertAiAvailable(opts);
 
   const uploadIds = Array.from(
     new Set(

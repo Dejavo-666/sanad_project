@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { expect, type Page, type TestInfo } from '@playwright/test';
 import { message } from './accessibility-helpers';
+import { waitForForm } from './helpers';
 
 export type PageWatch = {
   consoleErrors: string[];
@@ -183,6 +184,7 @@ export async function signInWith(
   password: string,
 ): Promise<void> {
   await page.goto(`/${locale}/sign-in`, { waitUntil: 'load' });
+  await waitForForm(page);
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password);
   await page.locator('button[type="submit"]').click();

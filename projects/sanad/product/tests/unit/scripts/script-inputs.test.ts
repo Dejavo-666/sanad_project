@@ -4,7 +4,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { parseBackupArgs } from '../../../scripts/backup';
 import { parseRestoreArgs } from '../../../scripts/restore';
-import { loadLocalEnv, readDotEnv } from '../../../scripts/lib/env';
+import { fallbackDataDir, loadLocalEnv, readDotEnv } from '../../../scripts/lib/env';
 
 const PRODUCT_ROOT = process.cwd();
 const createdEnvKeys: string[] = [];
@@ -57,6 +57,23 @@ describe('script inputs and start files', () => {
     if (before !== undefined) process.env[key] = before;
   });
 
+  it('writes the error log where the app keeps its data: the process setting wins over .env', () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sanad data dir '));
+    tempDirs.push(tempDir);
+    const before = process.env.DATA_DIR;
+    try {
+      delete process.env.DATA_DIR;
+      expect(fallbackDataDir(tempDir)).toBe(path.join(tempDir, '.data'));
+      fs.writeFileSync(path.join(tempDir, '.env'), 'DATA_DIR=from-file\n', 'utf8');
+      expect(fallbackDataDir(tempDir)).toBe(path.join(tempDir, 'from-file'));
+      process.env.DATA_DIR = 'from-process';
+      expect(fallbackDataDir(tempDir)).toBe(path.join(tempDir, 'from-process'));
+    } finally {
+      if (before === undefined) delete process.env.DATA_DIR;
+      else process.env.DATA_DIR = before;
+    }
+  });
+
   it('keeps start-sanad files ASCII, points to Node 24, and listens only on 127.0.0.1', () => {
     const cmd = fs.readFileSync(path.join(PRODUCT_ROOT, 'start-sanad.cmd'));
     for (const byte of cmd) {
@@ -80,6 +97,9 @@ describe('script inputs and start files', () => {
     expect(packageJson.scripts?.restore).toBe('tsx scripts/restore.ts');
     expect(packageJson.scripts?.doctor).toBe('tsx scripts/doctor.ts');
     expect(packageJson.scripts?.icons).toBe('tsx scripts/icons.ts');
+    // The committed icons are the real ones: no build or test makes them first.
+    expect(packageJson.scripts).not.toHaveProperty('prebuild');
+    expect(packageJson.scripts).not.toHaveProperty('pretest');
 
     const playwright = fs.readFileSync(path.join(PRODUCT_ROOT, 'playwright.config.ts'), 'utf8');
     expect(playwright).toContain('next start -H 127.0.0.1');

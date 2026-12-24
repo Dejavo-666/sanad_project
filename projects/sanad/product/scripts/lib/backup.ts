@@ -25,6 +25,8 @@ export type RunBackupOptions = {
   dataDir: string;
   targetDir?: string;
   databaseUrl?: string;
+  /** Refuse a data folder that has no database, so no empty backup is made. */
+  requireDatabase?: boolean;
   now?: Date;
   hooks?: BackupHooks;
 };
@@ -40,13 +42,14 @@ const MIN_DISK_HEADROOM_BYTES = 16 * 1024 * 1024;
 export function assertEnoughDiskSpace(
   requiredBytes: number,
   freeBytes: number,
+  purpose: 'backup' | 'restore' = 'backup',
 ): void {
   if (!Number.isFinite(freeBytes) || freeBytes < requiredBytes + MIN_DISK_HEADROOM_BYTES) {
     const freeMb = Number.isFinite(freeBytes)
       ? (freeBytes / (1024 * 1024)).toFixed(0)
       : 'unknown';
     throw new BackupError(
-      `There is not enough free disk space for the backup (need about ${Math.ceil(requiredBytes / (1024 * 1024))} MB plus working room; ${freeMb} MB free).`,
+      `There is not enough free disk space for the ${purpose} (need about ${Math.ceil(requiredBytes / (1024 * 1024))} MB plus working room; ${freeMb} MB free).`,
     );
   }
 }
@@ -75,7 +78,9 @@ export function isPathInside(parent: string, child: string): boolean {
   const relative = path.relative(path.resolve(parent), path.resolve(child));
   return (
     relative.length === 0 ||
-    (!relative.startsWith('..') && !path.isAbsolute(relative))
+    (relative !== '..' &&
+      !relative.startsWith(`..${path.sep}`) &&
+      !path.isAbsolute(relative))
   );
 }
 
@@ -109,10 +114,56 @@ function removePartial(partialDir: string): void {
   }
 }
 
-function validateSourcePaths(dataDir: string, databaseUrl: string | undefined): string[] {
+/** Every PostgreSQL and PGlite database folder has this file. */
+export const DATABASE_VERSION_FILE = 'PG_VERSION';
+
+type SourceFile = { relativePath: string; absolutePath: string; size: number };
+
+function listSourceFiles(dataDir: string, sourceDirs: readonly string[]): SourceFile[] {
+  const sourceFiles: SourceFile[] = [];
+  for (const directory of sourceDirs) {
+    const found = collectFiles(path.join(dataDir, directory), {
+      skipNames: new Set(['db.lock']),
+      rejectLinks: true,
+    });
+    for (const file of found) {
+      sourceFiles.push({
+        relativePath: `${directory}/${file.relativePath}`,
+        absolutePath: file.absolutePath,
+        size: file.size,
+      });
+    }
+  }
+  return sourceFiles.sort((left, right) =>
+    left.relativePath < right.relativePath
+      ? -1
+      : left.relativePath > right.relativePath
+        ? 1
+        : 0,
+  );
+}
+
+function describeFileList(files: readonly SourceFile[]): string {
+  return files.map((file) => `${file.relativePath}:${file.size}`).join('\n');
+}
+
+function validateSourcePaths(
+  dataDir: string,
+  databaseUrl: string | undefined,
+  requireDatabase: boolean,
+): string[] {
   if (!fs.existsSync(dataDir) || !fs.statSync(dataDir).isDirectory()) {
     throw new BackupError(
       `No Sanad data folder was found at "${dataDir}". Start Sanad once first.`,
+    );
+  }
+  if (
+    requireDatabase &&
+    !databaseUrl &&
+    !fs.existsSync(path.join(dataDir, 'db', DATABASE_VERSION_FILE))
+  ) {
+    throw new BackupError(
+      `No Sanad database was found in "${dataDir}". Start Sanad once first, or check DATA_DIR in .env.`,
     );
   }
   const roots: string[] = [];
@@ -141,7 +192,11 @@ export async function runBackup(options: RunBackupOptions): Promise<RunBackupRes
     );
   }
 
-  const sourceDirs = validateSourcePaths(dataDir, options.databaseUrl);
+  const sourceDirs = validateSourcePaths(
+    dataDir,
+    options.databaseUrl,
+    options.requireDatabase === true,
+  );
   if (fs.existsSync(targetDir)) {
     throw new BackupError(`The backup folder already exists: "${targetDir}".`);
   }
@@ -154,37 +209,17 @@ export async function runBackup(options: RunBackupOptions): Promise<RunBackupRes
   const lock = acquireSanadLock(dataDir, 'backup');
   let createdPartial = false;
   try {
-    const sourceFiles: { relativePath: string; absolutePath: string; size: number }[] = [];
-    for (const directory of sourceDirs) {
-      const root = path.join(dataDir, directory);
-      const found = collectFiles(root, {
-        skipNames: new Set(['db.lock']),
-        rejectLinks: true,
-      });
-      for (const file of found) {
-        sourceFiles.push({
-          relativePath: `${directory}/${file.relativePath}`,
-          absolutePath: file.absolutePath,
-          size: file.size,
-        });
-      }
-    }
-    sourceFiles.sort((left, right) =>
-      left.relativePath < right.relativePath
-        ? -1
-        : left.relativePath > right.relativePath
-          ? 1
-          : 0,
-    );
-    const totalBytes = sourceFiles.reduce((sum, file) => sum + file.size, 0);
-    assertEnoughDiskSpace(totalBytes, getFreeBytes(targetDir));
-
+    // Reading the migrations opens and closes the database, which writes to its
+    // files. It comes first, so that the list below is made of files at rest.
     const migrations = options.databaseUrl
       ? []
       : await readAppliedMigrationsFromPglite(path.join(dataDir, 'db'));
+    const sourceFiles = listSourceFiles(dataDir, sourceDirs);
+    const totalBytes = sourceFiles.reduce((sum, file) => sum + file.size, 0);
+    assertEnoughDiskSpace(totalBytes, getFreeBytes(targetDir));
 
     fs.mkdirSync(path.dirname(targetDir), { recursive: true });
-    fs.mkdirSync(partialDir, { recursive: true });
+    fs.mkdirSync(partialDir, { recursive: true, mode: 0o700 });
     createdPartial = true;
     if (!options.databaseUrl) {
       fs.mkdirSync(path.join(partialDir, 'db'), { recursive: true });
@@ -225,6 +260,15 @@ export async function runBackup(options: RunBackupOptions): Promise<RunBackupRes
         sha256: copiedHash,
       });
       await options.hooks?.onStep?.(`copy:${file.relativePath}`);
+    }
+
+    if (
+      describeFileList(listSourceFiles(dataDir, sourceDirs)) !==
+      describeFileList(sourceFiles)
+    ) {
+      throw new BackupError(
+        'The data changed while it was being copied. Close every Sanad window and run the backup again.',
+      );
     }
 
     const manifest: BackupManifest = {

@@ -3,7 +3,9 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: false,
-  workers: 1,
+  // Two files side by side; the tests inside one file stay in order. Each test
+  // signs up its own people or starts its own server (tests/e2e/own-port.ts).
+  workers: 2,
   use: {
     baseURL: 'http://localhost:3100',
     channel: 'msedge',

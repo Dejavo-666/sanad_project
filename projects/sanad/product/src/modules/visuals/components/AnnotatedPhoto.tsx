@@ -28,6 +28,7 @@ export type AnnotatedPhotoProps = {
   readOnly?: boolean;
   alt?: string;
   className?: string;
+  immediate?: boolean;
   onHideMark?: (index: number) => void;
 };
 
@@ -57,6 +58,7 @@ export function AnnotatedPhoto({
   readOnly = false,
   alt,
   className,
+  immediate = false,
   onHideMark,
 }: AnnotatedPhotoProps) {
   const t = useTranslations('visuals');
@@ -142,7 +144,7 @@ export function AnnotatedPhoto({
           alt={alt?.trim() || t('annotatedPhoto.alt')}
           width={1000}
           height={1000}
-          loading="eager"
+          loading={immediate ? 'eager' : 'lazy'}
           className="block h-auto w-full"
         />
         <svg

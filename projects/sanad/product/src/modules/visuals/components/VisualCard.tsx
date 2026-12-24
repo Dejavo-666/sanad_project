@@ -21,6 +21,7 @@ export type VisualCardProps = {
   readOnly?: boolean;
   locale?: string;
   className?: string;
+  immediate?: boolean;
 };
 
 const KIND_TONE = {
@@ -36,6 +37,7 @@ export function VisualCard({
   readOnly = false,
   locale = 'en',
   className,
+  immediate = false,
 }: VisualCardProps) {
   const t = useTranslations('visuals');
   const kindLabel = t(`kinds.${visual.kind}`);
@@ -81,6 +83,7 @@ export function VisualCard({
           projectId={projectId}
           visualId={visual.id}
           readOnly={readOnly}
+          immediate={immediate}
         />
       ) : (
         <Notice tone="warning">{t('failed')}</Notice>
@@ -121,6 +124,7 @@ export function VisualCard({
         status={visual.status}
         errorCode={errorCode}
         locale={locale}
+        immediate={immediate}
       />
     );
   }

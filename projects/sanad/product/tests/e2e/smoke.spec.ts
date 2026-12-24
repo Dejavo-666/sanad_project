@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
+import { ownPort } from './own-port';
 
 test('redirects / to /en/sign-in', async ({ page }) => {
   await page.goto('/');
@@ -93,7 +94,7 @@ test('a broken .env value stops startup with one plain line and exit code 1', as
   );
   const child = spawn(
     process.execPath,
-    [nextBin, 'start', '-H', '127.0.0.1', '-p', '3116'],
+    [nextBin, 'start', '-H', '127.0.0.1', '-p', String(ownPort(3116))],
     {
       cwd: process.cwd(),
       env: {

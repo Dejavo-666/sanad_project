@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runBackup } from './lib/backup';
-import { loadLocalEnv, readDotEnv } from './lib/env';
+import { fallbackDataDir, loadLocalEnv } from './lib/env';
 import { appendScriptLog, safeErrorMessage } from './lib/script-log';
 import { getEnv } from '../src/lib/env';
 
@@ -51,12 +51,6 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
 }
 
-function fallbackDataDir(cwd: string): string {
-  const fromFile = readDotEnv(cwd).values.DATA_DIR;
-  const raw = fromFile || process.env.DATA_DIR || '.data';
-  return path.resolve(cwd, raw);
-}
-
 export async function main(argv: readonly string[] = process.argv.slice(2)): Promise<void> {
   const cwd = process.cwd();
   const args = parseBackupArgs(argv);
@@ -67,6 +61,7 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
     dataDir: path.resolve(cwd, env.DATA_DIR),
     targetDir: args.targetDir ?? undefined,
     databaseUrl: env.DATABASE_URL,
+    requireDatabase: true,
   });
   console.log(`Backup saved to "${result.backupDir}".`);
   console.log(

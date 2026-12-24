@@ -120,6 +120,47 @@ describe('log privacy', () => {
     });
   });
 
+  it('keeps what an administrator needs: error names, times, ids and counts', () => {
+    const line = formatLogLine('warn', 'useful.test', {
+      reason: 'TypeError',
+      at: '2026-12-24T10:00:00.000Z',
+      userId: 'Qx7LpT4mZr9WbK2nVc8YhJ5sDf3GtR6a',
+      uploadIds: ['Ab12Cd34Ef56'],
+      parts: 3,
+      files: 0,
+      hidden: { notes: true },
+    });
+    expect(JSON.parse(line)).toMatchObject({
+      reason: 'TypeError',
+      at: '2026-12-24T10:00:00.000Z',
+      userId: 'Qx7LpT4mZr9WbK2nVc8YhJ5sDf3GtR6a',
+      uploadIds: ['Ab12Cd34Ef56'],
+      parts: 3,
+      files: 0,
+      hidden: { notes: true },
+    });
+  });
+
+  it('does not let private text pass as a name, an id or a count', () => {
+    const line = formatLogLine('warn', 'private.test', {
+      reason: 'Layla Haddad Error',
+      detail: 'LaylaHaddad',
+      userId: 'Layla Haddad',
+      password: 12345678,
+      apiKey: true,
+      parts: ['Rusted hinge'],
+    });
+    expect(JSON.parse(line)).toMatchObject({
+      reason: '[REDACTED_TEXT]',
+      detail: '[REDACTED_TEXT]',
+      userId: '[REDACTED_TEXT]',
+      password: '[REDACTED]',
+      apiKey: '[REDACTED]',
+      parts: '[REDACTED]',
+    });
+    expect(line).not.toMatch(/Layla|12345678|hinge/);
+  });
+
   it('keeps marker words out of logs while an upload and an API failure run', async () => {
     const userId = await seedUser(db);
     await createUpload(

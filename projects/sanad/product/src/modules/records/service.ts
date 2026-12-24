@@ -57,7 +57,7 @@ import {
 } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
-import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import {
   buildRecordSummarySystemPrompt,
   buildRecordSummaryUserPrompt,
@@ -2075,12 +2075,6 @@ export async function completeProject(
   const now = opts.now ?? new Date();
   const body = parseWithBadRequest(completeProjectBodySchema, rawInput);
   const projectRow = await requireOwnedProjectRow(db, userId, projectId);
-  await enforceRateLimit(
-    getRecordSummaryRateLimitKey(userId),
-    RECORD_SUMMARY_RATE_LIMIT,
-    RECORD_SUMMARY_RATE_WINDOW_SECONDS,
-    { db, now },
-  );
   const guide = await loadGuideForProject(db, userId, projectRow.id);
   const [existingRow] = await db
     .select()
@@ -2383,12 +2377,6 @@ export async function updateRecord(
   if (!existing) {
     throw new AppError('not_found', 404);
   }
-  await enforceRateLimit(
-    getRecordSummaryRateLimitKey(userId),
-    RECORD_SUMMARY_RATE_LIMIT,
-    RECORD_SUMMARY_RATE_WINDOW_SECONDS,
-    { db, now },
-  );
   const failedFinalTests = Array.isArray(existing.finalCheck?.failedTests)
     ? existing.finalCheck.failedTests
     : [];
@@ -2545,6 +2533,7 @@ export async function updateRecord(
     projectRow.id,
     next,
     { ...opts, db },
+    now,
   );
   await saveRecordSummaryRow({
     db,
@@ -2913,14 +2902,37 @@ export async function exportUserRecords(
     .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 }
 
+// The AI for one summary or index call, or null when it is not available or the
+// person is over the limit. A record is always saved; only the AI wording and
+// the meaning index are left out.
+async function resolveRecordAi(
+  db: Db,
+  userId: string,
+  opts: RecordsServiceOptions,
+  now: Date,
+): Promise<Ai | null> {
+  const { ai } = resolveAiClient(opts, db);
+  if (!ai) {
+    return null;
+  }
+  const { allowed } = await rateLimit(
+    getRecordSummaryRateLimitKey(userId),
+    RECORD_SUMMARY_RATE_LIMIT,
+    RECORD_SUMMARY_RATE_WINDOW_SECONDS,
+    { db, now },
+  );
+  return allowed ? ai : null;
+}
+
 async function embedSummaryIfPossible(
   db: Db,
   userId: string,
   projectId: string,
   summary: RecordSummary,
   opts: RecordsServiceOptions,
+  now: Date,
 ): Promise<number[] | null> {
-  const { ai } = resolveAiClient(opts, db);
+  const ai = await resolveRecordAi(db, userId, opts, now);
   if (!ai) {
     return null;
   }
@@ -3002,7 +3014,7 @@ export async function runRecordSummaryJob(
     });
   }
   let aiResult: unknown = null;
-  const { ai } = resolveAiClient(opts, db);
+  const ai = await resolveRecordAi(db, handle.userId, opts, now);
   if (ai) {
     try {
       aiResult = await ai.generate(
@@ -3077,6 +3089,7 @@ export async function runRecordSummaryJob(
     projectRow.id,
     summary,
     opts,
+    now,
   );
   const saved = await saveRecordSummaryRow({
     db,

@@ -12,7 +12,7 @@ import {
   type AiPart,
 } from '@/server/ai';
 import { isAppError } from '@/lib/errors';
-import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import { buildSharedSystemPrompt } from '@/server/ai/prompts';
 import type { JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
@@ -120,12 +120,19 @@ export async function runSkillsPrecheckJob(
 
   const locale: LocaleCode = submission.locale === 'ar' ? 'ar' : 'en';
   const markingList = task.markingList[locale];
-  await enforceRateLimit(
+  const { allowed } = await rateLimit(
     getSkillsPrecheckRateLimitKey(submission.userId),
     SKILLS_PRECHECK_RATE_LIMIT,
     SKILLS_PRECHECK_RATE_WINDOW_SECONDS,
     { db },
   );
+  if (!allowed) {
+    // The pre-check only helps the reviewer, who can always decide without it.
+    logEvent('info', 'skills.precheck_rate_limited', {
+      submissionId: submission.id,
+    });
+    return { available: false, submissionId: submission.id };
+  }
   try {
     await handle.setProgress(10, 'readingEvidence');
     const fileParts = await toAiParts(

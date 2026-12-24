@@ -114,7 +114,7 @@ function FailedFileText({ text, path }: { text: string; path: string }) {
   return (
     <>
       {text.slice(0, at)}
-      <bdi dir="ltr">{path}</bdi>
+      <bdi dir="ltr" className="break-words">{path}</bdi>
       {text.slice(at + FILE_PLACEHOLDER.length)}
     </>
   );
@@ -335,7 +335,7 @@ export function PicturesImportPanel({
                     path={failurePath(failure)}
                   />
                 </span>
-                <span className="text-xs text-muted">
+                <span className="break-words text-xs text-muted">
                   {localizedFailureReason(failure.reason, translator)}
                 </span>
               </li>

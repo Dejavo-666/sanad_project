@@ -9,9 +9,11 @@ export async function register(): Promise<void> {
     return;
   }
 
-  const { getEnv } = await import('./lib/env');
+  const { getAuthSecret, getEnv } = await import('./lib/env');
   try {
     getEnv();
+    // Nobody can sign in without it, so say so now and not at the first visit.
+    getAuthSecret();
   } catch (error) {
     const message =
       error instanceof Error ? error.message : 'Invalid environment configuration';

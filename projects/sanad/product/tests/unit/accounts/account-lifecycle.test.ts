@@ -32,7 +32,12 @@ import { getAssistantMessageRateLimitKey } from '@/modules/assistant/service';
 import { getFarmPlanRateLimitKey } from '@/modules/farm/service';
 import { getGuideRequestRateLimitKey } from '@/modules/guides/service';
 import { getIdentificationRateLimitKey } from '@/modules/identification/service';
+import { getDocumentSearchRateLimitKey } from '@/modules/documents/search';
+import { getManualSearchRateLimitKey } from '@/modules/manual-search/service';
+import { getProjectSuggestRateLimitKey } from '@/modules/projects/service';
 import { getRecordSummaryRateLimitKey } from '@/modules/records/service';
+import { getRecordsSimilarRateLimitKey } from '@/modules/records/similar';
+import { getSafetyAssessRateLimitKey } from '@/modules/safety/service';
 import { getSkillsPrecheckRateLimitKey } from '@/modules/skills/service-precheck';
 import { getVisualIllustrationRateLimitKey } from '@/modules/visuals/service';
 import {
@@ -55,7 +60,10 @@ import {
   SKILLS_SUBMIT_WINDOW_SECONDS,
   getSkillsSubmitRateLimitKey,
 } from '@/modules/skills/service';
-import { getSearchPhotoRateLimitKey } from '@/modules/search/rate-limit';
+import {
+  getSearchPhotoRateLimitKey,
+  getSearchQueryRateLimitKey,
+} from '@/modules/search/rate-limit';
 import { audit } from '@/server/audit';
 import { createAuthInstance } from '@/server/auth-instance';
 import {
@@ -63,6 +71,7 @@ import {
   ACCOUNT_DELETE_WINDOW_SECONDS,
   checkSignInRateLimit,
   getAccountDeleteRateLimitKey,
+  getReportRateLimitKey,
   getSignInEmailRateLimitKey,
   rateLimit,
 } from '@/server/rate-limit';
@@ -354,6 +363,13 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
         getSkillsPrecheckRateLimitKey(userId),
         getVisualIllustrationRateLimitKey(userId),
         getFarmPlanRateLimitKey(userId),
+        getDocumentSearchRateLimitKey(userId),
+        getManualSearchRateLimitKey(userId),
+        getProjectSuggestRateLimitKey(userId),
+        getRecordsSimilarRateLimitKey(userId),
+        getReportRateLimitKey(userId),
+        getSafetyAssessRateLimitKey(userId),
+        getSearchQueryRateLimitKey(userId),
       ];
       for (const key of newRateLimitKeys) {
         await rateLimit(key, 30, 60 * 60, { db });

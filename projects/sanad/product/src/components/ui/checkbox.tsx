@@ -65,8 +65,8 @@ export function Checkbox({
         >
           <Check className="h-3.5 w-3.5 stroke-[2.75] transition-opacity duration-150" />
         </span>
-        <span className="flex flex-col gap-0.5">
-          <span className="text-base font-medium leading-snug text-ink">
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <span className="break-words text-base font-medium leading-snug text-ink">
             {label}
           </span>
           {description ? (

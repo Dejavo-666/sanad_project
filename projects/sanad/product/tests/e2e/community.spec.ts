@@ -12,8 +12,10 @@ import {
   stopSkillsServer,
   waitForSkillsHealth,
 } from './skills-helpers';
+import { ownPort } from './own-port';
+import { waitForForm } from './helpers';
 
-const COMMUNITY_PORT = 3103;
+const COMMUNITY_PORT = ownPort(3103);
 const COMMUNITY_ORIGIN = `http://localhost:${COMMUNITY_PORT}`;
 const PASSWORD = 'WorkshopPass123!';
 const RANA_EMAIL = 'rana-community@example.com';
@@ -71,6 +73,7 @@ async function signIn(
   email: string,
 ): Promise<void> {
   await page.goto(`/${locale}/sign-in`);
+  await waitForForm(page);
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(PASSWORD);
   await page.locator('button[type="submit"]').click();

@@ -21,7 +21,7 @@ import {
   toUploadDto,
 } from '@/modules/uploads/service';
 import { aiStatus, getAi, type Ai, type AiPart } from '@/server/ai';
-import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import type { Storage } from '@/server/storage';
 import { buildClassifySystemPrompt, buildClassifyUserPrompt } from './prompts';
 import {
@@ -655,12 +655,16 @@ export async function suggestProjectCategory(
     return { suggestion: null, reason: 'category_outside_list' };
   }
 
-  await enforceRateLimit(
+  const { allowed } = await rateLimit(
     getProjectSuggestRateLimitKey(userId),
     PROJECT_SUGGEST_RATE_LIMIT,
     PROJECT_SUGGEST_RATE_WINDOW_SECONDS,
     { db },
   );
+  if (!allowed) {
+    // The suggestion is optional: the person can still choose the field.
+    return { suggestion: null, reason: 'ai_unavailable' };
+  }
 
   const parts: AiPart[] = [];
   if (input.uploadIds && input.uploadIds.length > 0) {

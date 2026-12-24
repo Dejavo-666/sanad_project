@@ -245,9 +245,9 @@ export default async function AdminContentPage({ params, searchParams }: Content
         <form method="get" className="flex flex-wrap items-end gap-3">
           <input type="hidden" name="tab" value={tab} />
           {tab === 'review' || tab === 'pieces' ? (
-            <label className="flex flex-col gap-1 text-sm text-ink">
+            <label className="flex min-w-0 max-w-full flex-col gap-1 text-sm text-ink">
               <span className="font-medium">{t('list.filters.kind')}</span>
-              <select name="kind" defaultValue={kind} className="min-h-11 rounded-control border border-line bg-card px-3">
+              <select name="kind" defaultValue={kind} className="min-h-11 max-w-full rounded-control border border-line bg-card px-3">
                 <option value="">{t('list.filters.all')}</option>
                 {STUDIO_KINDS.map((value) => (
                   <option key={value} value={value}>{t(`kinds.${value}`)}</option>
@@ -255,9 +255,9 @@ export default async function AdminContentPage({ params, searchParams }: Content
               </select>
             </label>
           ) : null}
-          <label className="flex flex-col gap-1 text-sm text-ink">
+          <label className="flex min-w-0 max-w-full flex-col gap-1 text-sm text-ink">
             <span className="font-medium">{t('list.filters.field')}</span>
-            <select name="category" defaultValue={category} className="min-h-11 rounded-control border border-line bg-card px-3">
+            <select name="category" defaultValue={category} className="min-h-11 max-w-full rounded-control border border-line bg-card px-3">
               <option value="">{t('list.filters.all')}</option>
               {categories.map((item) => (
                 <option key={item.slug} value={item.slug}>{item.name[pageLocale]}</option>
@@ -265,9 +265,9 @@ export default async function AdminContentPage({ params, searchParams }: Content
             </select>
           </label>
           {tab === 'pieces' || tab === 'fixes' ? (
-            <label className="flex flex-col gap-1 text-sm text-ink">
+            <label className="flex min-w-0 max-w-full flex-col gap-1 text-sm text-ink">
               <span className="font-medium">{t('list.filters.status')}</span>
-              <select name="status" defaultValue={status} className="min-h-11 rounded-control border border-line bg-card px-3">
+              <select name="status" defaultValue={status} className="min-h-11 max-w-full rounded-control border border-line bg-card px-3">
                 <option value="">{t('list.filters.all')}</option>
                 {(tab === 'fixes'
                   ? ([['active', 'published'], ['review', 'review'], ['hidden', 'hidden']] as const)

@@ -8,6 +8,7 @@ import {
 } from '@playwright/test';
 import {
   expectLayoutPage,
+  largeTextProblems,
   message,
   projectViewport,
   seriousAxeViolations,
@@ -27,7 +28,9 @@ import {
   type HardeningSeeds,
 } from './hardening-helpers';
 import { runKeyboardJourney } from './accessibility-keyboard';
+import { cspViolations, watchCspConsole } from './csp-watch';
 import { getPageList } from './page-list';
+import { waitForForm } from './helpers';
 
 let server: ChildProcess | null = null;
 let seeds: HardeningSeeds;
@@ -52,14 +55,17 @@ test.afterAll(async () => {
   }
 });
 
-test('every page passes axe in both languages at this size', async ({
+test('every page opens with no refused content and passes axe in both languages at this size', async ({
   browser,
 }) => {
   test.setTimeout(900_000); // wf-ok: all pages in both languages with axe
   const viewport = projectViewport();
+  const isPhone = test.info().project.name === 'phone';
+  const issues: string[] = [];
   for (const locale of ['en', 'ar'] as const) {
     const contexts = new Map<HardeningRole, BrowserContext>();
     const pages = new Map<HardeningRole, Page>();
+    const addressOfTitle = new Map<string, string>();
     try {
       for (const role of [
         'guest',
@@ -75,11 +81,14 @@ test('every page passes axe in both languages at this size', async ({
           viewport,
         );
         contexts.set(role, context);
-        pages.set(role, await context.newPage());
+        const page = await context.newPage();
+        watchCspConsole(page, issues);
+        pages.set(role, page);
       }
 
       for (const entry of getPageList(locale, seeds)) {
         const page = pages.get(entry.access)!;
+        issues.length = 0;
         await page.goto(entry.url, { waitUntil: 'load' });
         await expect(
           page.locator('h1').first(),
@@ -90,6 +99,31 @@ test('every page passes axe in both languages at this size', async ({
         expect(blocking, `${locale} ${entry.url}: ${blocking.join(', ')}`).toEqual(
           [],
         );
+        expect(
+          await cspViolations(page),
+          `${locale} ${entry.url}: refused content`,
+        ).toEqual([]);
+        expect(issues, `${locale} ${entry.url}: refused content`).toEqual([]);
+        if (isPhone) {
+          // The tab title names the page: it is the first thing a screen
+          // reader says after a move, and it says nothing if it stays the same.
+          const titles = await page.locator('head > title').allTextContents();
+          expect.soft(titles, `${locale} ${entry.url}: one title`).toHaveLength(1);
+          const title = titles[0] ?? '';
+          expect
+            .soft(title, `${locale} ${entry.url}: title`)
+            .toMatch(new URL(page.url()).pathname.startsWith('/ar') ? /^.+ · سند$/ : /^.+ · Sanad$/);
+          // The bare address only sends the visitor on to another page.
+          if (entry.path !== '/') {
+            expect
+              .soft(addressOfTitle.get(title), `${locale} ${entry.url}: "${title}" is also the title of`)
+              .toBeUndefined();
+            addressOfTitle.set(title, entry.url);
+          }
+          expect
+            .soft(await largeTextProblems(page), `${locale} ${entry.url}: 200% text`)
+            .toEqual([]);
+        }
       }
     } finally {
       for (const context of contexts.values()) {
@@ -260,104 +294,13 @@ test('keyboard path: sign in, describe a problem, open guide, finish a step, dia
   }
 });
 
-test('200% text size on a phone does not cause sideways page scrolling', async ({
-  browser,
-}) => {
-  test.setTimeout(300_000); // wf-ok: several phone pages at double text size
-  const context = await browser.newContext({
-    baseURL: HARDENING_ORIGIN,
-    viewport: { width: 375, height: 812 },
-  });
-  try {
-    const page = await context.newPage();
-    await page.goto('/en/sign-in', { waitUntil: 'load' });
-    await page.locator('input[name="email"]').fill(HARDENING_ACCOUNTS.user.email);
-    await page.locator('input[name="password"]').fill(HARDENING_PASSWORD);
-    await page.locator('button[type="submit"]').click();
-    await page.waitForURL(/\/en\/home$/);
-
-    const paths: string[] = [];
-    for (const locale of ['en', 'ar'] as const) {
-      paths.push(
-        `/${locale}/home`,
-        `/${locale}/projects/${seeds.projectId}`,
-        `/${locale}/projects/${seeds.projectId}/guide/step/${encodeURIComponent(seeds.projectStepKey)}`,
-        `/${locale}/explore`,
-        `/${locale}/community`,
-        `/${locale}/search`,
-      );
-    }
-    for (const url of paths) {
-      await page.goto(url, { waitUntil: 'load' });
-      await page.evaluate(() => {
-        document.documentElement.style.fontSize = '200%';
-      });
-      await expect(page.locator('h1').first()).toBeVisible();
-      const overflow = await page.evaluate(() => ({
-        scrollWidth: document.documentElement.scrollWidth,
-        clientWidth: document.documentElement.clientWidth,
-      }));
-      let hint = '';
-      if (overflow.scrollWidth > overflow.clientWidth + 1) {
-        const offenders = await page.evaluate(() => {
-          const width = document.documentElement.clientWidth;
-          const isClipped = (element: Element): boolean => {
-            let parent = element.parentElement;
-            while (parent && parent !== document.body) {
-              const style = getComputedStyle(parent);
-              if (
-                style.overflowX !== 'visible' &&
-                style.overflowX !== 'clip' &&
-                parent.getBoundingClientRect().right <= width + 1
-              ) {
-                return true;
-              }
-              if (
-                style.overflowX === 'clip' &&
-                parent.getBoundingClientRect().right <= width + 1
-              ) {
-                return true;
-              }
-              parent = parent.parentElement;
-            }
-            return false;
-          };
-          return Array.from(document.querySelectorAll('body *'))
-            .map((element) => ({
-              element,
-              rect: element.getBoundingClientRect(),
-            }))
-            .filter(
-              ({ element, rect }) =>
-                rect.width > 0 &&
-                (rect.right > width + 1 || rect.left < -1) &&
-                !isClipped(element),
-            )
-            .slice(0, 6)
-            .map(({ element, rect }) => {
-              const className = element.getAttribute('class') ?? '';
-              const text = (element.textContent ?? '')
-                .replace(/\s+/g, ' ')
-                .trim()
-                .slice(0, 30);
-              return `<${element.tagName.toLowerCase()} class="${className.slice(0, 80)}" left=${Math.round(rect.left)} right=${Math.round(rect.right)} width=${Math.round(rect.width)}>${text}`;
-            });
-        });
-        hint = `; offenders: ${offenders.join(' | ')}`;
-      }
-      expect(
-        overflow.scrollWidth,
-        `${url} sideways scrolling at 200% text${hint}`,
-      ).toBeLessThanOrEqual(overflow.clientWidth + 1);
-    }
-  } finally {
-    await context.close();
-  }
-});
-
 test('reduced motion turns off transitions, animations and smooth scrolling', async ({
   browser,
-}) => {
+}, testInfo) => {
+  test.skip(
+    testInfo.project.name !== 'phone',
+    'The reduced motion rule is the same at every size: checked once.',
+  );
   const context = await browser.newContext({
     baseURL: HARDENING_ORIGIN,
     reducedMotion: 'reduce',
@@ -365,6 +308,7 @@ test('reduced motion turns off transitions, animations and smooth scrolling', as
   try {
     const page = await context.newPage();
     await page.goto('/en/sign-in', { waitUntil: 'load' });
+    await waitForForm(page);
     await page.locator('input[name="email"]').fill(HARDENING_ACCOUNTS.user.email);
     await page.locator('input[name="password"]').fill(HARDENING_PASSWORD);
     await page.locator('button[type="submit"]').click();
@@ -381,7 +325,7 @@ test('reduced motion turns off transitions, animations and smooth scrolling', as
         const all = Array.from(document.querySelectorAll('*'));
         let maxTransition = 0;
         let maxAnimation = 0;
-        for (const element of all.slice(0, 500)) {
+        for (const element of all) {
           const style = getComputedStyle(element);
           for (const duration of style.transitionDuration.split(',')) {
             maxTransition = Math.max(

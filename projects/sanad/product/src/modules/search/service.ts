@@ -23,7 +23,7 @@ import {
 } from './embedding-cache';
 import { searchProviders } from './providers';
 import { hitMatchesFilters, officialGroupForType, resolveCaller } from './ranking';
-import { enforceSearchQueryRateLimit } from './rate-limit';
+import { allowSearchQueryEmbedding } from './rate-limit';
 import {
   SEARCH_DEFAULT_LIMIT,
   SEARCH_GROUP_KEYS,
@@ -257,9 +257,13 @@ export async function search(
     const cacheKey = normalizeSearch(cleaned);
     const nowMs = now.getTime();
     queryVector = cacheKey ? readCachedEmbedding(cacheKey, nowMs) : null;
-    if (!queryVector) {
+    if (
+      !queryVector &&
+      !(await allowSearchQueryEmbedding(caller.id, { db, now }))
+    ) {
+      embedFailed = true;
+    } else if (!queryVector) {
       const ai = opts.ai ?? (opts.db ? createAi({ db: opts.db }) : getAi());
-      await enforceSearchQueryRateLimit(caller.id, { db, now });
       try {
         const vectors = await ai.embed(
           { userId: caller.id, purpose: SEARCH_QUERY_PURPOSE },

@@ -59,12 +59,12 @@ export function DocumentLink({
         data-document-id={documentId}
         data-page={String(normalizedPage)}
         className={cn(
-          'inline-flex min-h-11 max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-control border border-line bg-card px-3 py-2 text-start text-sm font-medium text-primary transition-colors duration-150 hover:border-primary hover:bg-primary-soft',
+          'inline-flex min-h-11 max-w-full min-w-0 cursor-pointer flex-wrap items-center gap-2 rounded-control border border-line bg-card px-3 py-2 text-start text-sm font-medium text-primary transition-colors duration-150 hover:border-primary hover:bg-primary-soft',
           className,
         )}
       >
         <FileText aria-hidden="true" className="h-4 w-4 shrink-0" />
-        <span className="min-w-0 truncate">{title}</span>
+        <span className="min-w-0 break-words">{title}</span>
         <span className="shrink-0 rounded-full bg-primary-soft px-2 py-0.5 text-xs font-medium text-primary">
           <Tech>{pageLabel}</Tech>
         </span>

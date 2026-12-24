@@ -44,7 +44,7 @@ Also keep these properties:
 ## HTTPS
 
 1. Put a TLS-terminating reverse proxy (or the host's managed HTTPS) in front of Sanad and forward to the local port on `127.0.0.1`.
-2. Set `APP_URL` to the public `https://...` address. The auth cookies in `src/server/auth-instance.ts` become secure when `APP_URL` starts with `https://`, and the security headers add HSTS and `upgrade-insecure-requests` only for an https `APP_URL`.
+2. Set `APP_URL` to the public `https://...` address. The auth cookies in `src/server/auth-instance.ts` become secure when `APP_URL` starts with `https://`, and the security headers add HSTS and `upgrade-insecure-requests` only for an https `APP_URL`. The HSTS header is fixed while building: run `npm run build` again after changing `APP_URL`.
 3. Camera and microphone access in the browser needs a secure context, so use HTTPS for real users. Keep `APP_URL` exactly equal to the public origin: the same-origin check in `src/server/http.ts` and Better Auth `trustedOrigins` compare against it.
 4. Do not expose the Node port directly. Keep the CSP nonce middleware (`src/proxy.ts`) and the headers in `next.config.ts` in place. Remove `RELAX_AUTH_LIMITS` and `ALLOW_TEST_AI` from the production environment; they are test-only settings.
 5. Set a strong, unique `BETTER_AUTH_SECRET` in the production environment (never commit it) and rotate sessions if it leaks.

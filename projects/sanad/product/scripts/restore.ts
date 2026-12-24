@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
-import { loadLocalEnv, readDotEnv } from './lib/env';
+import { fallbackDataDir, loadLocalEnv } from './lib/env';
 import {
   RestoreCancelledError,
   runRestore,
@@ -38,18 +38,19 @@ export function parseRestoreArgs(argv: readonly string[]): RestoreArgs {
   return { backupDir, yes };
 }
 
-function fallbackDataDir(cwd: string): string {
-  const fromFile = readDotEnv(cwd).values.DATA_DIR;
-  const raw = fromFile || process.env.DATA_DIR || '.data';
-  return path.resolve(cwd, raw);
-}
-
 async function askConfirmation(backupDir: string, dataDir: string): Promise<boolean> {
   const readline = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    const answer = await readline.question(
-      `Restore "${backupDir}" into "${dataDir}"? The current data will be kept under another name. Type yes to continue: `,
-    );
+    // Without a keyboard the question would never be answered; that means no.
+    const closed = new Promise<string>((resolve) => {
+      readline.once('close', () => resolve(''));
+    });
+    const answer = await Promise.race([
+      readline.question(
+        `Restore "${backupDir}" into "${dataDir}"? The current data will be kept under another name. Type yes to continue: `,
+      ),
+      closed,
+    ]);
     return answer.trim().toLowerCase() === 'yes';
   } finally {
     readline.close();
@@ -70,6 +71,7 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
     cwd,
     dataDir,
     backupDir: args.backupDir,
+    databaseUrl: env.DATABASE_URL ?? null,
     yes: args.yes,
     confirm: args.yes ? undefined : () => askConfirmation(args.backupDir as string, dataDir),
   });

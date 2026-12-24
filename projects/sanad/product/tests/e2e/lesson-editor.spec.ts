@@ -8,8 +8,10 @@ import { closeDb, getDb } from '../../src/db/client';
 import * as schema from '../../src/db/schema';
 import { resetEnvForTests } from '../../src/lib/env';
 import { createSmallJpeg } from '../fixtures/uploads';
+import { ownPort } from './own-port';
+import { waitForForm } from './helpers';
 
-const PORT = 3101;
+const PORT = ownPort(3101);
 const ORIGIN = `http://localhost:${PORT}`;
 const SLUG = 'auto-main-car-parts';
 const MARKER = 'E2E-EDIT-MARKER';
@@ -65,6 +67,7 @@ async function stopServer(server: ChildProcess): Promise<void> {
 
 async function signIn(page: Page, email: string, password: string): Promise<void> {
   await page.goto('/en/sign-in');
+  await waitForForm(page);
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password);
   await page.locator('button[type="submit"]').click();

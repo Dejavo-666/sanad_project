@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  assertEnoughDiskSpace,
+  DATABASE_VERSION_FILE,
+  getFreeBytes,
+} from './backup';
+import {
   BackupError,
   beforeRestoreStamp,
   isValidBackupDirectoryPath,
@@ -26,6 +31,11 @@ export type RunRestoreOptions = {
   cwd?: string;
   dataDir: string;
   backupDir: string;
+  /**
+   * The app's DATABASE_URL, or null when it uses the built-in database. When it
+   * is given, a backup of the other kind is refused: the app would open empty.
+   */
+  databaseUrl?: string | null;
   yes?: boolean;
   confirm?: () => Promise<boolean> | boolean;
   now?: Date;
@@ -178,6 +188,30 @@ export async function validateBackupForRestore(input: {
   return manifest;
 }
 
+function assertMatchingDatabase(
+  manifest: BackupManifest,
+  databaseUrl: string | null,
+): void {
+  if (manifest.database === 'postgres' && databaseUrl === null) {
+    throw new BackupError(
+      'This backup was made with a PostgreSQL database, which is not inside it. Set DATABASE_URL in .env and restore that database with pg_restore first.',
+    );
+  }
+  if (manifest.database === 'pglite' && databaseUrl !== null) {
+    throw new BackupError(
+      "This backup holds Sanad's built-in database, but DATABASE_URL in .env names a PostgreSQL database. Remove DATABASE_URL from .env before restoring this backup.",
+    );
+  }
+  if (
+    manifest.database === 'pglite' &&
+    !manifest.files.some((file) => file.path === `db/${DATABASE_VERSION_FILE}`)
+  ) {
+    throw new BackupError(
+      'This backup has no database in it, so Sanad would start empty. Choose another backup.',
+    );
+  }
+}
+
 function verifyRestoredFiles(
   restoringDir: string,
   manifest: BackupManifest,
@@ -235,6 +269,14 @@ export async function runRestore(options: RunRestoreOptions): Promise<RunRestore
 
   assertSanadNotRunning(dataDir, 'restore');
   const manifest = await validateBackupForRestore({ cwd, backupDir });
+  if (options.databaseUrl !== undefined) {
+    assertMatchingDatabase(manifest, options.databaseUrl);
+  }
+  assertEnoughDiskSpace(
+    manifest.files.reduce((sum, file) => sum + file.size, 0),
+    getFreeBytes(path.dirname(dataDir)),
+    'restore',
+  );
 
   if (!options.yes) {
     const confirmed = options.confirm ? await options.confirm() : false;
@@ -248,13 +290,15 @@ export async function runRestore(options: RunRestoreOptions): Promise<RunRestore
     throw new BackupError('The backup folder cannot also be the restoring folder.');
   }
 
+  // Taking the lock makes the data folder when there is none yet.
+  const hadOldData = fs.existsSync(dataDir) && fs.readdirSync(dataDir).length > 0;
   const lock = acquireSanadLock(dataDir, 'restore');
   let placedNew = false;
   try {
     if (fs.existsSync(restoringDir)) {
       fs.rmSync(restoringDir, { recursive: true, force: true });
     }
-    fs.mkdirSync(restoringDir, { recursive: true });
+    fs.mkdirSync(restoringDir, { recursive: true, mode: 0o700 });
     if (manifest.database === 'pglite') {
       fs.mkdirSync(path.join(restoringDir, 'db'), { recursive: true });
     }
@@ -298,6 +342,14 @@ export async function runRestore(options: RunRestoreOptions): Promise<RunRestore
       fs.renameSync(restoringDir, dataDir);
       placedNew = true;
       await options.hooks?.onStep?.('done');
+      if (movedOld) {
+        // The lock moved away together with the old data.
+        fs.rmSync(path.join(beforeDir, 'db.lock'), { force: true });
+        if (!hadOldData) {
+          fs.rmSync(beforeDir, { recursive: true, force: true });
+          movedOld = false;
+        }
+      }
     } catch (error) {
       let rollbackFailure: unknown = null;
       if (movedOld && !fs.existsSync(dataDir)) {

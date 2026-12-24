@@ -26,7 +26,7 @@ Run these in the Sanad folder. Close Sanad before `backup` and `restore`.
 | `npm run build` | Production build. |
 | `npm run e2e` | Browser tests in Edge on phone, tablet and desktop viewports. |
 | `npm run backup` | Make a dated backup folder under `backups` (database and uploaded files, with SHA-256 hashes). Add `-- --to <folder>` to choose another folder outside `DATA_DIR`. |
-| `npm run restore -- <folder>` | Check a backup completely, then restore it. The old data is kept as `<DATA_DIR>.before-restore-<date>`. Ask for a typed `yes`, or add `--yes`. |
+| `npm run restore -- <folder>` | Check a backup completely, then restore it. The old data is kept as `<DATA_DIR>.before-restore-<date>`. It asks for a typed `yes`, or add `--yes`. |
 | `npm run doctor` | Check Node, libraries, `.env` names, the secret length, `APP_URL`, disk space, the data folder, the lock, the database, the build, the port and the Gemini key (a free model-list call). Add `-- --offline` to leave out the AI check. |
 | `npm run icons` | Make the home-screen PNG icons from `public/icons/icon.svg` with Sharp, including the maskable icon and `src/app/apple-icon.png`. |
 

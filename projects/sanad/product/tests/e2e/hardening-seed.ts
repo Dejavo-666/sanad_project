@@ -23,6 +23,7 @@ import {
   applyHardeningEnv,
   type HardeningSeeds,
 } from './hardening-env';
+import { copyPreparedData } from './prepared-data';
 
 function readJson(relativePath: string): Record<string, unknown> {
   return JSON.parse(
@@ -49,6 +50,7 @@ function fileInfo(userId: string, id: string, name: string) {
 export async function seedHardeningData(
   dataDir: string,
 ): Promise<HardeningSeeds> {
+  await copyPreparedData(dataDir);
   applyHardeningEnv(dataDir);
   const db = await getDb();
   try {
@@ -99,15 +101,18 @@ export async function seedHardeningData(
       visibility: 'everyone', rulesAcceptedAt: now, rulesVersion: 1,
       createdAt: now, updatedAt: now,
     });
-    await db.insert(schema.usageCounters).values({
-      id: crypto.randomUUID(),
-      userId,
-      metric: 'expert_messages',
-      period: periodFor('day', timeZoneForCountry('JO'), now).key,
-      used: 1000,
-      createdAt: now,
-      updatedAt: now,
-    });
+    // Tomorrow too: a run may pass midnight in Jordan between here and the test.
+    for (const day of [now, new Date(now.getTime() + 24 * 60 * 60 * 1000)]) {
+      await db.insert(schema.usageCounters).values({
+        id: crypto.randomUUID(),
+        userId,
+        metric: 'expert_messages',
+        period: periodFor('day', timeZoneForCountry('JO'), day).key,
+        used: 1000,
+        createdAt: now,
+        updatedAt: now,
+      });
+    }
 
     const photoId = crypto.randomUUID();
     const jpeg = await createSmallJpeg(120, 90);

@@ -101,3 +101,77 @@ export function projectViewport():
   | undefined {
   return test.info().project.use.viewport ?? undefined;
 }
+
+/**
+ * Doubles the text size of the open page and lists what a person could then not
+ * read: a page that scrolls sideways, and text that its own box cuts off. Tables
+ * and drawings that scroll by themselves are allowed.
+ */
+export async function largeTextProblems(page: Page): Promise<string[]> {
+  return await page.evaluate(async () => {
+    const root = document.documentElement;
+    root.style.fontSize = '200%';
+    // Text boxes that grow with their text do so right after the change.
+    for (let frame = 0; frame < 3; frame += 1) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+    const describe = (element: Element): string => {
+      const rect = element.getBoundingClientRect();
+      const text = (element.textContent ?? '').replace(/\s+/g, ' ').trim();
+      return `<${element.tagName.toLowerCase()} class="${(element.getAttribute('class') ?? '').slice(0, 90)}"> ${Math.round(rect.left)}..${Math.round(rect.right)} "${text.slice(0, 40)}"`;
+    };
+    const problems: string[] = [];
+    const width = root.clientWidth;
+    const all = Array.from(document.querySelectorAll<HTMLElement>('body *'));
+    if (root.scrollWidth > width + 1) {
+      const insideOwnScroller = (element: Element): boolean => {
+        for (
+          let parent = element.parentElement;
+          parent && parent !== document.body;
+          parent = parent.parentElement
+        ) {
+          if (
+            getComputedStyle(parent).overflowX !== 'visible' &&
+            parent.getBoundingClientRect().right <= width + 1 &&
+            parent.getBoundingClientRect().left >= -1
+          ) {
+            return true;
+          }
+        }
+        return false;
+      };
+      const wide = all.filter((element) => {
+        const rect = element.getBoundingClientRect();
+        return (
+          rect.width > 0 &&
+          (rect.right > width + 1 || rect.left < -1) &&
+          !insideOwnScroller(element)
+        );
+      });
+      problems.push(
+        `sideways scrolling ${root.scrollWidth} > ${width}: ${wide.slice(0, 5).map(describe).join(' | ')}`,
+      );
+    }
+    for (const element of all) {
+      const hasOwnText = Array.from(element.childNodes).some(
+        (node) => node.nodeType === Node.TEXT_NODE && (node.textContent ?? '').trim(),
+      );
+      if (!hasOwnText || element.getClientRects().length === 0) continue;
+      const style = getComputedStyle(element);
+      // A label only for screen readers is one pixel wide on purpose.
+      if (element.clientWidth <= 1 || element.clientHeight <= 1) continue;
+      // A short preview of a text that is shown in full on the page it opens.
+      if (!['none', ''].includes(style.webkitLineClamp)) continue;
+      const cutsX = style.overflowX === 'hidden' || style.overflowX === 'clip';
+      const cutsY = style.overflowY === 'hidden' || style.overflowY === 'clip';
+      if (
+        (cutsX && element.scrollWidth > element.clientWidth + 1) ||
+        (cutsY && element.scrollHeight > element.clientHeight + 4)
+      ) {
+        problems.push(`text cut off: ${describe(element)}`);
+      }
+    }
+    root.style.fontSize = '';
+    return problems;
+  });
+}

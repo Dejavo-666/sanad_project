@@ -17,7 +17,6 @@ const nextConfig: NextConfig = {
     'sharp',
     'unpdf',
   ],
-  htmlLimitedBots: /.*/,
   turbopack: {
     root: import.meta.dirname,
   },

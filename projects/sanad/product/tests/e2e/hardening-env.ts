@@ -6,8 +6,10 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import type { Browser, BrowserContext } from '@playwright/test';
 import { resetEnvForTests } from '../../src/lib/env';
 import type { PageFixtures } from './page-list';
+import { ownPort } from './own-port';
+import { waitForForm } from './helpers';
 
-export const HARDENING_PORT = 3106;
+export const HARDENING_PORT = ownPort(3106);
 export const HARDENING_ORIGIN = `http://localhost:${HARDENING_PORT}`;
 export const HARDENING_PASSWORD = 'WorkshopPass123!';
 export const HARDENING_SECRET = 'sanad-hardening-e2e-secret-0123456789abcdef';
@@ -53,6 +55,7 @@ async function loginCookiesForRole(
   try {
     const page = await context.newPage();
     await page.goto(`/${locale}/sign-in`);
+    await waitForForm(page);
     await page.locator('input[name="email"]').fill(emailForRole(role));
     await page.locator('input[name="password"]').fill(HARDENING_PASSWORD);
     await page.locator('button[type="submit"]').click();

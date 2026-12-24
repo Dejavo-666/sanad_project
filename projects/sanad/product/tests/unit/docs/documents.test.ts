@@ -84,6 +84,26 @@ function headings(markdown: string): Array<{ level: number; title: string }> {
     }));
 }
 
+function boldNames(markdown: string): string[] {
+  return [...markdown.matchAll(/\*\*([^*]+)\*\*/g)].map((match) => match[1] ?? '');
+}
+
+function readMessages(locale: 'en' | 'ar'): Map<string, string> {
+  const texts = new Map<string, string>();
+  const add = (value: unknown, key: string): void => {
+    if (typeof value === 'string') {
+      texts.set(key, value);
+    } else if (typeof value === 'object' && value !== null) {
+      for (const [name, entry] of Object.entries(value)) add(entry, `${key}.${name}`);
+    }
+  };
+  const dir = path.join(PRODUCT_ROOT, 'messages', locale);
+  for (const file of fs.readdirSync(dir)) {
+    add(JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')), file);
+  }
+  return texts;
+}
+
 function codeSpans(markdown: string): string[] {
   const spans: string[] = [];
   for (const match of markdown.matchAll(/`([^`\n]+)`/g)) {
@@ -102,7 +122,7 @@ describe('documentation', () => {
     }
   });
 
-  it('has the required documentation files and both guide placeholders', () => {
+  it('has the required documentation files and both guides', () => {
     for (const relative of [
       'README.md',
       'docs/ARCHITECTURE.md',
@@ -126,6 +146,39 @@ describe('documentation', () => {
     for (const heading of arabicHeadings) {
       expect(heading.title).toMatch(/[\u0600-\u06FF]/);
     }
+  });
+
+  it('names every screen, button and field in the guides exactly as the app shows it', () => {
+    const enMessages = readMessages('en');
+    const arMessages = readMessages('ar');
+    const en = boldNames(fs.readFileSync(path.join(PRODUCT_ROOT, 'docs/GUIDE.en.md'), 'utf8'));
+    const ar = boldNames(fs.readFileSync(path.join(PRODUCT_ROOT, 'docs/GUIDE.ar.md'), 'utf8'));
+    expect(en.length).toBeGreaterThan(200);
+
+    const enTexts = new Set(enMessages.values());
+    const arTexts = new Set(arMessages.values());
+    expect(en.filter((name) => !enTexts.has(name))).toEqual([]);
+    expect(ar.filter((name) => !arTexts.has(name))).toEqual([]);
+
+    // Each English name has its own Arabic name somewhere in the Arabic guide.
+    const arNames = new Set(ar);
+    const withoutPartner = [...new Set(en)].filter(
+      (name) =>
+        ![...enMessages].some(
+          ([key, text]) => text === name && arNames.has(arMessages.get(key) ?? ''),
+        ),
+    );
+    expect(withoutPartner).toEqual([]);
+  });
+
+  it('gives the same commands and settings in both guides', () => {
+    const commands = (file: string): string[] =>
+      [...fs.readFileSync(path.join(PRODUCT_ROOT, file), 'utf8').matchAll(/```text\n([\s\S]*?)```/g)]
+        .map((match) => (match[1] ?? '').trim());
+    const en = commands('docs/GUIDE.en.md');
+    expect(en).toContain('npm run backup');
+    expect(en).toContain('npm run restore -- <folder>');
+    expect(commands('docs/GUIDE.ar.md')).toEqual(en);
   });
 
   it('resolves every local Markdown link', () => {

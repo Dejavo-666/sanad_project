@@ -15,6 +15,8 @@ export type IllustrationProps = {
   errorCode?: string | null;
   locale?: string;
   className?: string;
+  /** True only for the picture a person is looking at first, such as the step's. */
+  immediate?: boolean;
 };
 
 export function Illustration({
@@ -23,6 +25,7 @@ export function Illustration({
   status = uploadId ? 'ready' : 'pending',
   errorCode,
   className,
+  immediate = false,
 }: IllustrationProps) {
   const t = useTranslations('visuals');
   if (status === 'ready' && uploadId) {
@@ -37,7 +40,7 @@ export function Illustration({
             alt={alt?.trim() || t('illustration.altFallback')}
             width={800}
             height={600}
-            loading="eager"
+            loading={immediate ? 'eager' : 'lazy'}
             className="block aspect-[4/3] w-full object-cover"
           />
         </div>

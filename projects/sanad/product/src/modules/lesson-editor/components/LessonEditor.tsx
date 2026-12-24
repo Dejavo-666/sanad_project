@@ -863,7 +863,7 @@ export function LessonEditor({ initial, uiLocale }: LessonEditorProps) {
                 key={`quiz-${questionIndex}`}
                 className="flex flex-col gap-3 rounded-control border border-line p-3"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm font-semibold text-ink">
                     <Tech>{t('fields.quizQuestion', { number: questionIndex + 1 })}</Tech>
                   </p>

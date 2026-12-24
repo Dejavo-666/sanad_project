@@ -32,7 +32,7 @@ Rules that keep the parts separate:
 
 ## How a page request runs
 
-1. `src/proxy.ts` is the Next.js middleware. It chooses the locale (`/en/...` or `/ar/...`), makes a per-request script nonce and sets the Content-Security-Policy for pages. Requests for files (anything with a dot, including the manifest) and `_next` static assets are left alone; file routes set their own headers.
+1. `src/proxy.ts` is the Next.js middleware. It chooses the locale (`/en/...` or `/ar/...`), makes a per-request script nonce and sets the Content-Security-Policy for pages. `/api`, `_next`, the manifest and the icon files are left out by name; every other address counts as a page, also one with a dot. File routes set their own headers.
 2. `src/app/[locale]/layout.tsx` loads the message catalogue for that locale and lays out the page with the locale direction (`ltr` / `rtl`) and the chosen Arabic font. Pages that read the database are dynamic.
 3. A signed-in page calls `requirePageUser` or `requireUser` from `src/server/auth.ts`. The session cookie is checked by Better Auth in `src/server/auth-instance.ts`.
 4. The page calls a module's service (for example `src/modules/projects/service.ts`). The service calls `getDb()` in `src/db/client.ts`, which opens PGlite with `acquireDbLock` from `src/db/lock.ts` or a PostgreSQL pool, runs pending migrations with `src/db/migrate.ts`, and seeds categories, plans and academy content with `src/db/seed.ts`.
@@ -65,7 +65,7 @@ Long work (identification, manual search, guide writing, illustrations, summarie
 - **Settings:** `.env` (not in git, not in backups). `.env.example` lists every setting. `getEnv()` in `src/lib/env.ts` validates them at start.
 - **Database:** PGlite files under `DATA_DIR/db` (default `.data/db`) or the server named by `DATABASE_URL`. Schema files are in `src/db/schema/`, migrations in `db/migrations/`.
 - **Uploaded files:** `DATA_DIR/files`, behind the `Storage` interface in `src/server/storage.ts` (today only `LocalStorage`). Uploaded photo metadata is cleaned on upload; storage keys are `userId/uploadId/fileName`.
-- **Logs:** structured JSON lines from `src/server/log.ts` (ids, counts, codes and times, no personal content) and script logs under `DATA_DIR/logs`.
+- **Logs:** structured JSON lines from `src/server/log.ts` (ids, counts, codes and times, no personal content) and script logs under `DATA_DIR/logs`. With `npm start` the app's own lines go to `logs/server.log`.
 - **Backups:** `npm run backup` writes a dated folder with a manifest and SHA-256 hashes under `backups/` by default; the old data is kept as `DATA_DIR.before-restore-<date>` after a restore.
 - **Content:** `content/` holds categories, regional packs, safety rules, emergency numbers and academy lessons. `messages/` holds all interface text. `tests/fixtures/` holds test-only sample data and scripted AI answers.
 

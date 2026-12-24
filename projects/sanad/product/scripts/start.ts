@@ -109,8 +109,7 @@ async function main(): Promise<number> {
     console.log(
       "Installing Sanad's libraries. This needs the internet and can take a few minutes.",
     );
-    const installCode = await runtime.runCommand(
-      'npm',
+    const installCode = await runtime.runNpm(
       ['ci', '--ignore-scripts'],
       productRoot,
     );
@@ -142,7 +141,7 @@ async function main(): Promise<number> {
     if (fs.existsSync(buildIdPath)) {
       fs.rmSync(buildIdPath, { force: true });
     }
-    const buildCode = await runtime.runCommand('npm', ['run', 'build'], productRoot);
+    const buildCode = await runtime.runNpm(['run', 'build'], productRoot);
     if (buildCode !== 0) {
       console.error(
         "Building Sanad failed. Read the lines above for the reason, then try again.",
@@ -172,6 +171,7 @@ async function main(): Promise<number> {
     productRoot,
   );
 
+  const output = runtime.createServerOutput(steps);
   let sawOutput = false;
   let exited = false;
   let exitCode: number | null = null;
@@ -189,15 +189,16 @@ async function main(): Promise<number> {
 
   child.stdout?.on('data', (chunk: Buffer) => {
     sawOutput = true;
-    process.stdout.write(chunk);
+    output.write(chunk, process.stdout);
   });
   child.stderr?.on('data', (chunk: Buffer) => {
     sawOutput = true;
-    process.stderr.write(chunk);
+    output.write(chunk, process.stderr);
   });
   child.once('close', (code: number | null, signal: NodeJS.Signals | null) => {
     exitCode = code;
     exitSignal = signal;
+    output.flush();
     markClosed();
   });
   child.once('error', (error: Error) => {
@@ -247,7 +248,9 @@ async function main(): Promise<number> {
   }
   if (ready === 'timeout') {
     console.error(
-      'Sanad did not answer within 90 seconds. Check the log files in the data folder and try again.',
+      output.logPath !== null
+        ? `Sanad did not answer within 90 seconds. Read the lines above and "${output.logPath}", then try again.`
+        : 'Sanad did not answer within 90 seconds. Read the lines above, then try again.',
     );
     if (!exited && child.exitCode === null) {
       child.kill('SIGTERM');

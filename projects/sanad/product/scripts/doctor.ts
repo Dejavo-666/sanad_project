@@ -5,7 +5,7 @@ import {
   runDoctor,
   type DoctorReport,
 } from './lib/doctor';
-import { readDotEnv } from './lib/env';
+import { fallbackDataDir } from './lib/env';
 import { appendScriptLog, safeErrorMessage } from './lib/script-log';
 
 export function formatDoctorReport(report: DoctorReport): string {
@@ -26,12 +26,6 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
   const report = await runDoctor({ offline: args.offline });
   console.log(formatDoctorReport(report));
   return report.exitCode;
-}
-
-function fallbackDataDir(cwd: string): string {
-  const fromFile = readDotEnv(cwd).values.DATA_DIR;
-  const raw = fromFile || process.env.DATA_DIR || '.data';
-  return path.resolve(cwd, raw);
 }
 
 function isDirectExecution(): boolean {

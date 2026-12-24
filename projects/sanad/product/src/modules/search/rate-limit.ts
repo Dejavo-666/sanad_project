@@ -1,6 +1,6 @@
 import 'server-only';
 import type { Db } from '@/db/client';
-import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import {
   SEARCH_QUERY_RATE_LIMIT,
   SEARCH_QUERY_RATE_WINDOW_SECONDS,
@@ -14,14 +14,16 @@ export function getSearchQueryRateLimitKey(userId: string): string {
   return getUserRateLimitKey('search-query', userId);
 }
 
-export async function enforceSearchQueryRateLimit(
+// Counts one meaning search. Over the limit the search still answers by words.
+export async function allowSearchQueryEmbedding(
   userId: string,
   options: { db: Db; now?: Date },
-): Promise<void> {
-  await enforceRateLimit(
+): Promise<boolean> {
+  const { allowed } = await rateLimit(
     getSearchQueryRateLimitKey(userId),
     SEARCH_QUERY_RATE_LIMIT,
     SEARCH_QUERY_RATE_WINDOW_SECONDS,
     options,
   );
+  return allowed;
 }

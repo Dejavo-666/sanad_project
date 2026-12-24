@@ -12,7 +12,7 @@ export const SEARCH_INDEX_LESSONS_PURPOSE = 'search.index-lessons';
 
 export const SEARCH_PHOTO_RATE_LIMIT = 20;
 export const SEARCH_PHOTO_RATE_WINDOW_SECONDS = 24 * 60 * 60;
-export const SEARCH_QUERY_RATE_LIMIT = 30;
+export const SEARCH_QUERY_RATE_LIMIT = 120;
 export const SEARCH_QUERY_RATE_WINDOW_SECONDS = 60 * 60;
 export const SEARCH_PHOTO_TTL_HOURS = 24;
 export const SEARCH_DEFAULT_LIMIT = 10;

@@ -17,7 +17,7 @@ import { RISK_LEVELS } from '@/lib/trust';
 import { aiStatus, createAi, getAi, type Ai } from '@/server/ai';
 import { buildSharedSystemPrompt } from '@/server/ai/prompts';
 import { logEvent } from '@/server/log';
-import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import { getRegionPack } from '@/modules/regions/packs';
 import {
   SAFETY_RULES,
@@ -84,8 +84,10 @@ export type SafetyServiceOptions = {
 };
 
 const RISK_EVENT_TYPE = 'risk_assessed';
-const SAFETY_ASSESS_RATE_LIMIT = 30;
-const SAFETY_ASSESS_RATE_WINDOW_SECONDS = 60 * 60;
+// Safety information is never refused: over this limit the fixed rules answer
+// alone, exactly as they do when the AI is not available.
+export const SAFETY_ASSESS_RATE_LIMIT = 60;
+export const SAFETY_ASSESS_RATE_WINDOW_SECONDS = 60 * 60;
 
 export function getSafetyAssessRateLimitKey(userId: string): string {
   return getUserRateLimitKey('safety-assess', userId);
@@ -787,15 +789,24 @@ export async function assessRisk(
     }
   }
 
-  if (ai) {
-    if (project.userId) {
-      await enforceRateLimit(
-        getSafetyAssessRateLimitKey(project.userId),
-        SAFETY_ASSESS_RATE_LIMIT,
-        SAFETY_ASSESS_RATE_WINDOW_SECONDS,
-        { db },
-      );
+  if (ai && project.userId) {
+    const { allowed } = await rateLimit(
+      getSafetyAssessRateLimitKey(project.userId),
+      SAFETY_ASSESS_RATE_LIMIT,
+      SAFETY_ASSESS_RATE_WINDOW_SECONDS,
+      { db },
+    );
+    if (!allowed) {
+      ai = null;
+      aiAvailable = false;
+      logEvent('info', 'safety.assess_rules_only', {
+        projectId: project.id,
+        reason: 'rate_limited',
+      });
     }
+  }
+
+  if (ai) {
     try {
       const result = await ai.generate(
         {

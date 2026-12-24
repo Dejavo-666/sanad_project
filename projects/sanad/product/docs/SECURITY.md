@@ -71,10 +71,10 @@ search suggestion frame. In development only, `'unsafe-eval'` is added to
 
 The search suggestion frame is a sandboxed `srcDoc` with only
 `allow-popups allow-popups-to-escape-sandbox`; scripts and same-origin access
-are never granted. The manifest path `/manifest.webmanifest` contains a dot
-and is left out by the proxy matcher, like static files and `_next` paths. No
-page address can contain a dot (community handles allow only letters, digits
-and hyphens).
+are never granted. The proxy sets the page headers on every address except
+`/api`, `_next`, the manifest, the `icons` folder and the browser icons, which
+are listed by name. An address that merely contains a dot is treated as a page
+and gets the same headers.
 
 API JSON responses that may contain personal data set
 `Cache-Control: private, no-store` in `apiRoute` unless the route returns its
@@ -105,14 +105,20 @@ private data.
   transcription and speech, supplier search, guide translation, photo search,
   comments, reports, group invites and joins, skill submissions, and account
   deletion.
-- New AI-call limits: project assistant messages (30/hour per person),
-  identification (30/hour), guide requests and remakes (30/hour), record
-  summaries (30/hour), project category suggestions (30/hour), risk
-  assessments (30/hour), similar-record searches (30/hour), document passage
-  searches (30/hour), global search meaning embeddings (30/hour), manual-search
-  AI calls (30 per 24 hours), skills pre-check (30/hour), visual plan and
-  illustration requests (30/hour), and farm plans (30/hour). Each has a
-  per-user key removed on account deletion.
+- Limits on AI calls for one person. When one of these is reached, a request
+  that needs the AI is refused with a clear message: project assistant messages
+  (30/hour), identification (30/hour), guide requests and remakes (30/hour),
+  visual plans and illustrations (30/hour), farm plans (30/hour) and
+  manual-search AI calls (60 per 24 hours, above the largest plan's 40).
+- Where the app can do its work without the AI, the person is not refused.
+  Over the limit the AI is left out: risk assessments (60/hour, then the
+  written safety rules decide alone; they always run), document passages
+  (300/hour, then word search), similar records (120/hour, then words), global
+  search (120/hour, then no search by meaning), record summaries (90/hour,
+  then the record is saved without AI wording), project category suggestions
+  (30/hour, then no suggestion) and the skills pre-check (30/hour, then the
+  reviewer decides without it).
+- Each limit has a per-user key that is removed when the account is deleted.
 
 ### Registered job types and their limits
 
@@ -134,12 +140,12 @@ test.
 | `fixes.capture` | Started automatically when a guide becomes ready; deduplicated per guide and AI daily budget. |
 | `guides.generate` | Plan counter `guides` (monthly) plus per-user rate limit of 30 per hour; refunded when the job fails. |
 | `identification.run` | Per-user rate limit of 30 per hour (`identification` key) plus AI daily budget. |
-| `records.summarise` | Per-user rate limit of 30 per hour (`records-summary` key) plus AI daily budget. |
+| `records.summarise` | Per-user rate limit of 90 AI calls per hour (`records-summary` key) plus AI daily budget. |
 | `regions.cleanup` | Started by the app itself for expired supplier-search cleanup; not user-triggered. |
-| `regions.supplier-search` | Per-user supplier-search rate limit (and plan limits where applicable). |
+| `regions.supplier-search` | Per-user supplier-search rate limit of 5 per 24 hours plus AI daily budget. |
 | `regions.translate-guide` | Per-user translation rate limit (`translate-guide` key). |
 | `search.index-lessons` | Started by the app itself after academy content loads; deduplicated global job. |
-| `search.photo` | Per-user photo-search rate limit plus plan limits. |
+| `search.photo` | Per-user photo-search rate limit of 20 per 24 hours plus AI daily budget. |
 | `search.photo-cleanup` | Started by the app itself, deduplicated once per user per hour. |
 | `skills.precheck` | Skill submission rate limit plus per-user pre-check rate limit of 30 per hour; AI daily budget. |
 | `studio.generate` | Reviewer/administrator only; one content piece per request; AI daily budget. |
@@ -157,6 +163,9 @@ any non-code string value so a mistaken caller cannot leak user text. Tests
 run the main flows with unusual marker words and assert none of them appear
 in the captured log output.
 
+`npm start` writes the app's log lines to `DATA_DIR/logs/server.log`, so the
+window shows only messages meant for the person using it.
+
 ## Backups
 
 A backup contains a consistent cold copy of the local database and uploaded
@@ -170,10 +179,11 @@ user guides.
 
 ## Dependency audit
 
-`npm audit --omit=dev` is not run while building because the build worker has
-no network access. Its result is added at the review; any high or critical
-advisory will be recorded here with whether Sanad uses the affected code. Do
-not run `npm audit fix`.
+`npm audit --omit=dev` was run at the review on 24 December 2026: **found 0
+vulnerabilities** in the packages the app runs with. New problems are published
+all the time, so run it again before going online and after every package
+change. Write any high or critical result here with whether Sanad uses the
+affected part. Do not run `npm audit fix`: it changes versions without a test.
 
 ## What is not protected
 

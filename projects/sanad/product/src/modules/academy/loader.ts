@@ -2,7 +2,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Db } from '../../db/client';
 import { resolveProductPath } from '../../db/migrate';
@@ -48,6 +48,16 @@ type LessonMeta = {
 function readJsonFile(filePath: string): unknown {
   const raw = fs.readFileSync(filePath, 'utf8');
   return JSON.parse(raw) as unknown;
+}
+
+const ROWS_PER_STATEMENT = 100;
+
+function inBatches<T>(rows: readonly T[]): T[][] {
+  const batches: T[][] = [];
+  for (let start = 0; start < rows.length; start += ROWS_PER_STATEMENT) {
+    batches.push(rows.slice(start, start + ROWS_PER_STATEMENT));
+  }
+  return batches;
 }
 
 function jsonValuesEqual(left: unknown, right: unknown): boolean {
@@ -468,106 +478,113 @@ export async function loadAcademyContent(
       }
     }
 
-    for (const category of outline.categories) {
-      for (const levelEntry of category.levels) {
-        for (
-          let moduleIndex = 0;
-          moduleIndex < levelEntry.modules.length;
-          moduleIndex += 1
-        ) {
-          const courseModule = levelEntry.modules[moduleIndex];
-          if (!courseModule) {
-            continue;
-          }
+    // Written in batches: this runs at every start, and one statement for each
+    // of the many lessons would make the person wait.
+    const courseIdBySlug = new Map<string, string>();
+    const courseRows = outline.categories.flatMap((category) =>
+      category.levels.flatMap((levelEntry) =>
+        levelEntry.modules.map((courseModule, moduleIndex) => ({
+          id: crypto.randomUUID(),
+          categorySlug: category.slug,
+          level: levelEntry.level,
+          slug: courseModule.slug,
+          title: courseModule.title,
+          summary: courseModule.summary,
+          sort: moduleIndex + 1,
+          updatedAt: now,
+        })),
+      ),
+    );
+    for (const rows of inBatches(courseRows)) {
+      const saved = await tx
+        .insert(courses)
+        .values(rows)
+        .onConflictDoUpdate({
+          target: courses.slug,
+          set: {
+            categorySlug: sql`excluded.category_slug`,
+            level: sql`excluded.level`,
+            title: sql`excluded.title`,
+            summary: sql`excluded.summary`,
+            sort: sql`excluded.sort`,
+            updatedAt: now,
+          },
+        })
+        .returning({ id: courses.id, slug: courses.slug });
+      for (const row of saved) courseIdBySlug.set(row.slug, row.id);
+    }
+    coursesLoaded = courseRows.length;
 
-          const [courseRow] = await tx
-            .insert(courses)
-            .values({
-              id: crypto.randomUUID(),
-              categorySlug: category.slug,
-              level: levelEntry.level,
-              slug: courseModule.slug,
-              title: courseModule.title,
-              summary: courseModule.summary,
-              sort: moduleIndex + 1,
-              updatedAt: now,
-            })
-            .onConflictDoUpdate({
-              target: courses.slug,
-              set: {
-                categorySlug: category.slug,
-                level: levelEntry.level,
-                title: courseModule.title,
-                summary: courseModule.summary,
-                sort: moduleIndex + 1,
-                updatedAt: now,
-              },
-            })
-            .returning({ id: courses.id, slug: courses.slug });
-
-          if (!courseRow) {
-            throw new Error(`Failed to upsert course "${courseModule.slug}".`);
-          }
-          coursesLoaded += 1;
-
-          for (
-            let lessonIndex = 0;
-            lessonIndex < courseModule.lessons.length;
-            lessonIndex += 1
-          ) {
-            const lessonOutline = courseModule.lessons[lessonIndex];
-            if (!lessonOutline) {
-              continue;
+    const lessonRows = outline.categories.flatMap((category) =>
+      category.levels.flatMap((levelEntry) =>
+        levelEntry.modules.flatMap((courseModule) =>
+          courseModule.lessons.map((lessonOutline, lessonIndex) => {
+            const courseId = courseIdBySlug.get(courseModule.slug);
+            if (!courseId) {
+              throw new Error(`Failed to upsert course "${courseModule.slug}".`);
             }
-
             const existingLesson = existingLessonBySlug.get(lessonOutline.slug);
             const keepEditedMetadata =
               existingLesson !== undefined && editedLessonIds.has(existingLesson.id);
-            const lessonTitle = keepEditedMetadata
-              ? existingLesson.title
-              : lessonOutline.title;
-            const lessonObjectives = keepEditedMetadata
-              ? existingLesson.objectives
-              : lessonOutline.objectives;
-            const [lessonRow] = await tx
-              .insert(lessons)
-              .values({
-                id: crypto.randomUUID(),
-                courseId: courseRow.id,
-                slug: lessonOutline.slug,
-                sort: lessonIndex + 1,
-                title: lessonTitle,
-                objectives: lessonObjectives,
-                requires: lessonOutline.requires,
-                minutes: lessonOutline.minutes,
-                updatedAt: now,
-              })
-              .onConflictDoUpdate({
-                target: lessons.slug,
-                set: {
-                  courseId: courseRow.id,
-                  sort: lessonIndex + 1,
-                  title: lessonTitle,
-                  objectives: lessonObjectives,
-                  requires: lessonOutline.requires,
-                  minutes: lessonOutline.minutes,
-                  updatedAt: now,
-                },
-              })
-              .returning({ id: lessons.id, slug: lessons.slug });
-
-            if (!lessonRow) {
-              throw new Error(
-                `Failed to upsert lesson "${lessonOutline.slug}".`,
-              );
-            }
-
-            lessonIdBySlug.set(lessonRow.slug, lessonRow.id);
-            lessonsLoaded += 1;
-          }
-        }
-      }
+            return {
+              id: crypto.randomUUID(),
+              courseId,
+              slug: lessonOutline.slug,
+              sort: lessonIndex + 1,
+              title: keepEditedMetadata ? existingLesson.title : lessonOutline.title,
+              objectives: keepEditedMetadata
+                ? existingLesson.objectives
+                : lessonOutline.objectives,
+              requires: lessonOutline.requires,
+              minutes: lessonOutline.minutes,
+              updatedAt: now,
+            };
+          }),
+        ),
+      ),
+    );
+    for (const rows of inBatches(lessonRows)) {
+      const saved = await tx
+        .insert(lessons)
+        .values(rows)
+        .onConflictDoUpdate({
+          target: lessons.slug,
+          set: {
+            courseId: sql`excluded.course_id`,
+            sort: sql`excluded.sort`,
+            title: sql`excluded.title`,
+            objectives: sql`excluded.objectives`,
+            requires: sql`excluded.requires`,
+            minutes: sql`excluded.minutes`,
+            updatedAt: now,
+          },
+        })
+        .returning({ id: lessons.id, slug: lessons.slug });
+      for (const row of saved) lessonIdBySlug.set(row.slug, row.id);
     }
+    lessonsLoaded = lessonRows.length;
+
+    const contentKey = (lessonId: string, locale: string, version: number): string =>
+      `${lessonId}:${locale}:${version}`;
+    const existingContents = new Map(
+      (
+        await tx
+          .select({
+            lessonId: lessonContents.lessonId,
+            locale: lessonContents.locale,
+            version: lessonContents.version,
+            content: lessonContents.content,
+            status: lessonContents.status,
+            source: lessonContents.source,
+          })
+          .from(lessonContents)
+          .where(
+            inArray(lessonContents.version, [
+              ...new Set(parsedLessonFiles.map((entry) => entry.version)),
+            ]),
+          )
+      ).map((row) => [contentKey(row.lessonId, row.locale, row.version), row]),
+    );
 
     for (const fileEntry of parsedLessonFiles) {
       const lessonId = lessonIdBySlug.get(fileEntry.slug);
@@ -575,46 +592,31 @@ export async function loadAcademyContent(
         continue;
       }
 
-      const [latestPublished] = await tx
-        .select({ source: lessonContents.source })
-        .from(lessonContents)
-        .where(
-          and(
-            eq(lessonContents.lessonId, lessonId),
-            eq(lessonContents.locale, fileEntry.locale),
-            eq(lessonContents.status, 'published'),
-          ),
-        )
-        .orderBy(desc(lessonContents.version))
-        .limit(1);
-
-      if (latestPublished && latestPublished.source !== 'file') {
+      const latestSource = latestSourceByLessonLocale.get(
+        `${lessonId}:${fileEntry.locale}`,
+      );
+      if (latestSource !== undefined && latestSource !== 'file') {
         keptEdited += 1;
         continue;
       }
 
       const merged = applyLessonPictures(enContentBySlug.get(fileEntry.slug) ?? fileEntry.content, fileEntry.content, pictureEntriesByLesson.get(fileEntry.slug) ?? [], importedPictures);
       const contentRecord: Record<string, unknown> = { ...merged.content };
-      const [existingRow] = await tx
-        .select({
-          content: lessonContents.content,
-          trust: lessonContents.trust,
-          reviewedBy: lessonContents.reviewedBy,
-        })
-        .from(lessonContents)
-        .where(
-          and(
-            eq(lessonContents.lessonId, lessonId),
-            eq(lessonContents.locale, fileEntry.locale),
-            eq(lessonContents.version, fileEntry.version),
-          ),
-        )
-        .limit(1);
+      const existingRow = existingContents.get(
+        contentKey(lessonId, fileEntry.locale, fileEntry.version),
+      );
       const sameContent =
         existingRow !== undefined &&
         jsonValuesEqual(existingRow.content, contentRecord);
 
-      if (existingRow && sameContent) {
+      if (
+        existingRow &&
+        sameContent &&
+        existingRow.status === 'published' &&
+        existingRow.source === 'file'
+      ) {
+        // Nothing changed since the last start.
+      } else if (existingRow && sameContent) {
         await tx
           .update(lessonContents)
           .set({
@@ -674,9 +676,14 @@ export async function loadAcademyContent(
       });
     }
   } catch (error) {
-    logEvent('warn', 'academy.search_index_enqueue_failed', {
-      reason: error instanceof Error ? error.name : 'unknown',
-    });
+    // The job system loads only inside the app. A script such as
+    // reset-password.ts opens the database without it, which is no fault: the
+    // app plans this job itself at its next start.
+    if (process.env.NEXT_RUNTIME) {
+      logEvent('warn', 'academy.search_index_enqueue_failed', {
+        reason: error instanceof Error ? error.name : 'unknown',
+      });
+    }
   }
 
   return {

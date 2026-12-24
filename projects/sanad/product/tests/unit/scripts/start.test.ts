@@ -103,7 +103,10 @@ function makeProductCopy(port: number, withAiKey: boolean): {
       '  res.writeHead(200);',
       "  res.end('Sanad test page');",
       '});',
-      "server.listen(port, host, () => console.log(`Fake Sanad listening on ${host}:${port}`));",
+      "server.listen(port, host, () => {",
+      "  console.log(`Fake Sanad listening on ${host}:${port}`);",
+      "  console.log(JSON.stringify({ ts: new Date().toISOString(), level: 'info', event: 'fake.started', note: 'سند' }));",
+      '});',
       "const stop = () => { server.closeAllConnections?.(); server.close(() => process.exit(0)); };",
       "process.on('SIGTERM', stop);",
       "process.on('SIGINT', stop);",
@@ -160,6 +163,7 @@ function startSanad(
     env: {
       ...process.env,
       APP_URL: `http://localhost:${port}`,
+      DATA_DIR: '',
       PATH: `${fakeBin}${path.delimiter}${process.env.PATH ?? ''}`,
       SANAD_FAKE_BROWSER_LOG: browserLog,
       ...extraEnv,
@@ -264,6 +268,12 @@ describe('start.ts run for real in a folder with spaces, brackets and &', () => 
       const marker = JSON.parse(
         fs.readFileSync(path.join(copy.root, '.fake-server-started'), 'utf8'),
       ) as { port: number; host: string; args: string[]; pid: number };
+      // The app's log lines go to a file, so that the window stays readable.
+      expect(running.output()).toContain('Fake Sanad listening');
+      expect(running.output()).not.toContain('fake.started');
+      const serverLog = path.join(copy.root, '.data', 'logs', 'server.log');
+      expect(fs.readFileSync(serverLog, 'utf8')).toMatch(/"event":"fake\.started","note":"سند"/);
+      expect(fs.readFileSync(serverLog, 'utf8')).not.toContain('Fake Sanad');
       expect(marker.port).toBe(port);
       expect(marker.host).toBe('127.0.0.1');
       expect(marker.args).toContain('-H');

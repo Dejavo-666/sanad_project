@@ -701,13 +701,13 @@ export async function requestFarmPlan(
   if (!projectRow) {
     throw new AppError('not_found', 404);
   }
+  assertAiAvailable(options);
   await enforceRateLimit(
     getFarmPlanRateLimitKey(userId),
     FARM_PLAN_RATE_LIMIT,
     FARM_PLAN_RATE_WINDOW_SECONDS,
     { db, now: options.now },
   );
-  assertAiAvailable(options);
   setFarmJobDepsForTests({
     db: options.db,
     ai: options.ai,

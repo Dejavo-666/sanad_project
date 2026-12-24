@@ -135,6 +135,21 @@ export function getHealthUrl(port: number, host = 'localhost'): string {
   return `http://${host}:${port}/api/health`;
 }
 
+/** One of the app's own log lines, as src/server/log.ts writes them. */
+export function isAppLogLine(line: string): boolean {
+  if (!line.startsWith('{"ts":"')) return false;
+  try {
+    const value: unknown = JSON.parse(line);
+    return (
+      typeof value === 'object' &&
+      value !== null &&
+      typeof (value as { event?: unknown }).event === 'string'
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function isSanadHealthPayload(value: unknown): boolean {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return false;

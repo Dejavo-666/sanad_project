@@ -12,7 +12,7 @@ import {
 } from '@/db/schema';
 import { aiStatus, createAi, getAi, type Ai } from '@/server/ai';
 import { logEvent } from '@/server/log';
-import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import { getUploadThumbUrl, getUploadUrl } from '@/modules/uploads/types';
 import { verifiedCommunitySimilarProvider } from '@/modules/community/similar-provider';
 import { formatUserHistoryPrompt, formatVerifiedCommunityPrompt } from './prompts';
@@ -53,7 +53,8 @@ export type SimilarServiceOptions = {
   skipEmbedding?: boolean;
 };
 
-const SIMILAR_RATE_LIMIT = 30;
+// Over this limit records are still compared, by words and product only.
+export const SIMILAR_RATE_LIMIT = 120;
 const SIMILAR_RATE_WINDOW_SECONDS = 60 * 60;
 
 export function getRecordsSimilarRateLimitKey(userId: string): string {
@@ -1201,14 +1202,19 @@ export async function findSimilar(
 
   let queryEmbedding: number[] | null = null;
   if (rows.length > 0 && !opts.skipEmbedding) {
-    const ai = resolveAiClient(opts, db);
+    let ai = resolveAiClient(opts, db);
     if (ai) {
-      await enforceRateLimit(
+      const { allowed } = await rateLimit(
         getRecordsSimilarRateLimitKey(userId),
         SIMILAR_RATE_LIMIT,
         SIMILAR_RATE_WINDOW_SECONDS,
         { db },
       );
+      if (!allowed) {
+        ai = null;
+      }
+    }
+    if (ai) {
       try {
         const embeddingText = [
           queryText,

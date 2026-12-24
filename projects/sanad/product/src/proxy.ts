@@ -39,10 +39,10 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip API and framework paths, the manifest, the icons folder and root
-  // static files by extension. A locale-prefixed page such as the catch-all
-  // page may contain any dot, so its address is not skipped just for having a
-  // dot.
+  // Left out: the API, the framework's own files, the manifest, the icons
+  // folder and the two icon files browsers ask for at the root. Everything else
+  // is a page address, even when it holds a dot or looks like a file: it gets
+  // the language redirect and the page security headers.
   matcher:
-    '/((?!api|_next|_vercel|manifest\\.webmanifest|icons/|[^/]*\\.js|[^/]*\\.mjs|[^/]*\\.css|[^/]*\\.map|[^/]*\\.png|[^/]*\\.jpg|[^/]*\\.jpeg|[^/]*\\.gif|[^/]*\\.webp|[^/]*\\.avif|[^/]*\\.svg|[^/]*\\.ico|[^/]*\\.woff|[^/]*\\.woff2|[^/]*\\.ttf|[^/]*\\.otf|[^/]*\\.eot|[^/]*\\.mp4|[^/]*\\.webm|[^/]*\\.mp3|[^/]*\\.wav|[^/]*\\.ogg|[^/]*\\.pdf|[^/]*\\.txt|[^/]*\\.xml|[^/]*\\.json|[^/]*\\.webmanifest).*)',
+    '/((?!api(?:/|$)|_next/|_vercel/|manifest\\.webmanifest$|icons/|icon\\.svg$|apple-icon|favicon\\.ico$).*)',
 };

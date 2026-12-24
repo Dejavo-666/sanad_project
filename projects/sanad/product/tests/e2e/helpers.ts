@@ -1,6 +1,17 @@
 import crypto from 'node:crypto';
 import { expect, type Page } from '@playwright/test';
 
+/**
+ * Waits until React answers on this form. On a busy machine a test types faster
+ * than the page's scripts start, and what it types then is not noticed.
+ */
+export async function waitForForm(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const field = document.querySelector('main input');
+    return field !== null && Object.keys(field).some((key) => key.startsWith('__reactProps$'));
+  });
+}
+
 export type SignUpOptions = {
   locale?: 'en' | 'ar';
   name?: string;
@@ -34,6 +45,7 @@ export async function signUp(
 
   await page.goto(`/${locale}/sign-up`);
   await expect(page).toHaveURL(new RegExp(`/${locale}/sign-up$`));
+  await waitForForm(page);
 
   await page.locator('input[name="name"]').fill(name);
   await page.locator('input[name="email"]').fill(email);
@@ -44,6 +56,7 @@ export async function signUp(
 
   await page.locator('button[type="submit"]').click();
   await expect(page).toHaveURL(new RegExp(`/${locale}/onboarding$`));
+  await waitForForm(page);
 
   // Step 1: Country (Jordan is first) and city
   if (country !== 'JO') {

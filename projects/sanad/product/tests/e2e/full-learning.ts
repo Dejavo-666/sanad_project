@@ -28,8 +28,9 @@ import {
   stopSkillsServer,
   waitForSkillsHealth,
 } from './skills-helpers';
+import { ownPort } from './own-port';
 
-const LEARN_PORT = 3107;
+const LEARN_PORT = ownPort(3107);
 const LEARN_ORIGIN = `http://localhost:${LEARN_PORT}`;
 const PASSWORD = 'WorkshopPass123!';
 const REVIEWER_EMAIL = 'learning-reviewer@example.com';

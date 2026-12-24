@@ -5,6 +5,7 @@ import {
   getBrowserLaunch,
   getHealthUrl,
   getNextServerArgs,
+  isAppLogLine,
   isMissingOrEmptySecret,
   isSanadHealthPayload,
   isSupportedNodeVersion,
@@ -58,6 +59,16 @@ describe('start-up decisions', () => {
     expect(classifyHealthResponse(500, '{"ok":true,"app":"sanad"}')).toBe('other');
     expect(getHealthUrl(3000)).toBe('http://localhost:3000/api/health');
     expect(getHealthUrl(3000, '127.0.0.1')).toBe('http://127.0.0.1:3000/api/health');
+  });
+
+  it("tells the app's own log lines from lines a person should read", () => {
+    expect(
+      isAppLogLine('{"ts":"2026-12-24T10:00:00.000Z","level":"info","event":"jobs.started"}\n'),
+    ).toBe(true);
+    expect(isAppLogLine('Invalid environment configuration: APP_URL\n')).toBe(false);
+    expect(isAppLogLine('{"ts":"broken\n')).toBe(false);
+    expect(isAppLogLine('{"ts":"2026-12-24T10:00:00.000Z"}\n')).toBe(false);
+    expect(isAppLogLine('\n')).toBe(false);
   });
 
   it('finds a missing or empty secret but not a quoted empty value', () => {

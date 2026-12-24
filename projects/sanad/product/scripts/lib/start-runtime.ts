@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
+import { StringDecoder } from 'node:string_decoder';
 import { spawn } from 'node:child_process';
 
 type StepsModule = typeof import('./start-steps');
@@ -137,17 +138,17 @@ export function isPortOpen(port: number): Promise<boolean> {
   });
 }
 
-export function runCommand(
-  command: string,
-  args: string[],
-  cwd: string,
-): Promise<number> {
+/**
+ * Runs npm with fixed words only. On Windows npm is a .cmd file, which needs a
+ * shell; the command is then one string, because Node warns about a shell
+ * together with separate arguments.
+ */
+export function runNpm(args: readonly string[], cwd: string): Promise<number> {
   return new Promise((resolve, reject) => {
-    const child = spawn(command, args, {
-      cwd,
-      stdio: 'inherit',
-      shell: process.platform === 'win32',
-    });
+    const child =
+      process.platform === 'win32'
+        ? spawn(['npm', ...args].join(' '), { cwd, stdio: 'inherit', shell: true })
+        : spawn('npm', [...args], { cwd, stdio: 'inherit' });
     child.once('error', reject);
     child.once('close', (code, signal) => {
       resolve(code ?? (signal !== null ? 1 : 0));
@@ -171,19 +172,84 @@ export function openBrowser(url: string, steps: StepsModule): void {
   }
 }
 
+function makeLogDir(steps: StepsModule): string {
+  const productRoot = process.cwd();
+  const envContent = readFileIfExists(path.join(productRoot, '.env'));
+  const envValues = envContent ? steps.parseEnvContent(envContent) : {};
+  const dataDirRaw =
+    process.env.DATA_DIR?.trim() || envValues.DATA_DIR?.trim() || '.data';
+  const logDir = path.join(path.resolve(productRoot, dataDirRaw), 'logs');
+  fs.mkdirSync(logDir, { recursive: true });
+  return logDir;
+}
+
+const SERVER_LOG_MAX_BYTES = 5 * 1024 * 1024;
+
+export type ServerOutput = {
+  /** Where the app's own log lines go, or null when no file could be made. */
+  logPath: string | null;
+  write: (chunk: Buffer, target: NodeJS.WriteStream) => void;
+  flush: () => void;
+};
+
+/**
+ * The app writes one JSON line for each event: ids, counts and codes, no
+ * personal text. They go to logs/server.log, so that the window stays readable.
+ * Every other line, such as the reason why a start failed, is shown as it is
+ * and is not kept.
+ */
+export function createServerOutput(steps: StepsModule): ServerOutput {
+  let logPath: string | null = null;
+  try {
+    logPath = path.join(makeLogDir(steps), 'server.log');
+    if (fs.existsSync(logPath) && fs.statSync(logPath).size > SERVER_LOG_MAX_BYTES) {
+      fs.renameSync(logPath, `${logPath}.old`);
+    }
+  } catch (error) {
+    console.error(`Could not make the log folder: ${errorMessage(error)}`);
+    logPath = null;
+  }
+
+  const pending = new Map<NodeJS.WriteStream, string>();
+  const writeLine = (line: string, target: NodeJS.WriteStream): void => {
+    if (logPath !== null && steps.isAppLogLine(line)) {
+      try {
+        fs.appendFileSync(logPath, line, 'utf8');
+        return;
+      } catch (error) {
+        logPath = null;
+        console.error(`Could not write the log file: ${errorMessage(error)}`);
+      }
+    }
+    target.write(line);
+  };
+  const decoders = new Map<NodeJS.WriteStream, StringDecoder>();
+  return {
+    get logPath() {
+      return logPath;
+    },
+    write(chunk, target) {
+      const decoder = decoders.get(target) ?? new StringDecoder('utf8');
+      decoders.set(target, decoder);
+      const text = (pending.get(target) ?? '') + decoder.write(chunk);
+      const end = text.lastIndexOf('\n') + 1;
+      pending.set(target, text.slice(end));
+      for (const line of text.slice(0, end).split(/(?<=\n)/)) {
+        if (line.length > 0) writeLine(line, target);
+      }
+    },
+    flush() {
+      for (const [target, rest] of pending) {
+        if (rest.length > 0) writeLine(`${rest}\n`, target);
+      }
+      pending.clear();
+    },
+  };
+}
+
 export function appendStartLog(steps: StepsModule, error: unknown): string | null {
   try {
-    const productRoot = process.cwd();
-    const envContent = readFileIfExists(path.join(productRoot, '.env'));
-    const envValues = envContent ? steps.parseEnvContent(envContent) : {};
-    const dataDirRaw =
-      process.env.DATA_DIR && process.env.DATA_DIR.trim().length > 0
-        ? process.env.DATA_DIR
-        : envValues.DATA_DIR && envValues.DATA_DIR.trim().length > 0
-          ? envValues.DATA_DIR
-          : '.data';
-    const logDir = path.join(path.resolve(productRoot, dataDirRaw), 'logs');
-    fs.mkdirSync(logDir, { recursive: true });
+    const logDir = makeLogDir(steps);
     const detail = error instanceof Error ? (error.stack ?? error.message) : String(error);
     const logPath = path.join(logDir, 'scripts.log');
     fs.appendFileSync(

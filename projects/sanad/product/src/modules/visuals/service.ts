@@ -2476,13 +2476,13 @@ export async function enqueueToolPictureJob(
   const options = normalizeServiceOptions(optionsInput);
   const db = options.db ?? (await getDb());
   await requireOwnedProject(db, userId, projectId);
+  assertAiAvailable(options);
   await enforceRateLimit(
     getVisualIllustrationRateLimitKey(userId),
     VISUAL_ILLUSTRATION_RATE_LIMIT,
     VISUAL_ILLUSTRATION_RATE_WINDOW_SECONDS,
     { db, now: options.now },
   );
-  assertAiAvailable(options);
   const toolKey = input.toolKey.trim();
   const toolName = input.toolName.trim();
   if (!toolKey || !toolName) {
