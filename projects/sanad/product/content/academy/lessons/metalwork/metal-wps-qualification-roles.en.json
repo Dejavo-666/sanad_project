@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "In the previous lesson you organised visual reviews before, during, and after fabrication and saw when non-destructive testing checks inside solid joints. Yet good inspection also depends on knowing the written procedure a welder followed and whether their qualification matches the job. Now you will explore Welding Procedure Specifications, qualification tiers, and material certificate traceability.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Two welders handed the same steel frame can produce wildly different strength if one improvises heat, shielding gas, or rod storage while the other follows a proven written recipe. In regulated construction and commercial work, clients do not rely on promises alone—they ask for written procedure specifications, current welder test records, and traceable material certificates.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Purpose of a written Welding Procedure Specification (WPS)",
+      "body": "A Welding Procedure Specification (WPS) is the approved written recipe controlling how a specific joint is made consistently—so the hundredth bracket matches the strength proven on test coupons. Rather than leaving critical variables to memory or habit, a WPS lists exact essential inputs verified by engineering testing (recorded in its supporting Procedure Qualification Record, or PQR).\n\nTypical items on a WPS include process type (stick, MIG, TIG), approved base-metal groups and thickness range, joint preparation and fit-up gap limits, filler consumable classification, shielding gas family, polarity, approved heat-input or parameter range, inter-pass cleaning expectations, preheat or slow-cooling rules, and welding position (flat, horizontal, vertical, or overhead). Changing an essential variable—such as swapping base-metal alloy or changing from flat to overhead—requires a revised or separately qualified WPS before work proceeds."
+    },
+    {
+      "type": "text",
+      "heading": "Hobby practice, workshop competence, and third-party welder qualification",
+      "body": "Not every metalworker holds the same level of proven skill, and clear honesty prevents mismatching people to risky work. At the first level sits hobby or learner practice: safe theory study and non-structural backyard learning with zero client safety liability. At the second level sits workshop competence: experienced everyday fabricators making non-critical gates, light brackets, and shelves consistently according to shop standards and supervision.\n\nAt the third level sits third-party welder qualification (often called coded welding or WPQR testing). An independent accredited testing body watches a welder execute standardised test pieces in specific positions, metals, and processes, then sends those pieces for destructive bending or NDT checks. Crucially, a qualification certificate is never a blanket lifetime licence for everything—it covers only the named process, material family, thickness range, and positions tested, and expires if continuity logs lapse."
+    },
+    {
+      "type": "text",
+      "heading": "Tracking material traceability and certificate dates for clients",
+      "body": "When a commercial building, school, or industrial client asks for documented quality work, paperwork moves alongside the steel itself. Material traceability links every beam, plate, or filler batch back to its mill test certificate (heat number printed on both stock and certificate paper). Storing supplier invoices, batch codes of electrodes or wire, and mill certificates in one indexed job folder proves the right grade was delivered and installed.\n\nAlways check expiry and continuity dates before accepting any welder certificate or inspector badge: confirm the welder has continued using that exact process inside the required renewal period with supervisor sign-off. Keeping clean PDF and printed records avoids last-minute site rejection by engineers or building authorities."
+    },
+    {
+      "type": "warning",
+      "body": "Never accept or falsify expired welder certificates, borrow another person's qualification card, or claim workshop competence meets third-party coded requirements. Structural buildings, pressure vessels, gas piping, and lifting gear legally require verified WPS documents and current accredited welder qualifications."
+    },
+    {
+      "type": "diagram",
+      "heading": "Document chain supporting certified fabrication work",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "pqr", "label": "PQR (lab test proof)", "kind": "source" },
+          { "id": "wps", "label": "WPS (written recipe)", "kind": "control" },
+          { "id": "wpqr", "label": "Welder test (scope/date)", "kind": "sensor" },
+          { "id": "pack", "label": "Traceable job dossier", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "pqr", "to": "wps", "kind": "signal" },
+          { "from": "wps", "to": "wpqr", "kind": "signal" },
+          { "from": "wpqr", "to": "pack", "kind": "signal" }
+        ],
+        "notes": {
+          "pqr": "Proves joint meets required mechanical strength.",
+          "wps": "Controls process, metal, gap, gas, and cooling.",
+          "wpqr": "Valid only for tested process, metal, position.",
+          "pack": "Links mill certificates, filler lots, and logs."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Verify a welder certificate covers the exact metal, process, position, and current date.",
+        "Follow a qualified written WPS instead of improvising gas, alloy, or position changes.",
+        "File mill certificates, filler batch codes, and signed continuity records in one job folder."
+      ],
+      "bad": [
+        "Assuming a welder tested on flat mild steel is automatically qualified for overhead alloy pipe.",
+        "Accepting expired qualification cards without verifying current process continuity signatures.",
+        "Delivering commercial steelwork with mixed untraceable scrap and missing mill certificates."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "WPS",
+          "original": "Welding Procedure Specification",
+          "meaning": "The written approved recipe listing variables that ensure repeatable, tested joint quality."
+        },
+        {
+          "term": "PQR",
+          "original": "Procedure Qualification Record",
+          "meaning": "The laboratory test record proving a trial joint welded under a WPS actually met strength requirements."
+        },
+        {
+          "term": "Continuity log",
+          "original": "Welder qualification continuity",
+          "meaning": "Dated supervisor verification showing a certified welder actively used a qualified process within renewal limits."
+        },
+        {
+          "term": "Traceability",
+          "original": "Material / Heat traceability",
+          "meaning": "Matching steel stock and consumable batches directly to their manufacturer test certificates."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Indexed documentation binder beside steel stock sample",
+      "picture": {
+        "brief": "Overhead tidy daylight flat lay on a dry wooden office desk displaying an open plain ring binder with blank white separator tabs, a fountain pen, clear plastic sleeves, and a clean stamped steel sample plate resting beside it.",
+        "alt": "Clean ring binder with blank dividers beside a plain steel sample plate."
+      },
+      "caption": "Organised job binders keep WPS sheets, mill certificates, and expiry dates ready for client review."
+    },
+    {
+      "type": "image",
+      "heading": "Two bend-test coupons showing ductile versus failed seam",
+      "picture": {
+        "brief": "Close side-angle daylight comparison on a dry metal workbench of two bare mild steel bend-test coupon bars: left smoothly bent in a tight U-curve with intact outer seam, right cracked cleanly open across the bent seam zone.",
+        "alt": "Intact bent steel test coupon beside one cracked open during bend testing."
+      },
+      "caption": "Accredited qualification labs verify hidden strength by bending or testing sample coupons before approving work."
+    }
+  ],
+  "keyPoints": [
+    "A WPS is the written repeatable recipe backed by PQR test proof—never change essential variables without re-qualification.",
+    "Hobby practice, workshop competence, and third-party coded qualification are distinct tiers with clear scope boundaries.",
+    "A welder qualification certificate applies only to the tested process, material family, thickness, and position while continuity stays valid.",
+    "Material traceability links steel batches and filler lots directly to mill test certificates inside the client job dossier."
+  ],
+  "exercise": {
+    "title": "Documentation and qualification audit sheet (paper only)",
+    "steps": [
+      "Draw a four-row compliance checklist on paper for a hypothetical commercial canopy order: WPS sheet, welder qualification card, mill test certificate, and filler consumable batch note.",
+      "Beside each document, write one specific detail you would verify (process/position scope, continuity signature date, matching material batch code, or essential cooling rule).",
+      "Write two plain sentences explaining the difference between everyday workshop competence and third-party welder qualification.",
+      "Add one note explaining what you would do if a supplied qualification card was expired or only covered flat mild steel."
+    ],
+    "doneWhen": "Your checklist distinguishes qualification tiers clearly and checks scope, dates, and batch traceability accurately.",
+    "safety": [
+      "Complete this desk review strictly on paper with zero handling of test machinery or active power bays.",
+      "Never sign or validate continuity records or test certificates without direct formal authorisation.",
+      "Always escalate structural or code-governed document gaps to the project engineer before work starts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the main purpose of a written Welding Procedure Specification (WPS) in fabrication?",
+      "options": [
+        "To keep essential variables consistent so joints match proven strength",
+        "To list steel yard prices and discounts for quotes",
+        "To skip visual inspection once paint covers seams",
+        "To replace building-code approvals for railings"
+      ],
+      "answer": 0,
+      "explanation": "A WPS documents the tested repeatable parameters needed so production joints perform like qualified lab samples."
+    },
+    {
+      "id": "q2",
+      "question": "A welder holds a third-party certificate for flat mild-steel MIG work. Does that automatically cover overhead stainless pipe?",
+      "options": [
+        "Yes, because third-party testing acts as a lifetime licence for all metals",
+        "Yes, provided the welder adjusts the shielding gas regulator higher overhead",
+        "No, it covers only tested process, alloy, thickness, and position",
+        "No, because MIG equipment cannot physically operate on stainless steel tubing"
+      ],
+      "answer": 2,
+      "explanation": "Qualification scope is tightly limited to tested essential variables; different metals or positions need separate testing."
+    },
+    {
+      "id": "q3",
+      "question": "Which document backs up a WPS by recording the actual mechanical lab test results of trial coupons?",
+      "options": [
+        "Workshop logbook listing cords and guard checks",
+        "The Procedure Qualification Record (PQR) holding test lab data",
+        "A steel delivery receipt listing bars arrived",
+        "Continuity card tracking recent active months"
+      ],
+      "answer": 1,
+      "explanation": "The PQR documents the lab proof confirming a procedure achieved required strength before becoming an approved WPS."
+    },
+    {
+      "id": "q4",
+      "question": "Why does a commercial client ask for material traceability inside a handover folder?",
+      "options": [
+        "To verify truck delivery speed from the yard",
+        "To estimate extra primer coats on outer rails",
+        "To confirm electrodes stayed dry before shifts",
+        "To link steel lots back to mill certificates"
+      ],
+      "answer": 3,
+      "explanation": "Heat numbers and batch logs prove that verified, specified alloy grades actually went into the finished structure."
+    },
+    {
+      "id": "q5",
+      "question": "What keeps a valid third-party welder certificate active between full re-tests?",
+      "options": [
+        "Updating the workshop's visual defect photo folder after every quarter",
+        "Passing a basic workshop induction talk led by the yard supervisor",
+        "A dated continuity log confirming regular use of the process",
+        "Buying fresh sealed boxes of approved filler rods each winter season"
+      ],
+      "answer": 2,
+      "explanation": "Continuity verification signed periodically proves the welder actively maintained proficiency in the qualified process."
+    }
+  ]
+}

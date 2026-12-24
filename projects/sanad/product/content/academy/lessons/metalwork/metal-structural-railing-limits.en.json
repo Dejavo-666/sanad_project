@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "Earlier you learned how to inspect base plates, brackets, and shelving for loose fasteners and hidden rust, and how to organise a cut list for a simple non-structural frame. Guardrails, balconies, stair railings, and canopies carry far higher legal and life-safety responsibility than garden shelving. Now you can recognise what building codes check and which drawings and anchors require structural engineer sign-off.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A railing that looks strong when tapped lightly with a palm can tear straight out of cracked masonry or brick plaster when an adult stumbles against it from a wet stair landing. Guardrails and overhead canopies are life-safety barriers, not decorative trim. Understanding code checks and engineer sign-off boundaries keeps people safe and protects workshops from severe liability.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why railings, mezzanines, and canopies carry life-safety loads",
+      "body": "A decorative fence marks a property line on flat ground; if it bends, nobody falls far. By contrast, a balcony guard, stair handrail, elevated terrace balustrade, mezzanine edge barrier, or steel entrance canopy protects human life against falls and overhead collapse. Designers treat them as life-safety structures.\n\nLoads act differently than quiet vertical shelf weight. Someone leaning casually, tripping quickly down stairs, or a crowd gathering beside a balcony pushes hard sideways right at the top rail—creating huge leverage that multiplies pull-out force on every bottom base plate bolt. Outdoor canopies add shifting wind uplift, heavy trapped rainwater, or regional snow weight overhead. Because failure causes instant death or permanent disability, general workshop rules of thumb never apply to guardrail or overhead steelwork."
+    },
+    {
+      "type": "text",
+      "heading": "Local building-code checks for height, gaps, climb resistance, and substrates",
+      "body": "Exact guardrail requirements differ between countries, municipalities, and building uses—so never trust a remembered figure from another city or online forum. Always read the applicable local building code or ask a structural engineer or municipal inspector to confirm four key safety checks on paper before fabricating anything.\n\nFirst is minimum barrier height, measured from the finished walking surface (including tile or decking added later) up to the top rail—and separately for stair slopes. Second is maximum opening gap between vertical balusters or horizontal panels so a small child cannot slip through or wedge a head. Third is climb resistance: horizontal rails or ornate scrollwork placed inside a balcony often act like ladder rungs, letting children climb straight over the top. Fourth is anchor substrate verification: thin decorative stone cladding, brittle hollow block, weak plaster, or crumbly balcony edges cannot carry pull-out bolts safely compared with solid structural reinforced concrete or engineered steel edge beams."
+    },
+    {
+      "type": "text",
+      "heading": "Drawings, anchors, and approvals requiring a structural engineer",
+      "body": "Before metal is cut for any elevated barrier, mezzanine deck, stair stringer, or overhead canopy, confirm what a licensed structural engineer must specify and sign off. Engineering approval typically covers fabrication drawings showing member grades and wall thicknesses, full weld and bolt schedules, exact anchor type (mechanical expansion, chemical resin, or through-bolted plate), embedment and edge distance from concrete slabs, and required site proof-testing or inspection stages.\n\nWatch especially for last-minute site changes: shifting a base plate closer to the corner of a tiled balcony edge, drilling into hollow brick instead of a solid beam, omitting a post to clear a window sill, or swapping stainless anchors for ordinary plated bolts outdoors. Every such change invalidates the engineer's calculation and must be sent back for written re-approval before anyone relies on the railing."
+    },
+    {
+      "type": "warning",
+      "body": "Life-safety boundary: never build, shorten, re-space, or bolt balcony guards, stair handrails, elevated platforms, or overhead canopies using workshop guesses. Do not climb on or test a questionable railing by throwing weight against it—cordon off the drop zone immediately and call a licensed structural engineer."
+    },
+    {
+      "type": "diagram",
+      "heading": "Where sideways force concentrates on a balcony guardrail",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "top", "label": "Sideways push on top rail", "kind": "source" },
+          { "id": "post", "label": "Bending lever down post", "kind": "control" },
+          { "id": "plate", "label": "High pull on base anchors", "kind": "part" },
+          { "id": "slab", "label": "Concrete slab edge strength", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "top", "to": "post", "kind": "mechanical" },
+          { "from": "post", "to": "plate", "kind": "mechanical" },
+          { "from": "plate", "to": "slab", "kind": "mechanical" }
+        ],
+        "notes": {
+          "top": "People lean or fall horizontally against the rail.",
+          "post": "Post height multiplies leverage sharply.",
+          "plate": "Front bolts pull straight out; rear plate presses.",
+          "slab": "Tiles, plaster, or hollow brick cannot hold pull."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirm required height, gap limits, and climb rules from the local building code before drafting.",
+        "Anchor engineer-specified fasteners into verified solid concrete or steel, never thin cladding.",
+        "Submit any site change—edge shift, substrate mismatch, or missing post—back for written approval."
+      ],
+      "bad": [
+        "Copying guardrail height and baluster spacing from memory or an unverified social media clip.",
+        "Bolting balcony base plates straight through loose ceramic tiles into crumbly brick edges.",
+        "Installing decorative horizontal climbable bars across a family balcony without code review."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Life-safety barrier",
+          "original": "Guardrail / Life-safety barrier",
+          "meaning": "Any railing, balcony guard, or parapet whose primary duty is stopping people from falling to injury or death."
+        },
+        {
+          "term": "Substrate",
+          "original": "Anchor substrate",
+          "meaning": "The solid underlying material—such as structural concrete or steel—that actually resists anchor pull-out."
+        },
+        {
+          "term": "Climb resistance",
+          "original": "Anti-climb requirement",
+          "meaning": "Design rules avoiding horizontal footholds or decorative steps that help children climb over a guard."
+        },
+        {
+          "term": "Edge distance",
+          "original": "Concrete edge distance",
+          "meaning": "Minimum engineered distance from an anchor bolt hole to a slab edge so concrete does not break out."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Vertical-picket balcony rail anchored cleanly inside slab",
+      "picture": {
+        "brief": "Medium angled daylight photo of a modern painted vertical-picket steel balcony guardrail mounted back from the concrete slab corner with clean solid steel base plates bolted firmly into bare structural concrete before tile finishing, no horizontal rungs.",
+        "alt": "Vertical-picket steel balcony railing bolted well back from a concrete slab edge."
+      },
+      "caption": "Vertical pickets resist climbing and base plates sit far enough inside solid concrete to avoid edge breakout."
+    },
+    {
+      "type": "image",
+      "heading": "Risky anchor edge near cracked masonry cladding",
+      "picture": {
+        "brief": "Close daylight view of a weathered loose steel handrail base plate bolted tightly at the very cracked outer lip of decorative stone cladding over hollow edge block, showing widening hairline fracture around the bolt corner.",
+        "alt": "Steel railing base plate bolted near a cracked outer decorative stone edge."
+      },
+      "caption": "Fasteners near crumbly corners or decorative stone tear out suddenly under sideways leaning leverage."
+    }
+  ],
+  "keyPoints": [
+    "Balcony guards, stair rails, mezzanines, and canopies carry life-safety fall, wind, and overhead loads—never guess their design.",
+    "Always verify local building codes for finished height, maximum opening gaps, climb resistance, and solid anchor substrates.",
+    "Sideways force on a top rail multiplies leverage dramatically, pulling base-plate bolts straight out of weak brick or slab edges.",
+    "Never move a post, shift edge distance, or change anchor hardware on site without written approval from a structural engineer."
+  ],
+  "exercise": {
+    "title": "Code-check and engineer sign-off checklist (paper only)",
+    "steps": [
+      "Create a four-row review checklist on paper for a proposed second-floor balcony railing covering: finished height, opening gaps, climb resistance, and underlying anchor substrate.",
+      "Beside each item, write 'Confirm in local building code / engineer spec' instead of guessing a number from memory.",
+      "Sketch a simple post-and-base-plate profile showing an arrow pushing sideways at the top rail and upward pull arrows at the inner bolt hole.",
+      "List three last-minute site changes that would invalidate an approved drawing and require written engineer re-approval."
+    ],
+    "doneWhen": "Your checklist avoids invented code numbers, diagrams base-plate leverage, and identifies site changes needing re-approval.",
+    "safety": [
+      "Complete this on paper only; do not climb balconies, lean over unfinished drops, or shove existing rails to test strength.",
+      "If any existing stair or balcony rail wobbles or shows cracked stone beneath its bolts, mark it off-limits immediately.",
+      "Report structural anchor concerns strictly to the building owner and a licensed structural engineer."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a sideways push at the top of a balcony handrail put far more pull-out force on the bottom bolts than someone might expect?",
+      "options": [
+        "The tall post acts like a lever that multiplies sideways push into upward bolt pull",
+        "The top horizontal rail absorbs moisture and becomes heavier than the bottom plate",
+        "Vertical steel pickets twist slowly inside concrete whenever sunlight heats the rail",
+        "Outdoor paint reduces friction underneath the steel plate once winter rains begin"
+      ],
+      "answer": 0,
+      "explanation": "Leverage around the front edge of a base plate turns horizontal force at top-rail height into strong tension on the anchors."
+    },
+    {
+      "id": "q2",
+      "question": "Where should a workshop get the exact allowed height and maximum baluster spacing for a new stair or balcony guard?",
+      "options": [
+        "Measured off an older decorative railing built across a neighbouring flat roof",
+        "Taken from a general workshop table written for standard steel garden benches",
+        "Confirmed from the applicable local building code and structural engineer's drawing",
+        "Chosen purely to match the height of nearby window frames for cleaner appearance"
+      ],
+      "answer": 2,
+      "explanation": "Life-safety dimensions vary by jurisdiction and building occupancy and must always come from local codes and engineering specs."
+    },
+    {
+      "id": "q3",
+      "question": "Which balcony railing feature typically fails a climb-resistance safety check?",
+      "options": [
+        "Closely spaced smooth vertical steel pickets running cleanly bottom to top",
+        "Solid reinforced concrete base plinths anchored deep inside the floor edge",
+        "Smooth continuous rounded handrails welded without sharp exposed corner burrs",
+        "Horizontal rails or ornate crossbars creating footholds like ladder rungs"
+      ],
+      "answer": 3,
+      "explanation": "Horizontal rails and decorative footholds let children climb over an otherwise tall barrier."
+    },
+    {
+      "id": "q4",
+      "question": "While installing a balcony post, the team discovers decorative hollow brick right under the base plate instead of solid concrete. What must happen?",
+      "options": [
+        "Add extra thick sealant around the plate edge and tighten the same anchors harder",
+        "Stop work and request revised anchor details in writing from the structural engineer",
+        "Drill slightly larger holes and insert plastic plugs packed firmly with mortar",
+        "Slide the post slightly outward toward the stone lip where tiles look more level"
+      ],
+      "answer": 1,
+      "explanation": "Hollow brick cannot deliver engineered concrete pull-out capacity; changing substrates requires written engineering redesign."
+    },
+    {
+      "id": "q5",
+      "question": "What should you remember about measuring the required height of a balcony railing during construction?",
+      "options": [
+        "Measure from the final finished floor or tile surface up to the top rail",
+        "Measure from the bare rough concrete slab before any screed or tile is laid",
+        "Measure only the cut vertical length of the steel picket inside the workshop",
+        "Measure vertically from the underside of the ceiling below up to the floor edge"
+      ],
+      "answer": 0,
+      "explanation": "Adding screed, timber decking, or thick floor tiles raises the standing level and lowers effective barrier height if not counted."
+    }
+  ]
+}

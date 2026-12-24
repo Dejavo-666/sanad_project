@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you studied why brittle cast iron and cracked axles must not receive patch repairs and how WPS documents, welder qualifications, and material traceability govern certified work. Now all those pieces come together around the highest-consequence steelwork in everyday requests. Next you will recognise pressure and load-bearing boundaries and practise refusing unsafe jobs politely.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Every workshop eventually receives an urgent phone call asking for a 'quick patch' on a cracked LPG tank mount, a leaking boiler pipe, a trailer frame carrying heavy stone, or a bent building column. Saying yes out of kindness or income pressure risks explosion, structural collapse, and criminal liability. Knowing exact handover boundaries protects lives and builds lasting professional trust.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Recognising high-consequence metalwork boundaries",
+      "body": "High-consequence metalwork covers any part whose sudden failure can cause multiple deaths, severe burns, explosions, or collapse of occupied space. Five major groups belong strictly outside general home or light-fabrication shops: structural building frames (beams, columns, roof trusses, seismic bracing, mezzanine decks), lifting and rigging gear (crane hooks, spreader beams, scaffold anchors, forklift forks, hoist eyes), pressure vessels and boilers (air compressor receivers, steam drums, hot-water calorifiers), fuel and flammable tanks (petrol, diesel, LPG, oil storage—even seemingly empty drums that retain explosive vapour!), and pressurised or hazardous piping (steam lines, natural gas, compressed air mains, and chemical headers).\n\nNotice how innocent requests often disguise these hazards: 'just seal a pinhole in this old air-compressor tank' or 'just reinforce this truck chassis behind the cab.' Every one of those falls into coded engineering territory."
+    },
+    {
+      "type": "text",
+      "heading": "Catastrophic failure risks of unapproved vessel and chassis repairs",
+      "body": "Unlike a garden gate that sags noisily before breaking, pressurised vessels and heavily fatigued vehicle frames fail violently in a split second. Stored compressed air or steam inside a patched receiver tank expands explosively—launching torn steel fragments straight through workshop walls. Even heating or drilling an empty fuel tank or chemical drum can ignite trapped residual vapour trapped inside seams and rust pockets.\n\nVehicle chassis rails, tow bars, steering knuckles, and suspension towers endure millions of vibration and impact cycles. An unapproved local patch creates a rigid hard heat-affected zone beside softer steel; fatigue cracks form right at the patch toe and snap cleanly at highway speed, endangering drivers and bystanders. Never try to stop a leaking seam with putty, surface sealants, or informal welding when pressure, fuel, or highway safety is involved."
+    },
+    {
+      "type": "text",
+      "heading": "Refusing unsafe jobs politely and referring clients to certified firms",
+      "body": "Refusing unsafe work does not mean turning customers away rudely—it signals genuine professionalism. Follow three calm steps during every refusal. First, state clearly what the hazard is in plain non-alarmist language (for example, stored pressure energy, explosive residue, or certified structural load). Second, decline the repair firmly without negotiating a 'temporary patch' or 'cash job without paperwork.' Third, point the client toward the right licensed path: a coded pressure-vessel shop, a licensed structural engineer, an authorised vehicle chassis specialist, or manufacturer replacement.\n\nLog the refusal briefly in your enquiry notes (date, item described, reason declined, referral advice given). Clear boundaries earn respect from serious clients and protect both your workshop and your family from devastating loss."
+    },
+    {
+      "type": "warning",
+      "body": "Absolute stop boundary: never attempt repairs, heating, drilling, or cutting on pressure vessels, air-receiver tanks, boilers, fuel/LPG tanks or empty drums, gas piping, lifting gear, building structural steel, or vehicle chassis frames. Isolate pressure or hazards safely from a distance, take the item out of service, and refer directly to licensed engineering and coded firms."
+    },
+    {
+      "type": "diagram",
+      "heading": "High-consequence metalwork groups needing certified firms",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "struct", "label": "Structural steel & trusses", "kind": "source" },
+          { "id": "lift", "label": "Lifting gear & forks", "kind": "control" },
+          { "id": "press", "label": "Boilers & air tanks", "kind": "sensor" },
+          { "id": "fuel", "label": "Fuel/LPG & chassis", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "struct", "to": "lift", "kind": "signal" },
+          { "from": "lift", "to": "press", "kind": "signal" },
+          { "from": "press", "to": "fuel", "kind": "signal" }
+        ],
+        "notes": {
+          "struct": "Building beams, columns, mezzanines, canopies.",
+          "lift": "Hooks, eyes, slings, hoist arms, crane lugs.",
+          "press": "Stored energy explodes on sudden wall failure.",
+          "fuel": "Trapped vapour ignites; fatigue cracks chassis."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Refuse pressure, fuel, lifting, structural, and chassis patch requests calmly and firmly.",
+        "Explain stored-energy, explosive-vapour, or fatigue-failure risks in plain language.",
+        "Direct clients to licensed structural engineers, coded vessel shops, or OEM replacement."
+      ],
+      "bad": [
+        "Agreeing to seal a small pinhole on an air-compressor tank as a quick favour.",
+        "Heating or drilling an 'empty' fuel drum because it smelled dry at the open cap.",
+        "Patching a cracked truck chassis rail informally to help a friend pass inspection."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Pressure vessel",
+          "original": "Pressure vessel",
+          "meaning": "Any closed tank or container designed to hold gas, air, steam, or liquid under internal pressure."
+        },
+        {
+          "term": "Coded welding firm",
+          "original": "Coded / Certified fabricator",
+          "meaning": "A shop holding accredited procedures, qualified welders, and NDT oversight for regulated codes."
+        },
+        {
+          "term": "Fatigue failure",
+          "original": "Cyclic fatigue cracking",
+          "meaning": "Gradual crack growth driven by repeated vibration or loading cycles until sudden complete snap."
+        },
+        {
+          "term": "Residual vapour",
+          "original": "Trapped explosive vapour",
+          "meaning": "Flammable fuel fumes clinging invisibly inside seams and rust inside seemingly empty drums or tanks."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Out-of-service industrial compressor receiver tank",
+      "picture": {
+        "brief": "Medium daylight exterior view of a weathered upright plain blue steel compressed-air receiver tank parked safely on dry concrete away from walkways, valve closed and blank yellow tag hanging cleanly on its side handle.",
+        "alt": "Compressed-air receiver tank isolated safely with a blank out-of-service tag."
+      },
+      "caption": "Leaking or rusted air-receiver tanks hold lethal stored energy and belong strictly to certified vessel inspectors."
+    },
+    {
+      "type": "image",
+      "heading": "Deformed lifting hook withdrawn beside clean storage",
+      "picture": {
+        "brief": "Close overhead daylight photo on a clean dry timber bench showing a heavy forged steel crane lifting hook visibly stretched open at the throat beside a closed heavy blank plastic warning tag.",
+        "alt": "Stretched deformed forged steel lifting hook retired beside a warning tag."
+      },
+      "caption": "Deformed or cracked lifting hooks are always retired and replaced—never straightened or patched."
+    }
+  ],
+  "keyPoints": [
+    "Structural frames, lifting gear, boilers/air tanks, fuel/LPG drums, pressurised pipes, and vehicle chassis require certified specialists.",
+    "Patched pressure tanks can explode from stored energy, empty fuel drums retain explosive vapours, and chassis patches fail by fatigue.",
+    "Decline unsafe requests politely in three steps: state the plain hazard, refuse firmly, and refer to the right licensed specialist.",
+    "Log every refusal briefly with date, item, reason, and referral guidance."
+  ],
+  "exercise": {
+    "title": "Polite refusal and specialist referral script (paper only)",
+    "steps": [
+      "Choose two risky client requests on paper: sealing a rusted pinhole on a workshop air-receiver tank, and patching a cracked utility-vehicle chassis rail.",
+      "Write a calm three-sentence refusal for each following the three steps: explain the hazard plainly, decline without offering a temporary patch, and name the right certified path.",
+      "Create a compact four-column refusal log row (date, item described, reason declined, specialist referral given).",
+      "List three reasons why an 'empty' fuel drum must never be heated or altered even after sitting open."
+    ],
+    "doneWhen": "Both scripts stay polite yet firm, name the exact hazard and certified referral, and include a clear refusal log row.",
+    "safety": [
+      "Complete this communication exercise purely on paper with zero contact with vessels, fuel drums, or lifting hardware.",
+      "If anyone asks you to inspect a suspected leaking tank or gas pipe, stay back and call licensed specialists immediately.",
+      "Never accept liability waivers from clients asking for unsafe structural, fuel, or pressure work."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A local tyre shop asks you to seal a tiny rusted pinhole on the bottom of a compressed-air receiver tank. What is the right answer?",
+      "options": [
+        "Clean around the rust lightly and apply a thick two-part epoxy putty patch",
+        "Wait until the tank gauge reads zero, then tap the pinhole closed gently",
+        "Brush heavy outdoor bitumen paint along the underside to stop further rust",
+        "Decline politely and refer to a coded vessel firm or replacement"
+      ],
+      "answer": 3,
+      "explanation": "A pinhole on a pressurised tank signals severe internal wall thinning and explosion risk; only certified vessel firms or replacement apply."
+    },
+    {
+      "id": "q2",
+      "question": "Why does an 'empty' steel fuel drum remain explosively dangerous even months after liquid was drained out?",
+      "options": [
+        "Thin rust flakes hide damp water that boils and splits open the rim",
+        "Residual fuel vapours stay trapped in seams, pores, and scale",
+        "Open vents pull humid outdoor dust deep into the uncleaned bottom edge",
+        "Leftover coating paint releases toxic fumes even when kept completely cool"
+      ],
+      "answer": 1,
+      "explanation": "Trace fuel trapped in rust scale and rolled seams vaporises immediately under heat and can detonate violently."
+    },
+    {
+      "id": "q3",
+      "question": "What failure risk makes informal patch repairs on a vehicle chassis rail dangerous even if the patch looks neat?",
+      "options": [
+        "Vehicle paint stops adhering cleanly across the glossy outer edge of the frame",
+        "The chassis expands unevenly whenever parked inside a damp coastal garage",
+        "Heat-affected stress zones trigger sudden cyclic fatigue cracks at road speed",
+        "Extra steel weight drops the rear suspension height enough to wear tyres"
+      ],
+      "answer": 2,
+      "explanation": "Repeated road vibration concentrates fatigue right next to unapproved patch toes, causing sudden structural failure."
+    },
+    {
+      "id": "q4",
+      "question": "What should happen to a forged steel crane lifting hook whose throat has visibly stretched open slightly?",
+      "options": [
+        "Withdraw it immediately from service and replace it with a certified unit",
+        "Heat the bend gently and straighten it back on a heavy bench anvil",
+        "Reinforce the outer spine with a flat steel strap for light loads only",
+        "Stamp a lower private weight note on the side and keep it on hand"
+      ],
+      "answer": 0,
+      "explanation": "Stretched or cracked lifting hardware has lost its certified margin and must be retired and replaced, never straightened or patched."
+    },
+    {
+      "id": "q5",
+      "question": "If a client offers to sign a handwritten waiver asking you to perform an unsafe pressure-tank repair, what should you do?",
+      "options": [
+        "Still refuse firmly and direct them to a licensed engineering or coded firm",
+        "Proceed quietly as long as the waiver specifies indoor low-pressure use only",
+        "Ask a nearby general mechanic to witness the waiver before starting work",
+        "Perform a temporary seal strictly after testing with soapy water outside"
+      ],
+      "answer": 0,
+      "explanation": "A personal waiver does not prevent explosion, injury, or legal liability; unsafe regulated work must always be declined."
+    }
+  ]
+}

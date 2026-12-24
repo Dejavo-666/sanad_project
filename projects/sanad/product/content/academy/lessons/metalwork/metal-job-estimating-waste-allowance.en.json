@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you built a labelled frame cut list and bill of materials that accounted for blade kerf, and you planned ground slopes, hardware, and end stops for swing and sliding gates. Preparing a real client quote turns those quantities into transparent cost buckets and clear written terms. Next you will separate estimate costs, nest standard lengths reliably, and write clear assumptions and exclusions.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A metalwork quote written as one single lump-sum guess almost always fails someone: either the workshop runs short of steel and loses money mid-job, or the homeowner is shocked when site access, wall patching, or coating transport turns up as an unexpected extra bill. Structured estimating keeps both budgets honest before a single bar is ordered.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Separating material, consumable, coating, transport, and contingency lines",
+      "body": "Never lump steel, hinges, paint, and delivery into one opaque mental figure. Break every estimate into six visible categories so changes stay easy to price and explain. First is primary steel stock (exact bar count, profile, grade, and finish delivered). Second is hardware and fitments (hinges, latches, rollers, bolts, end caps, lock cylinders, and wall anchors). Third is surface-prep and shop consumables (blades, drill bits, abrasive pads, degreaser, rags, and welding consumables priced proportionally).\n\nFourth is coatings and specialist finishing (primer, topcoat, sealant, or outsourced powder-coating and galvanising charges). Fifth is logistics and site work (steel delivery, crane or lifting help if heavy, waste disposal, and site installation time). Sixth is a modest contingency allowance covering minor unseen delays, market stock shifts, or small rework—clearly flagged as an assumption rather than hidden inside raw material numbers."
+    },
+    {
+      "type": "text",
+      "heading": "Standard-length nesting to prevent mid-job shortages",
+      "body": "Mistaking net finished length for purchased length destroys profit margins fast. Steel yards sell standard full lengths—rarely exact odd cuts matching a doorway width. Before pricing stock, nest every part from your coded cut list onto full yard bars: place longest rails first, account for blade kerf once per cut, allow extra margin for angled mitre ends, and check whether leftover offcuts are truly long enough for shorter pickets or braces.\n\nIf a leftover tail falls just short of the next rail, you must price an entire extra full bar (keeping the spare offcut clearly noted for brackets or spares). Also confirm whether the client pays for full purchased bars or only used sections—putting your nesting rule plainly avoids disputes when leftover steel stays in the rack."
+    },
+    {
+      "type": "text",
+      "heading": "Stating assumptions, site-access limits, and exclusions clearly",
+      "body": "Even an accurate material sheet causes arguments if both sides picture different finished work. Attach a short plain-language scope note covering three items before asking the client to approve the quote. First are assumptions: verified final measurements, standard dry ground access, normal weekday working hours, and assumed coating system.\n\nSecond are site-access limits: narrow stairwells, soft unpaved soil needing wheelbarrows, high walls requiring scaffolding, or lack of nearby mains power for tools. Third are exclusions: concrete footing pours, electrical gate motors, masonry plaster patching, municipal permits, structural engineer stamp fees, and concealed buried pipes or cables discovered after digging starts. Written exclusions protect trust and turn unexpected site changes into calm variation approvals instead of arguments."
+    },
+    {
+      "type": "warning",
+      "body": "Never quote structural balconies, canopies, footings, or heavy wind-loaded gates from informal guesses. State plainly in writing that engineer-approved drawings, licensed electrical automation, and utility-line checks before digging sit outside workshop estimating until qualified specialists confirm them."
+    },
+    {
+      "type": "diagram",
+      "heading": "Cost buckets and written terms in a metalwork quote",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "stock", "label": "Stock & hardware", "kind": "source" },
+          { "id": "cons", "label": "Consumables & finish", "kind": "control" },
+          { "id": "logi", "label": "Delivery & contingency", "kind": "part" },
+          { "id": "terms", "label": "Scope & exclusions", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "stock", "to": "cons", "kind": "signal" },
+          { "from": "cons", "to": "logi", "kind": "signal" },
+          { "from": "logi", "to": "terms", "kind": "signal" }
+        ],
+        "notes": {
+          "stock": "Nested full bars plus caps, hinges, and bolts.",
+          "cons": "Blades, abrasives, primer, or coating shop fee.",
+          "logi": "Transport, disposal, site work, and reserve.",
+          "terms": "Assumptions, access limits, and written exclusions."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Separate steel, hardware, consumables, coatings, transport, and contingency into distinct lines.",
+        "Nest long parts first on full supplier lengths, counting kerf and unusable short offcuts.",
+        "Attach clear written assumptions, access limits, and exclusions before client approval."
+      ],
+      "bad": [
+        "Quoting one lump-sum guess copied from an unrelated gate built months earlier.",
+        "Dividing total finished metres directly by yard bar length with zero kerf or offcut allowance.",
+        "Leaving electrical automation, concrete footings, and plaster patching unmentioned until handover."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Contingency",
+          "original": "Contingency allowance",
+          "meaning": "A transparent buffer line set aside for minor unexpected delays or small material shifts."
+        },
+        {
+          "term": "Exclusion",
+          "original": "Scope exclusion",
+          "meaning": "Work deliberately left outside a quote—such as footings, electrics, or permits—to prevent confusion."
+        },
+        {
+          "term": "Variation",
+          "original": "Written variation / Change order",
+          "meaning": "An agreed written price and scope adjustment signed before building client changes mid-job."
+        },
+        {
+          "term": "Usable offcut",
+          "original": "Offcut / Remnant",
+          "meaning": "Leftover steel section from a full bar that may or may not fit another shorter part cleanly."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Nested chalk-marked bars resting dry on timber bearers",
+      "picture": {
+        "brief": "Wide daylight stockyard view showing clean mild steel rectangular bars resting horizontally across dry wooden floor bearers with neat thin white chalk mark lines dividing longer sections from short leftover ends, clear concrete aisle.",
+        "alt": "Clean steel bars resting on wood bearers marked with chalk layout divisions."
+      },
+      "caption": "Planning full-length nesting before cutting keeps expensive short offcuts from leaving a job short."
+    },
+    {
+      "type": "image",
+      "heading": "Transparent paper estimate laid beside hardware samples",
+      "picture": {
+        "brief": "Overhead neat flat lay on a light wooden desk showing a blank ruled estimate worksheet, simple desktop calculator without readable screen, wooden pencil, steel hinge sample, bolts, and black tube end caps in daylight.",
+        "alt": "Blank estimate sheet, pencil, calculator, hinge sample, and tube caps on a desk."
+      },
+      "caption": "Grouping hardware, stock, coatings, and written exclusions clearly keeps client quotes transparent."
+    }
+  ],
+  "keyPoints": [
+    "Break every quote into six clear buckets: steel stock, hardware, consumables, coatings, transport/site work, and contingency.",
+    "Nest longest parts first onto standard full yard lengths, counting kerf and unusable ends so you never run short mid-build.",
+    "State plain assumptions, site-access limits, and exclusions (footings, electrics, permits, plaster patching) before approval.",
+    "Handle client changes mid-project through calm written variations signed before ordering extra steel."
+  ],
+  "exercise": {
+    "title": "Six-bucket estimate and exclusion sheet (paper only)",
+    "steps": [
+      "Rule a simple one-page estimate outline on paper using six clearly labelled cost buckets for a small residential courtyard gate (without inventing real currency prices).",
+      "Under each bucket, list at least three realistic items belonging there (for example: full bars, tube caps, hinges; blades, degreaser, primer; delivery, disposal).",
+      "Write two plain sentences describing why dividing total finished length by standard bar length leaves a workshop short of steel.",
+      "Add three clear written exclusions and two site-access assumptions you would send to a homeowner before starting."
+    ],
+    "doneWhen": "All six buckets hold accurate items, nesting waste is explained clearly, and written exclusions protect scope.",
+    "safety": [
+      "Complete this desk estimating activity strictly on paper with zero handling of steel stock or tools.",
+      "Always include exclusions reminding clients that structural engineering and mains gate electrics require licensed pros.",
+      "Confirm underground utility checks before quoting any digging or post-footing excavation work."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens when a workshop estimates steel bars purely by dividing total finished part length by standard yard bar length?",
+      "options": [
+        "Leftover bars automatically double in stiffness for heavier outdoor gates",
+        "Kerf and unusable short ends cause mid-job shortages and extra deliveries",
+        "Suppliers cut every angled mitre free of charge without adding extra cost",
+        "Surface coatings bond poorly because unused mill lengths vary each season"
+      ],
+      "answer": 1,
+      "explanation": "Finished sums ignore kerf width, mitre overlaps, and odd-length remnants that force buying whole extra bars."
+    },
+    {
+      "id": "q2",
+      "question": "Which set of items belongs under written exclusions on a simple residential gate fabrication quote?",
+      "options": [
+        "Square tube rails, flat-bar pickets, and matching corner gusset plates",
+        "Plastic weather end caps, door hinges, washers, and latch fasteners",
+        "Metal primer, compatible weather topcoat, and basic seam sealant",
+        "Concrete footings, mains gate wiring, permits, and plaster patching"
+      ],
+      "answer": 3,
+      "explanation": "Clear exclusions name specialist or site-trade work left outside the quote so expectations stay aligned."
+    },
+    {
+      "id": "q3",
+      "question": "Why should a transparent estimate list a modest contingency line separately instead of burying extra guesses inside steel counts?",
+      "options": [
+        "It keeps material quantities honest while honestly budgeting minor delays",
+        "It lets the workshop buy thicker stainless bars without notifying clients",
+        "It removes any need to measure the courtyard doorway before delivery",
+        "It satisfies local building-code approval checks for overhead canopies"
+      ],
+      "answer": 0,
+      "explanation": "Separating contingency keeps the cut list accurate and makes risk buffers clear to both parties."
+    },
+    {
+      "id": "q4",
+      "question": "Midway through building a courtyard rack, a client asks to add an extra top shelf and change the finish colour. What is best practice?",
+      "options": [
+        "Build the extra shelf silently and surprise the client at final handover",
+        "Cut short offcuts thinner to stretch the original unadjusted steel budget",
+        "Issue a brief written variation agreeing cost and terms before ordering",
+        "Proceed verbally after confirming a helper remembers the doorway height"
+      ],
+      "answer": 2,
+      "explanation": "Written variations keep scope, steel orders, finish specs, and agreed costs clear before extra work starts."
+    },
+    {
+      "id": "q5",
+      "question": "Which site-access detail should an estimator confirm on paper before pricing delivery and installation?",
+      "options": [
+        "Whether the client prefers brushed paint rollers or soft foam pads",
+        "Stairwell widths, vehicle reach, unpaved ground, and power availability",
+        "Whether previous outdoor timber fences needed annual linseed oil",
+        "How many spare gate keys the household expects after installation"
+      ],
+      "answer": 1,
+      "explanation": "Tight stairs, long carries, soft ground, or missing power add substantial time and handling equipment."
+    }
+  ]
+}

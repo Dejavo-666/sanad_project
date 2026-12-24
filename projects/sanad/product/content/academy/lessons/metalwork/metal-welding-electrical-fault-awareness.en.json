@@ -1,0 +1,192 @@
+{
+  "minutes": 15,
+  "recap": "Earlier you identified the front panel parts of a stick welder—switch, output dial, cooling light, twist-lock sockets, electrode holder, and earth clamp—and traced the path of wire inside a MIG torch liner. You also learned that internal capacitors stay dangerous even after unplugging. Now you can understand duty-cycle limits, recognise external electrical and feed faults, and know strictly when to call a licensed electrician.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "When a welding unit suddenly shuts itself down mid-job, sputters erratically, or feels unusually hot along a cable plug, the problem is often an overworked cooling cycle or a worn outside connection rather than a dead power board. Knowing how to read duty-cycle icons and spot external warning signs from a safe distance prevents fires, ruined machines, and severe electric shock.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Understanding duty-cycle labels and thermal shutdown",
+      "body": "Every welding machine carries a metal or printed rating plate on the side or back listing supply requirements, insulation class, and duty cycle. Duty cycle describes what share of a standard work block—usually ten minutes—the machine may run continuously at a stated output setting before needing cooling rest with its fan running. It is printed as a percentage beside a matching output level, not as a single promise for every dial setting.\n\nAs output drops, safe running time usually rises; as output climbs near the top of the dial, cooling breaks become frequent and longer. Ignoring those cooling intervals forces internal copper windings or inverter electronics above their thermal limit. Most modern units trip an internal thermostat, light an amber overheat warning lamp, and stop arc output while leaving the cooling fan spinning. Switching the machine off immediately while it is hot traps heat inside instead of letting the fan draw cool air through the vents. Repeatedly pushing straight into thermal trip shortens component life and damages circuit boards permanently."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting poor earth paths, loose lugs, liner friction, and damaged leads",
+      "body": "External checks on isolated, unplugged equipment reveal many faults that masquerade as machine breakdowns. A poor earth return path—clamp clipped over paint, heavy rust, oil, or a loose swivel joint—causes hot sparking right at the work clamp, weak erratic arcs, and warm darkened metal near the jaws. Loose twist-lock plugs or slack cable lugs heat up fast because tiny contact points resist heavy current; you will often spot blackened brass sockets, scorched rubber collars, or a sharp burnt-plastic smell around the front panel.\n\nOn MIG machines, worn or kinked torch liners and dirty drive rollers create mechanical feed friction. Symptoms include jerky wire pulsing, tangling coils ('bird-nesting') inside the spool cabinet, and rapid popping arcs even while power stays steady. Meanwhile, damaged mains leads or rubber electrode cables show split jackets, flat crushed sections, exposed copper strands, loose strain reliefs, or melted tape patches—every one is an immediate shock and fire hazard that demands taking the machine out of service."
+    },
+    {
+      "type": "text",
+      "heading": "Why mains supply, inverter faults, and plugs belong to licensed electricians",
+      "body": "Clear professional boundaries save lives around high-power welding gear. Never bypass a tripping breaker, wrap copper wire inside a fuse holder, run heavy welders through undersized domestic extension reels left coiled up, or swap a heavy plug without a licensed electrician verifying the wall socket, circuit breaker curve, earthing system, and cable size.\n\nLikewise, never open the outer metal casing of a stick, MIG, or TIG unit to inspect strange buzzing, smoke, burnt smells, or repeated overheat lights when vents are already clear. Inverter welding machines store lethal electrical energy inside internal capacitors even after the mains plug rests on the floor. Any internal repair, plug change, circuit-breaker upgrade, or electrical insulation test belongs strictly to a licensed electrician or authorised welding service centre."
+    },
+    {
+      "type": "warning",
+      "body": "Observation and isolation only: never touch damaged mains plugs, exposed copper leads, damp connectors, or open welder covers. If a machine smells burnt, smokes, trips the building breaker repeatedly, or delivers any tingle from its casing, isolate power at the wall switch only if dry and safe, tag it out of service, and call a licensed electrician."
+    },
+    {
+      "type": "diagram",
+      "heading": "External heat and resistance points on a welding setup",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "mains", "label": "Wall outlet & mains lead", "kind": "source" },
+          { "id": "unit", "label": "Welder cooling & fan", "kind": "control" },
+          { "id": "plug", "label": "Front lugs & torch liner", "kind": "part" },
+          { "id": "clamp", "label": "Earth clamp & steel", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "mains", "to": "unit", "kind": "power" },
+          { "from": "unit", "to": "plug", "kind": "power" },
+          { "from": "plug", "to": "clamp", "kind": "power" },
+          { "from": "clamp", "to": "unit", "kind": "power" }
+        ],
+        "notes": {
+          "mains": "Licensed electrician checks socket and breaker.",
+          "unit": "Let fan run during thermal warning rest.",
+          "plug": "Loose plugs scorch; bent liners jam wire.",
+          "clamp": "Bare steel contact prevents hot clamp arcing."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Leave the fan running to cool internal parts whenever an overheat warning light comes on.",
+        "Tag out and unplug any unit showing scorched lugs, split rubber leads, or burnt odours.",
+        "Ask a licensed electrician to verify supply sockets, breakers, and plug replacements."
+      ],
+      "bad": [
+        "Switching a hot welder off immediately so trapped heat cooks its internal electronics.",
+        "Running a heavy welder off a coiled lightweight household extension reel that heats up.",
+        "Opening the side cover yourself or taping over cracked cable jackets to finish a quick job."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Thermal shutdown",
+          "original": "Thermal overload trip",
+          "meaning": "An automatic pause triggered when internal components overheat past safe limits, usually lighting an amber lamp."
+        },
+        {
+          "term": "Cable lug",
+          "original": "Cable lug / DINSE plug",
+          "meaning": "The heavy metal terminal crimped onto a thick welding cable end where it locks onto the machine socket."
+        },
+        {
+          "term": "Bird-nesting",
+          "original": "Wire bird-nesting",
+          "meaning": "Tangled loops of MIG wire bunched right beside the drive rollers when liner friction blocks forward feed."
+        },
+        {
+          "term": "Coiled reel heating",
+          "original": "Inductive / trapped reel heat",
+          "meaning": "Dangerous heat build-up when heavy power flows through an extension cord left wound tightly on its drum."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Scorched twist-lock socket beside intact connector",
+      "picture": {
+        "brief": "Close front-on photo of an unplugged plain welding unit panel sitting on a dry bench showing two twist-lock cable sockets side by side: left clean black rubber collar, right visibly darkened melted collar and heat-discoloured brass rim, daylight.",
+        "alt": "Clean front welder socket beside a heat-scorched loose socket collar."
+      },
+      "caption": "Heat marks around a front socket warn of high resistance from a loose plug or poor crimp."
+    },
+    {
+      "type": "image",
+      "heading": "Tangled MIG wire bird-nest at feed rollers",
+      "picture": {
+        "brief": "Close side view of an open unpowered MIG wire compartment in bright daylight showing shiny steel wire snarled into messy overlapping loops directly between the feed rollers and entry tube, clean dry workshop bench.",
+        "alt": "Tangled loops of MIG wire jammed beside the internal feed rollers."
+      },
+      "caption": "Kinked liners or wrong roller pressure stop smooth wire flow and tangle wire inside the cabinet."
+    }
+  ],
+  "keyPoints": [
+    "Duty cycle indicates how much of a ten-minute window a welder may run at a given output before needing cooling time.",
+    "When the overheat lamp triggers, let the cooling fan run rather than switching power off immediately or bypassing protection.",
+    "Scorched plugs, hot earth clamps, split insulation, and tangled MIG wire point to external resistance or feed friction.",
+    "Mains circuits, wall sockets, plug changes, breaker trips, and internal inverter repairs strictly require licensed electricians."
+  ],
+  "exercise": {
+    "title": "External fault and referral log (paper only)",
+    "steps": [
+      "Create a three-row paper card listing these symptoms: amber overheat lamp during steady sessions, darkened front connector collar with burnt odour, and pulsing steel feed tangled near drive rollers.",
+      "Beside each symptom, write one likely external cause and the right safe response (fan cooling pause, out-of-service tagging, or specialist feeder review).",
+      "Write two plain sentences explaining why keeping an extension reel tightly coiled under heavy load creates a fire hazard.",
+      "List three faults that must go directly to a licensed electrician instead of a general workshop helper."
+    ],
+    "doneWhen": "Your three-row card links each symptom to its cause and clearly separates safe observation from electrician-only referrals.",
+    "safety": [
+      "Complete this on paper away from mains sockets, open welder cases, and damp concrete floors.",
+      "Never reach inside a wire cabinet, plug body, or cooling vent while power is connected.",
+      "If any case feels live or smells strongly of burning, stay back and alert a licensed electrician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What should a trained user do immediately when a welder's amber overheat lamp pauses output during heavy work?",
+      "options": [
+        "Flip the rear mains switch off immediately to stop electricity entering the case",
+        "Lower the output knob to its lowest mark and keep running short intermittent arcs",
+        "Blow compressed air briefly across the switch while turning the knob back up",
+        "Leave the unit switched on without arcing so the cooling fan clears stored heat"
+      ],
+      "answer": 3,
+      "explanation": "Turning the unit off traps internal heat; leaving the fan running cools windings and electronics safely."
+    },
+    {
+      "id": "q2",
+      "question": "What usually causes darkened scorched rubber and sharp heat around a front twist-lock cable socket?",
+      "options": [
+        "Storing coated stick electrodes inside an open rack near damp floor air",
+        "A loose plug connection or slack crimp creating high electrical resistance",
+        "Using a slightly shorter earth return cable than the holder lead cable",
+        "Allowing the cooling fan to stay running for a minute after work stops"
+      ],
+      "answer": 1,
+      "explanation": "Loose metal contact shrinks the conductive path, turning heavy welding current directly into dangerous local heat."
+    },
+    {
+      "id": "q3",
+      "question": "During MIG observation, wire tangles into loops right past the drive rollers while the spool turns cleanly. What is a likely cause?",
+      "options": [
+        "Empty shielding gas cylinder allowing outside air to cool the nozzle",
+        "Low mains wall supply tripping the building breaker every few minutes",
+        "A kinked or clogged torch liner resisting smooth forward wire feeding",
+        "Incorrect duty cycle percentage printed on the rear machine rating plate"
+      ],
+      "answer": 2,
+      "explanation": "Friction or kinks inside the torch liner stop wire movement while rollers keep pushing, causing bird-nesting."
+    },
+    {
+      "id": "q4",
+      "question": "A welder repeatedly trips the workshop circuit breaker as soon as work begins. Who should investigate and fix that issue?",
+      "options": [
+        "A licensed electrician checking the breaker, socket, plug, and supply sizing",
+        "The workshop helper fitting a larger breaker rated higher than the cable",
+        "Any beginner swapping the wall plug for a different shape from a shop",
+        "The operator wrapping the power cord neatly on its drum to shorten its run"
+      ],
+      "answer": 0,
+      "explanation": "Mains supply sizing, breakers, and plugs involve lethal voltage and fire risk; only licensed electricians modify them."
+    },
+    {
+      "id": "q5",
+      "question": "Why should a damaged rubber power lead never simply be wrapped with ordinary electrical tape and kept in service?",
+      "options": [
+        "Tape blocks cooling air from reaching the copper core along the flat cable",
+        "Tape traps moisture and hides damaged conductors from shock and fire hazards",
+        "Tape increases electrical resistance enough to change the machine's polarity",
+        "Tape weakens the earth clamp spring tension during heavy outdoor framing"
+      ],
+      "answer": 1,
+      "explanation": "Ordinary tape offers poor mechanical and heat protection, letting exposed copper cause shock, arcing, or cable fires."
+    }
+  ]
+}

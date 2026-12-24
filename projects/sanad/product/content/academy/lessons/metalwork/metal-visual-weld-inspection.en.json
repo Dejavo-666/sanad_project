@@ -1,0 +1,185 @@
+{
+  "minutes": 16,
+  "recap": "In the previous two lessons you learned how to diagnose lack of fusion, undercut, cold lap, and burn-through on cooled steel and how to read basic weld symbols and revisions from fabrication drawings. Putting both skills together lets you review finished metalwork calmly and record exact evidence. Next you will conduct structured visual reviews and understand when certified non-destructive testing is required.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A casual glance across a finished steel frame misses hairline toe cracks, intermittent skips, and wrong-side joints hiding beneath bright paint. At the same time, even the sharpest eye can only inspect the outside skin of metal. Knowing how to structure a visual review—and where visual inspection hits its hard limit—protects life safety and creates trustworthy records.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Conducting before, during, and after visual reviews with clear records",
+      "body": "Visual inspection (VT) is the first and most frequent quality gate in metalwork, but it only works when organised into three stages rather than a rushed glance at handover. Before work starts, confirm the latest approved drawing revision, metal type, joint fit-up tightness, clean bare edges, and dry consumable storage. During fabrication (observed strictly from a safe shaded distance), watch for consistent inter-pass cleaning, balanced tacking sequence to limit distortion, and steady environmental shielding against wind or dampness.\n\nAfter full cooling—and always before primer or paint hides the surface—walk every joint systematically using a bright torch angled low across the bead to cast crisp shadows inside pinholes, undercut grooves, or hairline cracks. Mark suspect locations with removable paint-marker arrows or numbered masking tape, photograph each spot both wide (showing which post or corner it is) and close up, and log plain observations linking part tag, defect type, and drawing reference."
+    },
+    {
+      "type": "text",
+      "heading": "Why visual inspection cannot detect buried internal defects",
+      "body": "Even a textbook visual pass cannot see inside solid metal. Two of the most dangerous flaws frequently stay completely invisible on an unblemished cap pass: tight internal lack of fusion buried down at the joint root, and deep hairline cold cracks or slag pockets hidden beneath smooth outer layers. Painting, galvanising, or cosmetic grinding further conceals surface clues.\n\nNever stamp a gate frame, lifting lug, beam connection, or tank seam '100% defect-free' from visual checks alone. Plain visual inspection only confirms that visible external shape, location, completeness, and surface condition match the approved drawing—it never proves internal soundness inside loaded structural steel or pressurised boundaries."
+    },
+    {
+      "type": "text",
+      "heading": "Routing suspect welds to certified inspectors for non-destructive testing",
+      "body": "Whenever a visual review flags suspicious cracks, incomplete seams, heavy porosity, or when a project drawing calls for engineered quality assurance, hand the marked photos and log to an independent certified welding inspector (CWI / CSWIP or equivalent national body). Certified inspectors select appropriate non-destructive testing (NDT) methods matched to the metal and risk.\n\nThree common NDT families extend beyond human sight. Dye-penetrant testing (PT) draws coloured or fluorescent liquid into microscopic surface-breaking cracks invisible to bare eyes. Ultrasonic testing (UT) sends high-frequency sound waves through thick plate to echo off buried root flaws or slag pockets. Radiographic testing (RT—X-ray or gamma imaging performed inside strictly barricaded zones by licensed technicians) records internal voids on film or digital plates. Keep everyone clear of NDT chemicals and radiation barriers, and act only on the inspector's signed report."
+    },
+    {
+      "type": "warning",
+      "body": "Observation and logging only: never touch hot steel, approach an open arc, apply NDT chemicals without training, or enter barricaded radiographic testing areas. Any suspect crack on load-bearing frames, stairs, lifting gear, or vessels must stay out of service until a certified inspector clears it in writing."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three-stage visual review escalating to NDT when needed",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "before", "label": "Before: rev, fit-up, clean" },
+          { "id": "during", "label": "During: shielding & inter-pass" },
+          { "id": "after", "label": "After: torch & pre-paint photos" },
+          { "id": "ndt", "label": "NDT: PT, UT, or RT pro review" }
+        ],
+        "notes": {
+          "before": "Check latest sheet, alloy, and bright dry edges.",
+          "during": "Observe from safe distance; note wind and cleaning.",
+          "after": "Mark tape tags and log wide plus close photos.",
+          "ndt": "Certified inspector checks hidden flaws if required."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Inspect cooled bare joints before priming using angled bright light, tape tags, and wide/close photos.",
+        "Document plain facts linking every suspect location to its part tag and drawing revision.",
+        "Escalate cracks, load-bearing doubts, and spec-required seams to certified NDT inspectors."
+      ],
+      "bad": [
+        "Inspecting finished metalwork only after gloss paint hides every toe edge and pinhole.",
+        "Writing 'looks fine' on a handover sheet with no part tags, photos, or drawing reference.",
+        "Claiming a quick visual check guarantees zero buried cracks inside thick structural beams."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Non-destructive testing",
+          "original": "NDT (Non-destructive testing)",
+          "meaning": "Specialist test methods checking for surface or hidden internal flaws without cutting the finished part apart."
+        },
+        {
+          "term": "Dye-penetrant testing",
+          "original": "Liquid penetrant (PT)",
+          "meaning": "An inspection dye revealing microscopic surface-breaking cracks invisible to ordinary daylight viewing."
+        },
+        {
+          "term": "Ultrasonic testing",
+          "original": "Ultrasonic testing (UT)",
+          "meaning": "High-frequency sound waves sent into solid steel to reflect off buried voids, slag, or unfused roots."
+        },
+        {
+          "term": "Radiographic testing",
+          "original": "Radiographic testing (RT)",
+          "meaning": "Barricaded X-ray or gamma imaging performed by licensed teams to inspect internal weld soundness."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Angled torch lighting and tape marker on cooled steel",
+      "picture": {
+        "brief": "Close angled daylight view of a cooled bare mild steel corner joint on a clean dry bench with a handheld flashlight beam shining low across the bead toes and a plain blank yellow masking tape arrow pointing beside one small surface pit.",
+        "alt": "Flashlight beam highlighting a cooled steel weld corner marked with plain yellow tape."
+      },
+      "caption": "Low-angle lighting reveals subtle undercut shadows and pits before paint seals them out of sight."
+    },
+    {
+      "type": "image",
+      "heading": "Wide and close inspection log on a dry desk",
+      "picture": {
+        "brief": "Overhead neat flat lay on a light wooden bench displaying a blank ruled inspection clipboard, wooden pencil, smartphone camera resting beside plain white tape rolls, and steel sample corner offcut in natural daylight.",
+        "alt": "Inspection clipboard, pencil, tape roll, and phone ready beside a steel corner sample."
+      },
+      "caption": "Pairing a wide location shot with a close macro photo makes remote inspector review unmistakable."
+    }
+  ],
+  "keyPoints": [
+    "Structure visual inspection into three stages—before fit-up, during safe observation, and after cooling prior to painting.",
+    "Use angled bright light, removable tape markers, wide plus close photos, and part-tagged notes linked to the drawing revision.",
+    "Visual inspection sees surfaces only; hidden root lack of fusion, buried slag, and internal cracks require specialist NDT.",
+    "Certified inspectors select dye-penetrant (PT), ultrasonic (UT), or radiographic (RT) testing—respect all radiation barriers."
+  ],
+  "exercise": {
+    "title": "Three-stage visual inspection log template (paper only)",
+    "steps": [
+      "Rule a single-page inspection sheet on paper with three sections: Before (drawing, material, tidy alignment), During (wind, inter-pass cleaning), and After (cooled pre-paint visual check).",
+      "Include four log columns under the After section: location code, photo pair taken (wide and close), visible clue noted, and referral needed (none or certified inspector).",
+      "Write two plain sentences explaining why visual review alone cannot clear thick load-bearing beams or pressurised seams.",
+      "Name the three common NDT methods (PT, UT, RT) and match each briefly to surface-breaking versus buried internal flaws."
+    ],
+    "doneWhen": "Your template organises all three stages cleanly, pairs wide/close photos, and explains NDT escalation accurately.",
+    "safety": [
+      "Complete this on paper away from hot work bays, open arcs, chemical penetrant cans, and X-ray barricades.",
+      "Inspect only fully cooled isolated parts without leaning on unstable unbraced frames.",
+      "Never treat an unapproved paper log as formal certification for structural or pressure equipment."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a visual inspection of finished metalwork always happen before primer or gloss paint is applied?",
+      "options": [
+        "Primer softens cold steel enough to alter undercut angles under bright light",
+        "Wet paint reacts strongly with low-angle flashlight beams during camera photos",
+        "Paint hides hairline cracks, pinholes, and toe flaws from easy view",
+        "Gloss coats remove surface rust stains that otherwise prove poor plate fit-up"
+      ],
+      "answer": 2,
+      "explanation": "Coatings bridge and disguise surface cracks, pores, and toe flaws that must be caught and logged on bare cooled metal."
+    },
+    {
+      "id": "q2",
+      "question": "Which major flaw can hide completely inside a smooth, neat-looking cap pass and escape visual inspection?",
+      "options": [
+        "Buried lack of fusion or slag pockets deep inside the joint root",
+        "A missing horizontal rail left entirely off one side of a gate",
+        "Wrong overall door width cutting short of the masonry brick pillars",
+        "A blank masking tape arrow left resting on the top outer steel bar"
+      ],
+      "answer": 0,
+      "explanation": "Visual checks examine external surfaces only; buried root flaws and internal voids require NDT methods."
+    },
+    {
+      "id": "q3",
+      "question": "Which non-destructive test method uses high-frequency sound waves to echo off hidden internal flaws inside thick plate?",
+      "options": [
+        "Dye-penetrant testing applied strictly across clean outer painted rails",
+        "Shining an angled handheld pocket torch across bare cooled weld caps",
+        "Checking final frame diagonals across both outer corners with a tape",
+        "Ultrasonic testing conducted by a certified specialist inspector (UT)"
+      ],
+      "answer": 3,
+      "explanation": "Ultrasonic testing penetrates solid steel with sound waves to detect buried root cracks, voids, and inclusions."
+    },
+    {
+      "id": "q4",
+      "question": "When photographing a suspect defect for a certified inspector, why should you take both a wide shot and a close-up?",
+      "options": [
+        "Wide shots enlarge microscopic pores better than close macro camera lenses",
+        "Wide views locate the joint while close shots show defect detail",
+        "Close shots always hide masking tape arrows needed to measure corner angles",
+        "Phone cameras focus poorly on bare steel unless two frames overlap tightly"
+      ],
+      "answer": 1,
+      "explanation": "Without a wide context shot, an inspector cannot tell which beam, gate corner, or post the close-up depicts."
+    },
+    {
+      "id": "q5",
+      "question": "What safety rule applies strictly when licensed teams perform radiographic (RT) testing on site?",
+      "options": [
+        "Stand right beside the camera tripod holding a torch to brighten the film",
+        "Chip surface slag nearby while the source runs to finish both jobs faster",
+        "Peel masking tape tags off the seam while the exposure light stays lit",
+        "Stay completely outside radiation exclusion barriers until cleared out"
+      ],
+      "answer": 3,
+      "explanation": "Radiographic testing uses hazardous X-ray or gamma radiation inside strictly controlled exclusion barriers."
+    }
+  ]
+}

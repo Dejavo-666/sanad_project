@@ -1,0 +1,185 @@
+{
+  "minutes": 16,
+  "recap": "In earlier modules you examined welding arc, fume, shock, and delayed-fire hazards alongside upright chaining and valve caps for MIG shielding-gas cylinders. Managing a safe workshop scales those personal habits up across an entire building and shared yard. Now you will organise hot-work controls, fuel-and-oxygen cylinder storage rules, and confined-space referral boundaries.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Many serious workshop fires break out hours after workers have packed up and locked the door—started by a single glowing spark that bounced under a wooden pallet, slid into wall insulation, or lodged behind stored cardboard. Managing hot work, high-pressure gas cylinders, and enclosed tanks systematically prevents catastrophic fires and explosions.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Hot-work controls, screens, extinguishers, and post-work fire watches",
+      "body": "Any task creating sparks, flames, or intense heat—cutting, grinding, welding, or brazing—counts as hot work. Formal hot-work permit systems break fire prevention into clear before, during, and after checks rather than hoping the floor looks tidy. Before work starts, clear flammable rags, timber scraps, dry leaves, cardboard, aerosol tins, and open solvent cans completely outside the spark throw zone, and shield immovable timber or plastic parts with certified fire-resistant welding blankets or metal screens.\n\nKeep the right rated portable fire extinguisher (matched to electrical and workshop risks, serviced and in date) standing visibly outside the immediate spark line, and confirm emergency exits remain unlocked. After hot work stops, maintain a dedicated post-work fire watch for the full waiting period required by the permit and local fire code—checking hidden corners, ceiling rafters, wall gaps, and the floor underneath gratings for smouldering embers or warm panels that flare up long after the tools cool."
+    },
+    {
+      "type": "text",
+      "heading": "Safe upright storage, chaining, cylinder separation, and leak reporting",
+      "body": "Compressed gas cylinders store tremendous physical and chemical energy; a sheared valve turns a heavy steel bottle into a deadly projectile. Store every cylinder strictly upright—never rolling loosely on the ground—chained or strapped securely to a stout fixed rack or wall bracket with its protective valve cap fitted whenever regulators are disconnected. Keep cylinders shaded from extreme sun heat, clear of doorways, and separated from welding arcs and electrical leads.\n\nCrucially, never store flammable fuel-gas cylinders (such as acetylene or LPG) tightly beside pure oxygen cylinders. Pure oxygen makes grease, oil, and cloth ignite violently with zero spark needed—so always keep grease and oil strictly off oxygen fittings. Store fuel and oxygen separately according to the minimum spacing or fire-rated partition wall required by your local gas safety code, and keep full and empty bottles in clearly marked separate bays. If you hear hissing, smell gas, notice frosted valves, or spot a damaged spindle, evacuate the zone, forbid switches or sparks, notify the trained supervisor or gas supplier, and leave the valve untouched unless trained."
+    },
+    {
+      "type": "text",
+      "heading": "Confined spaces and tank-work rules requiring specialist permits",
+      "body": "Working inside enclosed pits, deep sumps, silos, large water tanks, drainage vaults, or cramped metal vessels carries immediate silent death risks. Confined spaces can lose breathable oxygen rapidly—displaced silently by heavier-than-air shielding gases like argon or carbon dioxide—or trap toxic fumes and explosive vapours with no easy rescue exit.\n\nNever enter a confined space or allow hot work inside or against any closed tank, boiler, or drum without a formal specialist confined-space permit, continuous calibrated gas monitoring, forced mechanical ventilation, an outside standby attendant with direct communication, and a pre-arranged emergency rescue team. Ordinary workshop helpers must stay completely outside."
+    },
+    {
+      "type": "warning",
+      "body": "Observation and planning only: never enter confined spaces, light hot work inside tanks, drag unchained gas cylinders, apply oil or grease to oxygen valves, or attempt to fight a growing gas-fed cylinder fire yourself. Evacuate upwind immediately and summon emergency fire services and licensed specialists."
+    },
+    {
+      "type": "diagram",
+      "heading": "Core hot-work fire and gas safety controls",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "clear", "label": "Clear fuel & erect screens" },
+          { "id": "cyl", "label": "Chain & separate cylinders" },
+          { "id": "ext", "label": "Rated extinguisher ready" },
+          { "id": "watch", "label": "Post-work fire watch check" }
+        ],
+        "notes": {
+          "clear": "Remove rags, wood, solvents, and shield walls.",
+          "cyl": "Upright, capped, fuel kept separate from oxygen.",
+          "ext": "Serviced, accessible, clear of direct sparks.",
+          "watch": "Check hidden gaps and underside per permit."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep cylinders upright, chained securely, valve-capped off duty, with fuel separated from oxygen.",
+        "Clear rags, timber, and solvents well back and maintain a permit-duration fire watch afterwards.",
+        "Keep untrained staff completely out of confined spaces, tanks, vaults, and deep pits."
+      ],
+      "bad": [
+        "Storing loose unchained oxygen and acetylene bottles side by side in direct summer sun.",
+        "Locking the workshop straight away after hot work without checking for hidden embers.",
+        "Wiping stubborn oxygen regulator threads with oily shop rags or entering a tank unmonitored."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Hot-work permit",
+          "original": "Hot-work permit",
+          "meaning": "Written authorisation confirming fire hazards are cleared, extinguishers ready, and fire watch assigned."
+        },
+        {
+          "term": "Fire watch",
+          "original": "Post-work fire watch",
+          "meaning": "Dedicated monitoring after spark-producing work finishes to catch hidden smouldering embers early."
+        },
+        {
+          "term": "Oxygen enrichment",
+          "original": "Oxygen-rich fire hazard",
+          "meaning": "Extra oxygen saturating air or oil films so ordinary materials ignite explosively and burn furiously."
+        },
+        {
+          "term": "Confined space",
+          "original": "Confined space",
+          "meaning": "Any enclosed area with limited exit where oxygen depletion, toxic gas, or rescue hazards threaten life."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Chained upright cylinder bay with shaded ventilation",
+      "picture": {
+        "brief": "Medium daylight outdoor-edge photo of plain coloured industrial gas cylinders stored upright and tightly chained to a sturdy painted steel rack under an open-sided shaded metal roof on dry concrete, protective valve caps fitted.",
+        "alt": "Upright compressed gas cylinders chained safely inside a shaded ventilated rack."
+      },
+      "caption": "Chaining upright cylinders with valve caps fitted protects valves from falls and knocks."
+    },
+    {
+      "type": "image",
+      "heading": "Clear dry hot-work bay with fire screen and extinguisher",
+      "picture": {
+        "brief": "Wide daylight workshop photo of a swept empty concrete bay bordered by a dark translucent fire-resistant screen curtain, clean dry bench clear of wood or cardboard, and a plain red serviced extinguisher mounted visibly near the open doorway.",
+        "alt": "Swept workshop bay with fire screen curtain and accessible extinguisher by exit."
+      },
+      "caption": "Swept floors, fire screens, and unobstructed extinguishers keep hot-work zones controllable."
+    }
+  ],
+  "keyPoints": [
+    "Hot-work controls clear combustibles, deploy fire screens, stage rated extinguishers, and hold a post-work fire watch for hidden embers.",
+    "Store gas cylinders upright, chained, shaded, valve-capped off duty, and separate flammable fuel gases from oxygen per local codes.",
+    "Never put oil or grease on oxygen fittings—and evacuate immediately upon hearing or smelling a gas leak.",
+    "Confined spaces and tanks displace oxygen silently and require specialist permits, gas monitoring, ventilation, and rescue teams."
+  ],
+  "exercise": {
+    "title": "Hot-work and cylinder storage audit sheet (paper only)",
+    "steps": [
+      "Draft a tidy ten-point workshop checklist on paper covering three groups: hot-work clearing and screens, cylinder chaining and fuel/oxygen separation, and post-work fire watch checks.",
+      "Mark one item inside your checklist noting where you would verify exact cylinder spacing and fire-watch duration (local fire code and permit rules).",
+      "Write two plain sentences explaining why shielding gases like argon or carbon dioxide create a silent hazard inside deep pits or tanks.",
+      "List three steps a non-specialist worker takes immediately if a gas cylinder begins hissing strongly in the yard."
+    ],
+    "doneWhen": "Your checklist spans all three control groups, cites local codes instead of guessing durations, and maps leak response clearly.",
+    "safety": [
+      "Complete this planning sheet on paper away from cylinder stores, enclosed pits, and active spark bays.",
+      "Never chain, roll, tap, or grease compressed gas cylinder valves without formal training.",
+      "Do not enter any deep pit, tank, silo, or unventilated vault under any circumstances."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a hot-work permit still require a dedicated fire watch after spark-producing tools have completely stopped?",
+      "options": [
+        "Tools keep throwing faint hot sparks briefly after power switches off",
+        "Gas hoses retain residual pressure that can leak near nearby benches",
+        "Hidden embers can smoulder quietly in dust or timber and flare up later",
+        "Portable extinguishers need fresh pressure checked directly after each use"
+      ],
+      "answer": 2,
+      "explanation": "Delayed workshop fires start when hidden embers smoulder unseen behind benches or walls long after work ends."
+    },
+    {
+      "id": "q2",
+      "question": "Why must oil and grease never touch pure oxygen cylinder valves, regulators, or threads?",
+      "options": [
+        "Oil loosens the steel protective valve cap threads during summer weather",
+        "Pure oxygen can ignite grease or oil films violently with explosive heat",
+        "Oil gums up fine brass regulator seats so flow slowly drops to zero",
+        "Grease swells valve washers slightly until the cap becomes hard to turn"
+      ],
+      "answer": 1,
+      "explanation": "High-purity oxygen causes ordinary oil and grease to combust spontaneously and violently under pressure."
+    },
+    {
+      "id": "q3",
+      "question": "What silent life-safety hazard threatens anyone entering a deep pit or metal tank where argon or carbon dioxide was used?",
+      "options": [
+        "Heavier-than-air gas pools low and silently displaces breathable oxygen",
+        "Trapped gas builds mild static charges across dry ungrounded tank floors",
+        "Cool damp walls hide slippery oil residue along vertical access ladders",
+        "Residual fumes blur inspection lights slightly when viewed from above"
+      ],
+      "answer": 0,
+      "explanation": "Inert gases sink into enclosed spaces and silently push oxygen out, causing rapid unconsciousness with no odour."
+    },
+    {
+      "id": "q4",
+      "question": "How should spare compressed gas cylinders be stored inside a workshop yard when regulators are disconnected?",
+      "options": [
+        "Laid flat together on wooden pallets directly beneath an open sunny roof",
+        "Mixed loosely beside oily drum racks so empty bottles stack efficiently",
+        "Parked inside closed windowless closets to shield dust off the paint",
+        "Upright, chained, shaded, valve-capped, with fuel kept separate from oxygen"
+      ],
+      "answer": 3,
+      "explanation": "Upright chaining and valve caps prevent catastrophic valve shear, while separation reduces severe fire escalation."
+    },
+    {
+      "id": "q5",
+      "question": "You hear a sharp hissing sound from a compressed gas cylinder valve inside the storage rack. What should you do first?",
+      "options": [
+        "Brush thick soapy oil directly across the spinning valve spindle yourself",
+        "Turn on the nearest workshop fan using the wall switch to clear the smell",
+        "Evacuate the zone, forbid sparks or switches, and alert trained specialists",
+        "Unchain the heavy bottle quickly and roll it into an open courtyard drain"
+      ],
+      "answer": 2,
+      "explanation": "Leaking gas can ignite or displace oxygen; keep ignition sources away, evacuate, and summon trained help."
+    }
+  ]
+}
