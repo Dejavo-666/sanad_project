@@ -1641,12 +1641,12 @@ export function StepWorkspace({
                 >
                   <Image
                     src={photo.thumbUrl ?? photo.url}
-                    alt={photo.originalName}
+                    alt={note.trim() || t('step.photoAlt', { step: stepIndex + 1 })}
                     width={320}
                     height={320}
                     unoptimized
                     className="aspect-square w-full object-cover"
-                    loading="lazy"
+                    loading="eager"
                   />
                 </li>
               ))}

@@ -140,6 +140,9 @@ export function AnnotatedPhoto({
         <img
           src={getUploadUrl(resolvedUploadId)}
           alt={alt?.trim() || t('annotatedPhoto.alt')}
+          width={1000}
+          height={1000}
+          loading="eager"
           className="block h-auto w-full"
         />
         <svg

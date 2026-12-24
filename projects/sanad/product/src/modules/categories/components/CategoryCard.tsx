@@ -26,14 +26,14 @@ export async function CategoryCard({
       data-category-slug={category.slug}
     >
       <CardContent className="mt-0">
-        <h3 className="text-lg font-semibold text-ink">
+        <h2 className="text-lg font-semibold text-ink">
           <Link
             href={`/explore/${category.slug}`}
             className="inline-flex min-h-11 items-center rounded-control text-ink transition-colors duration-150 hover:text-primary"
           >
             <span className="break-words">{category.name[locale]}</span>
           </Link>
-        </h3>
+        </h2>
         <p className="mt-1.5 max-w-[46ch] text-sm text-muted">
           {category.description[locale]}
         </p>

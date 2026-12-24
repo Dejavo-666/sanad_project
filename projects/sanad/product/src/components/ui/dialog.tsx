@@ -192,7 +192,10 @@ export function Dialog({
           </IconButton>
         </div>
 
-        <div className="overflow-y-auto px-5 py-4">{children}</div>
+        <div
+          tabIndex={0}
+          className="overflow-y-auto px-5 py-4"
+        >{children}</div>
 
         {footer ? (
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-line bg-page px-5 py-3">

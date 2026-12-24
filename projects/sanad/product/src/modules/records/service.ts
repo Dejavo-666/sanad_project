@@ -57,6 +57,7 @@ import {
 } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import {
   buildRecordSummarySystemPrompt,
   buildRecordSummaryUserPrompt,
@@ -73,6 +74,8 @@ import {
   RECORD_OUTCOMES,
   RECORDS_HIDDEN_EVENT,
   RECORDS_MAINTENANCE_EVENT,
+  RECORD_SUMMARY_RATE_LIMIT,
+  RECORD_SUMMARY_RATE_WINDOW_SECONDS,
   RECORDS_SEARCH_PURPOSE,
   RECORDS_SUMMARISE_JOB,
   RECORDS_SUMMARISE_PURPOSE,
@@ -2057,6 +2060,10 @@ async function saveRecordSummaryRow(input: {
   return { id, createdAt: input.now };
 }
 
+export function getRecordSummaryRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('records-summary', userId);
+}
+
 export async function completeProject(
   userId: string,
   projectId: string,
@@ -2068,6 +2075,12 @@ export async function completeProject(
   const now = opts.now ?? new Date();
   const body = parseWithBadRequest(completeProjectBodySchema, rawInput);
   const projectRow = await requireOwnedProjectRow(db, userId, projectId);
+  await enforceRateLimit(
+    getRecordSummaryRateLimitKey(userId),
+    RECORD_SUMMARY_RATE_LIMIT,
+    RECORD_SUMMARY_RATE_WINDOW_SECONDS,
+    { db, now },
+  );
   const guide = await loadGuideForProject(db, userId, projectRow.id);
   const [existingRow] = await db
     .select()
@@ -2370,6 +2383,12 @@ export async function updateRecord(
   if (!existing) {
     throw new AppError('not_found', 404);
   }
+  await enforceRateLimit(
+    getRecordSummaryRateLimitKey(userId),
+    RECORD_SUMMARY_RATE_LIMIT,
+    RECORD_SUMMARY_RATE_WINDOW_SECONDS,
+    { db, now },
+  );
   const failedFinalTests = Array.isArray(existing.finalCheck?.failedTests)
     ? existing.finalCheck.failedTests
     : [];

@@ -161,6 +161,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <img
                   src={photo.thumbUrl ?? photo.url}
                   alt={photo.originalName}
+                  width={400}
+                  height={400}
                   className="aspect-square w-full object-cover"
                   loading="lazy"
                 />

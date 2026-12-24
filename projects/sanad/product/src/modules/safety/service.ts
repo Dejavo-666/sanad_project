@@ -17,6 +17,7 @@ import { RISK_LEVELS } from '@/lib/trust';
 import { aiStatus, createAi, getAi, type Ai } from '@/server/ai';
 import { buildSharedSystemPrompt } from '@/server/ai/prompts';
 import { logEvent } from '@/server/log';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import { getRegionPack } from '@/modules/regions/packs';
 import {
   SAFETY_RULES,
@@ -83,6 +84,12 @@ export type SafetyServiceOptions = {
 };
 
 const RISK_EVENT_TYPE = 'risk_assessed';
+const SAFETY_ASSESS_RATE_LIMIT = 30;
+const SAFETY_ASSESS_RATE_WINDOW_SECONDS = 60 * 60;
+
+export function getSafetyAssessRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('safety-assess', userId);
+}
 
 const aiHazardSchema = z.union([
   z.string().min(1).max(800),
@@ -781,6 +788,14 @@ export async function assessRisk(
   }
 
   if (ai) {
+    if (project.userId) {
+      await enforceRateLimit(
+        getSafetyAssessRateLimitKey(project.userId),
+        SAFETY_ASSESS_RATE_LIMIT,
+        SAFETY_ASSESS_RATE_WINDOW_SECONDS,
+        { db },
+      );
+    }
     try {
       const result = await ai.generate(
         {

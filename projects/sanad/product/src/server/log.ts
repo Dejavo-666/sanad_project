@@ -5,9 +5,29 @@ export type LogLevel = 'info' | 'warn' | 'error';
 export type LogFields = Record<string, unknown>;
 
 const SENSITIVE_KEY_PATTERN =
-  /^(api[-_]?key|gemini[-_]?api[-_]?key|secret|password|authorization|prompt|system|system[-_]?instruction|parts|files?|buffer|base64|raw[-_]?data)$/i;
+  /^(api[-_]?key|gemini[-_]?api[-_]?key|secret|password|authorization|prompt|system|system[-_]?instruction|parts|files?|buffer|base64|raw[-_]?data|message|email|e[-_]?mail|name|title|goal|label|body|text|content|summary|answer|query|notes?|feedback|transcript|handle|display[-_]?name|filename|file[-_]?name|original[-_]?name|city|address)$/i;
 
 const API_KEY_VALUE_PATTERN = /AIza[0-9A-Za-z_-]{20,}/g;
+
+// Log lines are limited to ids, counts, codes and times. Any other string
+// (a sentence, a file name, a name or an e-mail address) is replaced so a
+// caller that accidentally passes user text cannot write it to the log.
+const SAFE_CODE_VALUE_PATTERN = /^[a-z0-9][a-z0-9_.:/=-]*$/;
+
+function sanitizeString(value: string): string {
+  const redacted = value.replace(API_KEY_VALUE_PATTERN, '[REDACTED_KEY]');
+  if (redacted !== value) {
+    return '[REDACTED_KEY]';
+  }
+  if (
+    value.length > 0 &&
+    value.length <= 120 &&
+    SAFE_CODE_VALUE_PATTERN.test(value)
+  ) {
+    return value;
+  }
+  return '[REDACTED_TEXT]';
+}
 
 function sanitizeValue(value: unknown, depth: number): unknown {
   if (depth > 4) {
@@ -17,7 +37,7 @@ function sanitizeValue(value: unknown, depth: number): unknown {
     return value;
   }
   if (typeof value === 'string') {
-    return value.replace(API_KEY_VALUE_PATTERN, '[REDACTED_KEY]');
+    return sanitizeString(value);
   }
   if (typeof value === 'number' || typeof value === 'boolean') {
     return value;
@@ -31,7 +51,6 @@ function sanitizeValue(value: unknown, depth: number): unknown {
   if (value instanceof Error) {
     return {
       name: value.name,
-      message: value.message.replace(API_KEY_VALUE_PATTERN, '[REDACTED_KEY]'),
     };
   }
   if (Array.isArray(value)) {

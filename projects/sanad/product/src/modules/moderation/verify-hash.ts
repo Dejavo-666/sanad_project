@@ -72,7 +72,10 @@ export function isVerifiedHashValid(row: {
       }) === row.verifiedHash
     );
   } catch (error) {
-    console.error('moderation.verify_hash_failed', error);
+    console.error(
+      'moderation.verify_hash_failed',
+      error instanceof Error ? error.name : 'UnknownError',
+    );
     return false;
   }
 }

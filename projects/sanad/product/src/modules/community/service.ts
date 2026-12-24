@@ -21,6 +21,7 @@ export {
   updateProfile,
   saveProfile,
   getOwnProfile,
+  getCommunitySetupState,
   getProfileByHandle,
   getProfileByUserId,
   getProfileRelation,
@@ -34,6 +35,7 @@ export type {
   ProfileServiceOptions,
   ProfileCreateInput,
   ProfileUpdateInput,
+  CommunitySetupState,
 } from './profile';
 export {
   previewShare,

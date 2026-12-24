@@ -89,6 +89,7 @@ html[data-ar-font="almarai"] {
     line-height: 1.6;
     color: var(--color-ink);
     background-color: var(--color-page);
+    overflow-wrap: anywhere;
   }
 
   [lang="ar"] {
@@ -122,6 +123,13 @@ html[data-ar-font="almarai"] {
 @page {
   size: A4;
   margin: 16mm;
+}
+
+/* Tailwind's break-words uses break-word, which leaves long unbroken tokens
+   as the min-content width of inline-flex links and causes sideways scrolling
+   at large text sizes. Keep the stronger anywhere wrapping everywhere. */
+.break-words {
+  overflow-wrap: anywhere;
 }
 
 @media print {

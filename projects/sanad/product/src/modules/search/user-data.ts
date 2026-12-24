@@ -4,7 +4,10 @@ import { getDb, type Db } from '@/db/client';
 import { searchPhotos } from '@/db/schema';
 import { registerUserData } from '@/modules/accounts/export-registry';
 import { deleteRateLimitKeys } from '@/server/rate-limit';
-import { getSearchPhotoRateLimitKey } from './rate-limit';
+import {
+  getSearchPhotoRateLimitKey,
+  getSearchQueryRateLimitKey,
+} from './rate-limit';
 
 export async function exportSearchUserData(
   userId: string,
@@ -32,7 +35,10 @@ async function deleteSearchUserFiles(
   dbOverride?: Db,
 ): Promise<void> {
   const db = dbOverride ?? (await getDb());
-  await deleteRateLimitKeys([getSearchPhotoRateLimitKey(userId)], db);
+  await deleteRateLimitKeys(
+    [getSearchPhotoRateLimitKey(userId), getSearchQueryRateLimitKey(userId)],
+    db,
+  );
 }
 
 registerUserData({

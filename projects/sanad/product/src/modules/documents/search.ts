@@ -23,6 +23,7 @@ import {
 } from '@/db/schema';
 import { normalizeSearch, toSearchQuery } from '@/db/text';
 import { aiStatus, getAi, type Ai } from '@/server/ai';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import {
   buildQueryTranslateSystemPrompt,
   buildQueryTranslateUserPrompt,
@@ -34,6 +35,12 @@ const VECTOR_CANDIDATE_LIMIT = 40;
 const WORD_CANDIDATE_LIMIT = 40;
 const EXACT_CODE_CANDIDATE_LIMIT = 40;
 const DEFAULT_SEARCH_LIMIT = 12;
+const DOCUMENT_SEARCH_RATE_LIMIT = 30;
+const DOCUMENT_SEARCH_RATE_WINDOW_SECONDS = 60 * 60;
+
+export function getDocumentSearchRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('documents-search', userId);
+}
 
 export type SearchPassagesOptions = {
   db?: Db;
@@ -414,6 +421,14 @@ export async function searchPassages(
 
   const canUseAi = Boolean(opts.ai) || aiStatus().available;
   const ai = canUseAi ? (opts.ai ?? getAi()) : null;
+  if (ai) {
+    await enforceRateLimit(
+      getDocumentSearchRateLimitKey(userId),
+      DOCUMENT_SEARCH_RATE_LIMIT,
+      DOCUMENT_SEARCH_RATE_WINDOW_SECONDS,
+      { db },
+    );
+  }
 
   const translatedQueries = await translateQueryIfNeeded(
     userId,

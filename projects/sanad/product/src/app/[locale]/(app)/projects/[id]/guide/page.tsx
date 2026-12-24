@@ -660,9 +660,9 @@ export default async function GuidePage({
                       <div className="mt-3 flex flex-col gap-3 text-sm text-ink">
                         {problem.signs ? (
                           <div>
-                            <h4 className="font-semibold">
+                            <h3 className="font-semibold">
                               {t('problems.signs')}
-                            </h4>
+                            </h3>
                             <GuideText
                               text={problem.signs}
                               facts={facts}
@@ -672,9 +672,9 @@ export default async function GuidePage({
                         ) : null}
                         {problem.causes.length > 0 ? (
                           <div>
-                            <h4 className="font-semibold">
+                            <h3 className="font-semibold">
                               {t('problems.causes')}
-                            </h4>
+                            </h3>
                             <ul className="list-disc space-y-1 ps-5">
                               {problem.causes.map((cause, causeIndex) => (
                                 <li key={`cause-${causeIndex}`}>
@@ -690,9 +690,9 @@ export default async function GuidePage({
                         ) : null}
                         {problem.diagnose.length > 0 ? (
                           <div>
-                            <h4 className="font-semibold">
+                            <h3 className="font-semibold">
                               {t('problems.diagnose')}
-                            </h4>
+                            </h3>
                             <ul className="list-disc space-y-1 ps-5">
                               {problem.diagnose.map((item, itemIndex) => (
                                 <li key={`diagnose-${itemIndex}`}>
@@ -708,9 +708,9 @@ export default async function GuidePage({
                         ) : null}
                         {problem.fix.length > 0 ? (
                           <div>
-                            <h4 className="font-semibold">
+                            <h3 className="font-semibold">
                               {t('problems.fix')}
-                            </h4>
+                            </h3>
                             <ul className="list-disc space-y-1 ps-5">
                               {problem.fix.map((item, itemIndex) => (
                                 <li key={`fix-${itemIndex}`}>
@@ -726,9 +726,9 @@ export default async function GuidePage({
                         ) : null}
                         {problem.replaceWhen ? (
                           <div>
-                            <h4 className="font-semibold">
+                            <h3 className="font-semibold">
                               {t('problems.replaceWhen')}
-                            </h4>
+                            </h3>
                             <GuideText
                               text={problem.replaceWhen}
                               facts={facts}
@@ -738,9 +738,9 @@ export default async function GuidePage({
                         ) : null}
                         {problem.professionalWhen ? (
                           <div>
-                            <h4 className="font-semibold">
+                            <h3 className="font-semibold">
                               {t('problems.professionalWhen')}
-                            </h4>
+                            </h3>
                             <GuideText
                               text={problem.professionalWhen}
                               facts={facts}
@@ -765,9 +765,9 @@ export default async function GuidePage({
                   <CardContent className="flex flex-col gap-3 text-sm text-ink">
                     {content.emergency.stopSigns.length > 0 ? (
                       <div>
-                        <h4 className="font-semibold">
+                        <h3 className="font-semibold">
                           {t('problems.stopSigns')}
-                        </h4>
+                        </h3>
                         <ul className="list-disc space-y-1 ps-5">
                           {content.emergency.stopSigns.map((item, index) => (
                             <li key={`stop-sign-${index}`}>
@@ -783,9 +783,9 @@ export default async function GuidePage({
                     ) : null}
                     {content.emergency.actions.length > 0 ? (
                       <div>
-                        <h4 className="font-semibold">
+                        <h3 className="font-semibold">
                           {t('problems.emergencyActions')}
-                        </h4>
+                        </h3>
                         <ul className="list-disc space-y-1 ps-5">
                           {content.emergency.actions.map((item, index) => (
                             <li key={`emergency-action-${index}`}>

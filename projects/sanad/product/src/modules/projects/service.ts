@@ -21,6 +21,7 @@ import {
   toUploadDto,
 } from '@/modules/uploads/service';
 import { aiStatus, getAi, type Ai, type AiPart } from '@/server/ai';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import type { Storage } from '@/server/storage';
 import { buildClassifySystemPrompt, buildClassifyUserPrompt } from './prompts';
 import {
@@ -28,6 +29,8 @@ import {
   MAX_PROJECT_GOAL_CHARS,
   MAX_PROJECT_TITLE_CHARS,
   PROJECTS_PAGE_SIZE,
+  PROJECT_SUGGEST_RATE_LIMIT,
+  PROJECT_SUGGEST_RATE_WINDOW_SECONDS,
   PROJECT_TITLE_FROM_GOAL_CHARS,
   type CreateProjectInput,
   type ListProjectsOptions,
@@ -621,6 +624,10 @@ export async function listEvents(
   }));
 }
 
+export function getProjectSuggestRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('project-suggest', userId);
+}
+
 export async function suggestProjectCategory(
   userId: string,
   input: {
@@ -647,6 +654,13 @@ export async function suggestProjectCategory(
   if (categoryRows.length === 0) {
     return { suggestion: null, reason: 'category_outside_list' };
   }
+
+  await enforceRateLimit(
+    getProjectSuggestRateLimitKey(userId),
+    PROJECT_SUGGEST_RATE_LIMIT,
+    PROJECT_SUGGEST_RATE_WINDOW_SECONDS,
+    { db },
+  );
 
   const parts: AiPart[] = [];
   if (input.uploadIds && input.uploadIds.length > 0) {

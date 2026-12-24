@@ -1,7 +1,7 @@
 import 'server-only';
 import { eq } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
-import { userProfiles } from '@/db/schema';
+import { userProfiles, type LocaleCode } from '@/db/schema';
 import { normalizeSearch } from '@/db/text';
 import {
   aiStatus,
@@ -23,6 +23,7 @@ import {
 } from './embedding-cache';
 import { searchProviders } from './providers';
 import { hitMatchesFilters, officialGroupForType, resolveCaller } from './ranking';
+import { enforceSearchQueryRateLimit } from './rate-limit';
 import {
   SEARCH_DEFAULT_LIMIT,
   SEARCH_GROUP_KEYS,
@@ -53,6 +54,8 @@ export type SearchOptions = {
   now?: Date;
   limit?: number;
   disableMeaning?: boolean;
+  /** The language of the page that made the request. Takes priority over the saved profile language. */
+  locale?: LocaleCode;
 };
 
 export {
@@ -192,11 +195,16 @@ export async function search(
     now: options.now ?? inlineOptions.now,
     limit: options.limit ?? inlineOptions.limit,
     disableMeaning: options.disableMeaning ?? inlineOptions.disableMeaning,
+    locale: options.locale ?? inlineOptions.locale,
   };
   const remembered = (globalThis as { __sanadActiveTestDb__?: Db })
     .__sanadActiveTestDb__;
   const db = opts.db ?? remembered ?? (await getDb());
-  const caller = await resolveCallerWithProfile(db, user);
+  const resolvedCaller = await resolveCallerWithProfile(db, user);
+  const caller: SearchCaller =
+    opts.locale === 'ar' || opts.locale === 'en'
+      ? { ...resolvedCaller, locale: opts.locale }
+      : resolvedCaller;
   const filters = normalizeSearchFilters(inlineOptions);
   const now = opts.now ?? new Date();
   const rawQuery = typeof q === 'string' ? q : q.cleaned;
@@ -251,6 +259,7 @@ export async function search(
     queryVector = cacheKey ? readCachedEmbedding(cacheKey, nowMs) : null;
     if (!queryVector) {
       const ai = opts.ai ?? (opts.db ? createAi({ db: opts.db }) : getAi());
+      await enforceSearchQueryRateLimit(caller.id, { db, now });
       try {
         const vectors = await ai.embed(
           { userId: caller.id, purpose: SEARCH_QUERY_PURPOSE },

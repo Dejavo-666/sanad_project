@@ -1,5 +1,5 @@
 // Pure types, schemas and helpers for manual search; usable in browser and server.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { SearchAnswer, SearchCitation } from '@/server/ai/types';
 import { normalizeDigits } from '@/modules/claims/units';
 import type { DocumentView } from '@/modules/documents/types';
@@ -12,6 +12,7 @@ export const MANUAL_SEARCH_CLEANUP_JOB_TYPE =
 export const MANUAL_SEARCH_PURPOSE = 'manual.search';
 
 export const MANUAL_SEARCH_MAX_QUERIES = 3;
+export const MANUAL_SEARCH_RATE_LIMIT = 30;
 export const MANUAL_SEARCH_RATE_WINDOW_SECONDS = 24 * 60 * 60;
 export const MANUAL_SEARCH_TTL_DAYS = 90;
 export const MANUAL_SEARCH_REUSE_DAYS = 7;

@@ -1059,6 +1059,8 @@ export function IdentificationWorkspace({
                               alt={t('photos.alt', {
                                 number: String(index + 1),
                               })}
+                              width={400}
+                              height={400}
                               loading="lazy"
                               className="h-full w-full object-cover"
                             />

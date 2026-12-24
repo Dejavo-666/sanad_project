@@ -30,8 +30,11 @@ async function waitForHealth(): Promise<void> {
 
 function startServer(dataDir: string): ChildProcess {
   const nextBin = path.join(process.cwd(), 'node_modules', 'next', 'dist', 'bin', 'next');
-  return spawn(process.execPath, [nextBin, 'start', '-p', String(PORT)], {
-    cwd: process.cwd(),
+  return spawn(
+    process.execPath,
+    [nextBin, 'start', '-H', '127.0.0.1', '-p', String(PORT)],
+    {
+      cwd: process.cwd(),
     env: {
       ...process.env,
       DATA_DIR: dataDir,

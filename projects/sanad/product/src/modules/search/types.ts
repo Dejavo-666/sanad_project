@@ -1,5 +1,5 @@
 // Pure search types and schemas usable in both browser and server; intentionally omits 'server-only'.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { Db } from '@/db/client';
 import type { LocaleCode, LocalizedText, TrustLevel } from '@/db/schema';
 
@@ -12,6 +12,8 @@ export const SEARCH_INDEX_LESSONS_PURPOSE = 'search.index-lessons';
 
 export const SEARCH_PHOTO_RATE_LIMIT = 20;
 export const SEARCH_PHOTO_RATE_WINDOW_SECONDS = 24 * 60 * 60;
+export const SEARCH_QUERY_RATE_LIMIT = 30;
+export const SEARCH_QUERY_RATE_WINDOW_SECONDS = 60 * 60;
 export const SEARCH_PHOTO_TTL_HOURS = 24;
 export const SEARCH_DEFAULT_LIMIT = 10;
 export const SEARCH_SHOW_ALL_LIMIT = 50;
@@ -227,6 +229,7 @@ export type PhotoUnderstanding = z.infer<typeof photoUnderstandingSchema>;
 export const searchPhotoJobPayloadSchema = z
   .object({
     uploadId: z.string().trim().min(1).max(200),
+    locale: z.enum(['en', 'ar']).optional(),
   })
   .strict();
 

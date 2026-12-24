@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { LocalizedText, ProjectKind, ProjectStatus } from '@/db/schema';
 import type { Upload } from '@/modules/uploads/types';
 
@@ -72,6 +72,8 @@ export const MAX_PROJECT_GOAL_CHARS = 5000;
 export const PROJECT_TITLE_FROM_GOAL_CHARS = 60;
 export const PROJECTS_PAGE_SIZE = 20;
 export const MAX_PROJECT_UPLOADS_PER_REQUEST = 20;
+export const PROJECT_SUGGEST_RATE_LIMIT = 30;
+export const PROJECT_SUGGEST_RATE_WINDOW_SECONDS = 60 * 60;
 
 export type ProjectView = {
   id: string;

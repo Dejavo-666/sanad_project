@@ -503,7 +503,7 @@ export function LessonEditor({ initial, uiLocale }: LessonEditorProps) {
           </Field>
 
           <div className="flex flex-col gap-3">
-            <h3 className="text-base font-semibold text-ink">{t('fields.objectives')}</h3>
+            <h2 className="text-base font-semibold text-ink">{t('fields.objectives')}</h2>
             {state.objectives.map((objective, index) => (
               <Field
                 key={`objective-${index}`}
@@ -585,7 +585,7 @@ export function LessonEditor({ initial, uiLocale }: LessonEditorProps) {
         </Card>
 
         <section className="flex flex-col gap-3">
-          <h3 className="text-lg font-semibold text-ink">{t('fields.blocks')}</h3>
+          <h2 className="text-lg font-semibold text-ink">{t('fields.blocks')}</h2>
           {content.blocks.length === 0 ? (
             <p className="text-sm text-muted">{t('fields.blocks')}</p>
           ) : null}
@@ -636,7 +636,7 @@ export function LessonEditor({ initial, uiLocale }: LessonEditorProps) {
         </section>
 
         <Card padding="md" className="flex flex-col gap-3">
-          <h3 className="text-base font-semibold text-ink">{t('fields.keyPoints')}</h3>
+          <h2 className="text-base font-semibold text-ink">{t('fields.keyPoints')}</h2>
           {content.keyPoints.map((point, pointIndex) => (
             <Field
               key={`key-point-${pointIndex}`}
@@ -691,7 +691,7 @@ export function LessonEditor({ initial, uiLocale }: LessonEditorProps) {
         </Card>
 
         <Card padding="md" className="flex flex-col gap-4">
-          <h3 className="text-base font-semibold text-ink">{t('fields.exercise')}</h3>
+          <h2 className="text-base font-semibold text-ink">{t('fields.exercise')}</h2>
           <Field
             label={`${t('fields.exerciseTitle')}${other.exercise.title.trim().length === 0 ? ` (${needs})` : ''}`}
             error={errors[path('exercise.title')]}
@@ -709,7 +709,7 @@ export function LessonEditor({ initial, uiLocale }: LessonEditorProps) {
             />
           </Field>
           <div className="flex flex-col gap-2">
-            <h4 className="text-sm font-semibold text-ink">{t('fields.exerciseSteps')}</h4>
+            <h3 className="text-sm font-semibold text-ink">{t('fields.exerciseSteps')}</h3>
             {content.exercise.steps.map((step, stepIndex) => (
               <Field
                 key={`exercise-step-${stepIndex}`}
@@ -790,7 +790,7 @@ export function LessonEditor({ initial, uiLocale }: LessonEditorProps) {
             />
           </Field>
           <div className="flex flex-col gap-2">
-            <h4 className="text-sm font-semibold text-ink">{t('fields.safety')}</h4>
+            <h3 className="text-sm font-semibold text-ink">{t('fields.safety')}</h3>
             {content.exercise.safety.map((item, safetyIndex) => (
               <Field
                 key={`exercise-safety-${safetyIndex}`}
@@ -855,7 +855,7 @@ export function LessonEditor({ initial, uiLocale }: LessonEditorProps) {
         </Card>
 
         <Card padding="md" className="flex flex-col gap-4">
-          <h3 className="text-base font-semibold text-ink">{t('fields.quiz')}</h3>
+          <h2 className="text-base font-semibold text-ink">{t('fields.quiz')}</h2>
           {content.quiz.map((question, questionIndex) => {
             const otherQuestion = other.quiz[questionIndex];
             return (

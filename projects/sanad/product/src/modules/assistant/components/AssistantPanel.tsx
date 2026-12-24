@@ -128,6 +128,14 @@ export function AssistantPanel({
   const [safetyChecks, setSafetyChecks] = useState<AssistantSafetyItem[]>(
     () => safetyItems.map((item) => ({ ...item })),
   );
+  const limitNoticeRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!limitError) {
+      return;
+    }
+    limitNoticeRef.current?.scrollIntoView({ block: 'start' });
+  }, [limitError]);
 
   const handledJobRef = useRef<string | null>(null);
   const job = useJob<{ decision?: string }>(activeJobId);
@@ -576,7 +584,9 @@ export function AssistantPanel({
       ) : null}
 
       {limitError ? (
-        <LimitNotice {...limitError} showTextKept />
+        <div ref={limitNoticeRef} className="scroll-mt-32 lg:scroll-mt-4">
+          <LimitNotice {...limitError} showTextKept />
+        </div>
       ) : null}
 
       {error ? (

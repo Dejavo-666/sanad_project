@@ -12,6 +12,7 @@ import {
 } from '@/db/schema';
 import { aiStatus, createAi, getAi, type Ai } from '@/server/ai';
 import { logEvent } from '@/server/log';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import { getUploadThumbUrl, getUploadUrl } from '@/modules/uploads/types';
 import { verifiedCommunitySimilarProvider } from '@/modules/community/similar-provider';
 import { formatUserHistoryPrompt, formatVerifiedCommunityPrompt } from './prompts';
@@ -51,6 +52,13 @@ export type SimilarServiceOptions = {
   limit?: number;
   skipEmbedding?: boolean;
 };
+
+const SIMILAR_RATE_LIMIT = 30;
+const SIMILAR_RATE_WINDOW_SECONDS = 60 * 60;
+
+export function getRecordsSimilarRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('records-similar', userId);
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -1195,6 +1203,12 @@ export async function findSimilar(
   if (rows.length > 0 && !opts.skipEmbedding) {
     const ai = resolveAiClient(opts, db);
     if (ai) {
+      await enforceRateLimit(
+        getRecordsSimilarRateLimitKey(userId),
+        SIMILAR_RATE_LIMIT,
+        SIMILAR_RATE_WINDOW_SECONDS,
+        { db },
+      );
       try {
         const embeddingText = [
           queryText,

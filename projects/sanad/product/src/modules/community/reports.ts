@@ -5,6 +5,7 @@ import { comments, posts, reports } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { canView, isBlockedBetween, resolveCommunityDb } from './feed';
 import { getProfileRelation, resolveProfileHandle } from './profile';
+import { enforceReportRateLimit } from '@/server/rate-limit';
 import type { SocialServiceOptions } from './social-common';
 import { REPORT_REASONS, type ReportReason } from './types';
 
@@ -34,6 +35,7 @@ export async function reportContent(
 ): Promise<ReportContentView> {
   const db = await resolveCommunityDb(opts.db);
   const now = opts.now ?? new Date();
+  await enforceReportRateLimit(reporterId, { db, now });
   if (
     input.reason !== undefined &&
     input.reason !== null &&
