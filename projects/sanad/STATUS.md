@@ -1,6 +1,6 @@
 # sanad: status
 
-**51 of 65 tasks approved.** Updated 2026-12-25 03:27.
+**51 of 65 tasks approved.** Updated 2026-12-25 03:31.
 
 ## Now
 
@@ -11,7 +11,7 @@
 - **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 46-lessons-construction-3-4 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **Pictures lane** (Antigravity agent, merged lessons only, 30 pictures a run, 12 in its first): 0 of 1082 lesson picture slots have a picture on main; open pull request: #8 agent/pictures-20261221-1
 - **GitHub loop (app tasks):** one build by the task's worker model; if its checks fail, the senior tester fixes them in one run (its earlier tests locked); then the full checks and the Opus review, which fixes what is left. Tasks with OLD-LOOP keep the old loop.
-- **Orchestrator session:** Build Sanad hardening and user guides since 2026-12-23 14:12 UTC, for 28-hardening
+- **Orchestrator session:** none
 
 [Accounts](ACCOUNTS.md) | [Plan](PLAN.md) | [Finished product](product/) | [Handoff note](HANDOFF.md) | [Usage](USAGE.md)
 
