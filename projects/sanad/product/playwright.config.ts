@@ -44,6 +44,7 @@ export default defineConfig({
       ALLOW_TEST_AI: '1',
       RELAX_AUTH_LIMITS: '1',
       DATA_DIR: '.data-e2e',
+      EMAIL_PROVIDER: 'file',
       ACADEMY_PICTURES_DIR: '.e2e-pictures/',
       APP_URL: 'http://localhost:3100',
       BETTER_AUTH_SECRET: 'sanad-e2e-test-only-placeholder-00000000',

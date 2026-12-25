@@ -1,6 +1,9 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { watchCspConsole } from './csp-watch';
 import { signUp, waitForForm } from './helpers';
 
 const E2E_ORIGIN = 'http://localhost:3100';
@@ -204,6 +207,93 @@ test('Arabic sign-up helper, sign-out, sign-in, and password change', async ({
 
   await waitForForm(page);
   await page.locator('input[name="email"]').fill(user.email);
+  await page.locator('input[name="password"]').fill(nextPassword);
+  await page.locator('button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/ar\/home$/);
+});
+
+/** The reset link from the newest email to this address (EMAIL_PROVIDER=file writes them to the data folder). */
+async function findResetLink(email: string): Promise<string | null> {
+  const folder = path.join(process.cwd(), '.data-e2e', 'mail');
+  const files = await fs.readdir(folder).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  for (const file of files.sort().reverse()) {
+    const mail = await fs.readFile(path.join(folder, file), 'utf8');
+    const link = /https?:\/\/\S+\/reset-password\?token=\S+/.exec(mail)?.[0];
+    if (link && mail.startsWith(`To: ${email}\n`)) return link;
+  }
+  return null;
+}
+
+test('forgotten password: ask by email, choose a new one, and the link works only once', async ({
+  page,
+}) => {
+  const user = await signUp(page, { locale: 'ar' });
+  await page.context().clearCookies();
+
+  // Ask for the link from the sign-in page.
+  await page.goto('/ar/sign-in');
+  await page.getByRole('link', { name: 'نسيت كلمة المرور؟' }).click();
+  await expect(page).toHaveURL(/\/ar\/forgot-password$/);
+  await expectAccessibleAndNoOverflow(page);
+  await waitForForm(page);
+  await page.locator('input[name="email"]').fill('not-an-address');
+  await page.locator('button[type="submit"]').click();
+  await expect(page.locator('input[name="email"]')).toHaveAttribute('aria-invalid', 'true');
+  await page.locator('input[name="email"]').fill(user.email);
+  await page.locator('button[type="submit"]').click();
+  await expect(page.getByText('افحص بريدك الإلكتروني')).toBeVisible();
+
+  let link: string | null = null;
+  await expect
+    .poll(async () => (link = await findResetLink(user.email)), { timeout: 20_000 })
+    .toContain('/ar/reset-password?token=');
+
+  // Choose a new password.
+  const blocked: string[] = [];
+  watchCspConsole(page, blocked);
+  const answer = await page.goto(link!);
+  // The address holds the token, so no copy of the page may be kept.
+  expect(answer?.headers()['cache-control']).toContain('no-store');
+  expect(answer?.headers()['content-security-policy']).toContain("'nonce-");
+  await expect(page).toHaveTitle('اختر كلمة مرور جديدة · سند');
+  await waitForForm(page);
+  await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content', 'no-referrer');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expectAccessibleAndNoOverflow(page);
+  const nextPassword = 'ForgottenWorkshop456!';
+  await page.locator('input[name="newPassword"]').fill(nextPassword);
+  await page.locator('input[name="confirmPassword"]').fill(`${nextPassword}x`);
+  await page.locator('button[type="submit"]').click();
+  await expect(page.locator('input[name="confirmPassword"]')).toHaveAttribute('aria-invalid', 'true');
+  await page.locator('input[name="confirmPassword"]').fill(nextPassword);
+  await page.locator('button[type="submit"]').click();
+  await expect(page.getByText('تم حفظ كلمة المرور الجديدة')).toBeVisible();
+
+  // The same link is refused the second time, with a way to ask again.
+  await page.goto(link!);
+  await waitForForm(page);
+  await page.locator('input[name="newPassword"]').fill('AnotherWorkshop789!');
+  await page.locator('input[name="confirmPassword"]').fill('AnotherWorkshop789!');
+  await page.locator('button[type="submit"]').click();
+  await expect(page.getByText('هذا الرابط لا يعمل')).toBeVisible();
+  await expectAccessibleAndNoOverflow(page);
+  await expect(page.getByRole('link', { name: 'طلب رابط جديد' })).toHaveAttribute(
+    'href',
+    '/ar/forgot-password',
+  );
+
+  expect(blocked).toEqual([]);
+
+  // The old password is refused, the new one works.
+  await page.goto('/ar/sign-in');
+  await waitForForm(page);
+  await page.locator('input[name="email"]').fill(user.email);
+  await page.locator('input[name="password"]').fill(user.password);
+  await page.locator('button[type="submit"]').click();
+  await expect(page.locator('form').getByRole('alert')).toBeVisible();
   await page.locator('input[name="password"]').fill(nextPassword);
   await page.locator('button[type="submit"]').click();
   await expect(page).toHaveURL(/\/ar\/home$/);

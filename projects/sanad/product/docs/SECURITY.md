@@ -9,6 +9,13 @@ protected, how, and what is deliberately not covered in this release.
 - Accounts use Better Auth with email and password. Passwords are stored as
   password hashes; the application never writes passwords, reset tokens or
   session cookies to logs.
+- A forgotten password can be reset with a link by email once
+  `EMAIL_PROVIDER` is set. The link is built from `APP_URL` only, works once and
+  for one hour, and a used link, a changed password or the reset script also
+  stops the person's other open links. A reset ends all sessions and the person
+  gets an email about it. The answer to a request is the same whether or not the
+  address has an account. The queued email, which holds the link, is emptied
+  after sending or after the last failed try.
 - Every data query for a person's own data filters by the signed-in user's id.
   Another user's project, upload, document, conversation, record, notification
   or skill submission answers 404 (not 403), so the response does not confirm
@@ -64,7 +71,8 @@ search suggestion frame. In development only, `'unsafe-eval'` is added to
 
 `next.config.ts` adds for every path:
 
-- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Referrer-Policy: strict-origin-when-cross-origin` (the page that a reset link
+  opens sets `no-referrer` itself, because its address holds the token)
 - `X-Content-Type-Options: nosniff`
 - `Permissions-Policy: camera=(self), microphone=(self), screen-wake-lock=(self), geolocation=(), payment=(), usb=()`
 - `Strict-Transport-Security` only when `APP_URL` starts with `https:`.
@@ -99,9 +107,12 @@ private data.
 - Per-user limits use `rate_limits` (hashed keys, windows no longer than 24
   hours) or `usage_counters` through the plan system. Per-user rate-limit keys
   are deleted by the owning module's user-data delete hook.
-- Account sign-up, sign-in and the public certificate check have a limit per
-  visitor address; sign-in also has one per e-mail address. `RELAX_AUTH_LIMITS`
-  is accepted only in test mode and never changes the per-email limit.
+- Account sign-up, sign-in, password resets and the public certificate check
+  have a limit per visitor address; sign-in and reset emails also have one per
+  e-mail address. For password resets that is 3 emails per hour per e-mail
+  address, and 30 requests and 30 tries of a link per hour per visitor.
+  `RELAX_AUTH_LIMITS` is accepted only in test mode and never changes the
+  per-email limit.
 - The visitor's address is read only from the header named in
   `CLIENT_IP_HEADER`, the one in which your own proxy or host gives it. If that
   header holds a list, the last address counts. An IPv6 address counts by its
@@ -149,6 +160,7 @@ test.
 | `documents.ingest` | Started automatically after a document upload; upload rate limit and document/storage plan limits apply; deduplicated per document. |
 | `documents.manual-search` | Plan counter `manual_searches` (daily) plus manual-search rate limit. |
 | `documents.manual-search-cleanup` | Started by the app itself to delete expired manual-search results; not user-triggered. |
+| `email.send` | Started by the app after a password-reset request or a password reset; rate limit of 3 reset emails per hour per e-mail address and 30 per hour per visitor. |
 | `expert.answer` | Plan counter `expert_messages` (daily) plus per-user expert message rate limit; AI daily budget. |
 | `farm.plan` | Per-user rate limit of 30 per hour (`farm-plan` key) plus AI daily budget. |
 | `fixes.capture` | Started automatically when a guide becomes ready; deduplicated per guide and AI daily budget. |
@@ -188,8 +200,9 @@ private in readable form: **it is not encrypted**. Anyone who can read the
 backup folder can read its contents. The backup does **not** hold `.env`
 (including the AI key). Restoring checks every file, size, hash and migration
 name before touching current data and keeps the previous data under a backup
-name. The launcher and backup/restore/doctor scripts are described in the
-user guides.
+name. It also brings back the passwords and sign-ins of that time, and a reset
+link that was open then works again until its hour is over. The launcher and
+backup/restore/doctor scripts are described in the user guides.
 
 ## Dependency audit
 

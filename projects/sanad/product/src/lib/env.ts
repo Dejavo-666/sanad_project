@@ -27,6 +27,12 @@ const envSchema = z
       .toLowerCase()
       .regex(/^[a-z0-9-]+$/, 'Must be a header name, for example x-real-ip.')
       .optional(),
+    EMAIL_PROVIDER: z.enum(['file', 'resend']).optional(),
+    EMAIL_API_KEY: z.string().trim().min(1).optional(),
+    EMAIL_FROM: z.string().trim().min(3).optional(),
+    EMAIL_API_URL: z
+      .url({ protocol: /^https$/, error: 'Must be an https:// address.' })
+      .optional(),
     AI_DAILY_BUDGET_USD: z.coerce.number().finite().nonnegative().default(1),
     AI_PROVIDER: z.enum(['gemini', 'scripted']).default('gemini'),
     ALLOW_TEST_AI: z
@@ -68,6 +74,15 @@ const envSchema = z
     {
       path: ['RELAX_AUTH_LIMITS'],
       message: 'RELAX_AUTH_LIMITS=1 requires ALLOW_TEST_AI=1 to be set.',
+    },
+  )
+  .refine(
+    (data) =>
+      data.EMAIL_PROVIDER !== 'resend' ||
+      (data.EMAIL_API_KEY !== undefined && data.EMAIL_FROM !== undefined),
+    {
+      path: ['EMAIL_PROVIDER'],
+      message: 'EMAIL_PROVIDER=resend requires EMAIL_API_KEY and EMAIL_FROM.',
     },
   );
 

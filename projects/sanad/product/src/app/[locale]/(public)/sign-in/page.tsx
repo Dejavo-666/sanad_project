@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { SignInForm } from '@/modules/accounts/components/SignInForm';
 import { getSessionUser } from '@/server/auth';
+import { isEmailOn } from '@/server/email/drivers';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,5 +28,5 @@ export default async function SignInPage({ params }: SignInPageProps) {
     );
   }
 
-  return <SignInForm />;
+  return <SignInForm resetByEmail={isEmailOn()} />;
 }

@@ -11,6 +11,10 @@ const ENV_KEYS = [
   'AI_PROVIDER',
   'ALLOW_TEST_AI',
   'RELAX_AUTH_LIMITS',
+  'EMAIL_PROVIDER',
+  'EMAIL_API_KEY',
+  'EMAIL_FROM',
+  'EMAIL_API_URL',
   'AI_MODEL_MAIN',
   'AI_MODEL_LITE',
   'AI_MODEL_EMBED',
@@ -39,6 +43,24 @@ describe('env', () => {
       }
     }
     resetEnvForTests();
+  });
+
+  it('keeps email off by default and asks for key and sender with resend', () => {
+    expect(getEnv().EMAIL_PROVIDER).toBeUndefined();
+
+    process.env.EMAIL_PROVIDER = 'resend';
+    process.env.EMAIL_API_KEY = 'test-key';
+    resetEnvForTests();
+    expect(() => getEnv()).toThrow(/requires EMAIL_API_KEY and EMAIL_FROM/);
+
+    process.env.EMAIL_FROM = 'Sanad <hello@example.com>';
+    resetEnvForTests();
+    expect(getEnv().EMAIL_PROVIDER).toBe('resend');
+
+    // The key must not travel unencrypted.
+    process.env.EMAIL_API_URL = 'http://mail.example.com/emails';
+    resetEnvForTests();
+    expect(() => getEnv()).toThrow(/EMAIL_API_URL/);
   });
 
   it('returns the expected defaults when settings are unset', () => {

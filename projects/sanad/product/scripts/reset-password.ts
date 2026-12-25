@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq, like, sql } from 'drizzle-orm';
 import { closeDb, getDb, type Db } from '../src/db/client';
 import {
   account,
@@ -106,6 +106,16 @@ export async function resetPasswordByEmail(
       .where(eq(session.userId, foundUser.id))
       .returning({ id: session.id });
     sessionsRevoked = deletedSessions.length;
+
+    // Links from an earlier reset email stop working too.
+    await tx
+      .delete(verification)
+      .where(
+        and(
+          eq(verification.value, foundUser.id),
+          like(verification.identifier, 'reset-password:%'),
+        ),
+      );
 
     await tx.insert(auditLog).values({
       id: crypto.randomUUID(),

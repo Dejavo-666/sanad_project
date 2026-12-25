@@ -12,6 +12,10 @@ import {
   verification,
 } from '@/db/schema';
 import { getAuthSecret, getEnv } from '@/lib/env';
+import {
+  deleteResetLinks,
+  passwordResetOptions,
+} from '@/modules/accounts/password-reset';
 
 export const ADULT_CONFIRMED_INTERNAL_HEADER = 'x-sanad-adult-confirmed';
 
@@ -34,14 +38,20 @@ export function createAuthInstance(db: Db) {
       enabled: true,
       minPasswordLength: 10,
       maxPasswordLength: 128,
+      ...passwordResetOptions,
     },
     session: {
       expiresIn: SESSION_DURATION_SECONDS,
       updateAge: SESSION_UPDATE_AGE_SECONDS,
     },
+    // Addresses are not confirmed by email in this release.
+    disabledPaths: ['/send-verification-email'],
     rateLimit: {
       enabled: false,
     },
+    // better-auth would log the whole error, and a database error holds
+    // addresses and tokens. The auth route logs its code instead.
+    onAPIError: { throw: true },
     advanced: {
       useSecureCookies: isHttps,
       defaultCookieAttributes: {
@@ -72,6 +82,16 @@ export function createAuthInstance(db: Db) {
       }),
     },
     databaseHooks: {
+      account: {
+        update: {
+          // A password changed while signed in also ends open reset links.
+          after: async (updated) => {
+            if (updated?.password && updated.userId) {
+              await deleteResetLinks(updated.userId, db);
+            }
+          },
+        },
+      },
       user: {
         create: {
           after: async (createdUser) => {

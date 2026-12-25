@@ -14,7 +14,7 @@ src/proxy.ts                                 Locale routing and Content-Security
    |
    v
 src/modules/<area>/service.ts                Each feature owns its rules and database queries
-src/server/                                  auth, http, storage, jobs, ai, rate limits, logs
+src/server/                                  auth, http, storage, jobs, ai, email, rate limits, logs
 src/db/                                      schema/, client.ts, migrate.ts, seed.ts, lock.ts
 content/                                     editable data: categories, regions, safety, academy
 messages/en/*.json and messages/ar/*.json    every visible string in both languages
