@@ -4,6 +4,7 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **25 Dec 2026, 02:11** (Cost log): The measured Claude usage of two reviews and two fixes of task 28 was added to the cost log. **Why:** the owner wants every Claude use in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/33089aa8ba7faeb6d57b57c401450cd84179b21a)
 - **25 Dec 2026, 00:18** (Task files): A bookkeeping mix-up kept GitHub from recording the newest fix of task 28. The record now names the same work in the form GitHub compares it with. **Why:** git shows short ids with eight characters instead of seven since the project has grown, so the script took the same work for changed work. [See the change](https://github.com/Dejavo-666/sanad_project/commit/fe8ab4c442bda582ccbd9d0f15923d082e57853e)
 - **24 Dec 2026, 21:59** (Cost log): The measured Claude usage of task 28's first review was added to the cost log. **Why:** the owner wants every Claude use in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/3c1fc7f7c51a0e807d1160a7eb3a56bb72066267)
 - **24 Dec 2026, 18:35** (Task files): The instructions for the review of task 28 were saved. **Why:** the review of the whole task starts now. [See the change](https://github.com/Dejavo-666/sanad_project/commit/602c0b4e54721a4a60d9adcf9e1b6e509bc2d4b7)
