@@ -72,9 +72,9 @@ npm run doctor
 
 ### If you forgot your password
 
-If **Sign in** shows the link **Forgot your password?**, click it, enter your **Email address** and click **Send the link**. Open the link in the email within one hour, choose a new password and click **Save the new password**. The link works once, and all devices are signed out.
+If **Sign in** shows the link **Forgot your password?**, click it, enter your **Email address** and click **Send the link**. Within one hour, open the link in the email on the computer where Sanad runs, choose a new password and click **Save the new password**. The link works once, and all devices are signed out.
 
-If there is no such link, Sanad sends no email here. Whoever runs Sanad on this computer can reset the password:
+If you see a note there instead of the link, Sanad sends no email here. Whoever runs Sanad on this computer can reset the password:
 
 1. Close Sanad first.
 2. In a terminal in Sanad's folder, run (replacing `<email>` with your email):

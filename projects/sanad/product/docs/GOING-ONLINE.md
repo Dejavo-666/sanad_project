@@ -55,17 +55,18 @@ Also keep these properties:
 
 ## Email
 
-Sanad sends two emails: the link to choose a new password, and the note that a password was changed with such a link. Both are off until these settings are filled in; the sign-in page then shows "Forgot your password?" in place of the note about the script.
+Sanad sends two emails: the link to choose a new password, and the note that a password was changed with such a link. Both are off until you do the steps below. While email is off, the sign-in page shows a note about the script; once it is on, it shows the link "Forgot your password?" instead.
 
 1. Create an account with Resend, or with a service that accepts the same requests (then also set `EMAIL_API_URL`). Prove there that the sender's domain is yours.
-2. Set `EMAIL_API_KEY` (keep it secret) and `EMAIL_FROM`, for example `Sanad <hello@example.com>`.
+2. Set `EMAIL_API_KEY` (keep it secret) and `EMAIL_FROM`, an address on that domain, for example `Sanad <hello@example.com>`.
 3. Set `EMAIL_PROVIDER=resend` and restart Sanad.
 4. Check that `APP_URL` is the public address, because the link is built from it, and that `CLIENT_IP_HEADER` is set (see "HTTPS").
-5. Reset the password of an account of your own once, from the link on the sign-in page to signing in.
+5. A reset link holds its secret in the page address, after `/reset-password?token=`. Set your proxy or host to leave out of its access log what follows the `?`: whoever reads an unused link there can use it for up to an hour.
+6. Reset the password of an account of your own once, from the link on the sign-in page to signing in.
 
 Never set `EMAIL_PROVIDER=file` on a live site: it only writes the emails, with addresses and working links, to `DATA_DIR/mail`. People would be told to check their email and nothing would arrive.
 
-When an email does not arrive, look in the log for `email.send_failed`. Its `reason` is a code: `service_unreachable`, or `service_answered_` with the number of the service's answer (401 or 403: check the key and the sender's domain). The person can ask again; the script `npx tsx scripts/reset-password.ts <email>` always works.
+When an email does not arrive, look in the log for `email.send_failed`. Its `reason` is a code: `service_unreachable`, or `service_answered_` with the number of the service's answer (401 or 403: check the key and the sender's domain). The person can ask again. The script `npx tsx scripts/reset-password.ts <email>` works without email; with the built-in database, stop Sanad first.
 
 Not there yet: sign-up does not verify an email address, and there are no other notifications. The sending code is in `src/server/email/`, the reset in `src/modules/accounts/password-reset.ts`, and the auth library is configured in `src/server/auth-instance.ts`. Keep addresses, tokens and links out of the log in anything you add.
 
@@ -103,7 +104,7 @@ The plan's "No public launch" list is still open. Before a public launch:
 
 1. Hosting: choose and secure the server, domain, TLS and monitoring.
 2. Email delivery: set up the sending service (see "Email"), set SPF/DKIM/DMARC, and handle bounces and abuse reports.
-3. Privacy terms: publish a privacy notice and terms of use; add a lawful basis for processing, data retention and deletion, and a way to contact the operator.
+3. Privacy terms: publish a privacy notice and terms of use; add a lawful basis for processing, data retention and deletion, and a way to contact the operator. Name the email service in it: it receives people's addresses.
 4. Legal review of safety advice: have a qualified person review the safety rules and high-risk academy content before it is public.
 5. Legal review of search and manual rules: review the Google Search and manual copyright rules (stored manuals are private working copies; quotes are limited; downloads respect robots.txt; no paywall/login bypass) with a lawyer for the launch country.
 6. Payments: none exist in this release; plans are assigned by an administrator. Do not publish the pricing page as an offer until payments and tax handling are reviewed.

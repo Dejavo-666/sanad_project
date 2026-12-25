@@ -71,7 +71,8 @@ search suggestion frame. In development only, `'unsafe-eval'` is added to
 
 `next.config.ts` adds for every path:
 
-- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Referrer-Policy: strict-origin-when-cross-origin` (the page that a reset link
+  opens sets `no-referrer` itself, because its address holds the token)
 - `X-Content-Type-Options: nosniff`
 - `Permissions-Policy: camera=(self), microphone=(self), screen-wake-lock=(self), geolocation=(), payment=(), usb=()`
 - `Strict-Transport-Security` only when `APP_URL` starts with `https:`.
@@ -199,8 +200,9 @@ private in readable form: **it is not encrypted**. Anyone who can read the
 backup folder can read its contents. The backup does **not** hold `.env`
 (including the AI key). Restoring checks every file, size, hash and migration
 name before touching current data and keeps the previous data under a backup
-name. The launcher and backup/restore/doctor scripts are described in the
-user guides.
+name. It also brings back the passwords and sign-ins of that time, and a reset
+link that was open then works again until its hour is over. The launcher and
+backup/restore/doctor scripts are described in the user guides.
 
 ## Dependency audit
 
