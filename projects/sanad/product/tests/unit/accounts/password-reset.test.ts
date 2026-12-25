@@ -315,9 +315,21 @@ describe('password reset by email', () => {
     }
   });
 
-  it('still lets the script on the computer set a new password', async () => {
+  it('still lets the script on the computer set a new password, which stops open links', async () => {
     await signUp();
+    await signUp('omar@example.com');
+    await ask(EMAIL);
+    await ask('omar@example.com');
+    const sent = await mails();
+    const linkOf = (email: string) => tokenIn(sent.find((mail) => mail.includes(`To: ${email}`)));
+    expect(linkOf(EMAIL)).not.toBe('');
+
     const result = await resetPasswordByEmail(db, EMAIL);
+    const refused = await reset(linkOf(EMAIL));
+    expect(refused.status).toBe(400);
+    expect(await refused.json()).toMatchObject({ code: 'INVALID_TOKEN' });
     expect(result.ok && (await signIn(result.newPassword))).toBe(200);
+    // Somebody else's link is not touched.
+    expect((await reset(linkOf('omar@example.com'))).status).toBe(200);
   });
 });

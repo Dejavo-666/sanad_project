@@ -17,7 +17,7 @@ Keep these limits in mind:
 - AI answers can be wrong. Sanad shows each source and marks unverified numbers. The product's manual and a professional come first.
 - Everything stays private until you share it. Shared posts are checked before others see them.
 - Plans have limits and no payment in this version. Lessons, safety information, emergency help and existing guides are never limited.
-- Sanad sends no email. Password resets happen on this computer; group codes are passed on by hand.
+- Sanad sends no email unless whoever runs it sets this up, and then only to reset a password. Group codes are passed on by hand.
 
 ### What you need
 
@@ -72,7 +72,9 @@ npm run doctor
 
 ### If you forgot your password
 
-Sanad sends no email. Whoever runs Sanad on this computer can reset it:
+If **Sign in** shows the link **Forgot your password?**, click it, enter your **Email address** and click **Send the link**. Open the link in the email within one hour, choose a new password and click **Save the new password**. The link works once, and all devices are signed out.
+
+If there is no such link, Sanad sends no email here. Whoever runs Sanad on this computer can reset the password:
 
 1. Close Sanad first.
 2. In a terminal in Sanad's folder, run (replacing `<email>` with your email):

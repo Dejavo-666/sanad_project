@@ -19,6 +19,7 @@ const JOB_MODULES = [
   '@/modules/skills/jobs',
   '@/modules/studio/jobs',
   '@/modules/visuals/jobs',
+  '@/server/email/jobs',
 ] as const;
 
 function tableJobTypes(): Set<string> {

@@ -130,6 +130,15 @@ export const PAGE_TABLE: Record<string, PageTableEntry> = {
   '/(app)/fixes/[id]/page.tsx': { path: '/fixes/:fixId', access: 'user' },
   '/(public)/sign-in/page.tsx': { path: '/sign-in', access: 'guest' },
   '/(public)/sign-up/page.tsx': { path: '/sign-up', access: 'guest' },
+  '/(public)/forgot-password/page.tsx': {
+    path: '/forgot-password',
+    access: 'guest',
+  },
+  // With a token the page shows its form; without one, only the note that the link does not work.
+  '/(public)/reset-password/page.tsx': {
+    path: '/reset-password?token=not-a-real-link',
+    access: 'guest',
+  },
   '/(public)/verify/[code]/page.tsx': {
     path: '/verify/:certificateCode',
     access: 'guest',

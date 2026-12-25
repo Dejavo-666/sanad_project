@@ -144,6 +144,7 @@ export function startHardeningServer(
         AI_PROVIDER: 'scripted',
         ALLOW_TEST_AI: '1',
         RELAX_AUTH_LIMITS: '1',
+        EMAIL_PROVIDER: 'file',
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     },
