@@ -128,6 +128,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 28-hardening | 4 | cloud reviewer (Claude) | reviewer fix | 25 Dec 00:19 | 00:19 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 28-hardening | 5 | cloud reviewer (Claude) | reviewer fix | 25 Dec 02:09 | 02:09 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 28-hardening | 6 | cloud reviewer (Claude) | reviewer fix | 25 Dec 03:23 | 03:23 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 28-hardening | 7 | cloud reviewer (Claude) | reviewer fix | 25 Dec 05:23 | 05:23 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 
 ## Totals per task
 
@@ -163,7 +164,7 @@ so the column adds up to more than the real total.
 | 25-community | 0 | 0 | 0% | 2 |
 | 26-moderation | 0 | 0 | 0% | 3 |
 | 27-studio-plans | 0 | 0 | 0% | 3 |
-| 28-hardening | 0 | 0 | 0% | 6 |
+| 28-hardening | 0 | 0 | 0% | 7 |
 | 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
