@@ -104,6 +104,78 @@ function readMessages(locale: 'en' | 'ar'): Map<string, string> {
   return texts;
 }
 
+type SourceTexts = {
+  namespaces: Set<string>;
+  wholeGroups: Set<string>;
+  keys: Set<string>;
+  families: RegExp[];
+};
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * For each source file: the message groups it opens and the keys it can ask for.
+ * A file that opens no group itself gets its translator from another file.
+ */
+function readSourceTexts(): SourceTexts[] {
+  const out: SourceTexts[] = [];
+  const src = path.join(PRODUCT_ROOT, 'src');
+  for (const entry of fs.readdirSync(src, { recursive: true, encoding: 'utf8' })) {
+    if (!/\.tsx?$/.test(entry)) continue;
+    const text = fs.readFileSync(path.join(src, entry), 'utf8');
+    const namespaces = new Set(
+      [
+        ...text.matchAll(
+          /(?:use|get)Translations\(\s*(?:\{[^}]*?namespace:\s*)?['"]([\w.-]+)['"]/g,
+        ),
+      ].map((match) => match[1] ?? ''),
+    );
+    // A one-word key such as 'title' is also an ordinary word: it counts only
+    // inside a call like t('title'). Longer keys may also stand in a list.
+    const keys = new Set([
+      ...[...text.matchAll(/\b\w+(?:\.(?:rich|raw|markup|has))?\(\s*['"]([\w-]+)['"]/g)].map(
+        (match) => match[1] ?? '',
+      ),
+      ...[...text.matchAll(/['"]([\w-]+(?:\.[\w-]+)+)['"]/g)].map((match) => match[1] ?? ''),
+    ]);
+    // `status.${x}` stands for every key of the family "status".
+    const families = [...text.matchAll(/`([\w-]+\.(?:[\w.-]|\$\{[^{}`]*\})*)`/g)]
+      .map((match) => match[1] ?? '')
+      .filter((template) => template.includes('${'))
+      .map(
+        (template) =>
+          new RegExp(`^${template.split(/\$\{[^{}]*\}/).map(escapeRegExp).join('[\\w-]+')}$`),
+      );
+    // tLevels(variable) on a small group such as 'academy.levels' reads all of it.
+    const wholeGroups = new Set(
+      [
+        ...text.matchAll(/const (\w+) = (?:await )?(?:use|get)Translations\('([\w-]+\.[\w.-]+)'\)/g),
+      ]
+        .filter((match) => new RegExp(`\\b${match[1]}\\(\\s*[A-Za-z]`).test(text))
+        .map((match) => match[2] ?? ''),
+    );
+    out.push({ namespaces, wholeGroups, keys, families });
+  }
+  return out;
+}
+
+/** True when some source file opens the group of this key and asks for the key. */
+function isKeyUsed(sources: readonly SourceTexts[], messageKey: string): boolean {
+  const parts = messageKey.replace('.json', '').split('.');
+  return sources.some((source) =>
+    parts.slice(1).some((_part, index) => {
+      const group = parts.slice(0, index + 1).join('.');
+      const key = parts.slice(index + 1).join('.');
+      if (source.wholeGroups.has(group) && !key.includes('.')) return true;
+      const translatorPassedIn = source.namespaces.size === 0 && key.includes('.');
+      if (!source.namespaces.has(group) && !translatorPassedIn) return false;
+      return source.keys.has(key) || source.families.some((family) => family.test(key));
+    }),
+  );
+}
+
 function codeSpans(markdown: string): string[] {
   const spans: string[] = [];
   for (const match of markdown.matchAll(/`([^`\n]+)`/g)) {
@@ -160,6 +232,16 @@ describe('documentation', () => {
     expect(en.filter((name) => !enTexts.has(name))).toEqual([]);
     expect(ar.filter((name) => !arTexts.has(name))).toEqual([]);
 
+    // A text in the message files that no screen asks for is not on any screen.
+    const sources = readSourceTexts();
+    const onNoScreen = (guideNames: string[], messages: Map<string, string>): string[] =>
+      [...new Set(guideNames)].filter(
+        (name) =>
+          ![...messages].some(([key, text]) => text === name && isKeyUsed(sources, key)),
+      );
+    expect(onNoScreen(en, enMessages)).toEqual([]);
+    expect(onNoScreen(ar, arMessages)).toEqual([]);
+
     // Each English name has its own Arabic name somewhere in the Arabic guide.
     const arNames = new Set(ar);
     const withoutPartner = [...new Set(en)].filter(
@@ -169,6 +251,26 @@ describe('documentation', () => {
         ),
     );
     expect(withoutPartner).toEqual([]);
+  });
+
+  it('tells texts that a screen shows from texts that nothing reads', () => {
+    const sources = readSourceTexts();
+    for (const used of [
+      'documents.json.search.button',
+      'farm.json.editAnswers',
+      // Built from parts: t(`new.kinds.${value}.label`)
+      'projects.json.new.kinds.grow.label',
+      // The translator comes from the page: t('usage.byModel')
+      'admin.json.usage.byModel',
+      // The whole small group is read: tLevels(level)
+      'academy.json.levels.4',
+    ]) {
+      expect(isKeyUsed(sources, used), used).toBe(true);
+    }
+    // The guides once named these two although no screen showed them.
+    for (const unused of ['documents.json.search.title', 'farm.json.recalculate']) {
+      expect(isKeyUsed(sources, unused), unused).toBe(false);
+    }
   });
 
   it('gives the same commands and settings in both guides', () => {

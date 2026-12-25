@@ -94,7 +94,7 @@ This section follows one example: a washing machine that does not empty. Sanad g
 2. Pick **Repair something** under **What do you want to do?**.
 3. Under **Describe the work**, write what happens, for example: "My washing machine is full of water and does not empty." Add any error code or sound.
 4. Click **Add files** or **Take photo** under **Photos or documents** to add photos of the machine and its rating plate. Location data is removed automatically.
-5. Leave **The field** empty for a suggestion, or pick Home Appliances, then click **Create project**. If **Suggested field** appears, click **Use this field** or **Choose the field myself**.
+5. Click **Create project**. Under **Suggested field**, click **Use this field**. Or click **Choose the field myself**, pick a field such as Home Appliances and click **Create project** again.
 
 ### Confirm the product
 
@@ -110,11 +110,11 @@ Sanad waits for confirmation before writing a model-specific guide.
 
 1. Scroll to **Manuals and documents**. Matching saved files appear under **Your documents for this product**.
 2. Click **Search the web for official manuals**. Sanad sends only manufacturer, model and manual type—never notes or serial numbers.
-3. Click **Open link** under **Links found** to check the manual in a new tab.
+3. Under **Links found**, click the name of a manual to check it in a new tab.
 4. Return, click **I opened it and it is the right one. Add it**, tick **It is for my model** and **I may use it**, and click **Add it**.
 5. If the site blocks reading, download the PDF yourself and click **Upload the manual instead**.
 6. You can also click **Add a manual** (**Upload a PDF** or **Add by link**), or link a saved file with **Link manual**.
-7. Once ready, use **Search inside manuals** or **Open manual**. Checked values appear under **Specifications found**.
+7. Once it is ready, type a question or an error code in the search box under **Manuals and documents** and click **Search**, or click **Open manual**. Checked values appear under **Specifications found**.
 
 ### Read the guide and start
 
@@ -136,7 +136,7 @@ Sanad waits for confirmation before writing a model-specific guide.
 
 ### Ask for help while you work
 
-1. On any step, click **Ask for help** to open **Live help**. Sanad already knows your machine, guide and step.
+1. On a computer screen, **Live help** is already open below the step: scroll down to it. On a phone or tablet, click **Ask for help** to open it. Sanad already knows your machine, guide and step.
 2. Tap **Quick questions** (such as **Mine looks different** or **Is this right?**), type a question, or click **Speak** to use your microphone.
 3. Attach a clear progress photo if needed, then click **Send**.
 4. Read the decision (**Go on**, **Check first** or **Stop**) and **Next action**. On high-risk steps, complete and tick **Physical safety checks** yourself.
@@ -158,12 +158,12 @@ Sanad waits for confirmation before writing a model-specific guide.
 
 Building, installing and growing projects do not need product identification first. For irrigation, Sanad calculates pipes, zones, hours, storage and pump power from tested formulas.
 
-1. Click **Start a project**, pick **Grow something** (or **Build something** / **Install something**), describe your land, crop and water under **Describe the work**, pick Agriculture & Farming under **The field** and click **Create project**.
+1. Click **Start a project**, pick **Grow something** (or **Build something** / **Install something**), describe your land, crop and water under **Describe the work** and click **Create project**. Then click **Choose the field myself**, pick Agriculture & Farming and click **Create project** again.
 2. Scroll to **Farm planner and irrigation design** (or click **Open the farm planner page**).
 3. Move through the steps with **Next** and **Back**: land size, slope, water source, flow (**Bucket and stopwatch helper**), pressure or depth, water quality, crop, soil, method, daily hours and ETo.
 4. Click **How to find out** or **I do not know** for any missing number to use a labelled assumption.
 5. Click **Calculate design** and review **Calculated irrigation design**, the layout drawing, **Materials list** and **Warnings to check**.
-6. This is a preliminary design: have an irrigation engineer check it before buying or building. Use **Change answers** and **Recalculate design** to adjust, or **Print design** to print.
+6. This is a preliminary design: have an irrigation engineer check it before buying or building. To adjust it, click **Change answers**, correct them and click **Calculate design** again. Click **Print design** to print.
 7. Check **Safety check**, then click **Create the step-by-step guide**.
 
 ## Learn
@@ -213,12 +213,13 @@ Fixed safety rules cannot be lowered by the AI or any setting.
 ### Share a finished project
 
 1. Open **Community** (or **More**, then **Community**) and click **Share something**.
-2. On your first share, create **Your community profile** (**Handle** and **Display name**) and accept **Community rules** (**I accept**). Your account email and real name are never shown.
-3. Pick **Project**, select your project under **Which project?** and check **Title**.
-4. Under **Choose what to share**, optional details start off except title and result. Serial numbers, VINs, location, original files, manuals and AI chats are never shared.
-5. Check **Preview — exactly what others will see**. With photos, tick **I checked my photos: no faces, number plates, addresses or documents can be read.**
-6. Pick **Everyone**, **Followers** or **Nobody** under **Who can see it?**, then click **Send for checking**.
-7. New posts wait under **Waiting to publish**. If **Not published**, open **Why it was not published**, use **Correct the post**, or click **Ask a reviewer** once.
+2. Pick **Project**, select your project under **Which project?** and check **Title**.
+3. Under **Choose what to share**, optional details start off except title and result. Serial numbers, VINs, location, original files, manuals and AI chats are never shared.
+4. Check **Preview — exactly what others will see**. With photos, tick **I checked my photos: no faces, number plates, addresses or documents can be read.**
+5. Pick **Everyone** or **Followers** under **Who can see it?**, then click **Send for checking**. The first time, Sanad then asks for **Your community profile** (**Handle**, **Display name** and **Who can see your profile and posts?**) and for your agreement to the community rules (**I accept**). Your account email and real name are never shown.
+6. The page then says that your post was sent for checking. Until it is published, only you and reviewers can see it.
+7. To open such a post, go to your public page: click your own name on a post or comment of yours that is already published. The page lists all your posts. If nothing of yours is published yet, no button leads there. Then type the address `http://localhost:3000/en/u/your-handle` in the browser, with your own **Handle** at the end.
+8. If the post shows **Not published**, click its title, read **Why it was not published** and click **Correct the post**, or click **Ask a reviewer** once.
 
 ### Report something
 
