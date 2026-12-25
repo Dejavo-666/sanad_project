@@ -28,6 +28,7 @@ import {
   getGuideState,
   getProgress,
 } from '@/modules/guides/service';
+import { GuideRiskNotice } from '@/modules/guides/components/GuideRiskNotice';
 import { GuideMaterialsPanel } from '@/modules/guides/components/GuideMaterialsPanel';
 import {
   GuideField,
@@ -42,7 +43,9 @@ import { FinishPanel } from '@/modules/guides/components/slots/FinishPanel';
 import { GuideNotice } from '@/modules/guides/components/slots/GuideNotice';
 import { shouldShowFirstGuideShareNoticeForProject } from '@/modules/fixes/service';
 import type { GuidePreparation } from '@/modules/guides/types';
+import { ensureRiskAssessment } from '@/modules/projects/components/sections/risk';
 import { getProject } from '@/modules/projects/service';
+import { maxRiskLevel } from '@/modules/safety/types';
 import { isAppError } from '@/lib/errors';
 import { requirePageUser } from '@/server/auth';
 
@@ -123,6 +126,7 @@ export default async function GuidePage({
     );
   }
 
+  const risk = await ensureRiskAssessment(project);
   const [progress, checklist, facts, showShareFixesNotice] = await Promise.all([
     getProgress(project.id, {
       userId: user.id,
@@ -236,7 +240,7 @@ export default async function GuidePage({
           <Badge tone="primary">
             {t('versionLabel', { version: guide.version })}
           </Badge>
-          <RiskBadge level={guide.riskLevel} />
+          <RiskBadge level={maxRiskLevel(guide.riskLevel, risk.level)} />
           <TrustBadge level={guide.trust} />
           {readOnly ? (
             <Badge tone="neutral">{t('oldVersion')}</Badge>
@@ -244,6 +248,12 @@ export default async function GuidePage({
             <Badge tone="success">{t('activeVersion')}</Badge>
           )}
         </div>
+
+        <GuideRiskNotice
+          projectId={project.id}
+          guideLevel={guide.riskLevel}
+          currentLevel={risk.level}
+        />
 
         {readOnly ? (
           <div data-testid="guide-read-only-notice">

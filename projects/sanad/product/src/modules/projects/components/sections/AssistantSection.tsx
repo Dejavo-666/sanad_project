@@ -11,10 +11,10 @@ import {
 } from '@/modules/assistant/components/AssistantPanel';
 import { getChecklist } from '@/modules/guides/progress';
 import { getActiveGuide } from '@/modules/guides/service';
-import { getRisk } from '@/modules/safety/service';
 import { aiStatus } from '@/server/ai';
 import { getSessionUser } from '@/server/auth';
 import type { ProjectDetailView } from '../../types';
+import { ensureRiskAssessment } from './risk';
 
 export type AssistantSectionProps = {
   project: ProjectDetailView;
@@ -41,11 +41,12 @@ export async function AssistantSection({ project }: AssistantSectionProps) {
     ? (rawLocale as LocaleCode)
     : routing.defaultLocale;
 
-  const [conversation, facts, risk, checklist, activeGuide] =
+  // First the level, then the boxes: a new assessment writes the boxes again.
+  const risk = await ensureRiskAssessment(project).catch(() => null);
+  const [conversation, facts, checklist, activeGuide] =
     await Promise.all([
       getProjectConversation(user.id, project.id).catch(() => null),
       listFacts(project.id).catch(() => []),
-      getRisk(project.id).catch(() => null),
       getChecklist(project.id, { userId: user.id }).catch(() => []),
       getActiveGuide(user.id, project.id).catch(() => null),
     ]);

@@ -200,6 +200,7 @@ Fixed safety rules cannot be lowered by the AI or any setting.
 
 - For **Professional only** work (gas lines, live mains panels, brakes, steering, entering a tank), Sanad shows **This work needs a professional**. It gives no repair steps—only what is happening, how to make the area safe, what to prepare and whom to call.
 - For **High risk** work, tick every box under **Confirm every safety item before starting** before creating a guide and before leaving step 1.
+- When you change the description, the confirmed product or the irrigation design, Sanad checks the work again and may ask you to tick the boxes again. If a guide shows **This job is now judged more dangerous than when the guide was written**, stop working from it and read **Safety check** on the project page.
 - In **Live help**, danger signs or two failed attempts trigger **Stop**.
 
 ### Emergency help

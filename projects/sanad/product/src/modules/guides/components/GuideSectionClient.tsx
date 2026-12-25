@@ -23,6 +23,8 @@ import {
   type LimitErrorInfo,
 } from '@/modules/plans/components/LimitNotice';
 import { GuideLanguageLabel } from '@/modules/regions/components/GuideLanguageLabel';
+import { maxRiskLevel } from '@/modules/safety/types';
+import { GuideRiskNotice } from './GuideRiskNotice';
 import { GuideField, GuideLocaleProvider } from './GuideText';
 import {
   GuideSectionAlerts,
@@ -62,6 +64,8 @@ export type GuideSectionClientProps = {
   aiAvailable: boolean;
   aiReason: 'no_key' | 'budget_reached' | null;
   activeGuide: GuideSectionActiveSummary | null;
+  /** The level of the job as it is now; the guide keeps the one it was written at. */
+  currentRiskLevel?: RiskLevel | null;
   latestFailed: { version: number; stage: string | null } | null;
   guides: GuideSectionGuideItem[];
   facts?: readonly FactView[];
@@ -77,6 +81,7 @@ export function GuideSectionClient({
   aiAvailable,
   aiReason,
   activeGuide,
+  currentRiskLevel = null,
   latestFailed,
   guides,
   facts = [],
@@ -117,9 +122,11 @@ export function GuideSectionClient({
       setStarting(false);
       setJobId(null);
       setError(
-        tGuides('errors.generationFailed', {
-          stage: stageLabel,
-        }),
+        job.error === 'conflict'
+          ? tGuides('errors.safetyLevelChanged')
+          : tGuides('errors.generationFailed', {
+              stage: stageLabel,
+            }),
       );
       router.refresh();
     }, 0);
@@ -174,6 +181,13 @@ export function GuideSectionClient({
                   : null;
         setError(mapped ?? payload.error?.message ?? t('createFailed'));
         setStarting(false);
+        if (
+          code === 'risk_assessment_required' ||
+          code === 'safety_confirmation_required'
+        ) {
+          // The job was judged again just now: show its level and its boxes.
+          router.refresh();
+        }
         return;
       }
       if (payload.jobId) {
@@ -236,12 +250,23 @@ export function GuideSectionClient({
               <Badge tone="primary">
                 {t('versionLabel', { version: activeGuide.version })}
               </Badge>
-              <RiskBadge level={activeGuide.riskLevel} />
+              <RiskBadge
+                level={maxRiskLevel(
+                  activeGuide.riskLevel,
+                  currentRiskLevel ?? 'low',
+                )}
+              />
               <TrustBadge level={activeGuide.trust} />
               {activeGuide.started ? (
                 <Badge tone="success">{t('steps.started')}</Badge>
               ) : null}
             </div>
+            <GuideRiskNotice
+              projectId={projectId}
+              guideLevel={activeGuide.riskLevel}
+              currentLevel={currentRiskLevel}
+              onProjectPage
+            />
             <GuideField
               text={activeGuide.goal}
               facts={facts}

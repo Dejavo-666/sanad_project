@@ -175,6 +175,8 @@ export type RiskAssessment = {
   aiRuleIds?: string[];
   professional: LocalizedText | null;
   assessedAt: string;
+  /** Fingerprint of the job this was judged on; missing in older results. */
+  basis?: string;
 };
 
 export type SafetyProjectInput = {

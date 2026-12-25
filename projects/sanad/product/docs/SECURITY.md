@@ -113,7 +113,10 @@ private data.
 - Where the app can do its work without the AI, the person is not refused.
   Over the limit the AI is left out: risk assessments (60/hour, then the
   written safety rules decide without it; they always run, and a higher level
-  that the AI gave earlier stays until the AI answers again), document passages
+  that the AI gave earlier stays until the AI answers again; a job is assessed
+  again when its description, confirmed product or farm design changes, its
+  safety boxes are then asked again, and a late answer for an older description
+  is not saved), document passages
   (300/hour, then word search), similar records (120/hour, then words), global
   search (120/hour, then no search by meaning), record summaries (90/hour,
   then the record is saved without AI wording), project category suggestions

@@ -51,10 +51,12 @@ import type {
   ProjectEventType,
 } from '@/modules/projects/types';
 import {
-  getRisk,
+  ensureCurrentRisk,
+  getCurrentRisk,
+  getRiskLevelNow,
   isSafetyConfirmed,
 } from '@/modules/safety/service';
-import type { RiskAssessment } from '@/modules/safety/types';
+import { riskLevelRank, type RiskAssessment } from '@/modules/safety/types';
 import {
   aiStatus,
   createAi,
@@ -370,6 +372,40 @@ function conflictMissing(code: string, extra: string): AppError {
     detail: code,
     missing: extra,
   });
+}
+
+function safetyNotConfirmed(): AppError {
+  return conflictMissing('safety_confirmation_required', 'safety_confirmation');
+}
+
+/**
+ * The guide job runs after the request, sometimes much later, so the job is
+ * judged as it is now. High-risk work without its boxes ticked stops here, and
+ * so does a guide that was written (`writtenFor`) for a safer job than the
+ * project describes by now. A stopped job gives the used guide back.
+ */
+async function riskForGuideJob(
+  projectId: string,
+  jobId: string,
+  opts: { db: Db; ai?: Ai },
+  writtenFor?: RiskAssessment,
+): Promise<RiskAssessment> {
+  try {
+    const risk = await ensureCurrentRisk(projectId, opts);
+    if (writtenFor && risk.basis === writtenFor.basis) {
+      return risk;
+    }
+    if (risk.level === 'high' && !(await isSafetyConfirmed(projectId, opts.db))) {
+      throw safetyNotConfirmed();
+    }
+    if (writtenFor && riskLevelRank(risk.level) > riskLevelRank(writtenFor.level)) {
+      throw conflictMissing('safety_level_changed', 'risk_assessment');
+    }
+    return risk;
+  } catch (error) {
+    await refundJobCharges(jobId, { db: opts.db });
+    throw error;
+  }
 }
 
 export async function documentsForGuide(
@@ -1299,11 +1335,17 @@ async function executeGuideGeneration(
   const locale = profile.locale;
   const product = await getConfirmedProduct(userId, projectId, { db });
   const doubt = product?.doubt === true;
-  const risk = await getRisk(projectId, db);
-  const riskLevel: RiskLevel = risk?.level ?? 'low';
+  const riskOpts = { db, ai: opts.ai };
+  const risk = await riskForGuideJob(projectId, handle.jobId, riskOpts);
+  const riskLevel: RiskLevel = risk.level;
 
   const failedRow = await findLatestFailedGuide(db, projectId, payload.resumeGuideId);
-  const resume = parseResumeState(failedRow);
+  // Parts written for an earlier description or product are not used again.
+  const earlierParts = parseResumeState(failedRow);
+  const resume: GuideResumeState =
+    earlierParts.riskBasis === risk.basis
+      ? earlierParts
+      : { riskBasis: risk.basis };
   let resumeDirty = false;
 
   const docs = await documentsForGuide(projectId, { db, userId });
@@ -1508,6 +1550,7 @@ async function executeGuideGeneration(
             },
           };
           await handle.setProgress(93, 'save');
+          await riskForGuideJob(projectId, handle.jobId, riskOpts, risk);
           const saved = await saveGuideVersionInternal(
             projectId,
             checkResult.content,
@@ -1932,6 +1975,7 @@ async function executeGuideGeneration(
     content = checkResult.content;
 
     await handle.setProgress(93, 'save');
+    await riskForGuideJob(projectId, handle.jobId, riskOpts, risk);
     const saved = await saveGuideVersionInternal(projectId, content, 'generated', {
       db,
       ai,
@@ -2237,8 +2281,7 @@ async function saveGuideVersionInternalUnlocked(
   }
   let riskLevel = options.riskLevel;
   if (!riskLevel) {
-    const risk = await getRisk(projectId, db);
-    riskLevel = risk?.level ?? 'low';
+    riskLevel = (await getRiskLevelNow(projectId, db)) ?? 'low';
   }
   const parsedContent = guideContentSchema.parse(content);
   const [latest] = await db
@@ -2421,14 +2464,14 @@ export async function requestGuide(
       throw conflictMissing('description_required', 'description');
     }
   }
-  const risk = await getRisk(projectId, db);
+  const risk = await getCurrentRisk(projectId, { db, ai: opts.ai });
   if (!risk) {
     throw conflictMissing('risk_assessment_required', 'risk_assessment');
   }
   if (risk.level === 'high') {
     const confirmed = await isSafetyConfirmed(projectId, db);
     if (!confirmed) {
-      throw conflictMissing('safety_confirmation_required', 'safety_confirmation');
+      throw safetyNotConfirmed();
     }
   }
   assertAiAvailable(opts);

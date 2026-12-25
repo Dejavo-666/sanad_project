@@ -47,7 +47,7 @@ import {
 } from '@/modules/projects/service';
 import type { ProjectDetailView } from '@/modules/projects/types';
 import { normalizeSafetyText } from '@/modules/safety/rules';
-import { getRisk } from '@/modules/safety/service';
+import { getRiskLevelNow } from '@/modules/safety/service';
 import {
   aiStatus,
   createAi,
@@ -1416,9 +1416,8 @@ async function loadSummaryContext(
     guideState.latest ??
     null;
   const guideContent = guide?.content ?? null;
-  const risk = await getRisk(projectId, { db }).catch(() => null);
   const riskLevel: RiskLevel =
-    risk?.level ?? guide?.riskLevel ?? 'low';
+    (await getRiskLevelNow(projectId, { db })) ?? guide?.riskLevel ?? 'low';
 
   const [existingRow] = await db
     .select()

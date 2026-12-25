@@ -9,6 +9,7 @@ import type { SessionUser } from '@/server/auth';
 import { apiRoute } from '@/server/http';
 import {
   assessRisk,
+  getCurrentRisk,
   getRisk,
   getSafetyChecklist,
   isSafetyConfirmed,
@@ -91,6 +92,7 @@ async function requireOwnedProject(
 async function buildRiskResponse(
   db: Db,
   projectId: string,
+  assessment: Awaited<ReturnType<typeof getRisk>>,
 ): Promise<{
   assessment: Awaited<ReturnType<typeof getRisk>>;
   risk: Awaited<ReturnType<typeof getRisk>>;
@@ -98,8 +100,7 @@ async function buildRiskResponse(
   checklist: Awaited<ReturnType<typeof getSafetyChecklist>>;
   confirmed: boolean;
 }> {
-  const [assessment, checklist, confirmed] = await Promise.all([
-    getRisk(projectId, db),
+  const [checklist, confirmed] = await Promise.all([
     getSafetyChecklist(projectId, db),
     isSafetyConfirmed(projectId, db),
   ]);
@@ -152,7 +153,11 @@ export function createProjectRiskGetRoute(deps: SafetyRouteDeps = {}) {
       const db = deps.db ?? (await getDb());
       const projectId = requireParamId(params);
       await requireOwnedProject(db, user.id, projectId);
-      return buildRiskResponse(db, projectId);
+      return buildRiskResponse(
+        db,
+        projectId,
+        await getCurrentRisk(projectId, { db, ai: deps.ai }),
+      );
     },
   );
 }
@@ -173,7 +178,7 @@ export function createProjectRiskPatchRoute(deps: SafetyRouteDeps = {}) {
       } else if (body.itemKey && typeof body.checked === 'boolean') {
         await setSafetyChecklistItem(projectId, body.itemKey, body.checked, db);
       }
-      return buildRiskResponse(db, projectId);
+      return buildRiskResponse(db, projectId, await getRisk(projectId, db));
     },
   );
 }

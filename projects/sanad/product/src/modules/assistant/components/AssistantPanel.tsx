@@ -128,6 +128,13 @@ export function AssistantPanel({
   const [safetyChecks, setSafetyChecks] = useState<AssistantSafetyItem[]>(
     () => safetyItems.map((item) => ({ ...item })),
   );
+  // When the job changed, the page brings other boxes, or the same ones unticked.
+  const savedChecks = JSON.stringify(safetyItems);
+  const [shownChecks, setShownChecks] = useState(savedChecks);
+  if (shownChecks !== savedChecks) {
+    setShownChecks(savedChecks);
+    setSafetyChecks(safetyItems.map((item) => ({ ...item })));
+  }
   const limitNoticeRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {

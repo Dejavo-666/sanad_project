@@ -418,6 +418,8 @@ export type GuideChecksResult = {
 };
 
 export type GuideResumeState = {
+  /** Fingerprint of the job these parts were written for (RiskAssessment.basis). */
+  riskBasis?: string;
   plan?: GuidePlan;
   planPassages?: GuidePlanPassage[];
   reuseAttempted?: boolean;

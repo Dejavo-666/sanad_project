@@ -34,10 +34,11 @@ import {
   TrustBadge,
   getButtonClasses,
 } from '@/components/ui';
-import type { LocaleCode, UnitsSystem } from '@/db/schema';
+import type { LocaleCode, RiskLevel, UnitsSystem } from '@/db/schema';
 import { Link, useRouter } from '@/i18n/navigation';
 import { SpeakButton } from '@/modules/expert/components/SpeakButton';
 import { StopButton } from '@/modules/safety/components/StopButton';
+import { maxRiskLevel } from '@/modules/safety/types';
 import { UploadButton } from '@/modules/uploads/components/UploadButton';
 import type { Upload } from '@/modules/uploads/types';
 import type { FactView } from '@/modules/claims/types';
@@ -54,6 +55,7 @@ import {
 } from '../types';
 import { flattenTokens, hasResolvableToken, resolveTokens } from '../tokens';
 import { GuideLanguageSwitch } from '@/modules/regions/components/GuideLanguageSwitch';
+import { GuideRiskNotice } from './GuideRiskNotice';
 import { GuideField, GuideLocaleProvider, GuideText } from './GuideText';
 import {
   subscribeQueueEvents,
@@ -132,6 +134,8 @@ export type StepWorkspaceProps = {
   initialProgress: GuideProgressView;
   initialChecklist: readonly ChecklistItemView[];
   safetyItems: readonly { itemKey: string; label: string }[];
+  /** The level of the job as it is now; the guide keeps the one it was written at. */
+  currentRiskLevel?: RiskLevel | null;
   readOnly?: boolean;
   untranslatedStep?: boolean;
   visualsSlot?: ReactNode;
@@ -365,6 +369,7 @@ export function StepWorkspace({
   initialProgress,
   initialChecklist,
   safetyItems,
+  currentRiskLevel = null,
   readOnly = false,
   untranslatedStep = false,
   visualsSlot,
@@ -932,7 +937,8 @@ export function StepWorkspace({
     t('sources.title'),
     stepItemTexts,
   );
-  const highRisk = guide.riskLevel === 'high';
+  const riskLevel = maxRiskLevel(guide.riskLevel, currentRiskLevel ?? 'low');
+  const highRisk = riskLevel === 'high';
   const safetyToolItems = content.tools.filter(
     (tool) => tool.group === 'safety',
   );
@@ -1064,7 +1070,7 @@ export function StepWorkspace({
               total: totalSteps,
             })}
           </p>
-          <RiskBadge level={guide.riskLevel} />
+          <RiskBadge level={riskLevel} />
           <TrustBadge level={guide.trust} />
           {readOnly ? (
             <Badge tone="neutral">{t('step.readOnly')}</Badge>
@@ -1080,6 +1086,11 @@ export function StepWorkspace({
             <Badge tone="success">{t('steps.status.done')}</Badge>
           ) : null}
         </div>
+        <GuideRiskNotice
+          projectId={project.id}
+          guideLevel={guide.riskLevel}
+          currentLevel={currentRiskLevel}
+        />
         <h1 className="text-2xl font-semibold text-ink sm:text-3xl">
           <GuideText
             text={step.title}

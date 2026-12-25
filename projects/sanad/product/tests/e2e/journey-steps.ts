@@ -116,7 +116,8 @@ export async function startFromExample(
   return projectId;
 }
 
-export async function identifyAndConfirm(page: Page, locale: 'en' | 'ar') {
+/** Runs the identification and waits for its result, ready to be confirmed. */
+export async function identifyItem(page: Page, locale: 'en' | 'ar') {
   const section = page.getByTestId('identification-section');
   await expect(section).toBeVisible();
   await section.getByTestId('identification-start-button').click();
@@ -129,6 +130,11 @@ export async function identifyAndConfirm(page: Page, locale: 'en' | 'ar') {
     locale === 'ar' ? 'جارٍ التعرّف' : 'Identifying',
     { timeout: 30_000 },
   );
+}
+
+export async function identifyAndConfirm(page: Page, locale: 'en' | 'ar') {
+  await identifyItem(page, locale);
+  const section = page.getByTestId('identification-section');
   await section.getByTestId('identification-confirm-button').click();
 
   const doubtButton = page.getByTestId('identification-doubt-confirm-button');
