@@ -1,0 +1,194 @@
+{
+  "minutes": 16,
+  "recap": "You just saw how gas loss, dampness, surface oil, and uncleaned slag leave hollow pinholes and glassy pockets inside a weld bead. Earlier you also studied how uneven heating and cooling pull flat plates out of square during tacking. Next you will compare lack of fusion, cold lap, undercut, and burn-through so you know why a tidy outer surface can still hide a dangerous joint.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Not every weld defect looks rough or full of holes. Some of the most serious failures look smooth and shiny on top yet barely grip the steel underneath, while others slice grooves right along the edge where a gate or bracket bends most. Understanding how these four defect families look and form lets you spot weak metalwork accurately without touching an energised welder.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Differentiating lack of fusion, cold lap, undercut, and burn-through",
+      "body": "Each of these four defects leaves its own visual clue on cooled bare steel. Lack of fusion means the molten filler metal did not actually melt into the side wall, joint root, or previous weld pass. It leaves a tight unbonded line or flat seam edge where two metals touch like stuck wax rather than one solid casting.\n\nCold lap (also called overlap) looks like a rounded sausage or thick bulbous ledge rolling out over the unmelted plate surface, hiding a sharp unfused lip underneath. Instead of feathering smoothly outward into the base metal, the toe of the bead curls down abruptly and traps a dark crease.\n\nUndercut runs in the opposite direction: the arc melts a narrow trench or trough directly into the base metal right along the edge of the weld bead, and filler steel never refills it. That groove acts like a starter notch right beside a bending load. Burn-through (excessive melt-through) occurs when heat melts entirely through the root or a thin tube wall, blowing open a ragged hole or leaving heavy drooping icicles of metal hanging out the back side."
+    },
+    {
+      "type": "text",
+      "heading": "Connecting travel speed, arc angle, joint gap, and heat input",
+      "body": "Although beginners only observe these settings rather than adjusting live machines, understanding the cause-and-effect link turns confusing defects into logical clues. Moving too fast along a seam gives the arc too little time to melt the base edges cleanly and leaves too little filler to refill the sides—producing thin ropy beads and undercut grooves. Moving too slowly lets molten steel slosh ahead of the arc onto cool plate, causing cold lap and excessive heat buildup that burns holes in thin tubing.\n\nArc angle directs where heat lands. Pointing the arc mainly at a thicker bottom plate in a T-joint starves the vertical wall of heat, causing lack of fusion up the standing leg. Tilting too flat pushes the molten puddle sideways away from the edge, cutting an undercut notch along the upper toe.\n\nJoint gap and heat input act together. A tight closed gap paired with low heat often stops the root from fusing fully on thicker sections. By contrast, a wide uneven fit-up gap or excessive heat on thin square tube removes backing support and drops molten steel straight through as burn-through. Qualified welders always confirm exact settings from the electrode packet, procedure sheet, and machine manual rather than guessing."
+    },
+    {
+      "type": "text",
+      "heading": "Why surface grinding never hides structural lack of fusion",
+      "body": "One dangerous workshop shortcut is sanding or polishing a lumpy cold-lap or undercut weld flat until the face looks neat and ready for paint. Grinding smooths the outer crown only; it never melts the unbonded crack hiding at the side wall or root inside the joint. Worse still, heavy grinding can thin down already weak steel walls and remove half of the weld throat.\n\nThink of load-bearing metalwork such as a heavy gate hinge, roof bracket, rack frame, or stair tread. Every bending force passes through the narrowest fused band connecting the two pieces. An unfused line under bright enamel paint can carry quiet static weight for weeks and then snap suddenly the first time someone slams the gate or leans against the rail. Whenever you inspect finished metalwork for purchase or maintenance, ask to view clean unground welds—or documented inspection notes—before paint hides the bead toes and edges."
+    },
+    {
+      "type": "warning",
+      "body": "Theory and observation only: never grind, dress, gouge, or re-weld a questionable joint yourself. Grinding hides evidence that a certified welding inspector needs, creates hazardous dust and sparks, and can fatally weaken structural frames, hinges, or lifting brackets."
+    },
+    {
+      "type": "diagram",
+      "heading": "Visual clues separating four weld-fusion defects",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "lof", "label": "Lack of fusion: unbonded seam" },
+          { "id": "lap", "label": "Cold lap: rolled lip on plate" },
+          { "id": "cut", "label": "Undercut: trench along bead toe" },
+          { "id": "burn", "label": "Burn-through: open hole at root" }
+        ],
+        "notes": {
+          "lof": "Filler touches steel without melting cleanly in.",
+          "lap": "Bead bulges sharply over unmelted surface edge.",
+          "cut": "Thin groove notches base metal beside the bead.",
+          "burn": "Too much heat drops steel through thin walls."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Expect smooth feathered toes blending evenly into base metal with no groove or rolled lip.",
+        "Control fit-up gaps cleanly and follow the approved procedure for heat and angle.",
+        "Inspect critical cooled welds before painting and before any cosmetic finishing."
+      ],
+      "bad": [
+        "Accepting bulging rounded beads that curl sharply onto bare plate with dark creases underneath.",
+        "Trying to hide lumpy toes, undercut trenches, or cold lap by flattening the surface with a grinder.",
+        "Assuming a thick wide bead cap guarantees full melted penetration inside the hidden joint root."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Lack of fusion",
+          "original": "Lack of fusion (LOF)",
+          "meaning": "Failure of molten weld metal to melt and bond cleanly with the base metal or earlier bead."
+        },
+        {
+          "term": "Cold lap",
+          "original": "Overlap / Cold lap",
+          "meaning": "Excess weld metal rolling out over the unmelted plate edge, leaving an unfused fold underneath."
+        },
+        {
+          "term": "Undercut",
+          "original": "Undercut",
+          "meaning": "A melted groove or trench dug along the base-metal edge beside the weld bead and left unfilled."
+        },
+        {
+          "term": "Burn-through",
+          "original": "Burn-through / Melt-through",
+          "meaning": "Excess heat melting completely through the joint root or wall, leaving a hole or hanging metal drops."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Undercut groove along a T-joint toe",
+      "picture": {
+        "brief": "Extreme close side-angle view of a cooled bare mild steel T-joint on a dry workbench showing a distinct narrow dark melted trench gouged along the vertical plate edge directly above the weld bead toe, bright side lighting.",
+        "alt": "Close view of a melted undercut groove along the edge of a T-joint weld."
+      },
+      "caption": "An unfilled undercut notch weakens the steel wall right beside the weld where bending stresses peak."
+    },
+    {
+      "type": "image",
+      "heading": "Bulbous cold lap beside a smooth feathered toe",
+      "picture": {
+        "brief": "Overhead split comparison on a clean dry steel bench showing two cooled flat weld strips side by side: left neat flat bead blending smoothly into bare steel, right thick bulging ropy bead rolling awkwardly over plate with dark unfused shadow line, daylight.",
+        "alt": "Smooth feathered weld bead compared next to a bulging cold-lap bead."
+      },
+      "caption": "Smooth edges carry load gradually; a rolled cold-lap lip leaves an unfused crease ready to split."
+    },
+    {
+      "type": "image",
+      "heading": "Burn-through hole on thin square tube",
+      "picture": {
+        "brief": "Close angled view of a cooled thin bare mild steel square tube offcut resting on a dry shop table showing a ragged melted-through hole surrounded by dark heat-discoloured steel and drooping beads along a butt seam, daylight.",
+        "alt": "Melted burn-through hole in a thin square steel tube seam."
+      },
+      "caption": "Wide gaps and excessive heat melt right through thin tubing walls instead of bridging cleanly."
+    }
+  ],
+  "keyPoints": [
+    "Lack of fusion leaves unbonded faces, cold lap rolls over unmelted steel, undercut trenches the bead edge, and burn-through pierces the wall.",
+    "Travel speed, arc angle, fit-up gap, and heat input jointly control whether filler fuses cleanly without cutting edges or blowing holes.",
+    "Grinding a weld flat only masks the face while thinning healthy metal and leaving internal unfused planes untouched.",
+    "Always leave unground joints visible for qualified inspection before priming and report suspect seams to a certified welder."
+  ],
+  "exercise": {
+    "title": "Defect clue matching sheet (paper only)",
+    "steps": [
+      "Draw four simple cross-section sketches of a T-joint on paper: one sound feathered fillet, one bulging cold lap, one undercut notch on the standing leg, and one unbonded lack-of-fusion seam at the root.",
+      "Under each sketch, write one everyday process clue that promotes that defect (travel speed, arc angle, gap, or heat input).",
+      "Write two plain sentences explaining why flattening a cold-lap hinge bead before painting fails to restore load strength.",
+      "Note what you would ask a fabricator to leave visible before painting a newly fabricated outdoor gate or rack."
+    ],
+    "doneWhen": "Your four cross-sections match the visual definitions accurately and tie each flaw to its cause and inspection boundary.",
+    "safety": [
+      "Keep this strictly a paper sketching exercise away from benches, torches, and abrasive discs.",
+      "Never place fingers near sharp heat-pierced holes or rough spatter edges on cooled scrap.",
+      "Do not attempt to flatten or repair suspect welds on gates, railings, or frames yourself."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A narrow melted groove runs straight along the vertical plate edge beside a fillet weld on a gate bracket. Which defect is it?",
+      "options": [
+        "Cold lap caused by molten metal flowing onto unmelted cold steel",
+        "Undercut where the arc hollowed the base edge without refilling it",
+        "Scattered porosity left by damp air entering a clogged gas nozzle",
+        "A buried slag inclusion sealed under an otherwise sound cap pass"
+      ],
+      "answer": 1,
+      "explanation": "Undercut is an unfilled trench along the base metal toe that acts as a weak stress notch under load."
+    },
+    {
+      "id": "q2",
+      "question": "Which process mistake commonly pushes molten weld metal onto cool unmelted steel to form cold lap?",
+      "options": [
+        "Using so much heat that the puddle melts right through the thin tube wall",
+        "Moving too fast, so that the bead stays thin and leaves the edges unfilled",
+        "Leaving a wide gap so that the puddle drops through the open root",
+        "Moving too slowly so the puddle rolls ahead of the arc onto cool plate"
+      ],
+      "answer": 3,
+      "explanation": "Slow travel or weak heat lets liquid filler slosh forward over cold steel without melting the surface beneath it."
+    },
+    {
+      "id": "q3",
+      "question": "In a T-joint, what visual defect often develops if the arc points almost entirely at the flat bottom plate?",
+      "options": [
+        "Lack of fusion along the colder standing leg starved of direct arc heat",
+        "Burn-through that opens a ragged hole in the back of the standing leg",
+        "Scattered surface pinholes spread across the face of the standing leg",
+        "Cold lap that rolls up over the top edge of the standing leg"
+      ],
+      "answer": 0,
+      "explanation": "Directing heat away from one member prevents its wall from melting properly into the shared weld pool."
+    },
+    {
+      "id": "q4",
+      "question": "Why does sanding a thick load-bearing weld completely flat fail to fix lack of fusion?",
+      "options": [
+        "Sanding closes the seam only if its heat is high enough to melt it",
+        "Sanding works only on thin welds, while thick ones need a coarser disc",
+        "Smoothing only hides the outer face while unfused seams remain buried",
+        "The flat surface no longer holds primer, so rust weakens the joint"
+      ],
+      "answer": 2,
+      "explanation": "Cosmetic flattening never fuses unbonded internal walls and often removes strength by thinning the weld throat."
+    },
+    {
+      "id": "q5",
+      "question": "Which pair of site conditions most directly leads to burn-through holes in thin square steel tubing?",
+      "options": [
+        "Excessive heat combined with a wide uneven fit-up gap at the seam",
+        "Low heat combined with a tight closed gap between the two edges",
+        "Fast travel combined with a short arc held close to the thin wall",
+        "Damp electrodes combined with mill scale left on the tube edges"
+      ],
+      "answer": 0,
+      "explanation": "Thin tube walls have little mass to soak heat; a wide gap and high heat let molten metal drop right through."
+    }
+  ]
+}

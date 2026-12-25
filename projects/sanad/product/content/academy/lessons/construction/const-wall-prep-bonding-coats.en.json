@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you distinguished cement render, gypsum plaster, lime finishes, and drywall boards by moisture resistance. Knowing which wall base sits underneath lets you prepare dust-free, properly gripping surfaces before new plaster goes on.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Almost every sheet of hollow, peeling plaster that drops off a bathroom or courtyard wall failed because of poor surface preparation—not weak mortar. Dust films, chalky paint, kitchen grease, bone-dry porous blocks, and glossy smooth concrete stop fresh coats from locking on. Cleaning, controlling suction, and applying the right bonding coat make new render cling for decades.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Removing dust, loose paint, mould, and grease before plastering",
+      "body": "Fresh plaster bonds only onto clean, sound, load-carrying masonry or render beneath it—never onto dirt, cobwebs, peeling emulsion, oily soot, or crumbling white salt blooms. Start by scraping away every loose flaking edge gently until you reach solid firm backing, then brush dust and sandy crumbs cleanly off with a stiff masonry brush.\n\nIn kitchens or hallways, cooking oil and hand grease act like release wax that rejects wet mortar completely; wash greasy spots with mild detergent and clean rinse water and allow them to dry. Treat minor surface mould safely according to label instructions without mixing household cleaners, wearing gloves and a fitted mask. Glossy oil-based paint must be abraded dull and primed with a compatible grip primer or stripped clean before cement render ever touches it."
+    },
+    {
+      "type": "text",
+      "heading": "Controlling wall suction by dampening blocks and applying bonding primers",
+      "body": "Two opposite substrate problems wreck fresh plaster equally: excessive suction and zero suction. Dry porous concrete blocks and clay bricks pull water violently out of freshly spread render—leaving the mix dry and powdery before cement crystals bond across the interface. Lightly dampening clean thirsty masonry with clean water until cool and dark, without glossy running sheets, slows water loss right down.\n\nBy contrast, dense smooth concrete columns, painted walls, and old glazed plaster barely absorb water at all. Here, brush or roll the exact manufacturer-specified bonding primer (liquid acrylic or gritty quartz-filled grip primer) across the clean dry face, obeying its open tack window printed on the container so fresh plaster locks firmly onto the tacky bond coat."
+    },
+    {
+      "type": "text",
+      "heading": "How a rough cement dash coat creates mechanical grip on smooth concrete",
+      "body": "Across bare smooth cast concrete beams, ceilings, and dense exterior block walls, masons routinely apply a spatter-dash coat—called a dash coat or scratch bond layer—before spreading full render. Using a stiff cement-rich slurry loaded with sharp coarse sand (and polymer additive where the datasheet calls for it), workers flick or trowel a thin bumpy pebble-like coat across the dampened clean concrete.\n\nOnce cured damp until rock firm, that rough spiked texture gives the next levelling plaster layer millions of physical mechanical hooks to lock around—stopping thick render from slumping downward or sounding hollow after summer heat swings."
+    },
+    {
+      "type": "warning",
+      "body": "Wear waterproof gloves, eye protection, and a fitted dust respirator whenever scraping peeling paint, brushing dry masonry dust, or applying alkaline cement dash coats. Stop and consult a specialist before scraping older suspect coatings or treating wide interior mould patches."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Scrape back loose flaking paint, wash kitchen grease clean, and brush dust off firmly.",
+        "Dampen dry porous blockwork lightly without puddles before applying fresh cement render.",
+        "Use a gritty manufacturer-matched bonding primer on smooth painted or dense concrete walls.",
+        "Apply and cure a rough cement dash coat across smooth exterior blocks for mechanical key."
+      ],
+      "bad": [
+        "Spreading fresh wet plaster straight over dusty chalky walls or peeling bedroom paint.",
+        "Soaking dense non-porous concrete columns until water drips down the floor before priming.",
+        "Applying gypsum plaster directly over untreated glossy oil paint in a humid corridor.",
+        "Skipping curing moisture on a fresh cement dash coat so grit wipes off like loose sand."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Surface preparation order ahead of cement render",
+      "items": [
+        "Scrape weak flaky areas sound, wash grease or mould clean, and brush dry dust thoroughly.",
+        "Check wall suction with a gentle splash of clean water droplets across dry patches.",
+        "Apply either light dampening for thirsty blocks or a bonding primer / dash coat for smooth faces.",
+        "Confirm primer tack window or cured dash firmness directly before laying base render."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close daylight view of an exterior bare concrete block wall displaying a freshly applied bumpy grey cement spatter-dash coat transitioning beside clean damp brushed blockwork, showing rough gripping texture sharply, no people.",
+            "alt": "Rough cement spatter-dash bonding coat applied beside clean bare concrete blocks."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching wall surface type to its right bonding step",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "clean", "label": "Clean sound dust-free wall", "kind": "source" },
+          { "id": "test", "label": "Test water suction rate", "kind": "control" },
+          { "id": "thirsty", "label": "Thirsty: light dampening", "kind": "part" },
+          { "id": "smooth", "label": "Smooth: primer or dash coat", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "clean", "to": "test", "kind": "water" },
+          { "from": "test", "to": "thirsty", "kind": "water" },
+          { "from": "test", "to": "smooth", "kind": "mechanical" }
+        ],
+        "notes": {
+          "thirsty": "Slows early drying so fresh render hydrates fully against blocks.",
+          "smooth": "Quartz primer or cured dash provides physical and chemical grip."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Stiff brush clearing dust and loose grit from a bare masonry wall",
+      "picture": {
+        "brief": "Close daylight outdoor view of a gloved hand using a stiff-bristled wooden masonry brush to sweep fine loose dust downward from bare grey concrete blocks before dampening, no face visible.",
+        "alt": "Gloved hand brushing fine loose dust clean off bare concrete blockwork."
+      },
+      "caption": "Dust forms an invisible bond-breaker; brushing walls clean first stops hollow debonded plaster."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Dash coat",
+          "original": "Spatter-dash / bonding coat",
+          "meaning": "A thin, rough cement-and-sharp-sand layer cast onto smooth concrete to give the next plaster coat mechanical key."
+        },
+        {
+          "term": "Bond-breaker",
+          "original": "Bond-breaker contaminant",
+          "meaning": "Any dust, grease, loose paint, mould, or salt film preventing fresh plaster from sticking to solid masonry."
+        },
+        {
+          "term": "Bonding primer",
+          "original": "Quartz / acrylic grip primer",
+          "meaning": "A liquid brush-on coating that seals extreme suction or creates fine grit grip on dense painted substrates."
+        },
+        {
+          "term": "Mechanical key",
+          "original": "Mechanical key",
+          "meaning": "Physical roughness, scratches, or bumps that let wet render lock tightly into the wall underneath."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Fresh plaster only grips clean sound walls—always clear dust, flaking paint, grease, mould, and salt films first.",
+    "Control wall suction: dampen thirsty blocks lightly without puddles, or prime smooth dense surfaces with grip primer.",
+    "A rough cured cement dash coat provides essential mechanical key over smooth cast concrete beams and columns.",
+    "Always obey container open tack times and cure dash coats damp so sand grains lock tight instead of brushing loose."
+  ],
+  "exercise": {
+    "title": "Perform a visual prep audit on two indoor or outdoor wall spots",
+    "steps": [
+      "Pick two contrasting accessible wall areas—for example a bare painted hallway wall and a rough exterior garden block wall.",
+      "Look closely for chalky dust, flaking paint edges, kitchen grease near stoves, or white efflorescence marks that would act as bond-breakers.",
+      "Place two clean drops of water gently on the bare exterior block wall to observe fast soaking versus beading on painted interior surfaces.",
+      "Write down whether each wall would need light dampening, detergent washing, gritty bonding primer, or a rough dash coat prior to plastering."
+    ],
+    "doneWhen": "You have identified visible bond-breakers and selected the right suction-control or bonding step for each surface.",
+    "safety": [
+      "Test accessible dry surfaces gently without scraping unknown older paint coatings or wet electrical plates.",
+      "Wear gloves during any mild soapy wipe check and wash hands cleanly afterward.",
+      "Avoid breathing dry wall dust and seek professional advice before disturbing widespread mould."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a rough cement dash coat improve plaster adhesion over smooth cast concrete walls?",
+      "options": [
+        "It seals the concrete so that no water can leave the new render",
+        "It cleans the dust and form oil off the face of the concrete",
+        "It levels out the dips, so the next coat of render can go on thinner",
+        "Its rough bumpy grit creates physical hooks for render to grip"
+      ],
+      "answer": 3,
+      "explanation": "Smooth concrete lacks pores; a cured bumpy spatter-dash coat supplies mechanical key that stops render from slumping or ringing hollow."
+    },
+    {
+      "id": "q2",
+      "question": "What happens when fresh cement render is trowelled onto a dusty unbrushed block wall?",
+      "options": [
+        "The dust mixes into the wet render and makes the first coat stronger",
+        "The render sticks normally, but the finished colour comes out patchy",
+        "Loose dust forms a weak layer causing hollow debonding and flaking",
+        "The dust soaks up extra water, so the render cures more slowly"
+      ],
+      "answer": 2,
+      "explanation": "Dust separates fresh paste from solid blockwork, creating an invisible bond-breaker that leads to hollow sounding plaster."
+    },
+    {
+      "id": "q3",
+      "question": "How should a very dry, thirsty bare concrete block wall be prepared shortly before spreading render?",
+      "options": [
+        "Soak it with a hose until water runs down the face",
+        "Leave it dry so the render sticks faster",
+        "Dampen lightly so blocks feel cool without puddles",
+        "Brush on a gloss paint to close the pores first"
+      ],
+      "answer": 2,
+      "explanation": "Light dampening stops porous blocks from sucking hydration water out of render too rapidly without leaving slippery surface pools."
+    },
+    {
+      "id": "q4",
+      "question": "Which step matters most before plastering over an older kitchen wall marked with greasy cooking film?",
+      "options": [
+        "Wetting the wall well so that the plaster dries more slowly",
+        "Washing grease with mild detergent, rinsing, and drying",
+        "Using a stiffer plaster mix that will hold on to the film",
+        "Brushing the dry wall well to take off loose dust"
+      ],
+      "answer": 1,
+      "explanation": "Oil and grease repel water-based plaster completely; thorough degreasing and rinsing restore clean contact."
+    },
+    {
+      "id": "q5",
+      "question": "What goes wrong if a freshly sprayed cement dash coat dries baking fast in hot sun without curing moisture?",
+      "options": [
+        "Cement weakens early and sand wipes off like loose grit",
+        "The coat sets faster and gives the next layer a better grip",
+        "The coat hardens so much that nothing sticks to it",
+        "The coat turns smooth as it dries and has to be sanded"
+      ],
+      "answer": 0,
+      "explanation": "Without moisture curing, a thin cement-rich dash coat dries powdery before hydrating, leaving zero grip for render."
+    }
+  ]
+}

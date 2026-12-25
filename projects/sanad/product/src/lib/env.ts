@@ -21,6 +21,12 @@ const envSchema = z
       .default('http://localhost:3000'),
     DATABASE_URL: z.string().trim().min(1).optional(),
     DATA_DIR: z.string().trim().min(1).default('.data'),
+    CLIENT_IP_HEADER: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .regex(/^[a-z0-9-]+$/, 'Must be a header name, for example x-real-ip.')
+      .optional(),
     AI_DAILY_BUDGET_USD: z.coerce.number().finite().nonnegative().default(1),
     AI_PROVIDER: z.enum(['gemini', 'scripted']).default('gemini'),
     ALLOW_TEST_AI: z

@@ -48,6 +48,10 @@ Also keep these properties:
 3. Camera and microphone access in the browser needs a secure context, so use HTTPS for real users. Keep `APP_URL` exactly equal to the public origin: the same-origin check in `src/server/http.ts` and Better Auth `trustedOrigins` compare against it.
 4. Do not expose the Node port directly. Keep the CSP nonce middleware (`src/proxy.ts`) and the headers in `next.config.ts` in place. Remove `RELAX_AUTH_LIMITS` and `ALLOW_TEST_AI` from the production environment; they are test-only settings.
 5. Set a strong, unique `BETTER_AUTH_SECRET` in the production environment (never commit it) and rotate sessions if it leaks.
+6. Set `CLIENT_IP_HEADER` to the name of the header in which your own proxy or host gives the visitor's address, for example `x-real-ip` or `x-forwarded-for`. The limits on sign-up, sign-in and certificate checks then count each visitor separately.
+   - Leave it empty when nothing in front of the app sets that header: visitors could fake it.
+   - If the header holds a list, the last address counts. It must be the visitor's, not that of another proxy of yours: otherwise all visitors share one count again, with the low limit.
+   - While it is empty, all visitors together share one, 20 times higher limit, and somebody could use it up for everybody. The log line `rate_limit.address_unknown` says that the app cannot tell its visitors apart: `header_not_set` means the setting is empty, `header_without_address` means the header held no valid address.
 
 ## Email
 

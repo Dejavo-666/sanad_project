@@ -1,0 +1,211 @@
+{
+  "minutes": 16,
+  "recap": "You previously learned how to diagnose sagging hinges, scraping rollers, and loose latches on existing gates and how to build a full cut list and BOM for a simple frame. Planning a new gate layout goes one step further by mapping ground movement, safety clearances, and water drainage before steel is ordered. Next you will plan swing and sliding gate layouts and spot when structural or electrical pros are mandatory.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A gate that looked neat on a flat shop drawing can drag across sloped paving, trap fingers at a wall column, collect rainwater in its bottom track, or jump off its guide rail in strong wind. Thinking through swing arcs, latch clearances, drainage, end stops, and anti-lift safety on paper prevents costly site alterations and serious crushing injuries.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Planning slope, swing arc, latch gap, drainage, and end stops",
+      "body": "Always measure the site itself—never rely on rough house plans—across the full opening and sweeping path. On a swing gate, check whether the driveway slopes upward behind the hinges: if paving rises across the swing arc, the bottom rail will jam unless rising hinges or sloped ground clearance are planned. Confirm the gate clears curbs, steps, parked vehicle noses, and pedestrian pathways cleanly, and plan a sturdy ground drop-bolt or cushioned open-stop so wind gusts cannot slam the leaf into walls or hinges.\n\nAllow consistent clearances along both hinge and latch sides so paint thickness, mild thermal expansion in hot summer sun, and slight post movement never bind the latch bolt. Along the bottom rail, drill or specify rainwater drain holes at low corners and let sliding tracks shed water sideways into an open gravel or drain channel so mud and winter rain do not pool inside the groove or rust bottom edges. Keep the track itself level along its length, because a gate on a sloping track can roll away by itself. Both ends of a sliding track must carry bolted positive end stops so the gate leaf can never roll past the rail."
+    },
+    {
+      "type": "text",
+      "heading": "Anti-lift protection, safety guides, and pinch-point hazards",
+      "body": "Heavy sliding gates cause fatal crushing accidents when they tip sideways out of their guide rollers or roll free off a track end. Every sliding gate layout needs upper safety guide rollers capturing both faces of the top rail inside a stout catch channel, plus physical anti-lift brackets or closed catch-forks at the closing post so a child, vehicle bump, or gust cannot lift or topple the leaf flat onto someone.\n\nWatch pinch and shearing points everywhere the frame passes close to a fixed masonry wall, narrow pillar, fence picket, or roller carriage. Leave safe hand clearance around manual pull handles so knuckles never scrape against rough blockwork as the gate closes. On motorised gates, additional shearing hazards arise between the toothed drive rack, meshing pinion gear, moving rollers, and closing frame edge—requiring fixed guards, certified photo-eye safety beams, force-limiting obstacle detection, and emergency manual release instructions."
+    },
+    {
+      "type": "text",
+      "heading": "When footings, post sizes, and automation need professionals",
+      "body": "Even a modest residential gate acts like a large sail catching wind gusts and exerts heavy twisting pull on its hinge post every single hour it sits open. Do not guess post wall thickness, anchor depth, or concrete footing size from neighbour anecdotes—especially for tall, solid-clad, wide-span, or heavy sliding gates. Soil type, wind exposure, and masonry block strength govern whether poured reinforced concrete footings or engineered steel base plates are needed.\n\nLikewise, never wire gate openers, photocell safety loops, underground conduit, flashing beacons, or automatic control boards yourself. Mains-powered automation, safety edge testing, earth leakage protection, and compliance with crush-force safety limits require a licensed electrician and trained gate-automation installer. Always include written documentation explaining safe manual release during power cuts."
+    },
+    {
+      "type": "warning",
+      "body": "A falling heavy sliding or swing gate can kill or crush an adult or child instantly. Never operate a sliding gate missing its end stops, upper catch guides, or anti-lift bracket, never stand between a closing motorised leaf and a pillar, and leave structural footings and all mains gate wiring strictly to licensed professionals."
+    },
+    {
+      "type": "diagram",
+      "heading": "Safety and clearance zones around a sliding gate",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "track", "label": "Drained track & stops", "kind": "source" },
+          { "id": "guide", "label": "Top guide & anti-lift", "kind": "control" },
+          { "id": "pinch", "label": "Pinch & handle gaps", "kind": "sensor" },
+          { "id": "post", "label": "Engineered catch post", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "track", "to": "guide", "kind": "mechanical" },
+          { "from": "guide", "to": "pinch", "kind": "mechanical" },
+          { "from": "pinch", "to": "post", "kind": "mechanical" }
+        ],
+        "notes": {
+          "track": "Level, clean, and drained; solid end stops.",
+          "guide": "Captures top edge so heavy leaf cannot tip.",
+          "pinch": "Protect hands and guard moving gear racks.",
+          "post": "Engineer sizes footing for wind and weight."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Site-survey sequence before drafting a gate layout",
+      "items": [
+        "Walk the opening and measure width, post verticality, and ground slope across the full swing or slide travel path.",
+        "Mark curbs, drains, rainwater low spots, parked car clearance, and adjacent walls or narrow pinch zones on a sketch.",
+        "Check whether the gate leaf is open-bar or solid-clad, noting wind exposure and likely weight for engineering review.",
+        "Specify upper guides, anti-lift brackets, positive end stops, drain slots, and handle clearance on the layout drawing.",
+        "Confirm footing design with a structural specialist and mains automation wiring with a licensed electrician before fabrication."
+      ],
+      "pictures": [
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium daylight view of a closed residential grey steel sliding gate on a flat concrete driveway, clearly showing the stout vertical catch post, heavy top guide roller bracket holding the upper rail firmly, and clean ground track end stop at bottom right.",
+            "alt": "Residential sliding steel gate with top guide bracket and ground end stop."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Include positive end stops, upper catch guides, and anti-lift brackets on every sliding gate plan.",
+        "Check ground slope across the entire swing arc and provide drain paths clear of the bottom rail.",
+        "Hand footing sizing, wind-load post design, and mains automation wiring to licensed specialists."
+      ],
+      "bad": [
+        "Measuring only the doorway width on flat concrete without checking slope behind the hinges.",
+        "Relying on gravity alone inside a sliding track with no end stop or upper anti-lift retention.",
+        "Connecting underground gate motor cables yourself without licensed electrical testing or safety beams."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Anti-lift bracket",
+          "original": "Anti-lift / Catch bracket",
+          "meaning": "A physical retainer stopping a sliding gate from tipping sideways or being lifted off its bottom track."
+        },
+        {
+          "term": "Positive end stop",
+          "original": "Track end stop",
+          "meaning": "A fixed bolted stop preventing a rolling gate leaf from sliding off either end of its ground rail."
+        },
+        {
+          "term": "Pinch point",
+          "original": "Pinch / Shearing zone",
+          "meaning": "A gap where a moving gate edge, gear rack, or roller narrows rapidly against a fixed wall or post."
+        },
+        {
+          "term": "Swing arc",
+          "original": "Gate swing arc",
+          "meaning": "The curved path swept by the outer corner of a hinged gate from closed through fully open."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Ground drain channel beside a clean sliding track",
+      "picture": {
+        "brief": "Low angled close view of a straight steel sliding gate bottom track set into clean swept concrete paving beside a recessed narrow drainage edge and bolted heavy steel end stop block, daylight.",
+        "alt": "Clean sliding gate ground track with recessed drain edge and bolted end stop."
+      },
+      "caption": "Keeping tracks swept and drained prevents standing water, grit jams, and underside rust."
+    },
+    {
+      "type": "image",
+      "heading": "Swing gate open clearance near masonry wall",
+      "picture": {
+        "brief": "Wide daylight courtyard photo showing an open painted steel hinged gate held neatly back against a cushioned floor stop with comfortable gap between the pull handle and the rough stone boundary pillar, clear flat paving.",
+        "alt": "Open hinged steel gate resting against a floor stop with hand clearance from pillar."
+      },
+      "caption": "Floor stops and generous hand gaps prevent wind slams and crushed knuckles beside rough pillars."
+    }
+  ],
+  "keyPoints": [
+    "Always survey actual ground slope, swing arcs, latch clearances, thermal expansion room, and rainwater drainage on site.",
+    "Sliding gates strictly require positive track end stops, upper safety guides, and anti-lift brackets to prevent fatal tip-overs.",
+    "Protect hands from pinch points along pillars, handle edges, and motorised toothed racks.",
+    "Post sizes, concrete footings, wind loads on solid gates, and all mains automation wiring belong to qualified specialists."
+  ],
+  "exercise": {
+    "title": "Gate clearance and safety layout sketch (paper only)",
+    "steps": [
+      "Draw a simple top-down plan view of either a courtyard swing gate or sliding gate on paper showing boundary pillars, paving slope direction, and nearby drains or walls.",
+      "Sketch the full swing arc or full slide travel zone using dashed lines, shading any pinch zone between the moving leaf and fixed masonry.",
+      "Label five must-have safety and care items on your drawing: positive end stop or open-stop, latch clearance gap, drain holes or track channel, safe handle clearance, and anti-lift guide (for sliding) or hinge-post arrow (for swing).",
+      "Add one note listing which items require a structural specialist or licensed electrician before building begins."
+    ],
+    "doneWhen": "Your plan maps full gate travel, marks pinch and drainage features, and flags specialist-only decisions.",
+    "safety": [
+      "Complete this as a paper drawing only; keep clear of moving automatic gates and closing pillar gaps.",
+      "If inspecting an existing gate visually, stay outside its travel arc and never lean on an unstopped sliding leaf.",
+      "Do not test, adjust, or open motor control housings or buried electrical boxes."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A courtyard driveway rises slightly inward behind a new hinged gate. What layout check prevents the bottom rail from scraping the paving?",
+      "options": [
+        "Measuring the clear width between the posts at the top and the bottom",
+        "Checking ground slope along the swing arc for clearance or rising hinges",
+        "Checking that both posts are plumb before the hinges are fixed to them",
+        "Adding a diagonal brace so that the latch side cannot drop with time"
+      ],
+      "answer": 1,
+      "explanation": "Measuring across the entire swing arc catches rising paving before fabrication so clearance or rising hinges can be designed in."
+    },
+    {
+      "id": "q2",
+      "question": "Which safety combination prevents a heavy sliding steel gate from falling sideways off its bottom track onto someone?",
+      "options": [
+        "Larger bottom wheels, a deeper track groove, and a thicker slab below",
+        "A deeper latch pocket, a stronger lock, and a thicker closing post",
+        "A heavier bottom rail, more track bolts, and a slower closing speed",
+        "Stout upper guide rollers, anti-lift brackets, and bolted track stops"
+      ],
+      "answer": 3,
+      "explanation": "Physical end stops prevent roll-off, while upper guides and anti-lift brackets capture the gate against tipping."
+    },
+    {
+      "id": "q3",
+      "question": "Why should a designer allow a slight steady clearance gap at the latch side of an outdoor steel gate?",
+      "options": [
+        "For paint thickness, heat expansion, and minor post shifts",
+        "So that rainwater can run off quickly past the lock barrel",
+        "So that the wind can pass through and not push on the leaf",
+        "So that the latch bolt can be swapped for a longer one later"
+      ],
+      "answer": 0,
+      "explanation": "Coatings, thermal expansion, and tiny soil shifts slowly alter alignment; proper gap keeps latches working reliably."
+    },
+    {
+      "id": "q4",
+      "question": "A homeowner wants a wide solid-clad sliding gate fitted with an electric opener and safety beams. Who must handle the footing and wiring?",
+      "options": [
+        "The gate fabricator for the footings and for the motor wiring too",
+        "The building contractor for footings and the owner for the wiring",
+        "A structural specialist for footings and a licensed electrician",
+        "The motor supplier for both, using the manual that comes with it"
+      ],
+      "answer": 2,
+      "explanation": "Solid gates act like large sails needing engineered footings, and mains automation carries lethal shock and crush risks."
+    },
+    {
+      "id": "q5",
+      "question": "Where is the main hand pinch hazard on a manually pulled sliding gate closing beside a rough stone pillar?",
+      "options": [
+        "Between the bottom roller and the ground track that it runs along",
+        "Between the pull handle or closing stile and the fixed stone pillar edge",
+        "Between two of the middle pickets, where the hand rests while pulling",
+        "Between the upper guide rollers and the top rail that runs under them"
+      ],
+      "answer": 1,
+      "explanation": "As the vertical stile closes against the fixed pillar, inadequate handle clearance traps fingers and scrapes knuckles."
+    }
+  ]
+}

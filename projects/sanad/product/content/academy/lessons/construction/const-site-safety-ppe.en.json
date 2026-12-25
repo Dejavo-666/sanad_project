@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Masonry work looks calm and forgiving beside spinning saws or live cables, yet wet cement and dry mineral dust quietly cause some of the most painful injuries in building repair. Fresh mortar burns bare skin slowly before you even feel pain, while invisible silica dust scars lungs permanently over years. Setting up sensible protection and a clear work area takes only moments before opening any bag.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why wet cement burns skin and dry masonry dust harms lungs",
+      "body": "Fresh cement mixed with water is strongly alkaline—far more caustic than ordinary household soap. When wet mortar, concrete, or render presses against bare fingers, wrists, or damp trouser knees, it silently strips natural skin oils and starts a chemical burn. Because numbness sets in slowly, people often finish a job with sore hands and wake up hours later with painful blisters and deep ulcers that take weeks to heal.\n\nDry cement powder, brick cutting dust, and ground sand create a second hidden danger. Many stone, brick, sand, and concrete materials release very fine crystalline silica dust whenever someone sweeps vigorously, pours dry bags from high up, cuts blocks, or sands plaster. Those invisible particles float deep into air sacs where lungs cannot clear them out. Wetting dust slightly, pouring powder low and gently, and capturing debris with a damp cloth or vacuum keep airborne clouds far lower."
+    },
+    {
+      "type": "text",
+      "heading": "Matching protective gear to ordinary masonry and plastering work",
+      "body": "Choose gear according to the exact hazard in front of you rather than wearing one flimsy item for every job. Waterproof nitrile-coated or heavy rubber gloves keep wet cement away from bare skin; cotton gardening gloves soak up alkaline slurry and hold it straight against your fingers, making burns worse. Keep sleeves buttoned or use waterproof kneepads whenever kneeling near damp screeds or mortar trays.\n\nImpact-rated safety goggles or a full face shield stop alkaline splashes from reaching your eyes during mixing, pouring, or overhead patching. Ordinary sunglasses leave wide gaps at the sides and brow. For dry bag pouring, sweeping fine rubble, or sanding drywall compound, wear a well-fitting particulate respirator rated for fine dust on its packaging—a loose paper nuisance mask lets dusty air leak past your cheeks. Sturdy closed leather or rubber boots with toe protection guard feet against dropped blocks and protruding nails, while ear defenders or earplugs protect hearing whenever hammers, chisels, or mixers run nearby."
+    },
+    {
+      "type": "text",
+      "heading": "Setting up a safe work zone and responding to cement splashes",
+      "body": "Before opening bags or lifting buckets, clear walkways of loose hoses, stacked offcuts, and scattered tools so nobody trips while carrying heavy wet loads. Work outdoors or beside wide open windows with cross-ventilation moving dust away from your face, and keep children and pets well outside the barrier. Set a bucket of clean cool water and a clean towel right beside your mixing area, and know where the nearest running tap is, before wetting any powder.\n\nIf wet cement or plaster splashes onto bare skin, stop immediately, remove soiled clothing or gloves, and rinse the area thoroughly under clean cool water for an extended period until the slippery soapy feeling disappears completely. If powder or slurry ever enters an eye, hold the eyelids gently open and flush steadily with clean running water for at least 20 minutes while someone arranges urgent medical care—never rub the eye, and carry the bag wrapper so clinicians see the exact ingredients."
+    },
+    {
+      "type": "warning",
+      "body": "Never use bare hands to scoop, smooth, or wipe wet concrete, mortar, or tile adhesive, and never kneel in wet slurry wearing porous cloth trousers. Cement inside soaked boots or gloves keeps burning silently until washed away completely. Seek prompt medical attention for eye splashes, blistering burns, or persistent shortness of breath after heavy dust exposure."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Wear waterproof alkali-resistant gloves and wash tools and hands cleanly after every break.",
+        "Open and pour dry cement bags low inside the bucket while wearing a fitted dust respirator.",
+        "Keep a clean bucket of fresh water close at hand for immediate skin or eye flushing.",
+        "Dampen fine rubble gently before sweeping instead of pushing dry clouds into indoor air."
+      ],
+      "bad": [
+        "Wearing thin cloth gloves that soak up wet cement water and press it against bare skin.",
+        "Dropping dry powder from chest height in a closed windowless bathroom without a mask.",
+        "Wiping a wet mortar splash out of an eye with a dusty sleeve and continuing work.",
+        "Leaving bags, buckets, and stray tiles scattered across the doorway behind heavy loads."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Safe preparation sequence before mixing a small batch",
+      "items": [
+        "Clear trip hazards, cordon off pets or children, and open doors or windows for steady airflow.",
+        "Place clean cool water and a spare clean towel beside the work spot for emergency rinsing.",
+        "Put on sturdy boots, goggles, a fitted dust respirator, and dry waterproof rubber gloves.",
+        "Move dry bags close to the mixing tub so you lift short distances with a straight back."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Neat flat-lay on a clean wooden bench showing masonry safety gear: clear sealed safety goggles, a white moulded dust respirator, heavy yellow rubber waterproof gloves, sturdy leather work boots, and foam ear plugs in bright daylight.",
+            "alt": "Safety goggles, dust respirator, rubber gloves, ear plugs, and work boots laid out cleanly."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How site controls block masonry injuries",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "hazard", "label": "Wet cement and fine dust", "kind": "source" },
+          { "id": "zone", "label": "Airflow and low pouring", "kind": "control" },
+          { "id": "ppe", "label": "Waterproof gloves and mask", "kind": "part" },
+          { "id": "rinse", "label": "Clean rinse water ready", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "hazard", "to": "zone", "kind": "air" },
+          { "from": "zone", "to": "ppe", "kind": "air" },
+          { "from": "ppe", "to": "rinse", "kind": "water" }
+        ],
+        "notes": {
+          "zone": "Reducing dust at the source protects everyone nearby.",
+          "rinse": "Flushing immediately limits alkaline burns before blisters form."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Orderly outdoor mixing zone with clear paths",
+      "picture": {
+        "brief": "Wide daylight view of a tidy courtyard home repair setup on a flat slab: a sturdy plastic mixing tub, sealed grey paper bags resting on wooden slats, a bucket of clear water beside a clean cloth, open walkway around them, no people.",
+        "alt": "Clean outdoor masonry setup with mixing tub, bags raised off the ground, and rinse water."
+      },
+      "caption": "Raising bags on slats, keeping paths open, and staging fresh water prevent strains, slips, and delayed rinsing."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Alkaline burn",
+          "original": "Cement chemical burn",
+          "meaning": "A slow, painful skin or eye injury caused by wet cement reacting strongly with moisture and body tissue."
+        },
+        {
+          "term": "Silica dust",
+          "original": "Respirable crystalline silica",
+          "meaning": "Very fine mineral dust released from sand, concrete, brick, stone, or mortar that harms lung tissue deeply."
+        },
+        {
+          "term": "Dust respirator",
+          "original": "Fitted particulate respirator",
+          "meaning": "A tight-sealing breathing mask rated on its package to filter fine airborne particles instead of trapping only coarse grit."
+        },
+        {
+          "term": "Cross-ventilation",
+          "original": "Cross-ventilation",
+          "meaning": "Fresh air entering one open side and exiting another so suspended dust drifts away from your breathing zone."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Wet cement burns skin slowly because it is strongly alkaline; never handle fresh mortar or plaster bare-handed.",
+    "Cotton gloves soak up wet slurry and worsen burns—choose waterproof rubber or nitrile-coated gloves instead.",
+    "Silica dust from dry powder, sweeping, or cutting harms lungs permanently; pour low, dampen dust, and wear a fitted respirator.",
+    "Stage clean cool water nearby before starting and seek urgent medical help for any eye splash or blistering skin."
+  ],
+  "exercise": {
+    "title": "Plan a safe home repair corner on paper",
+    "steps": [
+      "Pick one small patio, balcony, or garage corner where a dry bag could hypothetically be opened and mixed.",
+      "Stand back and list every trip hazard, enclosed air pocket, or child-access doorway you would clear or close off first.",
+      "Write down the exact protective items you would wear for pouring dry powder versus smoothing wet mortar.",
+      "Note the nearest clean cool water tap and how you would flush skin or eyes if slurry splashed."
+    ],
+    "doneWhen": "You have a written safety checklist covering airflow, trip-free paths, matched protective gear, and splash rinsing.",
+    "safety": [
+      "Complete this planning check visually without opening any cement, lime, or plaster bags.",
+      "Keep all dry powders sealed and stored dry out of reach of children and pets.",
+      "Stop immediately and seek medical care if any alkaline splash ever reaches skin or eyes."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why are thin cotton gardening gloves a poor choice when working with fresh wet mortar?",
+      "options": [
+        "They tear easily on rough blocks, so they need changing often",
+        "They let fine dry dust through, although they do keep liquids out",
+        "They soak up alkaline slurry and press it directly onto skin",
+        "They get stiff as they dry and make it hard to hold a trowel"
+      ],
+      "answer": 2,
+      "explanation": "Porous cotton absorbs caustic cement water and keeps it locked against bare skin, accelerating painful chemical burns."
+    },
+    {
+      "id": "q2",
+      "question": "Which step cuts airborne dust the most when emptying a dry cement or plaster bag indoors?",
+      "options": [
+        "Opening the bag low near the tub while rooms stay cross-ventilated",
+        "Emptying the bag quickly from waist height to get it over with sooner",
+        "Closing the windows first so that no draught can lift the powder",
+        "Pointing a floor fan at the bag to blow the dust across the room"
+      ],
+      "answer": 0,
+      "explanation": "Lowering the bag into the tub and letting steady airflow draw dust away keeps fine silica particles out of your breathing zone."
+    },
+    {
+      "id": "q3",
+      "question": "What should you do first if fresh cement plaster splashes into your eye during mixing?",
+      "options": [
+        "Rinse for a few seconds, then carry on if the stinging has stopped",
+        "Flush steadily with clean cool water and seek urgent medical care",
+        "Keep the eye closed and covered until you can reach a doctor",
+        "Rub the eye gently with a clean damp cloth to lift out the grit first"
+      ],
+      "answer": 1,
+      "explanation": "Alkaline splashes injure eyes quickly. A short rinse, rubbing, or covering the eye leaves cement in place, so flush for at least 20 minutes and get urgent medical care."
+    },
+    {
+      "id": "q4",
+      "question": "Why do loose thin paper dust masks fail to protect lungs well around silica dust?",
+      "options": [
+        "The paper gets damp from breathing and then stops all air getting through",
+        "The paper stops fine dust well but lets the larger grains straight through",
+        "The mask holds the dust, so you breathe it all in when you take it off",
+        "Airborne fine particles leak around wide gaps beside the nose and cheeks"
+      ],
+      "answer": 3,
+      "explanation": "A fitted particulate respirator seals tightly against your face so air passes through the filter media rather than leaking through gaps."
+    },
+    {
+      "id": "q5",
+      "question": "Why do people often discover wet cement burns hours after finishing a small home repair?",
+      "options": [
+        "Cement only becomes harmful to the skin once it has dried and set hard",
+        "The burn comes from heat that builds up while the mortar is setting",
+        "Washing the hands afterwards is what starts the burn on the skin",
+        "Alkaline slurry numbs pain slowly while damaging tissue underneath"
+      ],
+      "answer": 3,
+      "explanation": "Fresh cement destroys surface skin silently before sharp stinging appears, so prompt washing and waterproof gloves are essential."
+    }
+  ]
+}

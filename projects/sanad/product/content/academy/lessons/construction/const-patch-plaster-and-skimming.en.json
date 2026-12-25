@@ -1,0 +1,193 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you prepared clean, suction-balanced walls with dampening, primers, or dash coats and selected the right masonry trowel, hawk, and sponge float. Now you can fill minor stable wall cracks and blend flush plaster repairs neatly without slumping or visible humps.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Anyone can scoop plaster onto a wall hole—what separates neat invisible repair work from lumpy amateur patches is patience with thin coats and ruling edges straight. Slapping one thick heavy gob into a deep chase causes slumping, map cracking, and wavy bumps that show loudly under hallway light. Building layers properly and floating edges flush leaves repairs disappearing smoothly under paint.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Opening and cleaning stable non-structural hairline cracks safely",
+      "body": "First confirm a crack is non-structural and dry—narrow static shrinkage lines in interior plaster or exterior render, never wide stepped structural cracks running through blocks or widening beside lintels. Painting directly over a hairline seam rarely hides it long because dried dust fills the split.\n\nTo give fresh filler real grip, gently widen the outer lip of a stable hairline crack into a shallow groove using a sturdy scraper or corner edge of a filling knife—just deep enough to remove flaky weak paint rims. Brush dust out thoroughly, dampen porous cement edges slightly (or seal dry gypsum edges with light primer), and press compatible flexible crack filler or fine mortar straight down to the very back rather than bridging weakly across the surface."
+    },
+    {
+      "type": "text",
+      "heading": "Building deep plaster patches in thin firm coats instead of one slump",
+      "body": "Deep holes—such as old chased pipe grooves or missing chunks of interior render—exceed the safe single-coat thickness of plaster and cement mixes. Trying to pack the whole hole in one heavy layer pulls gravity downward, dragging a sagging belly out past the wall line while shrinking deep internal cracks as water dries slowly.\n\nInstead, build deep repairs in firm thin lifts following the sack's layer thickness limit. Scratch light horizontal wave grooves into the first firming coat (scratch coat) so the next coat grips mechanically once dry enough to stay put. Keep the final skim coat sitting just flush—never proud like a thick blister—so minimal sanding is needed afterward."
+    },
+    {
+      "type": "text",
+      "heading": "Straightedge ruling and sponge floating to blend patch edges flush",
+      "body": "Your eye alone misses subtle swells until sideways room light hits fresh painted walls. Lay a flat wooden baton or aluminium straightedge spanning comfortably across sound original wall on both sides of a wet patch, pulling gently upward or sideways to slice off high humps cleanly.\n\nOnce render starts stiffening enough not to smear mud across paint, rub the edge lightly in smooth overlapping circles using a barely damp sponge float. That fine sponge wipes away harsh trowel ridges, closes tiny pinholes, and feathers the patch texture smoothly into the surrounding wall. Protect exterior cement patches gently against hot drying wind while they cure."
+    },
+    {
+      "type": "warning",
+      "body": "Never fill active widening cracks, damp wet leaks, or hollow bulging plaster sheets without resolving the underlying cause first. Switch off and confirm dead power—or stay clear—whenever patching near wall switches, sockets, or buried cables, and wear eye protection, waterproof gloves, and a fitted dust respirator. In an older building, have old paint tested for lead before you scrape it."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Open shallow stable cracks slightly and brush dry dust free before pressing filler deep inside.",
+        "Fill deep wall voids in thin firm layers, scratching lower coats lightly for mechanical key.",
+        "Rule patches flat using a straightedge spanning onto sound wall along both left and right sides.",
+        "Blend stiffened edges smoothly with a barely damp sponge float rather than grinding hard later."
+      ],
+      "bad": [
+        "Packing one massive heavy blob of wet render into a deep chase expecting gravity to hold it.",
+        "Bridging flexible crack filler thinly over loose dusty paint flakes without cleaning inside.",
+        "Leaving fresh repair ridges bulging proud above wall level assuming sanding fixes cement easily.",
+        "Soaking a sponge float dripping wet so cement slurry washes fine sand loose from the surface."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Blending a small stable render patch flush with the wall",
+      "items": [
+        "Confirm dry static backing, widen crack rims lightly, brush dust clear, and control wall suction.",
+        "Press base coat firmly within bag thickness limits and scratch light horizontal keys if building lifts.",
+        "Apply final skim layer and pull a long straightedge resting on sound wall edges to cut high spots.",
+        "Once thumbprint firm, feather borders smoothly using a barely damp sponge float and protect curing."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close daylight angled view of a smooth grey interior wall patch being ruled flat with a straight aluminium bar spanning across solid wall either side of fresh grey mortar, gloved hands guiding carefully, no face visible.",
+            "alt": "Straight aluminium bar ruling a fresh wall render patch flat against surrounding sound plaster."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close daylight shot of a yellow dense sponge float held by a gloved hand smoothing the outer circular border of a stiffening grey render patch neatly into clean surrounding wall texture, no face visible.",
+            "alt": "Sponge float blending a stiffening render patch border smoothly into the surrounding wall."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Building a deep plaster repair in keyed thin lifts",
+      "spec": {
+        "type": "section",
+        "direction": "left_to_right",
+        "layers": [
+          { "id": "wall", "label": "Clean dampened masonry backing", "thickness": "thick" },
+          { "id": "scratch", "label": "Thin keyed scratch coat", "thickness": "medium" },
+          { "id": "skim", "label": "Flush ruled finish coat", "thickness": "thin" }
+        ],
+        "notes": {
+          "scratch": "Light grooves stop the outer finish layer from slipping down.",
+          "skim": "Sponge floating erases hard edges without over-wetting sand."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Scratch coat",
+          "original": "Scratch / base coat",
+          "meaning": "The firm initial render layer lightly scored with grooves so a subsequent plaster coat locks securely on top."
+        },
+        {
+          "term": "Ruling flat",
+          "original": "Straightedge ruling",
+          "meaning": "Drawing a rigid straight bar across neighbouring sound wall edges to shave fresh wet plaster into a single plane."
+        },
+        {
+          "term": "Raking light",
+          "original": "Raking light check",
+          "meaning": "Holding a lamp low at a sharp angle beside a wall so shadows expose tiny dips and humps immediately."
+        },
+        {
+          "term": "Skim coat",
+          "original": "Finish / skim coat",
+          "meaning": "A thin final smoothing coat applied flush over base render to produce an even paint-ready surface."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Confirm cracks are dry and non-structural first; open rims slightly and clear dust so filler keys deep inside.",
+    "Always build deep render holes in thin keyed lifts matching sack limits—one heavy blob slumps and cracks.",
+    "Bridge a straightedge across solid neighbouring wall to shave patches flush instead of relying on sight alone.",
+    "Finish borders lightly with a barely damp sponge float; overly wet sponges wash fine cement binder out."
+  ],
+  "exercise": {
+    "title": "Check an indoor painted wall using raking light and a straightedge",
+    "steps": [
+      "Hold a phone torch flat and nearly parallel against an ordinary indoor bedroom or hallway wall to cast gentle raking light across old repairs or joins.",
+      "Notice how sideways light reveals tiny bumps, faint trowel lines, or shallow dips invisible when looking straight on under bright ceiling lamps.",
+      "Lay a straight ruler or flat wooden baton lightly across one small hairline mark to verify whether the wall stays flat or humps proud.",
+      "Write down the layered sequence you would follow to patch a deep non-structural chip flush without heavy sanding."
+    ],
+    "doneWhen": "You have tested raking light inspection and recorded the layered thin-coat patching sequence cleanly.",
+    "safety": [
+      "Keep dry hands and light rulers away from wall switches, sockets, and hanging picture wires.",
+      "Inspect existing painted surfaces visually only without scraping unknown old coatings or damp plaster.",
+      "Pause and contact a structural engineer for wide diagonal wall cracks or hollow bulging ceiling plaster."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens when someone packs one heavy thick lump of wet render into a deep wall hole in a single coat?",
+      "options": [
+        "It holds, but it takes so long to dry that painting has to wait weeks",
+        "Heavy wet render sags downward and shrinks with deep cracking",
+        "It sets stronger than thin coats, since there are no layers to separate",
+        "It bonds well, and only the face needs sanding"
+      ],
+      "answer": 1,
+      "explanation": "Exceeding sack thickness limits lets gravity slump the patch belly downward while uneven drying opens shrinkage cracks."
+    },
+    {
+      "id": "q2",
+      "question": "Why are shallow horizontal grooves scratched into the first render coat before it hardens completely?",
+      "options": [
+        "Grooves provide physical grip so the next coat locks tightly",
+        "Grooves let the first coat dry right through",
+        "Grooves stop the wall behind from drawing water out of the render",
+        "Grooves show how thick the coat is, so the next one can be thinner"
+      ],
+      "answer": 0,
+      "explanation": "Scoring a scratch coat gives mechanical key so the finishing layer bonds cleanly instead of sliding off a slick face."
+    },
+    {
+      "id": "q3",
+      "question": "What does holding a torch nearly flat against a wall (raking light) reveal right away?",
+      "options": [
+        "Damp patches inside the wall that have not reached the surface yet",
+        "Hollow areas where the plaster has come away from the blocks behind",
+        "Subtle humps, dips, and rough trowel ridges hidden straight on",
+        "Fine cracks that go right through the blocks"
+      ],
+      "answer": 2,
+      "explanation": "Sideways grazing shadows exaggerate tiny height differences across plasterwork before expensive final paint goes on."
+    },
+    {
+      "id": "q4",
+      "question": "Why must a sponge float be barely damp rather than dripping wet when feathering a cement render patch?",
+      "options": [
+        "Excess water makes the render set before the edges can be blended",
+        "Excess water makes the sponge leave ridges",
+        "Excess water makes the patch swell and stand proud of the wall",
+        "Excess water washes fine cement paste loose and weakens faces"
+      ],
+      "answer": 3,
+      "explanation": "Too much water lifts surface binder away, leaving dusty sandy grit that flakes once dried."
+    },
+    {
+      "id": "q5",
+      "question": "Why is bridging a long straightedge across both sides of a fresh patch better than eyeballing flushness?",
+      "options": [
+        "Spanning sound wall trims high spots smoothly to one true plane",
+        "The bar presses the patch harder, so it sticks better to the wall",
+        "The bar shows whether the whole wall is plumb from floor to ceiling",
+        "The bar smooths the surface, so no sponge floating is needed after"
+      ],
+      "answer": 0,
+      "explanation": "Resting a rigid bar on untouched wall either side establishes exact existing plane so patches disappear under paint."
+    }
+  ]
+}

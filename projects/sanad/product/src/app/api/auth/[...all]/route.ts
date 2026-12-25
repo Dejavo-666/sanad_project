@@ -90,7 +90,9 @@ export async function POST(req: Request): Promise<Response> {
     const handler = toNextJsHandler(auth);
 
     if (pathname.endsWith('/sign-up/email')) {
-      const addressLimit = await checkSignUpRateLimit();
+      const addressLimit = await checkSignUpRateLimit({
+        headers: req.headers,
+      });
       if (!addressLimit.allowed) {
         return authErrorJson(
           429,
@@ -168,7 +170,9 @@ export async function POST(req: Request): Promise<Response> {
           ? parsed.email.trim().toLowerCase()
           : '';
 
-      const signInLimit = await checkSignInRateLimit(normalizedEmail);
+      const signInLimit = await checkSignInRateLimit(normalizedEmail, {
+        headers: req.headers,
+      });
       if (!signInLimit.allowed) {
         return authErrorJson(
           429,

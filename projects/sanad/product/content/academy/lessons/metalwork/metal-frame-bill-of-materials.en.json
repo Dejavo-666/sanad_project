@@ -1,0 +1,205 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how to measure diagonally to verify that a rectangular frame sits square and how bolts, pop rivets, and anchors hold metal parts together. You also saw how to identify square tube, angle iron, and flat bar profiles on the rack. Now you can match profile shapes to frame jobs, build a labelled cut list that allows for kerf and waste, and compile a complete bill of materials.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A simple garden frame, workbench chassis, or light utility rack becomes expensive and frustrating when profiles are picked by habit, saw kerf is forgotten, or small parts like end caps and primer are missing on assembly day. Clear planning on paper lets you buy the right stock once, reduce scrap offcuts, and hand an unmistakable sheet to a supplier or fabricator.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Matching profile sections and orientation to stiffness and weight",
+      "body": "Each steel section resists bending and twisting in a different way. Square hollow tube spreads material evenly around all four sides, making it balanced and neat for gate frames, table legs, and small racks where bending arrives from more than one direction. Rectangular hollow tube puts more material farther apart along its deeper face, so standing it upright on edge resists sagging under downward weight far better than laying it flat.\n\nAngle iron (L-profile) excels at holding shelves, guiding sliding doors, reinforcing light corners, and catching flat panels cleanly along an inner lip, though a single open angle twists more readily than a closed box tube. Flat bar serves best as straps, mounting brackets, hinge backing plates, and gate pickets rather than long unsupported beams—because it flexes easily sideways when loaded on its wide face. Choosing the right section and orientation keeps non-structural frames rigid without dragging in unnecessary dead weight or cost."
+    },
+    {
+      "type": "text",
+      "heading": "Building a labelled cut list with kerf and waste allowance",
+      "body": "A working cut list translates your sketch into exact shopping and cutting instructions. Give every piece a short part code such as Top Rail A, Side Stile B, or Centre Brace C, then list four columns beside it: profile shape and material grade, finished length (metric with brackets if needed), quantity required, and cut-end note (square cut or matching mitre angle).\n\nNever total finished lengths alone and order that exact figure from the steel yard. Every saw blade or abrasive cutting disc removes a narrow strip of metal called kerf, turning solid length into dust and chips. In addition, standard stock lengths leave short offcuts that cannot be pieced into full rails, and angled mitre corners overlap wastefully compared with plain butt cuts. Always add your actual blade kerf allowance once per cut, note which corner direction each mitre faces, and group longest pieces first when nesting them onto standard supplier lengths so you know exactly how many full bars to order."
+    },
+    {
+      "type": "text",
+      "heading": "Including hardware, caps, coatings, and consumables in a bill of materials",
+      "body": "A realistic bill of materials (BOM) covers far more than raw steel bars. Forgetting the supporting items stalls projects halfway through or leaves bare steel exposed to rain. Build your BOM across five plain groups so nothing slips past your budget.\n\nFirst is raw stock (full bar count, material type, and finish). Second is sealing and fitment hardware (plastic or steel tube end caps to block rain inside hollow sections, hinges, latches, bolts, washers, locking nuts, or anchors matched to the wall). Third is surface prep items (hand wire brushes, scrapers, abrasive pads, and degreaser). Fourth is protective coatings (metal primer, compatible weather-resistant topcoat, and seam sealant for lap joints). Fifth is workshop consumables (replacement saw blades, drill bits, cutting fluid, rags, and disposable gloves or masks checked against product labels). Listing quantities, spare allowance, and supplier assumptions clearly turns a rough idea into a dependable order list."
+    },
+    {
+      "type": "warning",
+      "body": "Keep cut-list and profile planning strictly to non-structural domestic items such as light racks, benches, or simple garden frames. Load-bearing mezzanines, canopies, stairs, balcony railings, and tall wind-exposed gates require member sizes, steel grades, and connection details approved by a structural engineer."
+    },
+    {
+      "type": "diagram",
+      "heading": "From frame sketch to complete bill of materials",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "sketch", "label": "Labelled frame sketch" },
+          { "id": "prof", "label": "Pick section & orientation" },
+          { "id": "cut", "label": "Cut list plus kerf" },
+          { "id": "bom", "label": "Full BOM & consumables" }
+        ],
+        "notes": {
+          "sketch": "Code each rail, stile, and brace clearly.",
+          "prof": "Stand rectangular tube tall against sagging.",
+          "cut": "Nest long cuts first on full yard lengths.",
+          "bom": "Add caps, hardware, prep, paint, and spares."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Steps to build a reliable cut list and BOM on paper",
+      "items": [
+        "Sketch the non-structural frame cleanly and assign a unique letter code to every distinct member.",
+        "Assign each member its profile shape, material family, and upright or flat orientation based on load direction.",
+        "Record finished length, quantity, and square or mitred end angles in a neat cut-list table.",
+        "Map longest pieces first onto standard stock lengths, adding blade kerf per cut and checking leftover offcuts.",
+        "Append end caps, fasteners, primer, topcoat, sealant, cleaning supplies, and blades to complete the BOM."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Overhead flat lay on a bright dry wooden desk showing a blank ruled paper planning sheet beside a pencil, metal tape measure, small steel angle offcut, short square tube offcut, and plastic tube end cap in natural daylight.",
+            "alt": "Paper planning tools arranged beside metal profile offcuts and an end cap."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Orient rectangular tube with its deeper side vertical to resist bending under downward load.",
+        "Order full stock lengths after nesting longest pieces first and adding kerf per saw cut.",
+        "Include plastic end caps, compatible hardware, surface-prep pads, and coatings in the BOM."
+      ],
+      "bad": [
+        "Laying rectangular tube flat across a long shelf span where it sags visibly under load.",
+        "Adding finished piece lengths alone with zero allowance for saw kerf or leftover bar ends.",
+        "Buying steel bars only while leaving hollow tube ends open to rain and forgetting primer."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Kerf",
+          "original": "Saw kerf",
+          "meaning": "The narrow strip of metal turned into chips or dust by a saw blade or disc during each cut."
+        },
+        {
+          "term": "Nesting",
+          "original": "Stock nesting / Cut layout",
+          "meaning": "Arranging required shorter pieces along standard supplier lengths to minimise leftover scrap."
+        },
+        {
+          "term": "Bill of materials",
+          "original": "Bill of materials (BOM)",
+          "meaning": "The full shopping list covering steel stock, hardware, end caps, coatings, and consumables."
+        },
+        {
+          "term": "Orientation",
+          "original": "Section orientation",
+          "meaning": "Which face of an asymmetric profile—such as rectangular tube or angle—sits upright against load."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Rectangular tube upright versus laid flat",
+      "picture": {
+        "brief": "Clean angled studio-style workshop photo on a dry timber bench showing two identical bare rectangular mild steel tube offcuts side by side: left resting upright on its narrow edge for stiffness, right lying flat on its wide face, daylight.",
+        "alt": "Two identical rectangular steel tubes shown upright on edge and flat."
+      },
+      "caption": "Orientation alone changes bending stiffness dramatically—stand deeper faces upright to carry downward weight."
+    },
+    {
+      "type": "image",
+      "heading": "Steel profiles beside sealing caps and hardware",
+      "picture": {
+        "brief": "Overhead neat flat lay on a light wooden workbench showing short clean samples of mild steel square tube, angle iron, and flat bar beside matching black plastic end caps, bolts, washers, and a tin of unbranded primer, daylight.",
+        "alt": "Steel profile samples laid beside end caps, bolts, washers, and primer."
+      },
+      "caption": "Listing caps, compatible fasteners, and coatings early prevents rusted open ends and mid-build delays."
+    }
+  ],
+  "keyPoints": [
+    "Square tube balances stiffness in all directions; rectangular tube resists sagging best upright on edge; angle guides panels; flat bar suits brackets and straps.",
+    "Always build a coded cut list that accounts for saw blade kerf, mitre angles, and standard yard lengths.",
+    "Nest longest parts first onto full bars so leftover offcuts do not leave you one rail short.",
+    "A realistic BOM includes raw steel, end caps, hardware, surface-prep supplies, coatings, seam sealant, and shop consumables."
+  ],
+  "exercise": {
+    "title": "Light garden stand parts-length table and BOM (paper only)",
+    "steps": [
+      "Sketch a simple small rectangular potting stand or light storage frame on blank paper using plain letter codes (top rails, bottom rails, four legs).",
+      "Choose a matching profile (square tube, rectangular tube, or angle iron) for each group and note its upright or flat orientation.",
+      "Write a five-column parts-length table: part code, profile, finished length (with chosen unit), quantity, and end type (square or mitred).",
+      "Add a separate BOM checklist covering tube end caps, feet or levelling pads, bolts or fasteners, degreaser, primer, topcoat, and spare blades."
+    ],
+    "doneWhen": "Your sketch codes match the parts-length table, kerf allowance is noted, and all five BOM categories appear clearly.",
+    "safety": [
+      "This is strictly a paper planning exercise with no cutting, drilling, or heavy lifting required.",
+      "Handle any loose sample offcuts carefully by checking for sharp cut burrs before picking them up.",
+      "Remember that structural decks, racks carrying heavy loads, and balconies require engineer-approved designs."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You want a long horizontal shelf rail to resist sagging downward under tool boxes using rectangular steel tube. How should it sit?",
+      "options": [
+        "Laid flat on its widest side so the boxes rest over a broader flat face",
+        "Turned either way, since the same steel weighs and bends the same",
+        "Placed upright on its narrower edge so the deeper side carries the bend",
+        "Laid flat, but bolted down at both ends to cancel out the sagging"
+      ],
+      "answer": 2,
+      "explanation": "Placing the deeper dimension vertically puts more steel farther from the middle axis, giving much greater bending stiffness."
+    },
+    {
+      "id": "q2",
+      "question": "Why does simply adding up the finished lengths of every frame part often leave a buyer short of steel?",
+      "options": [
+        "Each saw cut removes kerf width and yard bars leave unusable short ends",
+        "Steel yards deliver bars a little shorter than the length they quote",
+        "Welding shrinks every joint, so each part has to be bought longer",
+        "Finished lengths leave out the wall thickness of the tube that is used"
+      ],
+      "answer": 0,
+      "explanation": "Saw kerf, mitre overlaps, and leftover offcuts on standard lengths consume more raw bar than the sum of finished pieces."
+    },
+    {
+      "id": "q3",
+      "question": "In what order should parts be nested onto standard full bar lengths to cut down waste?",
+      "options": [
+        "Place the shortest pieces first, then see which bars can take the long ones",
+        "Allocate the longest rails first, then fit shorter braces into spare ends",
+        "Follow the order of assembly, so parts come off the bar when needed",
+        "Put the mitred pieces first, then fill the bars with the square cuts"
+      ],
+      "answer": 1,
+      "explanation": "Assigning longest pieces first ensures they fit whole bars cleanly while shorter parts use the remaining offcuts."
+    },
+    {
+      "id": "q4",
+      "question": "What stops hollow square steel outdoor legs from collecting hidden rainwater and rusting from the inside out?",
+      "options": [
+        "Painting two full coats of primer and topcoat on the outside faces",
+        "Choosing a tube with a much thicker wall so that rust takes longer",
+        "Standing the legs on rubber pads so that they never touch wet ground",
+        "Fitting snug weather-resistant end caps and sealing exposed lap joints"
+      ],
+      "answer": 3,
+      "explanation": "Open tube ends trap rainwater and dirt inside bare metal walls where paint cannot reach; caps block entry."
+    },
+    {
+      "id": "q5",
+      "question": "What belongs in the consumables section of a realistic metal frame bill of materials?",
+      "options": [
+        "Full steel bars, angle iron, flat bar, and sheet cut to size",
+        "Hinges, latches, bolts, washers, end caps, and wall anchors",
+        "Saw blades, drill bits, cutting fluid, rags, and disposable gloves",
+        "Metal primer, weather-resistant topcoat, seam sealant, and degreaser"
+      ],
+      "answer": 2,
+      "explanation": "Consumables are the items worn out or used up while cutting, drilling, and cleaning the frame."
+    }
+  ]
+}

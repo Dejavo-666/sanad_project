@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you learned why wet cement burns skin and how fitted dust respirators and rinse buckets protect you during mixing. You also saw which trowels, floats, tubs, and buckets suit small home masonry batches.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Strong concrete and smooth durable plaster start from humble ingredients: grey powder, sand, stone, and plain clean water. Yet swapping soft dusty fill sand for sharp washed sand, adding extra water simply to make stirring easier, or mixing near salty puddle water can quietly ruin its strength. Here is what each raw ingredient actually does inside the mix.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How Portland cement reacts with clean water to bind particles",
+      "body": "Ordinary Portland cement is not merely dried grey mud that hardens by evaporation. When clean water meets fine cement powder, a chemical reaction called hydration starts immediately, growing microscopic interlocking crystals that lock tightly around every grain of sand and stone. That is why wet cement can even harden underwater inside flooded footings or drain traps—and why premature drying stops strength growth early.\n\nKeep unopened cement sacks stored dry on raised wooden pallets indoors or under waterproof sheeting away from damp walls and floor moisture. Even humid air turns fresh grey powder into hard stony lumps that refuse to hydrate properly. Any bag filled with rocks that do not crumble between gloved fingers has already spoiled and belongs out of structural or load-bearing mixes."
+    },
+    {
+      "type": "text",
+      "heading": "Telling apart fine plastering sand, sharp masonry sand, and crushed aggregate",
+      "body": "Sand and stone act as the strong inert skeleton of a mix while cement paste acts as the glue coating every surface. Rubbing a pinch between dry gloved fingers reveals the grade quickly: fine plastering sand feels soft and powdery so thin wall coats float smoothly without deep drag lines. Sharp concreting or masonry sand feels angular and gritty, locking particles together tightly for sturdy mortar beds and floor screeds.\n\nCoarse aggregate consists of clean crushed angular limestone, basalt, or hard washed gravel pebbles that supply bulk strength and limit shrinkage cracking inside thick concrete pours. Rounded dusty quarry waste filled with fine clay looks cheaper on delivery trucks, yet clay coats stones like slick soap so cement crystals fail to grip firmly. Avoid sands that smear brown muddy stains onto a damp glove or smell salty near coastal yards."
+    },
+    {
+      "type": "text",
+      "heading": "Why salty water, clay contamination, and extra water ruin strength",
+      "body": "Always mix masonry products with clean potable-quality fresh water free from oil, soap, mud, algae, or dissolved salts. Brackish or salty water introduces chloride salts that promote rust inside any embedded steel and trigger chalky white salt crystals across finished block walls.\n\nThe most common beginner mistake on warm afternoons is pouring extra water into a stiff batch simply to make trowelling effortless. Cement only needs enough water to stay workable and complete hydration; surplus water evaporates later, leaving microscopic honeycombed pores throughout the slab. A watery soupy mix shrinks sharply, bleeds dusty weak laitance onto the top face, cracks early in sunlight, and wears gritty under foot traffic. Check bag instructions or engineer specifications for the proper workable consistency instead of adding splash after splash."
+    },
+    {
+      "type": "warning",
+      "body": "Wear waterproof gloves and a fitted dust respirator whenever inspecting or handling dry sand and cement powder. Never use salty groundwater, soapy wash water, or dirty clay-laden puddle water in cementitious mixes, and never trust spoiled lumpy cement sacks for any supporting slab, lintel, or masonry wall."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Store dry cement bags lifted off concrete floors under cover away from damp walls.",
+        "Use clean washed angular sand and hard crushed stone free from clay streaks or leaves.",
+        "Mix solely with clean fresh water following the consistency named on the product bag.",
+        "Keep moisture present after placing so chemical hydration continues steadily."
+      ],
+      "bad": [
+        "Adding extra buckets of water mid-pour simply to make stiff concrete slide effortlessly.",
+        "Grabbing muddy topsoil-mixed sand because it sits conveniently beside the garden wall.",
+        "Opening damp clumped cement sacks hoping hard lumps will break apart during stirring.",
+        "Mixing exterior concrete slabs using brackish well water or leftover soapy bucket water."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Quick visual and feel check on sand before mixing",
+      "items": [
+        "Put on dry rubber gloves and inspect the sand pile for leaves, twigs, plastic scraps, or dark brown clay lumps.",
+        "Rub a small dry pinch between gloved fingertips: smooth floury feel suits fine finish coats; sharp grit suits mortar or concrete.",
+        "Check whether the sand leaves muddy brown grease smears when pressed lightly inside a clear jar of clean fresh water.",
+        "Reject heavily salted, foamy, smelly, or clay-clouded sand and source washed bagged sand from a reliable supplier."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Overhead daylight comparison of three clean small piles spaced on a dry light wooden board: pale fine plastering sand, coarser sharp golden masonry sand, and clean angular grey crushed stone gravel beside a small pile of grey cement powder, no people.",
+            "alt": "Fine plastering sand, sharp masonry sand, coarse crushed stone, and dry cement powder side by side."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How clean ingredients combine inside strong concrete",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "binder", "label": "Fresh cement and clean water", "kind": "source" },
+          { "id": "paste", "label": "Hydration crystal paste", "kind": "control" },
+          { "id": "skeleton", "label": "Sharp sand and clean stone", "kind": "part" },
+          { "id": "solid", "label": "Dense low-shrinkage matrix", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "binder", "to": "paste", "kind": "water" },
+          { "from": "paste", "to": "skeleton", "kind": "mechanical" },
+          { "from": "skeleton", "to": "solid", "kind": "mechanical" }
+        ],
+        "notes": {
+          "paste": "Cement hardens chemically—it does not simply dry out like paint.",
+          "skeleton": "Clean angular particles lock together and curb cracking."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Dry cement bags raised off ground on wooden slats",
+      "picture": {
+        "brief": "Medium indoor daylight view of dry unopen paper cement sacks stacked neatly flat on raised wooden slats away from bare concrete block walls in a clean dry storeroom, no people.",
+        "alt": "Sealed paper cement bags stored dry on raised wooden slats away from damp floors and walls."
+      },
+      "caption": "Keeping sacks off damp floors and away from cold walls prevents premature hardening in humid air."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Hydration",
+          "original": "Cement hydration",
+          "meaning": "The chemical reaction between Portland cement powder and clean water that locks sand and stone into hardened rock."
+        },
+        {
+          "term": "Aggregate",
+          "original": "Coarse aggregate",
+          "meaning": "Clean hard crushed stone or washed gravel that supplies compressive bulk strength and limits concrete shrinkage."
+        },
+        {
+          "term": "Sharp sand",
+          "original": "Sharp / coarse sand",
+          "meaning": "Angular, gritty washed sand whose rough grains interlock firmly for sturdy concrete, screeds, and mortar beds."
+        },
+        {
+          "term": "Laitance",
+          "original": "Surface laitance",
+          "meaning": "A weak chalky film of fine cement and water that rises to the top of overly wet mixes and dusts away later."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Portland cement hardens by chemical hydration with clean water—not simple air drying like household paint.",
+    "Store cement sacks raised and dry; discard bags turned hard and lumpy by humid air.",
+    "Match fine smooth sand to finish coats, sharp gritty sand to mortars and screeds, and clean angular stone to concrete.",
+    "Extra mixing water, clay contamination, and salty groundwater all weaken finished strength and cause cracking."
+  ],
+  "exercise": {
+    "title": "Compare outdoor soil, gravel, and sand samples visually",
+    "steps": [
+      "Collect a small clear jar of ordinary clean garden water and inspect dry pebbles, path gravel, or any spare bagged sand already at home.",
+      "Observe angular crushed shapes versus smooth rounded stones and describe which grain shape would interlock more tightly inside mortar.",
+      "Place a tiny pinch of clean outdoor sandy dust into a jar of water, swirl softly, and note whether thick muddy clay stays suspended for a long time.",
+      "Record why extra water would leave weak voids and why dry sacks stay lifted off damp floors."
+    ],
+    "doneWhen": "You have written notes comparing grain shape, clay cloudiness, and dry storage rules for cementitious materials.",
+    "safety": [
+      "Skip handling open dry cement bags; observe gravel and garden sand samples only while wearing protective gloves.",
+      "Wash hands cleanly with soap and cool water after inspecting outdoor soil or dust.",
+      "Dispose of muddy jar water onto garden soil rather than down indoor kitchen sinks."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What actually causes ordinary Portland cement mixed with water to turn into hard stone?",
+      "options": [
+        "A chemical hydration reaction growing crystals around grains",
+        "The mixing water evaporating and leaving the powder packed tight",
+        "Air reaching the wet paste and drying it from the surface inward",
+        "Heavy sand and stone settling and squeezing the paste into a solid mass"
+      ],
+      "answer": 0,
+      "explanation": "Cement hydrates chemically with clean water, binding sand and aggregate firmly even where air cannot dry the surface."
+    },
+    {
+      "id": "q2",
+      "question": "What is the main long-term harm of adding extra water to make stiff concrete easier to spread?",
+      "options": [
+        "The concrete cures too slowly and stays soft for the first few weeks only",
+        "The extra water reacts with more cement and makes the slab too brittle",
+        "The surface dries darker than the rest, but the strength stays the same",
+        "Extra water leaves microscopic pores, shrinking and weakening the slab"
+      ],
+      "answer": 3,
+      "explanation": "Surplus water evaporates later, leaving weak porous concrete prone to dusting, cracking, and surface wear."
+    },
+    {
+      "id": "q3",
+      "question": "Why should clay-contaminated muddy sand be kept out of mortar and concrete mixes?",
+      "options": [
+        "Clay makes the mix set so fast that it cannot be spread in time",
+        "Clay stains the finished face brown, though the strength is unchanged",
+        "Clay coats sand grains like a film, preventing strong cement grip",
+        "Clay keeps all the mixing water out, so the cement never gets wet"
+      ],
+      "answer": 2,
+      "explanation": "Slick clay layers interrupt bonding between cement paste and aggregate while driving up shrinkage cracking."
+    },
+    {
+      "id": "q4",
+      "question": "You check an old paper bag of cement before a job. What shows that it has spoiled?",
+      "options": [
+        "The powder has settled and feels packed until the bag is rolled over",
+        "It holds hard stony lumps that do not crumble between your gloved fingers",
+        "The powder looks a lighter grey than the powder in a newer bag",
+        "A few soft lumps fall apart into powder at a light squeeze"
+      ],
+      "answer": 1,
+      "explanation": "Air moisture starts hydration inside the sack, turning reactive powder into useless hardened clumps."
+    },
+    {
+      "id": "q5",
+      "question": "Which sand choice is best suited for spreading smooth final interior render coats without coarse drag marks?",
+      "options": [
+        "Sharp gritty masonry sand, because its grains lock together",
+        "Clean washed fine plastering sand that feels soft and smooth",
+        "Unwashed fine sand, because the clay in it makes spreading easier",
+        "Fine beach sand, because the waves have already washed it smooth"
+      ],
+      "answer": 1,
+      "explanation": "Fine plastering sand floats cleanly under a sponge or steel trowel, whereas coarse stone or salt ruins thin wall finishes."
+    }
+  ]
+}

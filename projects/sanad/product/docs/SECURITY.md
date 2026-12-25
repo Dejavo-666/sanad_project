@@ -99,8 +99,18 @@ private data.
 - Per-user limits use `rate_limits` (hashed keys, windows no longer than 24
   hours) or `usage_counters` through the plan system. Per-user rate-limit keys
   are deleted by the owning module's user-data delete hook.
-- Account sign-up and sign-in have address and e-mail limits. `RELAX_AUTH_LIMITS`
+- Account sign-up, sign-in and the public certificate check have a limit per
+  visitor address; sign-in also has one per e-mail address. `RELAX_AUTH_LIMITS`
   is accepted only in test mode and never changes the per-email limit.
+- The visitor's address is read only from the header named in
+  `CLIENT_IP_HEADER`, the one in which your own proxy or host gives it. If that
+  header holds a list, the last address counts. An IPv6 address counts by its
+  /64 network, and an IPv4 address written inside IPv6 counts as that IPv4
+  address. `rate_limits` holds only a keyed hash of it, never the address.
+- While `CLIENT_IP_HEADER` is empty, as on one computer, or the header holds no
+  valid address, all visitors together share one count with a 20 times higher
+  limit. With an `https://` `APP_URL` the app then writes the log line
+  `rate_limit.address_unknown` once, with a reason code and no address.
 - Existing limits protect messages, uploads, document/manual search, voice
   transcription and speech, supplier search, guide translation, photo search,
   comments, reports, group invites and joins, skill submissions, and account

@@ -1,0 +1,185 @@
+{
+  "minutes": 15,
+  "recap": "In the previous lesson you organised hot-work permits, cylinder chaining, and post-work fire watches to protect the workshop from sudden flames and silent asphyxiation. Long-term daily exposures to metal fumes, fine grinding dust, and loud noise harm workers more quietly over months and years. Next you will learn how source-capture extraction, respiratory fit, noise control, and occupational hygienists protect health.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Opening a garage roller shutter feels reassuring, yet a warm plume of manganese, zinc, or chromium welding fume rises straight through the welder's breathing zone long before drifting outside. Hearing damage from daily grinding and hammering builds just as silently. Controlling air and sound right at the source keeps metalwork sustainable for decades.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "General room ventilation versus source-capture fume extraction and respirator fit",
+      "body": "General room ventilation—open doors, roof vents, or large wall fans—dilutes workshop air overall, but it often pushes hazardous dust and fumes right across other people's faces or straight into the operator's nose before exiting. Source-capture Local Exhaust Ventilation (LEV) solves the problem far earlier: an articulated fume hood, downdraft bench, or on-torch extraction collar sits close beside the spark or arc and pulls contaminated air away before anyone inhales it, venting through properly filtered units.\n\nRespiratory protection backs up extraction whenever fumes remain or work moves outdoors. Ordinary thin paper dust masks offer zero protection against toxic welding fumes, solvent vapours, or ultra-fine stainless steel dust. The International Agency for Research on Cancer (IARC) classes all welding fume as a cause of cancer in people, so even mild-steel fume needs capture at the source. Proper respirators must match the exact hazard (particulate filter versus chemical cartridge), sit tightly against clean-shaven skin (beards break the face seal), and pass formal fit testing. Keep filters dry and replace them on the manufacturer schedule rather than waiting until breathing becomes hard."
+    },
+    {
+      "type": "text",
+      "heading": "Quieter workflows, acoustic barriers, and hearing protection habits",
+      "body": "Hearing loss from metalwork is painless and permanent—once inner-ear hair cells are damaged by ringing hammer blows or whining angle grinders, they never regrow. Smart shops follow a layered control ladder rather than handing out earplugs alone. First, adjust the workflow: clamp steel rigidly so it stops ringing like a bell, use sharp hand shears or slower cold cutting instead of high-pitched abrasive grinding where appropriate, and schedule noisy hammering away from quiet tasks.\n\nSecond, erect movable acoustic curtains, damped work mats, or enclosed saw corners so noise does not bounce off bare concrete walls across every bay. Third, build consistent hearing protection habits: fit rated ear muffs or foam earplugs cleanly before entering loud zones, keep them on throughout every cut (even brief cuts stack up daily noise dose), and inspect cushions regularly for cracks or stiff foam."
+    },
+    {
+      "type": "text",
+      "heading": "When occupational hygiene specialists should measure air and noise",
+      "body": "Human noses and ears are terrible measuring instruments—some lethal fumes smell faint or sweet, and workers gradually stop noticing dangerous noise levels once partial hearing loss sets in. Whenever a shop handles galvanised steel, stainless steel, aluminium dust, chemical paint strippers, regular daily grinding, or multiple bays running simultaneously, invite a qualified occupational hygiene specialist.\n\nHygienists fit workers with calibrated personal air-sampling pumps, with the inlet in the breathing zone, and with noise dosimeters over real shifts to compare exposure against legal national limits, check LEV hood capture speed, verify filter performance, and recommend documented engineering upgrades or medical surveillance programs."
+    },
+    {
+      "type": "warning",
+      "body": "Do not rely on open doorways, ordinary cloth scarves, or flimsy paper dust masks around welding fumes, galvanised zinc smoke, stainless dust, or chemical stripping vapours. Never remove hearing protection inside active grinding or hammering bays, and arrange specialist air and noise assessment for any busy fabrication workspace."
+    },
+    {
+      "type": "diagram",
+      "heading": "Control ladder for fumes, dust, and workshop noise",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "work", "label": "Change task / clamp damping" },
+          { "id": "lev", "label": "Source capture LEV & screens" },
+          { "id": "ppe", "label": "Fit-tested mask & ear muffs" },
+          { "id": "hyg", "label": "Hygienist air & noise test" }
+        ],
+        "notes": {
+          "work": "Reduce ringing noise and choose cleaner methods.",
+          "lev": "Capture fumes before reaching breathing zone.",
+          "ppe": "Proper seal matters; beards leak masks.",
+          "hyg": "Calibrated meters verify safe exposure limits."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Position source-capture LEV hoods close enough to pull fumes cleanly away from faces.",
+        "Clamp steel firmly to cut ringing noise and keep rated hearing protection worn continuously.",
+        "Invite occupational hygienists to test air quality and noise doses on busy workshops."
+      ],
+      "bad": [
+        "Using a giant box fan behind a bench that blows grinding dust across everyone in the room.",
+        "Relying on thin paper dust masks or unsealed masks over full beards during fume tasks.",
+        "Skipping earplugs for 'just one quick cut' beside loud grinders and bare concrete walls."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "LEV",
+          "original": "Local Exhaust Ventilation",
+          "meaning": "An extraction hood or bench pulling fumes and dust away right at the source before reaching lungs."
+        },
+        {
+          "term": "Breathing zone",
+          "original": "Operator breathing zone",
+          "meaning": "The immediate air pocket around a worker's nose and mouth where fume concentration is highest."
+        },
+        {
+          "term": "Fit test",
+          "original": "Respirator fit testing",
+          "meaning": "A formal check confirming a tight respirator seals around a person's face with zero side leakage."
+        },
+        {
+          "term": "Occupational hygienist",
+          "original": "Occupational hygiene specialist",
+          "meaning": "A qualified professional who measures workplace air, fumes, dust, and noise against health limits."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Articulated fume extraction arm positioned over a dry bench",
+      "picture": {
+        "brief": "Medium daylight workshop view of a clean steel welding table with a flexible black articulated overhead exhaust extraction hood lowered cleanly beside the bench surface, bright clean concrete wall behind, no active arc.",
+        "alt": "Articulated fume extraction arm positioned above a clean metalworking bench."
+      },
+      "caption": "Source-capture arms pull rising plumes directly out of the breathing zone before fumes disperse."
+    },
+    {
+      "type": "image",
+      "heading": "Fit-tested half-mask respirator beside rated ear muffs",
+      "picture": {
+        "brief": "Overhead neat flat lay on a clean dry wooden shelf displaying a clean unbranded silicone half-mask respirator with side filter cartridges beside sturdy red-and-black workshop ear muffs and clear safety glasses.",
+        "alt": "Silicone half-mask respirator, workshop ear muffs, and clear safety glasses."
+      },
+      "caption": "Proper PPE backs up engineering controls—always match filter type to the hazard and verify face seal."
+    }
+  ],
+  "keyPoints": [
+    "General room fans dilute air unevenly and can blow dust across faces, whereas source-capture LEV pulls plumes away right at the source.",
+    "Respirators must match the exact dust or vapour hazard, seal tightly on clean-shaven skin, and be maintained on schedule.",
+    "Hearing damage is silent and permanent; damped steel clamping, acoustic curtains, and steady hearing protection cut daily dose.",
+    "Occupational hygienists provide objective air-sampling and noise-dosimetry proof instead of relying on smell or guesswork."
+  ],
+  "exercise": {
+    "title": "Workshop air and noise upgrade plan (paper only)",
+    "steps": [
+      "Draw a simple top-down sketch of a small fabrication bay on paper showing one workbench, doorway, and wall fan.",
+      "Mark arrows showing how a big wall fan blows dust across adjacent bays, then sketch a source-capture extraction arm placed right beside the bench.",
+      "Write a three-row hearing-control note listing one workflow change (damped clamping), one barrier idea (acoustic curtain), and one PPE habit (rated muffs worn throughout loud tasks).",
+      "List three situations where an occupational hygiene specialist must be hired to take real air and noise readings."
+    ],
+    "doneWhen": "Your sketch compares dilution fans against source-capture LEV and records layered noise and specialist testing triggers.",
+    "safety": [
+      "Complete this layout review strictly on paper without operating noisy tools, fans, or dust-generating equipment.",
+      "Never reuse clogged respirator cartridges or rely on paper dust masks inside fume or solvent zones.",
+      "Consult medical or occupational health specialists if you experience ringing ears, coughing, or dizziness at work."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is source-capture Local Exhaust Ventilation (LEV) far more effective than a single open doorway or big wall fan?",
+      "options": [
+        "It brings in more fresh air, so the whole room is diluted much faster",
+        "It captures rising fumes at the work point before they cross anyone's face",
+        "It cools the plume quickly so that the metal fumes drop to the floor",
+        "It cleans the air well enough that nobody ever has to wear a respirator"
+      ],
+      "answer": 1,
+      "explanation": "Pulling contaminants right at the source stops them entering the breathing zone or spreading across the whole bay."
+    },
+    {
+      "id": "q2",
+      "question": "What reduces the protection of a tight-fitting half-mask respirator even when brand-new cartridges are installed?",
+      "options": [
+        "Wearing it for a whole shift instead of taking it off every single hour",
+        "Using particle filters on it for grinding dust rather than cartridges",
+        "Keeping it on under the welding helmet, where the air is warmer",
+        "Facial hair or beards sitting directly under the rubber sealing lip"
+      ],
+      "answer": 3,
+      "explanation": "Beards and stubble create microscopic gaps along the sealing edge, pulling unfiltered air straight inside."
+    },
+    {
+      "id": "q3",
+      "question": "Why does 'just taking earplugs out for one quick grinding cut' still risk lasting ear damage over time?",
+      "options": [
+        "Short loud bursts add up across a shift and cause permanent hearing loss",
+        "A single cut is always loud enough to deafen the ear there and then",
+        "The ear gets used to the quiet and then hears the next cut as louder",
+        "Plugs lose their noise rating each time they are taken out and refitted"
+      ],
+      "answer": 0,
+      "explanation": "Noise exposure accumulates across every loud burst, and damaged inner-ear hair cells never recover."
+    },
+    {
+      "id": "q4",
+      "question": "Which workshop habit cuts harsh ringing noise right at its source before relying on ear muffs alone?",
+      "options": [
+        "Holding the plate firmly down with a gloved hand while striking it",
+        "Opening the roller doors so that the sound can leave the workshop",
+        "Clamping thin steel plates firmly with damped pads to stop ringing",
+        "Pressing the grinder harder so that each cut is over much sooner"
+      ],
+      "answer": 2,
+      "explanation": "Firm damped clamping prevents steel panels and bars from vibrating like bells when cut or struck."
+    },
+    {
+      "id": "q5",
+      "question": "Why should a busy metalwork shop hire an occupational hygienist rather than judging air safety by smell alone?",
+      "options": [
+        "Calibrated instruments measure silent toxic fumes and true noise dose",
+        "A hygienist's certificate removes the need for extraction later on",
+        "Smell is reliable only for the people who do not weld every single day",
+        "Smell shows which fume is present, but not how loud the machines are"
+      ],
+      "answer": 0,
+      "explanation": "Many harmful fumes lack strong odours and workers adapt to loud noise; calibrated sampling gives objective proof."
+    }
+  ]
+}

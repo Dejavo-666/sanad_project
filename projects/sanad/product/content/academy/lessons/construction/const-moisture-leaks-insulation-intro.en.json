@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "In the first lesson you learned how to protect yourself from alkaline cement splashes, silica dust, and site hazards. Knowing basic building safety now lets you inspect damp walls, mouldy corners, and missing insulation calmly before deciding whether a fix is simple or needs a specialist.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Paint bubbling off a hallway wall rarely means bad paint—it almost always means trapped water or cold indoor condensation trying to escape. Before scraping, painting, or gluing expensive foam panels over a damp patch, you need to trace where the moisture really comes from and why dry insulation is the real shield that keeps rooms comfortable.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Tracing four common sources of moisture inside buildings",
+      "body": "Buildings get damp from four distinct paths, and each leaves different clues. First, rainwater leaks penetrate through cracked roof membranes, blocked roof drains, damaged parapet caps, or open exterior window joints—peaking soon after wet storms. Second, plumbing seepage drips steadily from hidden supply pipes, leaking shower traps, or failing grout joints inside wet rooms regardless of outdoor weather.\n\nThird, ground damp rises slowly upward by capillary action through porous block bases sitting in wet soil when waterproof damp-proof courses fail or soil piles above the apron. Fourth, indoor condensation forms when warm humid air from cooking, showering, or drying laundry touches cold poorly insulated concrete corners or window frames—turning invisible vapour straight into water beads with zero roof leak at all."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting efflorescence, peeling paint, dark corners, and musty smells",
+      "body": "Visible damage points straight toward the water path when you watch timing and height carefully. Salt crystals (efflorescence) blooming near lower skirting zones alongside blistering paint hint at migrating ground damp or plumbing seepage. High ceiling rings spreading after heavy rain point toward roof drainage or parapet gaps overhead.\n\nFuzzy black or green mould spots clustered cleanly inside upper exterior corners, behind tight wardrobes pushed hard against cold outer walls, or around metal window frames usually signal condensation on cold uninsulated spots—especially paired with a stale musty smell on cool mornings. Logging when marks darken (after storms, after showers, or every cold night) prevents repairing the wrong thing."
+    },
+    {
+      "type": "text",
+      "heading": "How dry thermal insulation protects comfort and blocks heat loss",
+      "body": "Thermal insulation—such as rigid mineral wool, expanded or extruded foam boards, or reflective roof assemblies—works by trapping millions of tiny pockets of still dry air that slow heat flowing into rooms during hot summers and out during chilly winters. Warming cold concrete corners also raises indoor surface temperature so humid room air stops condensing into mould.\n\nCrucially, water conducts heat far faster than still air. Once a roof leak or trapped bathroom vapour saturates insulation boards or fibrous wool, their thermal performance collapses almost completely, turning ceilings heavy and encouraging hidden decay. Keeping waterproofing continuous above and outside insulation preserves both energy savings and healthy indoor air."
+    },
+    {
+      "type": "warning",
+      "body": "Never paint directly over active wet stains, soft rotting plaster, or live black mould—trapped moisture ruins coatings rapidly and hides ongoing structural or health hazards. Keep rooms well ventilated during inspection, never disturb wide mould growth without professional advice, and wear gloves and a fitted mask near damp dusty flaking paint."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Trace whether stains worsen after rain, during shower use, or on cold winter nights before repairing.",
+        "Improve bathroom exhaust fans, window airing, and furniture clearance along cold outer walls.",
+        "Keep waterproofing intact above roof insulation so trapped rainwater never soaks dry air pockets.",
+        "Stop the moisture source and let the wall dry fully before applying fresh plaster, paint, or thermal lining."
+      ],
+      "bad": [
+        "Sealing damp bubbling interior plaster behind thick oil paint without fixing the leak source.",
+        "Pushing solid wardrobes flush against cold uninsulated exterior corners during damp winters.",
+        "Blaming roof waterproofing immediately for window condensation appearing on dry frosty mornings.",
+        "Covering wet soggy fibrous roof wool beneath fresh tiles expecting trapped moisture to evaporate."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Four moisture entry paths inside a typical home",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "rain", "label": "Rain via roof or facade", "kind": "source" },
+          { "id": "pipe", "label": "Steady plumbing seepage", "kind": "part" },
+          { "id": "ground", "label": "Capillary ground damp", "kind": "control" },
+          { "id": "cond", "label": "Cold-spot condensation", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "rain", "to": "cond", "kind": "water" },
+          { "from": "pipe", "to": "cond", "kind": "water" },
+          { "from": "ground", "to": "cond", "kind": "water" }
+        ],
+        "notes": {
+          "rain": "Peaks soon after wet storms along ceilings or window heads.",
+          "cond": "Warm humid air turns to droplets on cold uninsulated concrete."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Peeling paint and blistering plaster caused by trapped damp",
+      "picture": {
+        "brief": "Close indoor daylight view of a lower white painted masonry wall above a tiled baseboard displaying flaking bubbling paint patches and light powdery white efflorescence marks from rising moisture, no people.",
+        "alt": "Lower interior wall showing bubbling paint and powdery damp marks above the baseboard."
+      },
+      "caption": "Blistering paint above skirting signals migrating moisture underneath—fresh paint alone peels right back off."
+    },
+    {
+      "type": "image",
+      "heading": "Dry rigid insulation boards slowing heat flow cleanly",
+      "picture": {
+        "brief": "Clear daylight close-up of clean dry rectangular blue extruded foam insulation boards neatly stacked flat next to a dry concrete block sample on a clean floor slab, tidy uncluttered setting, no people.",
+        "alt": "Clean dry rigid foam thermal insulation boards stacked flat beside a concrete block."
+      },
+      "caption": "Dry closed-cell insulation protects surface warmth and cuts cold corners where condensation forms."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Condensation",
+          "original": "Surface condensation",
+          "meaning": "Water droplets forming when warm humid indoor air cools rapidly against a cold uninsulated wall or window."
+        },
+        {
+          "term": "Capillary action",
+          "original": "Capillary action / rising damp",
+          "meaning": "Upward wicking of ground moisture through tiny connected pores inside lower brick, block, or mortar bases."
+        },
+        {
+          "term": "Thermal insulation",
+          "original": "Thermal insulation",
+          "meaning": "Materials trapping still dry air to resist heat moving through walls, roofs, or floors between indoors and out."
+        },
+        {
+          "term": "Thermal bridge",
+          "original": "Cold spot / thermal bridge",
+          "meaning": "An uninsulated dense band such as a bare concrete column where heat escapes faster, inviting condensation."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Trace dampness to its true source: rainwater leaks, plumbing seepage, ground capillary damp, or indoor condensation.",
+    "Timing clues help diagnose: storm-linked ceiling rings point to rain; dry cold-night corner droplets signal condensation.",
+    "Fresh paint never fixes wet plaster—always resolve the water path and let walls dry fully first.",
+    "Thermal insulation relies on still dry air pockets; wet saturated insulation loses performance rapidly."
+  ],
+  "exercise": {
+    "title": "Observe indoor humidity and potential moisture clues at home",
+    "steps": [
+      "Walk through your bathroom, kitchen, and one outer-corner bedroom looking visually for bubbling paint, chalky white salt dust, window droplets, or faint musty odours.",
+      "Check whether furniture sits tightly flush against cold outer walls and whether bathroom exhaust vents or opening windows clear steam promptly.",
+      "Write down each visible mark alongside its most likely source: rain, plumbing, rising ground damp, or indoor condensation.",
+      "Note one reason keeping roof insulation completely dry protects both winter warmth and summer cooling."
+    ],
+    "doneWhen": "You have mapped visible moisture clues in three rooms to their likeliest source without painting over wet spots.",
+    "safety": [
+      "Observe walls and ceilings visually only without scraping mould patches or disturbing flaky damp coatings.",
+      "Wear gloves when wiping window droplets, and never mix bleach with any other cleaner.",
+      "Seek professional moisture assessment promptly for widespread dark mould, wet electrical zones, or ceiling sagging."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What usually causes dark mould spots in a dry upper bedroom corner behind a wardrobe on cold winter mornings?",
+      "options": [
+        "Rain coming in through the roof and running down inside the wall",
+        "Humid indoor air condensing on a cold uninsulated outer wall corner",
+        "Ground damp climbing slowly up through the blocks from the wet soil below",
+        "A supply pipe leaking slowly inside the wall behind the wardrobe"
+      ],
+      "answer": 1,
+      "explanation": "Poor airflow behind furniture traps warm damp air against a cold wall corner, forming steady condensation droplets."
+    },
+    {
+      "id": "q2",
+      "question": "Why does painting thick oil paint straight over blistering damp lower-wall plaster fail so quickly?",
+      "options": [
+        "Trapped moisture pushes behind the new film and lifts paint right off",
+        "Oil paint needs a rough surface, and damp plaster is too smooth",
+        "Oil paint dries too slowly on a wall that stays cool near the floor",
+        "One coat is too thin, and a second coat would hold the damp back"
+      ],
+      "answer": 0,
+      "explanation": "Until the water source stops and masonry dries out completely, vapour pressure forces new coatings to bubble and peel again."
+    },
+    {
+      "id": "q3",
+      "question": "Which clue points strongly toward steady plumbing seepage rather than rainwater entry from an exterior storm?",
+      "options": [
+        "Ceiling rings that spread within hours of a heavy winter storm",
+        "Damp marks staying active near a shower wall even through dry summers",
+        "Droplets that form on window glass only on cold early mornings",
+        "Damp at a window corner that shows only when strong wind drives the rain in"
+      ],
+      "answer": 1,
+      "explanation": "Continuous dampness beside supply or drain routes during bone-dry weather signals plumbing leakage rather than rain."
+    },
+    {
+      "id": "q4",
+      "question": "What happens to the energy-saving performance of fibrous thermal insulation when trapped water soaks through it?",
+      "options": [
+        "It drops a little but returns in full while the water is still inside",
+        "It stays the same, because the fibres and not the air stop the heat",
+        "It improves in summer, because the water keeps the roof space cool",
+        "Liquid water replaces still air pockets and conducts heat rapidly"
+      ],
+      "answer": 3,
+      "explanation": "Still trapped air slows heat transfer; liquid water conducts heat strongly, collapsing the insulation's thermal barrier."
+    },
+    {
+      "id": "q5",
+      "question": "How does moisture from damp soil climb upward above garden ground level inside porous masonry walls?",
+      "options": [
+        "Water pressure in the soil pushes it up, as it does in a garden hose",
+        "Warm indoor air sucks it upward whenever the heating is running",
+        "Vapour rises from the soil and turns to liquid higher in the wall",
+        "Capillary action wicks groundwater through connected tiny pores"
+      ],
+      "answer": 3,
+      "explanation": "Tiny connected pores act like wicks, pulling moisture upward from wet soil whenever damp-proof barriers fail or get bridged."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you learned how to distinguish stainless steel, mild steel, and aluminium using visual and magnet clues, and why abrasive discs used on mild steel must be kept separate from stainless steel. Understanding those differences becomes even more critical in fabrication shops where metals sit side by side. Now you will explore cross-contamination, aluminium oxide care, and thermal behaviour differences.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A brand-new stainless steel kitchen counter or balcony handrail can bloom with ugly brown rust spots within a week of reaching a wet courtyard—even though the stainless steel itself never failed. In most cases, invisible carbon-steel dust, a shared wire brush, or a contaminated workbench embedded tiny ordinary iron particles into the surface. Keeping stainless and aluminium clean requires disciplined separation from mild steel.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why carbon-steel dust, brushes, and discs rust-stain stainless steel",
+      "body": "Stainless steel stays bright because chromium forms a razor-thin, invisible passive oxide film across the surface whenever clean metal meets oxygen. When a disc, wire wheel, file, saw blade, or grinding shower previously used on ordinary mild steel touches stainless steel, microscopic specks of carbon steel smear or burn straight into that protective film.\n\nOnce rain, sea breeze, or wash water lands on the piece, those embedded iron specks rust immediately, leaving orange-brown streaks and stains called free-iron cross-contamination. Even clamping stainless tubing onto a dusty mild steel welding table or resting it beneath overhead cutting sparks transfers iron dust. Responsible shops mark stainless-only abrasive discs, stainless-bristle wire brushes, and files clearly—storing them in closed bins—and cover workbenches with timber, rubber mats, or clean cardboard whenever handling stainless stock."
+    },
+    {
+      "type": "text",
+      "heading": "Aluminium oxide skin removal, dedicated tools, and clean storage",
+      "body": "Aluminium naturally grows a tough, dull grey oxide skin instantly in air. That skin helps resist outdoor weather, yet it melts at a vastly higher temperature than the soft silvery aluminium underneath and traps moisture and oil inside tiny microscopic pores. Before specialist joining or structural bonding, fabricators wipe grease clean with an approved degreaser and lightly brush the contact zone with a dedicated, unused stainless-bristle brush reserved strictly for aluminium—removing oxide without embedding mild steel dust or heavy grit.\n\nNever share steel abrasive wheels or greasy rags between steel and aluminium: soft aluminium smears and clogs ordinary resin wheels rapidly, creating heat and shatter risks, while embedded steel dust causes corrosion cells in damp air. Store aluminium sheets and extrusions vertically or interleaved with clean dry paper inside a dry shelter—stacking wet bare sheets flat together traps stagnant moisture that leaves chalky white water stains called wet-storage staining."
+    },
+    {
+      "type": "text",
+      "heading": "Thermal expansion, distortion, and specialist welding differences",
+      "body": "Mild steel conducts heat moderately well and moves moderately when warmed. Stainless steel holds intense heat tightly in one narrow strip while expanding noticeably more than mild steel—so heated sections twist, bow, and warp severely unless carefully sequenced and clamped by experienced fabricators.\n\nAluminium conducts heat away rapidly and expands even more sharply than stainless steel, yet shows little red-orange warning glow before collapsing suddenly from solid straight to liquid. Because aluminium requires specialised processes (often alternating-current TIG), strict oxide control, and dedicated shielding gases—and stainless demands controlled heat input plus post-work chemical cleaning (passivation) performed by trained pros—never assume an ordinary mild-steel job shop or hobby stick welder can fabricate either metal safely without proven alloy-specific procedures and dedicated clean bays."
+    },
+    {
+      "type": "warning",
+      "body": "Do not cut, grind, or weld aluminium or stainless steel with discs contaminated by mild steel, and never mix abrasive wheels rated for steel with soft clogging metals unless explicitly approved by the disc maker. Chromium-bearing stainless dust and fumes, as well as chemical pickling pastes used after fabrication, are hazardous—leave them strictly to trained, properly ventilated specialists."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three-bay tool separation for clean alloy handling",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "mild", "label": "Mild steel bay (carbon)", "kind": "source" },
+          { "id": "ss", "label": "Stainless bay (dedicated)", "kind": "control" },
+          { "id": "alu", "label": "Aluminium bay (dry clean)", "kind": "part" },
+          { "id": "prot", "label": "Clean bench & closed bins", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "mild", "to": "prot", "kind": "mechanical" },
+          { "from": "ss", "to": "prot", "kind": "mechanical" },
+          { "from": "alu", "to": "prot", "kind": "mechanical" }
+        ],
+        "notes": {
+          "mild": "Keep sparks and dust screened away.",
+          "ss": "Use stainless-only discs and brushes.",
+          "alu": "Store dry with interleaved paper sheets.",
+          "prot": "Line steel benches with clean timber or mats."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep clearly separated closed bins for stainless-only and aluminium-only brushes and files.",
+        "Cover bare mild-steel tables with clean dry wood or mats before resting stainless or aluminium.",
+        "Store aluminium sheets dry and separated so trapped moisture cannot form chalky stains."
+      ],
+      "bad": [
+        "Brushing freshly cleaned stainless steel with a worn steel wire brush used on rusty gates.",
+        "Leaving stainless handrails parked beside overhead cutting sparks blowing off mild steel.",
+        "Stacking damp bare aluminium sheets tightly flat together outdoors under plastic sheeting."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Cross-contamination",
+          "original": "Free-iron cross-contamination",
+          "meaning": "Tiny mild-steel particles embedded on stainless steel or aluminium that rust-stain the surface in damp air."
+        },
+        {
+          "term": "Passive film",
+          "original": "Chromium oxide passive layer",
+          "meaning": "The invisible self-healing protective layer that keeps clean stainless steel bright against corrosion."
+        },
+        {
+          "term": "Oxide skin",
+          "original": "Aluminium oxide layer",
+          "meaning": "The dull tough layer forming instantly on aluminium in air, melting far hotter than the metal below."
+        },
+        {
+          "term": "Wet-storage stain",
+          "original": "Water-stain / Poultice corrosion",
+          "meaning": "Chalky white blotches forming when moisture stays trapped between tightly stacked bare aluminium sheets."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Rust-streaked stainless rail next to a clean one",
+      "picture": {
+        "brief": "Close daylight comparison of two brushed stainless steel tube sections resting on a dry clean timber table: left spotless uniform silver finish, right speckled with faint orange-brown pinpoint rust streaks after contact with ordinary iron dust.",
+        "alt": "Clean brushed stainless steel tube beside one marked by orange cross-contamination stains."
+      },
+      "caption": "Brown specks on new stainless usually come from transferred carbon-steel dust, not defective alloy."
+    },
+    {
+      "type": "image",
+      "heading": "Separated clean storage bins for dedicated brushes",
+      "picture": {
+        "brief": "Medium straight-on shop shelf photo in natural daylight showing three separate plain closed clear lidded storage bins resting neatly side by side, holding distinct dry hand wire brushes and unused clean files kept strictly apart on a dry wooden shelf.",
+        "alt": "Three separate lidded bins keeping dedicated hand brushes and files isolated."
+      },
+      "caption": "Dedicated closed bins keep iron dust off brushes and abrasives reserved for stainless and aluminium."
+    }
+  ],
+  "keyPoints": [
+    "Mild-steel dust, shared wire brushes, and grinding sparks embed free iron into stainless steel, causing brown rust streaks.",
+    "Aluminium forms a tough high-melting oxide skin and requires dry, separated storage plus dedicated clean brushes.",
+    "Both alloys expand and distort much more sharply than mild steel, and aluminium collapses without glowing bright red first.",
+    "Always separate benches, bins, and consumables—and verify that a fabricator uses dedicated procedures for stainless or aluminium."
+  ],
+  "exercise": {
+    "title": "Alloy separation checklist for a shared workshop (paper only)",
+    "steps": [
+      "Sketch a simple rectangular room plan on paper marking three separate zones: mild steel zone, stainless steel zone, and aluminium storage rack.",
+      "Add arrows showing where overhead spark curtains or distance barriers stop carbon-steel dust blowing onto clean alloy surfaces.",
+      "Write a four-item checklist listing dedicated tools that must never cross zones (wire brushes, abrasive discs, files, and work-table liners).",
+      "Note two visible heat-behaviour differences explaining why stainless and aluminium demand specialist fabrication procedures."
+    ],
+    "doneWhen": "Your sketch isolates all three metals clearly and documents dedicated tool and heat-behaviour rules.",
+    "safety": [
+      "Keep this strictly a paper layout task without touching rotating discs, stainless dust, or pickling chemicals.",
+      "Never reuse steel-clogged grinding wheels on soft aluminium, as clogging can overheat and shatter wheels.",
+      "Leave stainless chemical passivation pastes and fume-producing alloy work to trained professionals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A newly fitted brushed stainless steel handrail develops orange rust specks outdoors after two weeks. What is a common workshop cause?",
+      "options": [
+        "The rail was polished too finely, so its passive film became too thin",
+        "Stainless always rusts lightly outdoors until it builds up its own film",
+        "It was stored beside aluminium, whose oxide stains stainless steel brown",
+        "Carbon-steel dust from shared discs or sparks embedded iron on the rail"
+      ],
+      "answer": 3,
+      "explanation": "Embedded mild-steel specks break the passive surface and rust rapidly in damp air, leaving brown streaks."
+    },
+    {
+      "id": "q2",
+      "question": "Why should bare aluminium sheets never be stacked tightly flat together while still slightly damp?",
+      "options": [
+        "The sheets rust together along their edges and have to be cut apart",
+        "Trapped stagnant water forms chalky white wet-storage stains between sheets",
+        "The water slowly softens the metal so that the lower sheets start to bend",
+        "The water stops the oxide skin from forming, so the sheets stay unprotected"
+      ],
+      "answer": 1,
+      "explanation": "Water trapped between stacked bare sheets blocks air circulation and creates unsightly chalky corrosion blotches."
+    },
+    {
+      "id": "q3",
+      "question": "How does heated aluminium warn a fabricator differently from mild steel right before it melts through?",
+      "options": [
+        "It shows little red warning glow before suddenly collapsing to liquid",
+        "It glows dull red much earlier than steel, so there is time to react",
+        "It turns straw yellow and then blue, just as heated mild steel does",
+        "It sags slowly for a long time, so the change in shape is the warning"
+      ],
+      "answer": 0,
+      "explanation": "Aluminium does not shift clearly through red-orange colours before melting, making temperature harder to judge visually."
+    },
+    {
+      "id": "q4",
+      "question": "What practice protects stainless steel parts sitting temporarily on a workshop's ordinary mild steel bench?",
+      "options": [
+        "Wiping the steel table with an oily rag so that its dust stays in place",
+        "Cleaning the table first with the wire brush that is kept for mild steel",
+        "Covering the table top with clean dry timber boards, rubber mats, or card",
+        "Turning the parts over every hour so that no side rests there too long"
+      ],
+      "answer": 2,
+      "explanation": "Clean non-ferrous barriers stop bare mild steel and stray dust from transferring free iron onto stainless steel."
+    },
+    {
+      "id": "q5",
+      "question": "Why does the oxide skin on aluminium matter during cleaning and specialist fabrication?",
+      "options": [
+        "It melts first and runs over the joint, which hides the metal underneath",
+        "It melts much hotter than the base metal and traps oil or dampness inside",
+        "It flakes off like rust, so knocking it off with a scraper is always enough",
+        "It protects the joint from oil, so no degreasing is needed before the work"
+      ],
+      "answer": 1,
+      "explanation": "Aluminium oxide melts far above the metal underneath and must be managed properly by trained alloy fabricators."
+    }
+  ]
+}

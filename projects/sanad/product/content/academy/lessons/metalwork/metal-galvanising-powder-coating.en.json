@@ -1,0 +1,185 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you read coating data sheets for dew-point limits and surface prep and broke down finishing costs inside a transparent project estimate. Choosing between shop-applied liquid paint, powder coating, and hot-dip galvanising affects both fabrication prep and long-term durability. Next you will compare all three finishes, confirm essential shop holes and masking, and inspect returned metalwork before assembly.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A gate built carefully out of clean bare steel can return from a coating shop distorted like a banana, sealed shut with missing drain holes, or coated over fine latch threads that no longer turn—if nobody coordinated before shipping. Knowing how hot-dip galvanising and powder coating work prevents dangerous plant accidents and frustrating assembly rework.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing wet paint, powder coating, and hot-dip galvanising",
+      "body": "Each protective finish trades off upfront cost, corrosion resistance, appearance, and site repairability. Conventional wet paint (primer plus compatible topcoat) works cleanly on large immovable pieces, suits indoor dry fixtures and low-budget outdoor jobs, and touches up easily on site with a small brush—though thin coatings chip and chalk fastest in strong sun or coastal salt.\n\nPowder coating shoots dry charged polymer powder onto clean steel (often over a zinc-rich primer for outdoor use) and cures it smoothly inside an industrial oven. It gives uniform attractive colour and crisp chip resistance for railings, furniture, and sheltered gates, yet deep scratches require careful sanding and liquid touch-up because you cannot bake a gate on site. Hot-dip galvanising immerses thoroughly cleaned steel inside molten zinc, forming a tough bonded metallic jacket inside and outside hollow tubes alike. It offers outstanding long outdoor and coastal life with self-protecting zinc edges, though the finished surface looks mottled grey, adds slight thickness to holes and corners, and requires special etch/tie-coat primers if painted over later."
+    },
+    {
+      "type": "text",
+      "heading": "Confirming drainage, venting holes, masking, and lifting points beforehand",
+      "body": "Never ship welded hollow frames blindly to a coating plant without calling the shop first to confirm their written design guide. For hot-dip galvanising, this check is a critical life-safety rule: any closed hollow tube or sealed pocket containing trapped air, moisture, or acid residue explodes violently inside the molten zinc bath, spraying lethal liquid metal across plant workers. Every tube corner, overlapping plate, and hollow section must include approved vent and drain holes sized and placed exactly where the galvaniser specifies so air escapes safely and molten zinc drains freely.\n\nFor both powder coating and galvanising, confirm three extra items in advance: masking or plugging fine internal threads, hinge pins, bearing seats, and earth points so hard zinc or baked powder does not seize them; hanging or lifting holes balanced safely for overhead cranes and dipping racks; and removal of sticky weld spatter, oil, marker ink, and paint tags (which leave ugly bare unbonded spots behind)."
+    },
+    {
+      "type": "text",
+      "heading": "Inspecting returned coatings before hauling parts to site",
+      "body": "Always inspect finished metalwork at the coating shop yard in bright daylight before loading onto delivery trucks—never discover defects upstairs at a customer's balcony. Walk every piece checking four defects: bare un-coated misses or thin corners (especially inside tight T-joint shadows), heavy zinc or paint drips and icicles along bottom edges, heat distortion or twist (most common on thin wide sheets and lightweight frames dipped in hot zinc), and clogged bolt holes, sealed hinge pins, or damaged masked threads.\n\nRecord any defect immediately with dated photos on the delivery note before leaving the yard. Minor galvanised misses may be touched up using approved zinc-rich repair coatings specified by the shop, whereas warped structural frames or peeling powder coat must be resolved directly with the plant."
+    },
+    {
+      "type": "warning",
+      "body": "Critical explosion hazard: never deliver sealed or inadequately vented hollow metal tubes to a hot-dip galvanising plant. Confirm exact vent and drain hole sizes and positions directly with the galvanising shop beforehand. Also never grind or heat galvanised steel yourself—zinc oxide fumes cause severe metal fume fever."
+    },
+    {
+      "type": "diagram",
+      "heading": "Coordination workflow with a coating or galvanising shop",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "pick", "label": "Match finish to environment" },
+          { "id": "prep", "label": "Confirm vents, drains & mask" },
+          { "id": "coat", "label": "Plant cleaning & finishing" },
+          { "id": "insp", "label": "Daylight yard check on return" }
+        ],
+        "notes": {
+          "pick": "Wet paint, powder coat, or hot-dip galvanise.",
+          "prep": "Plant approves hole sites, threads, and lifting.",
+          "coat": "Remove ink, oil, and spatter before shipping.",
+          "insp": "Check bare spots, drips, twist, and clear holes."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirm vent holes, drain holes, thread masking, and crane hanging points with the shop first.",
+        "Clean ink, grease, silicone, and spatter off bare steel before sending frames to finish.",
+        "Inspect returned parts in daylight for misses, drips, twist, and open bolt holes before delivery."
+      ],
+      "bad": [
+        "Shipping completely sealed hollow tube gate frames to hot-dip galvanising without vent holes.",
+        "Leaving fine lock threads and hinge sockets unmasked before powder coating or zinc dipping.",
+        "Driving coated frames directly to site and skipping yard inspection until assembly stalls."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Hot-dip galvanising",
+          "original": "Hot-dip galvanising (HDG)",
+          "meaning": "Dipping cleaned steel into molten zinc to bond a tough rust-resistant metallic coat inside and out."
+        },
+        {
+          "term": "Powder coating",
+          "original": "Electrostatic powder coating",
+          "meaning": "Dry polymer powder sprayed electrically onto bare metal and baked smooth inside an industrial oven."
+        },
+        {
+          "term": "Vent and drain holes",
+          "original": "Galvanising vent/drain holes",
+          "meaning": "Shop-specified openings allowing trapped air and acid out and liquid zinc through hollow sections safely."
+        },
+        {
+          "term": "Thread masking",
+          "original": "Masking / Plugging",
+          "meaning": "Protecting hinge pins, lock seats, and bolt threads so thick cured coatings do not jam assembly."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Open galvanising vent and drain hole at a tube corner",
+      "picture": {
+        "brief": "Close daylight photo of the clean corner of a dull matte grey hot-dip galvanised square steel tube frame showing a neatly drilled round vent hole right beside the internal seam and smooth uniform zinc coating.",
+        "alt": "Clean round vent hole beside the corner seam of a galvanised steel tube."
+      },
+      "caption": "Shop-approved vent and drain holes prevent trapped air explosions and let molten zinc coat inside walls."
+    },
+    {
+      "type": "image",
+      "heading": "Inspection of smooth powder-coated gate frame before loading",
+      "picture": {
+        "brief": "Medium daylight exterior yard view of a clean satin dark grey powder-coated steel frame resting upright on wooden A-frame supports, uniform flawless edge coat with rubber-plugged clean bolt holes visible beside dry concrete.",
+        "alt": "Powder-coated steel gate frame supported on timber frames ready for inspection."
+      },
+      "caption": "Checking edge coverage, flatness, and masked threads in daylight catches issues before site assembly."
+    }
+  ],
+  "keyPoints": [
+    "Wet paint repairs easily on site; powder coating yields crisp baked colour; hot-dip galvanising delivers long-life inner and outer zinc protection.",
+    "Closed hollow steel explodes inside molten zinc baths—always confirm vent and drain holes with the galvanising shop first.",
+    "Coordinate thread masking, lifting holes, and clean bare surfaces (no ink, grease, or silicone) prior to shipping.",
+    "Inspect every returned piece in daylight for bare misses, drips, heat distortion, and blocked holes before leaving the yard."
+  ],
+  "exercise": {
+    "title": "Coating-shop dispatch and return checklist (paper only)",
+    "steps": [
+      "Draw a simple two-sided comparison sheet on paper: Left side 'Pre-Dispatch Check' (finish choice, approved vent/drain holes, thread masking, lifting points, oil/ink/spatter cleanup).",
+      "Right side 'Return Yard Check' (bare spots or misses, bottom drips or spikes, frame flatness/twist, clear bolt holes and threads).",
+      "Write one compact table row comparing wet paint, powder coating, and hot-dip galvanising on durability, site touch-up, and best environment.",
+      "Add a bold note stating why you never ship sealed hollow tubes to galvanising without plant sign-off."
+    ],
+    "doneWhen": "Both pre-dispatch and return checks are complete, all three finishes are compared accurately, and the venting safety rule stands clear.",
+    "safety": [
+      "Complete this checklist strictly on paper away from galvanising tanks, ovens, or hot steel.",
+      "Never drill, grind, or heat existing galvanised metalwork yourself—zinc fumes cause serious illness.",
+      "Confirm exact vent-hole sizes and locations with the coating plant rather than guessing on your own."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is confirming vent and drain holes on hollow steel frames a critical safety rule before hot-dip galvanising?",
+      "options": [
+        "Without holes the zinc cools too fast and leaves drips on the outside",
+        "Holes let the tube fill up with solid zinc, which makes it stronger",
+        "Trapped air or moisture inside sealed tubes can explode in molten zinc",
+        "Holes let the plant check the wall thickness before it agrees on a price"
+      ],
+      "answer": 2,
+      "explanation": "Liquid or air sealed inside hollow steel expands violently at dipping heat, throwing molten zinc outward."
+    },
+    {
+      "id": "q2",
+      "question": "Which finish protects both the outside face and the hidden inside wall of a hollow outdoor coastal steel gate?",
+      "options": [
+        "Hot-dip galvanising immersing the entire vented frame in molten zinc",
+        "Powder coating baked on in an industrial oven over a zinc-rich primer",
+        "Two coats of epoxy primer and topcoat sprayed on by a coating shop",
+        "Zinc-rich paint brushed over every weld and corner before assembly"
+      ],
+      "answer": 0,
+      "explanation": "Immersion lets molten zinc flow through approved vents to bond inside and outside walls alike."
+    },
+    {
+      "id": "q3",
+      "question": "Why should fine internal bolt threads and hinge sockets be discussed and masked with a coating shop before dispatch?",
+      "options": [
+        "Bare threads rust inside the oven and then stain the finished coating",
+        "Threads hold cleaning acid that later eats through the bolts in use",
+        "The heat of the process softens the threads so that they strip easily",
+        "Thick baked powder or zinc builds up inside threads and jams fasteners"
+      ],
+      "answer": 3,
+      "explanation": "Even normal zinc or powder thickness closes fine thread clearances, forcing difficult rework if left unmasked."
+    },
+    {
+      "id": "q4",
+      "question": "Where is the best place to inspect a powder-coated or galvanised gate for drips, bare corners, and warping?",
+      "options": [
+        "At the customer's site, once the gate is hung and can be moved freely",
+        "In bright daylight at the coating yard before loading delivery trucks",
+        "In your own workshop, after the wrapped parts have all been unloaded",
+        "On the truck during loading, by looking at the edges that face outward"
+      ],
+      "answer": 1,
+      "explanation": "Inspecting at the plant yard documents issues before transport and saves wasted lifting and site trips."
+    },
+    {
+      "id": "q5",
+      "question": "Which key drawback separates oven-baked powder coating from conventional wet liquid paint outdoors?",
+      "options": [
+        "It needs a fresh coat every year because the baked layer stays soft",
+        "It can only be used on indoor furniture since sunlight melts the powder",
+        "It chips more easily than brushed paint because the baked layer is thin",
+        "Deep chips are harder to match cleanly because sites cannot re-bake steel"
+      ],
+      "answer": 3,
+      "explanation": "While tough and uniform, baked powder cannot be re-cured on site, so chips rely on liquid touch-up paint."
+    }
+  ]
+}

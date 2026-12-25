@@ -1,0 +1,187 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you distinguished concrete, mortar, plaster, and grout and learned which building tasks cross into specialist structural or height work. Knowing where structural load paths sit protects you from disturbing parts that carry the whole building.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Every building pushes its own weight—plus furniture, people, water tanks, and roof winds—steadily downward into the ground. Understanding that continuous invisible load path helps a homeowner spot why a tiny wall notch or wet sinking patio corner matters so much. This observation-only lesson introduces slabs, footings, and why foundation engineering never belongs to guesswork.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Tracing gravity loads downward from roof to supporting soil",
+      "body": "Gravity pulls straight down continuously on every element overhead. Roof slabs, tiles, and rooftop water tanks transfer their weight into reinforced beams and horizontal floor slabs, which feed downward into vertical concrete columns or solid load-bearing masonry walls. From there, concentrated loads widen outward through thicker footings sitting deep enough to spread weight safely over undisturbed bearing soil or rock.\n\nIf any link in that continuous chain weakens—a beam notched for a pipe, a corner footing washed out by leaking garden drains, or a load-bearing wall replaced carelessly without steel support—forces immediately redistribute into neighbouring parts not sized to hold them, causing sagging floors, sticking frames, and diagonal cracking."
+    },
+    {
+      "type": "text",
+      "heading": "Telling apart ground-bearing slabs, suspended floors, and strip footings",
+      "body": "A ground-bearing slab sits directly across a compacted gravel sub-base resting on prepared earth; it is typical of simple garden patios, garages, and ground-floor rooms carrying modest everyday weight. If soft clay soil underneath shrinks or gets waterlogged, sections settle and crack independently.\n\nA suspended concrete floor spans open space above a crawl space, basement, or lower storey—resting on beams, columns, or load-bearing walls rather than straight on soil. Its underside must never be chipped or cut blindly because hidden steel reinforcement carries bending tension. Underneath long masonry walls, a wider continuous ribbon of reinforced concrete called a strip footing distributes wall weight over a broader strip of firm earth so walls do not punch downward like sharp heels in soft mud."
+    },
+    {
+      "type": "text",
+      "heading": "Why soil bearing, steel reinforcement, and foundation design need an engineer",
+      "body": "No two building plots carry identical soil beneath the grass. Rocky ground supports far greater pressure than loose fill, seasonal clay swells when soaked and shrinks in summer heat, and high groundwater weakens slopes quickly. Choosing footing width, excavation depth, concrete grade, and reinforcement steel size and spacing requires soil investigation and structural engineering calculations—never rules of thumb copied from another house down the street.\n\nFor homeowners, responsible care means protecting what the engineer already built: keep roof downpipes and garden slopes shedding rainwater away from foundation edges, avoid planting thirsty tree roots hard against walls, and report widening cracks, tilting garden walls, or sinking slabs immediately."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: never dig beside existing building footings, chip into reinforced floor slabs or columns, or assume a wall is non-load-bearing simply because it sounds hollow or looks thin. Structural design, underpinning, and excavation work belong strictly to licensed structural engineers and permitted contractors."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Direct roof downpipes and garden paving slope safely away from outer building walls.",
+        "Keep heavy planters and decorative water tanks off unverified overhangs or suspended slabs.",
+        "Log widening ground cracks, sinking paving, or tilted garden boundaries with dated photos.",
+        "Hire a licensed structural engineer before any new wall opening, extension, or footing change."
+      ],
+      "bad": [
+        "Excavating an unbraced narrow trench flush against an exterior wall footing to bury a pipe.",
+        "Copying footing depth and steel shapes from a neighbour's house built on different soil.",
+        "Letting leaking yard taps or broken downpipes soak soil right beside foundation walls all winter.",
+        "Assuming a concrete slab above a basement may be opened freely for a new stairwell or vent."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Continuous downward load path inside a masonry building",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "roof", "label": "Roof and water tanks", "thickness": "thin" },
+          { "id": "beams", "label": "Beams and floor slabs", "thickness": "medium" },
+          { "id": "cols", "label": "Columns and bearing walls", "thickness": "medium" },
+          { "id": "foot", "label": "Wide concrete footings", "thickness": "thick" },
+          { "id": "soil", "label": "Undisturbed firm soil or rock", "thickness": "thick" }
+        ],
+        "notes": {
+          "foot": "Footings spread concentrated wall weight wide so ground holds steady.",
+          "soil": "Waterlogged or shifting soil weakens the entire building above."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Exterior downpipe shedding rainwater away from wall footings",
+      "picture": {
+        "brief": "Daylight ground-level side view of a neat exterior rendered house wall base showing a clean gutter downpipe discharging rainwater onto a sloped paved apron leading away from the building foundation, dry tidy yard, no people.",
+        "alt": "Downpipe directing roof rainwater across sloped paving safely away from the house wall base."
+      },
+      "caption": "Keeping roof water away from soil next to foundations helps prevent swelling, erosion, and uneven settlement."
+    },
+    {
+      "type": "image",
+      "heading": "Visible concrete ground apron alongside an outer block wall",
+      "picture": {
+        "brief": "Medium daylight outdoor ground-level view of a clean flat concrete perimeter walkway sitting neatly against the painted lower plinth of a residential masonry house, crisp intact joint line between slab and wall, no people.",
+        "alt": "Concrete perimeter apron running neatly alongside the lower base of a rendered house wall."
+      },
+      "caption": "Watch the joint between perimeter paving and main walls—dropping gaps show soil settlement early."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Load path",
+          "original": "Structural load path",
+          "meaning": "The continuous chain of roof, slabs, beams, walls, columns, and footings guiding building weight safely into soil."
+        },
+        {
+          "term": "Ground-bearing slab",
+          "original": "Slab-on-grade",
+          "meaning": "A concrete floor resting directly across compacted gravel and prepared soil rather than spanning empty space."
+        },
+        {
+          "term": "Suspended floor",
+          "original": "Suspended concrete slab",
+          "meaning": "A reinforced concrete floor bridging open space between walls, beams, or columns above a basement or lower room."
+        },
+        {
+          "term": "Strip footing",
+          "original": "Strip footing",
+          "meaning": "A continuous wider concrete base sitting beneath a masonry wall to spread load evenly onto firm bearing earth."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Every load—roof, people, water tanks, and walls—travels continuously down into columns, footings, and bearing soil.",
+    "Ground-bearing slabs rest on compacted sub-base; suspended slabs span open rooms and carry hidden reinforcement steel.",
+    "Strip footings widen wall bases so heavy masonry spreads weight safely without sinking into softer soil.",
+    "Soil investigation, footing sizing, and steel design belong strictly to structural engineers; owners protect drainage around walls."
+  ],
+  "exercise": {
+    "title": "Observe exterior drainage and wall load paths safely",
+    "steps": [
+      "Walk slowly around the outside perimeter of your home on firm flat paths and sketch one simple downward path from roof edge to visible ground wall.",
+      "Observe every gutter downpipe and outdoor tap, noting whether water runs cleanly away from the wall base or puddles beside concrete edges.",
+      "Inspect the horizontal seam where outdoor patios meet the house plinth for widened dropping gaps or soil washout marks.",
+      "Record one note explaining why the plan of a basement or a neighbouring house never replaces soil checks by an engineer."
+    ],
+    "doneWhen": "You have traced a simple load path diagram and logged exterior drainage risks around your home's outer base.",
+    "safety": [
+      "Stay strictly on safe flat walkways around the building exterior without entering open pits or touching leaning masonry.",
+      "Observe seams, downpipes, and lower wall plinths visually only without disturbing soil or nearby drainage grates.",
+      "Contact a licensed structural engineer promptly if you spot sinking slabs, wide stepped wall cracks, or moving soil slopes."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the main structural purpose of widening a concrete strip footing underneath a heavy masonry wall?",
+      "options": [
+        "Keeping ground moisture from climbing up into the lowest courses",
+        "Making the wall above it stiff enough to stand without any mortar",
+        "Spreading wall weight across wider firm soil to curb sinking",
+        "Letting the footing sit on top of loose soil without any digging"
+      ],
+      "answer": 2,
+      "explanation": "A wider concrete footing lowers pressure per area on the earth underneath, reducing uneven settlement and wall cracking."
+    },
+    {
+      "id": "q2",
+      "question": "How does a suspended concrete floor differ from a ground-bearing concrete patio slab?",
+      "options": [
+        "Suspended floors rest on gravel and need no steel inside them",
+        "Suspended floors span open space on beams, walls, or columns",
+        "Suspended floors are thinner, so they can be drilled more freely",
+        "Suspended floors carry only their own weight and no furniture"
+      ],
+      "answer": 1,
+      "explanation": "Suspended slabs carry weight across empty spans using engineered beams and reinforcement, never plain earth support underneath."
+    },
+    {
+      "id": "q3",
+      "question": "Why should a homeowner direct rainwater downpipes and yard slopes away from the base of outer walls?",
+      "options": [
+        "Standing water makes the footing concrete dissolve over a few winters",
+        "Standing water presses the soil tighter, so the wall is pushed upward",
+        "Standing water softens, swells, or erodes bearing soil near footings",
+        "Standing water only stains the plinth, which then needs new paint"
+      ],
+      "answer": 2,
+      "explanation": "Persistent water next to footings changes soil strength and volume, leading to differential settlement and cracked masonry."
+    },
+    {
+      "id": "q4",
+      "question": "Why is copying a neighbour's footing layout unsuitable even for a similar small masonry extension nearby?",
+      "options": [
+        "Soil depth, clay content, moisture, and loads differ from plot to plot",
+        "A small extension needs no footing if the first house has not moved",
+        "The older house has already pressed all the soil in the area firm",
+        "Footing sizes depend only on the wall height, which may be different"
+      ],
+      "answer": 0,
+      "explanation": "Underground soil conditions and building loads vary sharply across short distances, requiring site-specific structural engineering."
+    },
+    {
+      "id": "q5",
+      "question": "What happens when one link inside a continuous structural load path—such as a bearing wall—is weakened?",
+      "options": [
+        "Nearby elements pick up extra load they were not sized to carry",
+        "The wall settles a little, then carries the same load as before",
+        "Only the floor finish cracks, while the structure stays unaffected",
+        "The load goes straight into the soil beneath and skips the footing"
+      ],
+      "answer": 0,
+      "explanation": "Forces shift immediately to adjacent walls, beams, or slabs, causing sagging, sticking frames, and diagonal cracking."
+    }
+  ]
+}

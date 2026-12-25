@@ -1,10 +1,12 @@
 import 'server-only';
 import crypto from 'node:crypto';
+import { isIP } from 'node:net';
 import { inArray, lt, sql } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import { rateLimits } from '@/db/schema';
 import { getAuthSecret, getEnv } from '@/lib/env';
 import { AppError } from '@/lib/errors';
+import { logEvent } from '@/server/log';
 
 export type RateLimitResult = {
   allowed: boolean;
@@ -17,6 +19,8 @@ export type RateLimitResult = {
 
 export type RateLimitOptions = {
   db?: Db;
+  /** Request headers, to count per visitor address (see CLIENT_IP_HEADER). */
+  headers?: Headers;
   now?: Date;
 };
 
@@ -29,6 +33,8 @@ export type AuthRateLimitConfig = {
 };
 
 export const SHARED_ADDRESS_RATE_LIMIT_KEY = 'shared';
+/** When visitors cannot be told apart they share one count, so it allows this many times more. */
+export const SHARED_ADDRESS_LIMIT_FACTOR = 20;
 
 export const AUTH_SIGN_IN_EMAIL_LIMIT = 10;
 export const AUTH_SIGN_IN_ADDRESS_LIMIT = 50;
@@ -46,10 +52,67 @@ const STALE_WINDOW_MS = 24 * 60 * 60 * 1000;
 const PRUNE_INTERVAL_MS = 10 * 60 * 1000;
 
 let lastPruneAtMs = 0;
+let warnedAboutUnknownAddress = false;
 
-export function getClientAddressKey(): string {
-  // Without a trusted proxy header configured in this release, all requests share one address key.
-  return SHARED_ADDRESS_RATE_LIMIT_KEY;
+/** The visitor's address, if CLIENT_IP_HEADER names a header we can trust. */
+export function getClientAddress(headers?: Headers): string | null {
+  const headerName = getEnv().CLIENT_IP_HEADER;
+  if (!headerName || !headers) {
+    return null;
+  }
+  // The proxy nearest to the app writes last; anything before it can be faked.
+  const last = headers.get(headerName)?.split(',').at(-1)?.trim() ?? '';
+  return isIP(last) === 0 ? null : last;
+}
+
+export function getClientAddressKey(headers?: Headers): string {
+  const address = getClientAddress(headers);
+  if (!address) {
+    return SHARED_ADDRESS_RATE_LIMIT_KEY;
+  }
+  return hashRateLimitSubject(getAddressNetwork(address));
+}
+
+/**
+ * One home or company usually has a whole IPv6 /64, so it counts as one visitor.
+ * An IPv4 address inside IPv6 (::ffff:9.9.9.9, also written ::ffff:909:909)
+ * counts as that IPv4 address.
+ */
+function getAddressNetwork(address: string): string {
+  if (isIP(address) !== 6) {
+    return address;
+  }
+  const [head = '', tail] = address.replace(/%.*$/, '').split('::');
+  const groups = parseIpv6Groups(head);
+  if (tail !== undefined) {
+    const end = parseIpv6Groups(tail);
+    while (groups.length + end.length < 8) {
+      groups.push(0);
+    }
+    groups.push(...end);
+  }
+  const [high = 0, low = 0] = groups.slice(6);
+  if (groups.slice(0, 5).every((group) => group === 0) && groups[5] === 0xffff) {
+    return [high >> 8, high & 255, low >> 8, low & 255].join('.');
+  }
+  return groups
+    .slice(0, 4)
+    .map((group) => group.toString(16))
+    .join(':');
+}
+
+/** The numbers in one half of an IPv6 address; an IPv4 ending makes two of them. */
+function parseIpv6Groups(half: string): number[] {
+  if (half === '') {
+    return [];
+  }
+  return half.split(':').flatMap((group) => {
+    if (!group.includes('.')) {
+      return [Number.parseInt(group, 16)];
+    }
+    const [a = 0, b = 0, c = 0, d = 0] = group.split('.').map(Number);
+    return [a * 256 + b, c * 256 + d];
+  });
 }
 
 export function getAuthRateLimitConfig(): AuthRateLimitConfig {
@@ -67,7 +130,7 @@ export function getAuthRateLimitConfig(): AuthRateLimitConfig {
   };
 }
 
-function hashRateLimitSubject(value: string): string {
+export function hashRateLimitSubject(value: string): string {
   return crypto
     .createHmac('sha256', getAuthSecret())
     .update(value, 'utf8')
@@ -195,7 +258,10 @@ export async function enforceRateLimit(
   windowSeconds: number,
   options: RateLimitOptions = {},
 ): Promise<RateLimitResult> {
-  const result = await rateLimit(key, limit, windowSeconds, options);
+  return assertAllowed(await rateLimit(key, limit, windowSeconds, options));
+}
+
+function assertAllowed(result: RateLimitResult): RateLimitResult {
   if (!result.allowed) {
     throw new AppError('rate_limited', 429, {
       retryAfterSeconds: result.retryAfterSeconds,
@@ -204,12 +270,51 @@ export async function enforceRateLimit(
   return result;
 }
 
+/**
+ * Counts per visitor address; pass the request's headers in options. While the
+ * address is unknown, all visitors share one count with a much higher limit, so
+ * that one person's attempts do not lock everybody else out.
+ */
+export async function addressRateLimit(
+  name: string,
+  limit: number,
+  windowSeconds: number,
+  options: RateLimitOptions,
+): Promise<RateLimitResult> {
+  const addressKey = getClientAddressKey(options.headers);
+  const env = getEnv();
+  let allowed = limit;
+  if (addressKey === SHARED_ADDRESS_RATE_LIMIT_KEY && !env.RELAX_AUTH_LIMITS) {
+    allowed = limit * SHARED_ADDRESS_LIMIT_FACTOR;
+    if (!warnedAboutUnknownAddress && env.APP_URL.startsWith('https://')) {
+      warnedAboutUnknownAddress = true;
+      logEvent('warn', 'rate_limit.address_unknown', {
+        reason: env.CLIENT_IP_HEADER
+          ? 'header_without_address'
+          : 'header_not_set',
+      });
+    }
+  }
+  return rateLimit(`${name}:${addressKey}`, allowed, windowSeconds, options);
+}
+
+export async function enforceAddressRateLimit(
+  name: string,
+  limit: number,
+  windowSeconds: number,
+  options: RateLimitOptions,
+): Promise<RateLimitResult> {
+  return assertAllowed(
+    await addressRateLimit(name, limit, windowSeconds, options),
+  );
+}
+
 export async function checkSignUpRateLimit(
   options: RateLimitOptions = {},
 ): Promise<RateLimitResult> {
   const limits = getAuthRateLimitConfig();
-  return rateLimit(
-    `auth:signup:addr:${getClientAddressKey()}`,
+  return addressRateLimit(
+    'auth:signup:addr',
     limits.signUpAddressLimit,
     limits.signUpWindowSeconds,
     options,
@@ -221,8 +326,8 @@ export async function checkSignInRateLimit(
   options: RateLimitOptions = {},
 ): Promise<RateLimitResult> {
   const limits = getAuthRateLimitConfig();
-  const addressLimit = await rateLimit(
-    `auth:signin:addr:${getClientAddressKey()}`,
+  const addressLimit = await addressRateLimit(
+    'auth:signin:addr',
     limits.signInAddressLimit,
     limits.signInWindowSeconds,
     options,
