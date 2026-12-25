@@ -347,6 +347,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 28-hardening,5,,Opus fixer,claude-opus-5-6,2026-12-25 00:26 UTC,105,~7000000,~95000,,,Claude plan,~29.90,"fix of round 4, recorded as this round",RUN.log,0,25,Claude: fixes
 28-hardening,5,,Opus reviewer,claude-opus-5-6,2026-12-25 02:11 UTC,6,~900000,~22000,,,Claude plan,~4.04,APPROVED,REVIEW.md,1,,Claude: review
 28-hardening,6,,Opus fixer,claude-opus-5-6,2026-12-25 02:18 UTC,66,~1200000,~16000,,,Claude plan,~5.12,"fix of round 5, recorded as this round",RUN.log,0,0,Claude: fixes
+28-hardening,6,,Opus reviewer,claude-opus-5-6,2026-12-25 03:23 UTC,5,~600000,~12000,,,Claude plan,~2.64,APPROVED,REVIEW.md,0,,Claude: review
 29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,~1.12,CHANGES REQUIRED,REVIEW.md,~194,,Claude: review
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),RUN.log,0.1,,OpenCode models: building
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 21:18 UTC,30,24014851,130899,23779456,0.1852,DeepSeek API,0.3704,finished; checks FAILED,RUN.log,0.1,,OpenCode models: building
