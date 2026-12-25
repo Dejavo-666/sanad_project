@@ -248,3 +248,4 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - A name in a guide must be on a screen, not only in a message file: unused texts look right in a test. Follow the guide on the running app as a new, ordinary user, not as an administrator. [28]
 - A saved safety level belongs to the text it was judged on: save a fingerprint of that text, and judge again before a guide is made when the description, product or design has changed. Test the normal order: describe, open the page, confirm the product, ask for the guide. [28]
 - A result that took time (an AI call) must be compared with the present data under the lock before it is saved; a late answer for old text must not replace a newer one. [28]
+- Judge and use the same text: read the project after its safety level was judged, or compare the fingerprint of the text that is really used. A check that only compares two judgements misses a change between reading and judging. [28]
