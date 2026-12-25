@@ -1,5 +1,5 @@
 // Pure lesson editor types and schemas shared by server services, API routes and client components.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type {
   LessonContentSource,
   LessonContentStatus,

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
+import type { RiskLevel } from '@/db/schema';
 import { getActiveGuide } from '@/modules/guides/service';
 import { getChecklist, getProgress } from '@/modules/guides/progress';
-import { getRisk } from '@/modules/safety/service';
+import { getRiskLevelNow } from '@/modules/safety/service';
 import { listEvents } from '@/modules/projects/service';
 import type { ProjectDetailView } from '@/modules/projects/types';
 import {
@@ -85,7 +86,7 @@ export async function FinishPanel({
     return null;
   }
 
-  const [progress, checklist, events, record, reminders, photoRoles, risk] =
+  const [progress, checklist, events, record, reminders, photoRoles, riskLevel] =
     await Promise.all([
       getProgress(project.id, { userId: user.id, guideId: guide.id }).catch(
         () => null,
@@ -97,7 +98,8 @@ export async function FinishPanel({
       getProjectPhotoRoles(user.id, project.id).catch(
         (): Record<string, PhotoRole> => ({}),
       ),
-      getRisk(project.id).catch(() => null),
+      // An unknown level asks for every final check.
+      getRiskLevelNow(project.id).catch((): RiskLevel => 'high'),
     ]);
 
   const finalCheck = guide.content.finalCheck;
@@ -163,7 +165,7 @@ export async function FinishPanel({
     <FinishClient
       projectId={project.id}
       locale={user.locale}
-      riskLevel={risk?.level ?? guide.riskLevel}
+      riskLevel={riskLevel ?? guide.riskLevel}
       checklistItems={checklistItems}
       tests={finalCheck.tests}
       expected={finalCheck.expected}

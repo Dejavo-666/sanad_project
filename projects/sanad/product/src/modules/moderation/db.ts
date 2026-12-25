@@ -9,7 +9,7 @@ import {
   type RiskLevel,
 } from '@/db/schema';
 import { AppError } from '@/lib/errors';
-import { getRisk } from '@/modules/safety/service';
+import { getRiskLevelNow } from '@/modules/safety/service';
 import { logEvent } from '@/server/log';
 import { getCommunityPolicyVersion } from './policy-content';
 
@@ -167,8 +167,7 @@ export async function getProjectRiskLevel(
 ): Promise<RiskLevel | null> {
   if (!projectId) return null;
   try {
-    const risk = await getRisk(projectId, { db });
-    return risk?.level ?? null;
+    return await getRiskLevelNow(projectId, { db });
   } catch (error) {
     logEvent('warn', 'moderation.project_risk_failed', {
       projectId,

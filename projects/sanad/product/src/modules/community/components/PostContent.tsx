@@ -44,6 +44,8 @@ function MediaGrid({
           <img
             src={item.thumbUrl ?? item.url}
             alt={label}
+            width={400}
+            height={400}
             className="aspect-square w-full object-cover"
             loading="lazy"
           />

@@ -77,8 +77,7 @@ async function cleanupCopies(
     await deleteUpload(userId, uploadId, { db, storage }).catch((cleanupError) => {
       logEvent('error', 'community.share_cleanup_failed', {
         uploadId,
-        message:
-          cleanupError instanceof Error ? cleanupError.message : String(cleanupError),
+        reason: cleanupError instanceof Error ? cleanupError.name : 'unknown',
       });
     });
   }

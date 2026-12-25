@@ -11,6 +11,8 @@ import {
   type Ai,
   type AiPart,
 } from '@/server/ai';
+import { isAppError } from '@/lib/errors';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import { buildSharedSystemPrompt } from '@/server/ai/prompts';
 import type { JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
@@ -22,10 +24,16 @@ import { toAiParts } from '@/modules/uploads/service';
 import { getPracticalTaskView } from './service-tasks';
 import {
   SKILLS_PRECHECK_PURPOSE,
+  SKILLS_PRECHECK_RATE_LIMIT,
+  SKILLS_PRECHECK_RATE_WINDOW_SECONDS,
   skillsPrecheckSchema,
   type SkillsPrecheck,
   type SkillsPrecheckJobPayload,
 } from './types';
+
+export function getSkillsPrecheckRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('skills-precheck', userId);
+}
 
 export type PrecheckJobOptions = {
   db?: Db;
@@ -112,6 +120,19 @@ export async function runSkillsPrecheckJob(
 
   const locale: LocaleCode = submission.locale === 'ar' ? 'ar' : 'en';
   const markingList = task.markingList[locale];
+  const { allowed } = await rateLimit(
+    getSkillsPrecheckRateLimitKey(submission.userId),
+    SKILLS_PRECHECK_RATE_LIMIT,
+    SKILLS_PRECHECK_RATE_WINDOW_SECONDS,
+    { db },
+  );
+  if (!allowed) {
+    // The pre-check only helps the reviewer, who can always decide without it.
+    logEvent('info', 'skills.precheck_rate_limited', {
+      submissionId: submission.id,
+    });
+    return { available: false, submissionId: submission.id };
+  }
   try {
     await handle.setProgress(10, 'readingEvidence');
     const fileParts = await toAiParts(
@@ -172,7 +193,7 @@ export async function runSkillsPrecheckJob(
   } catch (error) {
     logEvent('warn', 'skills.precheck_failed', {
       submissionId: submission.id,
-      reason: error instanceof Error ? error.message : String(error),
+      reason: isAppError(error) ? error.code : error instanceof Error ? error.name : 'unknown',
     });
     return { available: false, submissionId: submission.id };
   }

@@ -25,6 +25,7 @@ import {
   type Ai,
 } from '@/server/ai';
 import { logEvent } from '@/server/log';
+import { enforceReportRateLimit } from '@/server/rate-limit';
 import {
   fixMeaningSimilarity,
   isRecord,
@@ -344,6 +345,7 @@ export async function reportFix(
   }
   const options = normalizeOptions(optionsInput);
   const db = options.db ?? (await resolveDefaultDb());
+  await enforceReportRateLimit(userId, { db });
   const [existingReport] = await db
     .select({ id: reports.id })
     .from(reports)

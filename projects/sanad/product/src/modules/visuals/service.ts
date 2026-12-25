@@ -22,6 +22,7 @@ import {
   userProfiles,
   visuals,
   type LocaleCode,
+  type RiskLevel,
   type VisualKind,
   type VisualStatus,
 } from '@/db/schema';
@@ -32,6 +33,8 @@ import { parseStoredGuideContent } from '@/modules/guides/compose';
 import { guideReadyListeners } from '@/modules/guides/reuse';
 import type { GuideContent, GuideStep } from '@/modules/guides/types';
 import { consume, refundJobCharges } from '@/modules/plans/service';
+import { getRiskLevelNow } from '@/modules/safety/service';
+import { maxRiskLevel } from '@/modules/safety/types';
 import { enqueueIllustrationRow } from './plan-charges';
 import { listMeasurements } from '@/modules/identification/service';
 import type { MeasurementView } from '@/modules/identification/types';
@@ -55,6 +58,7 @@ import {
 } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import { getStorage, type Storage } from '@/server/storage';
 import {
   buildIllustrationCheckSystemPrompt,
@@ -69,6 +73,8 @@ import {
   VISUAL_CHECK_PURPOSE,
   VISUAL_ILLUSTRATE_JOB_TYPE,
   VISUAL_ILLUSTRATE_PURPOSE,
+  VISUAL_ILLUSTRATION_RATE_LIMIT,
+  VISUAL_ILLUSTRATION_RATE_WINDOW_SECONDS,
   VISUAL_KINDS,
   VISUAL_PLAN_JOB_TYPE,
   VISUAL_PLAN_PURPOSE,
@@ -930,6 +936,15 @@ export type VisualsPlanJobResult = {
   visualIds: string[];
 };
 
+/** The guide's own level, or the level of the job as it is now when that is higher. */
+async function pictureRiskLevel(
+  db: Db,
+  guideRow: Pick<typeof guides.$inferSelect, 'projectId' | 'riskLevel'>,
+): Promise<RiskLevel> {
+  const now = await getRiskLevelNow(guideRow.projectId, db);
+  return maxRiskLevel(guideRow.riskLevel, now ?? 'low');
+}
+
 export async function runVisualsPlanJob(
   payload: VisualsPlanJobPayload,
   handle: JobHandle,
@@ -1001,6 +1016,7 @@ export async function runVisualsPlanJob(
     (step) => (existingCountByStep.get(step.key) ?? 0) === 0,
   );
 
+  const riskLevel = await pictureRiskLevel(db, guideRow);
   const context = await loadPlanContext(db, handle.userId, projectRow.id);
   const existingIllustrations = existingRows.filter(
     (row) => row.kind === 'illustration',
@@ -1019,7 +1035,7 @@ export async function runVisualsPlanJob(
     const offeredPhotos = context.photos.slice(0, 4);
     const userPrompt = buildVisualsPlanUserPrompt({
       locale: guideLocale,
-      riskLevel: guideRow.riskLevel,
+      riskLevel,
       project: {
         title: projectRow.title,
         goal: projectRow.goal,
@@ -1062,7 +1078,7 @@ export async function runVisualsPlanJob(
         schema: visualsPlanResponseSchema,
         system: buildVisualsPlanSystemPrompt({
           locale: guideLocale,
-          riskLevel: guideRow.riskLevel,
+          riskLevel,
         }),
         parts,
         tier: 'main',
@@ -1196,7 +1212,7 @@ export async function runVisualsPlanJob(
           spec = parsedDiagram.data as unknown as Record<string, unknown>;
           label = label ?? step.title;
         } else if (candidate.kind === 'illustration') {
-          if (guideRow.riskLevel === 'professional_only') {
+          if (riskLevel === 'professional_only') {
             continue;
           }
           if (illustrationCount >= MAX_ILLUSTRATIONS_PER_GUIDE) {
@@ -1211,6 +1227,7 @@ export async function runVisualsPlanJob(
           }
           const alt =
             asString(item.alt) ||
+            step.visualHint.trim() ||
             asString(item.label) ||
             `${step.title} (${brief})`.slice(0, 300);
           spec = {
@@ -1694,7 +1711,7 @@ export async function runVisualsIllustrateJob(
         .limit(1);
       if (guideRow) {
         guideLocale = guideRow.locale;
-        guideRiskLevel = guideRow.riskLevel;
+        guideRiskLevel = await pictureRiskLevel(db, guideRow);
         if (row.stepKey) {
           const content = parseStoredGuideContent(guideRow.content);
           stepTitle = content.steps.find((step) => step.key === row.stepKey)?.title;
@@ -1763,7 +1780,7 @@ export async function runVisualsIllustrateJob(
     if (!step) {
       throw new AppError('not_found', 404);
     }
-    if (guideRow.riskLevel === 'professional_only') {
+    if ((await pictureRiskLevel(db, guideRow)) === 'professional_only') {
       throw new AppError('bad_request', 400, {
         detail: 'illustration_not_allowed',
       });
@@ -1812,7 +1829,7 @@ export async function runVisualsIllustrateJob(
           spec: {
             brief:
               step.visualHint || step.goal || step.title,
-            alt: step.title,
+            alt: step.visualHint || step.goal || step.title,
             locale,
           },
           label: step.title,
@@ -1928,7 +1945,11 @@ async function ensureStepIllustration(
     step.visualHint.trim() ||
     step.goal.trim() ||
     step.title.trim();
-  const alt = input.alt?.trim() || step.title;
+  const alt =
+    input.alt?.trim() ||
+    step.visualHint.trim() ||
+    step.goal.trim() ||
+    step.title.trim();
   if (existing) {
     if (existing.status === 'ready' && existing.uploadId) {
       return existing;
@@ -1997,6 +2018,10 @@ async function ensureStepIllustration(
     throw new AppError('internal', 500);
   }
   return inserted;
+}
+
+export function getVisualIllustrationRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('visuals-illustrations', userId);
 }
 
 export async function requestIllustration(
@@ -2144,7 +2169,7 @@ export async function requestIllustration(
   if (!guideRow) {
     throw new AppError('not_found', 404);
   }
-  if (guideRow.riskLevel === 'professional_only') {
+  if ((await pictureRiskLevel(db, guideRow)) === 'professional_only') {
     throw new AppError('bad_request', 400, {
       detail: 'illustration_not_allowed',
     });
@@ -2212,6 +2237,20 @@ export async function requestIllustration(
       projectRow.id,
       guideRow.id,
       step.key,
+    );
+    if (existingBefore && existingBefore.status === 'ready' && existingBefore.uploadId) {
+      return {
+        visualId: existingBefore.id,
+        jobId: null,
+        status: 'ready',
+        visual: toVisualView(existingBefore),
+      };
+    }
+    await enforceRateLimit(
+      getVisualIllustrationRateLimitKey(ownerId),
+      VISUAL_ILLUSTRATION_RATE_LIMIT,
+      VISUAL_ILLUSTRATION_RATE_WINDOW_SECONDS,
+      { db, now },
     );
     const row = await ensureStepIllustration(
       db,
@@ -2385,6 +2424,12 @@ export async function requestVisualsPlan(
     throw new AppError('not_found', 404);
   }
   assertAiAvailable(options);
+  await enforceRateLimit(
+    getVisualIllustrationRateLimitKey(userId),
+    VISUAL_ILLUSTRATION_RATE_LIMIT,
+    VISUAL_ILLUSTRATION_RATE_WINDOW_SECONDS,
+    { db, now: options.now },
+  );
   mergeVisualsJobDeps(options);
   registerVisualJobs();
   const payload: VisualsPlanJobPayload = {
@@ -2445,6 +2490,12 @@ export async function enqueueToolPictureJob(
   const db = options.db ?? (await getDb());
   await requireOwnedProject(db, userId, projectId);
   assertAiAvailable(options);
+  await enforceRateLimit(
+    getVisualIllustrationRateLimitKey(userId),
+    VISUAL_ILLUSTRATION_RATE_LIMIT,
+    VISUAL_ILLUSTRATION_RATE_WINDOW_SECONDS,
+    { db, now: options.now },
+  );
   const toolKey = input.toolKey.trim();
   const toolName = input.toolName.trim();
   if (!toolKey || !toolName) {

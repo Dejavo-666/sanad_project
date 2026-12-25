@@ -132,9 +132,9 @@ export function AdminUsersClient({
               <li key={row.id}>
                 <Card padding="lg" className="flex flex-col gap-4" data-testid={`admin-user-${row.id}`}>
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="flex flex-col gap-0.5">
-                      <bdi className="text-base font-semibold text-ink">{row.name}</bdi>
-                      <span dir="ltr" className="text-sm text-muted">{row.email}</span>
+                    <div className="flex min-w-0 flex-col gap-0.5">
+                      <bdi className="break-words text-base font-semibold text-ink">{row.name}</bdi>
+                      <span dir="ltr" className="break-words text-sm text-muted">{row.email}</span>
                       <span className="text-sm text-muted">
                         {t('users.joined', { date: formatDate(row.joinedAt, locale) })}
                       </span>

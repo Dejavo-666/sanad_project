@@ -16,6 +16,7 @@ import {
   type CommunityProfileDto,
   type ProfileRelation,
 } from './types';
+import { getCommunityPolicyVersion } from '@/modules/moderation/service';
 
 export type ProfileServiceOptions = { db?: Db };
 
@@ -218,6 +219,31 @@ export async function updateProfile(
 }
 
 export const saveProfile = updateProfile;
+
+export type CommunitySetupState = {
+  profileRequired: boolean;
+  rulesRequired: boolean;
+};
+
+export async function getCommunitySetupState(
+  userId: string,
+  opts: ProfileServiceOptions = {},
+): Promise<CommunitySetupState> {
+  const db = await resolveCommunityDb(opts.db);
+  const [row] = await db
+    .select({
+      rulesAcceptedAt: communityProfiles.rulesAcceptedAt,
+      rulesVersion: communityProfiles.rulesVersion,
+    })
+    .from(communityProfiles)
+    .where(eq(communityProfiles.userId, userId))
+    .limit(1);
+  if (!row) return { profileRequired: true, rulesRequired: true };
+  const accepted =
+    Boolean(row.rulesAcceptedAt) &&
+    row.rulesVersion === getCommunityPolicyVersion();
+  return { profileRequired: false, rulesRequired: !accepted };
+}
 
 export async function getOwnProfile(
   userId: string,

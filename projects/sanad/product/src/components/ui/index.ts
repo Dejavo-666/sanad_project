@@ -77,5 +77,6 @@ export {
   type ToastProps,
   type ToastTone,
 } from './toast';
+export { DocumentTitle } from './document-title';
 export { TrustBadge, type TrustBadgeProps } from './trust-badge';
 export { Textarea, type TextareaProps } from './textarea';

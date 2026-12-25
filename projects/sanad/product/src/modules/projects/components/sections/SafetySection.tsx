@@ -3,7 +3,9 @@ import { getLocale } from 'next-intl/server';
 import type { LocaleCode } from '@/db/schema';
 import { routing } from '@/i18n/routing';
 import { SafetyPanel } from '@/modules/safety/components/SafetyPanel';
+import { SafetyCheckAgain } from '@/modules/safety/components/SafetyCheckAgain';
 import { getSafetyChecklist } from '@/modules/safety/service';
+import { isAppError } from '@/lib/errors';
 import { getSessionUser } from '@/server/auth';
 import type { ProjectDetailView } from '../../types';
 import { ensureRiskAssessment } from './risk';
@@ -23,7 +25,16 @@ export async function SafetySection({ project }: SafetySectionProps) {
     ? (rawLocale as LocaleCode)
     : routing.defaultLocale;
 
-  const assessment = await ensureRiskAssessment(project);
+  let assessment;
+  try {
+    assessment = await ensureRiskAssessment(project);
+  } catch (error) {
+    // The job changed every time it was checked: nothing is shown as its level.
+    if (isAppError(error) && error.code === 'conflict') {
+      return <SafetyCheckAgain />;
+    }
+    throw error;
+  }
   const checklist = await getSafetyChecklist(project.id);
 
   return (

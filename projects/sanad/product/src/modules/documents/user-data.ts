@@ -1,5 +1,6 @@
 import 'server-only';
 import { registerUserData } from '@/modules/accounts/export-registry';
+import { getDocumentSearchRateLimitKey } from './search';
 import { deleteUserDocumentFiles, exportUserDocuments } from './service';
 
 import { getManualSearchRateLimitKey } from '@/modules/manual-search/service';
@@ -10,6 +11,9 @@ registerUserData({
   export: (userId, db) => exportUserDocuments(userId, { db }),
   deleteFiles: async (userId, db) => {
     await deleteUserDocumentFiles(userId, { db });
-    await deleteRateLimitKeys([getManualSearchRateLimitKey(userId)], db);
+    await deleteRateLimitKeys(
+      [getManualSearchRateLimitKey(userId), getDocumentSearchRateLimitKey(userId)],
+      db,
+    );
   },
 });

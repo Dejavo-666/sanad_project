@@ -7,7 +7,7 @@ import {
   type AssistantSafetyItem,
 } from '@/modules/assistant/components/AssistantPanel';
 import { getChecklist } from '@/modules/guides/progress';
-import { getRisk } from '@/modules/safety/service';
+import { ensureRiskAssessment } from '@/modules/projects/components/sections/risk';
 import { aiStatus } from '@/server/ai';
 import { getSessionUser } from '@/server/auth';
 import type { GuideView } from '../../types';
@@ -36,10 +36,11 @@ export async function StepAssistant({
     return null;
   }
 
-  const [conversation, facts, risk, checklist] = await Promise.all([
+  // First the level, then the boxes: a new assessment writes the boxes again.
+  const risk = await ensureRiskAssessment(project).catch(() => null);
+  const [conversation, facts, checklist] = await Promise.all([
     getProjectConversation(user.id, project.id).catch(() => null),
     listFacts(project.id).catch(() => []),
-    getRisk(project.id).catch(() => null),
     getChecklist(project.id, { userId: user.id }).catch(() => []),
   ]);
   if (!conversation) {

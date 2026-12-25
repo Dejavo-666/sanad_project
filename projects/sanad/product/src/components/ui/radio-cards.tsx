@@ -117,7 +117,7 @@ export function RadioCards({
                       {option.icon}
                     </span>
                   ) : null}
-                  <span className="text-base font-medium leading-snug text-ink">
+                  <span className="min-w-0 break-words text-base font-medium leading-snug text-ink">
                     {option.label}
                   </span>
                   {option.badge ? <span>{option.badge}</span> : null}

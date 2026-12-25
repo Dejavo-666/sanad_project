@@ -5,6 +5,7 @@ import { auditLog, practicalSubmissions } from '@/db/schema';
 import { registerUserData } from '@/modules/accounts/export-registry';
 import { deleteRateLimitKeys } from '@/server/rate-limit';
 import { exportUserSkillData } from './service-export';
+import { getSkillsPrecheckRateLimitKey } from './service-precheck';
 import { getSkillsSubmitRateLimitKey } from './service-submissions';
 import {
   resolveSkillsDb,
@@ -16,7 +17,13 @@ async function deleteUserSkillFiles(
   dbOverride?: DbOrSkillsOptions,
 ): Promise<void> {
   const db = dbOverride ? await resolveSkillsDb(dbOverride) : await getDb();
-  await deleteRateLimitKeys([getSkillsSubmitRateLimitKey(userId)], db);
+  await deleteRateLimitKeys(
+    [
+      getSkillsSubmitRateLimitKey(userId),
+      getSkillsPrecheckRateLimitKey(userId),
+    ],
+    db,
+  );
   const submissionRows = await db
     .select({ id: practicalSubmissions.id })
     .from(practicalSubmissions)

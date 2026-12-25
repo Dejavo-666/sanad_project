@@ -24,6 +24,26 @@ const ERROR_MESSAGES: Record<LocaleCode, Record<ErrorCode, string>> = {
 
 export type RouteAuth = 'public' | 'user' | 'reviewer' | 'admin';
 
+export const API_ROUTE_AUTH = Symbol.for('sanad.apiRoute.auth');
+
+export function getRouteAuth(
+  handler: unknown,
+): RouteAuth | undefined {
+  if (typeof handler !== 'function' && typeof handler !== 'object') {
+    return undefined;
+  }
+  if (handler === null) {
+    return undefined;
+  }
+  const value = (handler as Record<symbol, unknown>)[API_ROUTE_AUTH];
+  return value === 'public' ||
+    value === 'user' ||
+    value === 'reviewer' ||
+    value === 'admin'
+    ? value
+    : undefined;
+}
+
 export type SessionUserForAuth<A extends RouteAuth> = A extends 'public'
   ? SessionUser | null
   : SessionUser;
@@ -211,7 +231,10 @@ function buildErrorResponse(
     details !== undefined
       ? { error: { code, message, details } }
       : { error: { code, message } };
-  return NextResponse.json(body, { status });
+  return NextResponse.json(body, {
+    status,
+    headers: { 'Cache-Control': 'private, no-store' },
+  });
 }
 
 export function apiRoute<
@@ -222,7 +245,7 @@ export function apiRoute<
   opts: ApiRouteOptions<A, B, Q>,
   handler: (ctx: ApiRouteContext<A, B, Q>) => Promise<unknown | Response>,
 ): (req: Request, context?: NextRouteParamsContext) => Promise<Response> {
-  return async function routeHandler(
+  const routeHandler = async function routeHandler(
     req: Request,
     context?: NextRouteParamsContext,
   ): Promise<Response> {
@@ -283,10 +306,21 @@ export function apiRoute<
       });
 
       if (result instanceof Response) {
-        return result;
+        if (result.headers.has('Cache-Control')) {
+          return result;
+        }
+        const headers = new Headers(result.headers);
+        headers.set('Cache-Control', 'private, no-store');
+        return new Response(result.body, {
+          status: result.status,
+          statusText: result.statusText,
+          headers,
+        });
       }
 
-      return NextResponse.json(result);
+      return NextResponse.json(result, {
+        headers: { 'Cache-Control': 'private, no-store' },
+      });
     } catch (error) {
       if (error instanceof ZodError) {
         const badRequest = zodErrorToAppError(error);
@@ -308,8 +342,18 @@ export function apiRoute<
       }
 
       const reference = crypto.randomUUID();
-      console.error(`[api:${reference}]`, error);
+      const errorName = error instanceof Error ? error.name : 'UnknownError';
+      console.error(`[api:${reference}]`, errorName);
       return buildErrorResponse(locale, 'internal', 500, { reference });
     }
   };
+
+  Object.defineProperty(routeHandler, API_ROUTE_AUTH, {
+    value: opts.auth,
+    enumerable: false,
+    configurable: false,
+    writable: false,
+  });
+
+  return routeHandler;
 }

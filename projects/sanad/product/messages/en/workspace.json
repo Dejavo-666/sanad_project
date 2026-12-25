@@ -33,6 +33,11 @@
   "createFailed": "We could not start your guide. Please try again.",
   "createBlocked": "Finish the required items above before making a guide.",
   "jobFailed": "The guide could not be finished. You can try again and it will continue from the finished stages.",
+  "riskRaised": {
+    "title": "This job is now judged more dangerous than when the guide was written",
+    "high": "Do not go on with this guide. Read the safety check on the project page, tick every box there, then make a new version of the guide.",
+    "professionalOnly": "Stop working from this guide: this job is now for a professional only. Read the safety check on the project page and call a professional."
+  },
   "sectionMenu": "Guide sections",
   "sectionsToggle": "Sections",
   "sections": {
@@ -143,6 +148,7 @@
     "saveNote": "Save note",
     "noteSaved": "Note saved",
     "photos": "Step photos",
+    "photoAlt": "Your photo of step {step}",
     "photosHint": "Add a photo of your progress or what you see.",
     "noPhotos": "No photos for this step yet.",
     "textSize": "Text size",

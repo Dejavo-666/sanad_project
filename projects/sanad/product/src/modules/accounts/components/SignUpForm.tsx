@@ -8,6 +8,7 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
+  DocumentTitle,
   Checkbox,
   Field,
   Input,
@@ -119,6 +120,7 @@ export function SignUpForm() {
 
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
+      <DocumentTitle parts={[t('signUp.title')]} />
       <Card padding="lg">
         <CardHeader>
           <h1 className="text-2xl font-semibold text-ink">

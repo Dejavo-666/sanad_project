@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
+import { readJobText } from '@/modules/safety/job-text';
 import type { Db } from '@/db/client';
 import * as schema from '@/db/schema';
 import { toSearchVector } from '@/db/text';
@@ -295,6 +296,8 @@ export async function seedHighRisk(
       matchedRuleIds: level === 'professional_only' ? ['gas_systems'] : ['electric_shock_water'],
       professional,
       assessedAt: now.toISOString(),
+      // Judged on the project as it is now, so the app does not judge it again.
+      basis: (await readJobText(db, projectId))?.basis,
     },
     createdAt: now,
   });

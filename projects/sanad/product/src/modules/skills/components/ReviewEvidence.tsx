@@ -62,6 +62,7 @@ export function ReviewEvidence({ uploads }: ReviewEvidenceProps) {
                   alt={upload.originalName}
                   width={upload.width ?? 400}
                   height={upload.height ?? 300}
+                  loading="lazy"
                   className="h-full w-full object-contain"
                 />
               </button>

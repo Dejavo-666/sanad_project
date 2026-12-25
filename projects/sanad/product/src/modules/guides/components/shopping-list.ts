@@ -84,7 +84,10 @@ export async function copyText(text: string): Promise<boolean> {
     }
     return fallbackCopy(text);
   } catch (error) {
-    console.warn('Clipboard write failed; trying the fallback copy.', error);
+    console.warn(
+      'Clipboard write failed; trying the fallback copy.',
+      error instanceof Error ? error.name : 'UnknownError',
+    );
     return fallbackCopy(text);
   }
 }

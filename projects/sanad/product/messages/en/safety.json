@@ -9,6 +9,11 @@
     "title": "Safety check",
     "description": "Fixed safety rules check this project. The AI cannot lower the level."
   },
+  "checkAgain": {
+    "title": "The safety check is not finished",
+    "body": "The project was changed while it was being checked. Check it again before you start work.",
+    "action": "Check again"
+  },
   "professionalOnly": {
     "short": "Do not do this yourself",
     "title": "This work needs a professional",

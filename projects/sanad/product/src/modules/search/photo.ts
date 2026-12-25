@@ -18,6 +18,7 @@ export { getSearchPhotoRateLimitKey };
 export type StartPhotoSearchOptions = {
   db?: Db;
   now?: Date;
+  locale?: 'en' | 'ar';
 };
 
 export async function startPhotoSearch(
@@ -38,7 +39,12 @@ export async function startPhotoSearch(
   const jobId = await enqueueJob(
     SEARCH_PHOTO_JOB_TYPE,
     userId,
-    { uploadId },
+    {
+      uploadId,
+      ...(options.locale === 'ar' || options.locale === 'en'
+        ? { locale: options.locale }
+        : {}),
+    },
     { db },
   );
   const hourKey = now.toISOString().slice(0, 13);

@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
+import { useRouter } from '@/i18n/navigation';
 import {
   Badge,
   Button,
@@ -241,6 +242,7 @@ export function FarmPlanner({
   activeGuide = null,
 }: FarmPlannerProps) {
   const t = useTranslations('farm');
+  const router = useRouter();
   const [form, setForm] = useState<FarmFormState>(() => initialForm());
   const [stepIndex, setStepIndex] = useState(0);
   const [unknown, setUnknown] = useState<Set<StepKey>>(new Set());
@@ -385,6 +387,8 @@ export function FarmPlanner({
       setDesign(payload.design.result);
       setVersion(payload.design.version);
       setMode('result');
+      // The plan's hazards count for the safety check further down the page.
+      router.refresh();
     } catch {
       setSubmitError(t('saveError'));
     } finally {

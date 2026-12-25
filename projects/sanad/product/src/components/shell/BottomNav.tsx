@@ -40,7 +40,7 @@ export function BottomNav({
         aria-label={t('primaryNavigation')}
         className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] print:hidden lg:hidden"
       >
-        <div className="mx-auto grid max-w-[1120px] auto-cols-fr grid-flow-col">
+        <div className="mx-auto flex max-w-[1120px]">
           {primaryItems.map((item) => {
             const isActive = item.key === resolvedActiveKey;
             return (
@@ -49,7 +49,7 @@ export function BottomNav({
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-xs font-medium transition-colors duration-150',
+                  'flex min-h-14 min-w-0 flex-auto flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[length:min(0.75rem,5.3vw)] font-medium transition-colors duration-150',
                   isActive
                     ? 'text-primary'
                     : 'text-muted hover:text-ink',
@@ -63,7 +63,7 @@ export function BottomNav({
                 >
                   {renderNavIcon(item.icon, 'h-5 w-5')}
                 </span>
-                <span className="max-w-full truncate leading-tight">
+                <span className="max-w-full break-words text-center leading-tight">
                   {t(`items.${item.key}`)}
                 </span>
               </Link>
@@ -77,7 +77,7 @@ export function BottomNav({
               aria-haspopup="dialog"
               onClick={() => setMoreOpen(true)}
               className={cn(
-                'flex min-h-14 min-w-0 cursor-pointer flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-xs font-medium transition-colors duration-150',
+                'flex min-h-14 min-w-0 flex-auto cursor-pointer flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[length:min(0.75rem,5.3vw)] font-medium transition-colors duration-150',
                 isMoreActive || moreOpen
                   ? 'text-primary'
                   : 'text-muted hover:text-ink',
@@ -105,7 +105,7 @@ export function BottomNav({
                   </span>
                 ) : null}
               </span>
-              <span className="max-w-full truncate leading-tight">
+              <span className="max-w-full break-words text-center leading-tight">
                 {t('more')}
               </span>
             </button>

@@ -10,7 +10,7 @@ import {
 } from '@/db/schema';
 import { AppError, isAppError } from '@/lib/errors';
 import type { AllowedNumber } from '@/modules/claims/scan';
-import { getRisk, assessRisk } from '@/modules/safety/service';
+import { assessRisk, ensureCurrentRisk } from '@/modules/safety/service';
 import { requestGuide } from '@/modules/guides/service';
 import {
   aiStatus,
@@ -20,12 +20,12 @@ import {
   type AiStatus,
 } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import { logEvent } from '@/server/log';
 import { calculateFarmCostSheet } from './cost';
 import {
   calculateDesign,
   designAllowedNumbers,
-  farmSafetySummaryFromRaw,
 } from './design';
 import {
   buildFarmPlanSystemPrompt,
@@ -34,6 +34,8 @@ import {
 import {
   FARM_PLAN_JOB_TYPE,
   FARM_PLAN_PURPOSE,
+  FARM_PLAN_RATE_LIMIT,
+  FARM_PLAN_RATE_WINDOW_SECONDS,
   FARM_PROJECT_TYPES,
   farmPlanJobPayloadSchema,
   farmPlanRequestSchema,
@@ -65,6 +67,7 @@ export type FarmServiceOptions = {
   ai?: Ai;
   aiStatusOverride?: AiStatus;
   skipSafetyCheck?: boolean;
+  now?: Date;
 };
 
 export type FarmReadOptions = {
@@ -241,13 +244,6 @@ function jsonSafe(value: unknown): Record<string, unknown> {
   }
 }
 
-function safetyTextForResult(rawInputs: Record<string, unknown>, result: FarmDesignResult): string {
-  if (result.ok) {
-    return result.safety.extraRiskText;
-  }
-  return farmSafetySummaryFromRaw(rawInputs).extraRiskText;
-}
-
 export async function saveFarmDesign(
   userId: string,
   projectId: string,
@@ -262,7 +258,6 @@ export async function saveFarmDesign(
   }
   const inputs = unwrapInputs(rawInputs);
   const result = calculateDesign(inputs);
-  const safetyText = safetyTextForResult(inputs, result);
   const now = new Date();
 
   const saved = await db.transaction(async (tx) => {
@@ -327,10 +322,11 @@ export async function saveFarmDesign(
   // The safety assessment may call the AI, so it runs after the design is
   // committed: never hold a transaction (on PGlite, the only connection) or a
   // row lock while waiting for the AI, and a failed assessment never loses the
-  // saved design.
+  // saved design. It reads the plan's own hazards (well, tank, grid, chemicals)
+  // from the saved design.
   if (!options.skipSafetyCheck) {
     try {
-      await assessRisk(id, null, safetyText.length > 0 ? safetyText : null, {
+      await assessRisk(id, null, null, {
         db,
         ai: options.ai,
       });
@@ -421,15 +417,7 @@ export async function startFarmGuide(
   if (!design.result.ok) {
     throw new AppError('conflict', 409, { code: 'farm_design_infeasible' });
   }
-  const existingRisk = await getRisk(projectId, db);
-  if (!existingRisk) {
-    await assessRisk(
-      projectId,
-      null,
-      design.result.safety.extraRiskText || null,
-      { db, ai: options.ai },
-    );
-  }
+  await ensureCurrentRisk(projectId, { db, ai: options.ai });
   return requestGuide(
     userId,
     projectId,
@@ -677,6 +665,10 @@ export async function runFarmPlanJob(
   return result;
 }
 
+export function getFarmPlanRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('farm-plan', userId);
+}
+
 export async function requestFarmPlan(
   userId: string,
   projectId: string,
@@ -694,6 +686,12 @@ export async function requestFarmPlan(
     throw new AppError('not_found', 404);
   }
   assertAiAvailable(options);
+  await enforceRateLimit(
+    getFarmPlanRateLimitKey(userId),
+    FARM_PLAN_RATE_LIMIT,
+    FARM_PLAN_RATE_WINDOW_SECONDS,
+    { db, now: options.now },
+  );
   setFarmJobDepsForTests({
     db: options.db,
     ai: options.ai,

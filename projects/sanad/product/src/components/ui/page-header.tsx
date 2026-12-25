@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
+import { DocumentTitle } from './document-title';
 
 export type PageHeaderProps = {
   title: string;
@@ -29,6 +30,7 @@ export function PageHeader({
         className,
       )}
     >
+      <DocumentTitle parts={[title, eyebrow]} />
       {backHref && backLabel ? (
         <div>
           <Link
@@ -64,7 +66,9 @@ export function PageHeader({
             </p>
           ) : null}
         </div>
-        {action ? <div className="shrink-0 self-start">{action}</div> : null}
+        {action ? (
+          <div className="min-w-0 max-w-full shrink-0 self-start">{action}</div>
+        ) : null}
       </div>
     </div>
   );

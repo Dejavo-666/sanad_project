@@ -348,8 +348,8 @@ export function ProfileView({ initialProfile, categories }: ProfileViewProps) {
                 <span className="text-sm font-medium text-ink">
                   {t('emailLabel')}
                 </span>
-                <div className="flex min-h-11 items-center justify-between gap-2 rounded-control border border-line bg-page px-3.5 text-sm text-muted">
-                  <Tech className="truncate">{initialProfile.email}</Tech>
+                <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-page px-3.5 py-1.5 text-sm text-muted">
+                  <Tech className="min-w-0 break-words">{initialProfile.email}</Tech>
                   <Badge tone="primary">
                     {t(`roles.${initialProfile.role}`)}
                   </Badge>
