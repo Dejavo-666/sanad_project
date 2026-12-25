@@ -4,12 +4,12 @@ What a fresh conversation needs to go on, and nothing else (limit 8,000 bytes, c
 release`). Replace what changed; move finished things to [HANDOFF-HISTORY.md](HANDOFF-HISTORY.md) (search it, do not read
 it whole). What is running, what is approved and who holds the lock: [STATUS.md](STATUS.md), "Now". Rules: `CLAUDE.md` (full text, to search: `docs/WORKFLOW-RULES.md`).
 
-Last updated: 2026-12-25 03:30 UTC by "Build Sanad hardening and user guides".
+Last updated: 2026-12-25 05:35 UTC by "Build Sanad hardening and user guides".
 
 ## Now
-- **28-hardening**, the last app task of the plan, is approved (25 Dec, 03:27 UTC). The merge script checks it combined with
+- **28-hardening**, the last app task of the plan, is approved (25 Dec, 05:32 UTC, round 7). The merge script checks it combined with
   main and merges it by itself (about an hour); STATUS.md shows it, the review queue hears of it only when it stops. The
-  browser tests have 40 minutes on GitHub (`run_e2e` in `scripts/wf.sh`); they took 19 on the reviewer's machine.
+  browser tests have 40 minutes on GitHub (`run_e2e` in `scripts/wf.sh`); they took 19 on the reviewer's machine. The first try to merge passed every test and stopped at the file-size check.
 - Main's history was cleaned on 23 Dec 2026 (one commit held a personal address). A copy from before that day must not
   be used or pushed: clone afresh. Every commit since 22 Dec 13:58 UTC has a new id.
 
@@ -21,16 +21,18 @@ Last updated: 2026-12-25 03:30 UTC by "Build Sanad hardening and user guides".
    made on the old history: review them on the branch `cloud/sanad/<task>/r1/agent` (same files, clean history; listed in
    REWRITTEN-HEADS), never on the pull request's own commits. The script merges them and closes the pull request.
 3. After all tasks: the final review (CLAUDE.md, step 10), with the open points in each task's last REVIEW.md. First:
-   - 28 (reviews of rounds 3 to 6): the guide job reads the text before it judges it, so a change to dangerous work and back
+   - 28 (reviews of rounds 3 to 7): the guide job reads the text before it judges it, so a change to dangerous work and back
      within seconds is missed (short fix written in round 5's review); Better Auth saves visitors' plain addresses
      (round 6); no **Check again** button after a failed AI check; no link to one's own public page; a real favicon.ico,
      whose absence makes "journey 1 repair" fail now and then.
    - 27: "Show again" on a hidden guide with a newer unpublished version brings the old text back.
-4. Two faults in the workflow's own scripts, worth one small conversation when the owner agrees:
+4. Three faults in the workflow's own scripts, worth one small conversation when the owner agrees:
    - Records and Costs still clash over COSTS.csv, COSTS.md and GITHUB-JOBS.csv, and main then misses a round's records
      (28, round 2; brought over by hand).
    - The scripts compare short commit ids. Git began to write eight characters instead of seven, and a fix was refused with
      "The work changed after it was handed in" (28, round 3). Compare full ids (`wf.sh`, three places).
+   - The full checks of a fix by an Opus helper do not include the file-size check (`scripts/habit-checks.mjs`), so it fails
+     only an hour later, before the merge. Name it in REVIEW-HELPERS.md and in the review request.
 
 ## Waiting for the owner
 - Which fixes from AUDIT-MERGED-TASKS.md to make (task 13's emergency links are done).
