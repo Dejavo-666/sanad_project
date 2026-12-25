@@ -57,7 +57,7 @@ export async function loadShareSource(
     getConfirmedProduct(userId, projectRow.id, { db }).catch((error) => {
       logEvent('warn', 'community.share_confirmed_product_failed', {
         projectId: projectRow.id,
-        message: error instanceof Error ? error.message : String(error),
+        reason: error instanceof Error ? error.name : 'unknown',
       });
       return null;
     }),

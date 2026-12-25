@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import * as nodeModule from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +7,7 @@ import {
 } from '../../src/modules/academy/critic';
 import type { Ai } from '../../src/server/ai/types';
 import type { Db } from '../../src/db/client';
+import { loadLocalEnv } from '../lib/env';
 
 export type CriticCliOptions = {
   field: string | null;
@@ -106,10 +106,7 @@ export async function main(
   deps: CriticMainDeps = {},
 ): Promise<CriticRunResult | null> {
   const cwd = deps.cwd ?? process.cwd();
-  const envPath = path.join(cwd, '.env');
-  if (fs.existsSync(envPath)) {
-    process.loadEnvFile(envPath);
-  }
+  loadLocalEnv(cwd);
   const options = parseCriticArgs(argv);
   installServerOnlyHook();
 

@@ -1,6 +1,6 @@
 // Pure skill profile, practical assessment and achievement types and schemas.
 // Safe to import from server and client code; this file omits 'server-only'.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type {
   AchievementKind,
   LocaleCode,
@@ -45,6 +45,8 @@ export const PUBLIC_CODE_ALPHABET_SET = new Set(
 
 export const SKILLS_PRECHECK_JOB = 'skills.precheck';
 export const SKILLS_PRECHECK_PURPOSE = 'skills.precheck';
+export const SKILLS_PRECHECK_RATE_LIMIT = 30;
+export const SKILLS_PRECHECK_RATE_WINDOW_SECONDS = 60 * 60;
 
 export const SKILLS_SUBMIT_RATE_LIMIT = 10;
 export const SKILLS_SUBMIT_WINDOW_SECONDS = 24 * 60 * 60;

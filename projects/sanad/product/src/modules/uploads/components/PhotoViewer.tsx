@@ -461,6 +461,9 @@ export function PhotoViewer({
                 data-testid="photo-viewer-image"
                 src={currentImage.src}
                 alt={currentImage.alt}
+                width={1200}
+                height={900}
+                loading="lazy"
                 draggable={false}
                 className="block max-h-[60dvh] max-w-full object-contain select-none"
               />
@@ -509,9 +512,9 @@ export function PhotoViewer({
               data-testid="photo-viewer-zoom"
               variant="secondary"
               onClick={handleResetZoom}
-              aria-label={`${t('viewer.resetZoom')} (${t('viewer.zoomPercent', { percent: String(zoomPercent) })})`}
               className="min-w-[4.5rem]"
             >
+              <span className="sr-only">{t('viewer.resetZoom')}</span>
               <RotateCcw aria-hidden="true" className="h-4 w-4 shrink-0" />
               <Tech mono>
                 {t('viewer.zoomPercent', { percent: String(zoomPercent) })}

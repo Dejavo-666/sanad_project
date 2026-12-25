@@ -10,6 +10,7 @@ import type { ProjectDetailView } from '@/modules/projects/types';
 
 const safety = vi.hoisted(() => ({
   assessRisk: vi.fn(),
+  ensureCurrentRisk: vi.fn(),
   getRisk: vi.fn(),
   getSafetyChecklist: vi.fn(),
 }));
@@ -201,34 +202,24 @@ describe('ensureRiskAssessment (shared by SafetySection and GuideSection)', () =
   beforeEach(() => {
     safety.assessRisk.mockReset();
     safety.getRisk.mockReset();
+    safety.ensureCurrentRisk.mockReset();
   });
 
-  it('returns the stored risk without assessing again', async () => {
+  // What is stored, and when a job is assessed again, is tested on the real
+  // service in tests/unit/safety/risk-follows-job.test.ts.
+  it('asks for the level of the job as it is now, and assesses nothing itself', async () => {
     const { ensureRiskAssessment } = await vi.importActual<
       typeof import('@/modules/projects/components/sections/risk')
     >('@/modules/projects/components/sections/risk');
-    safety.getRisk.mockResolvedValue({ level: 'low' });
+    safety.ensureCurrentRisk.mockResolvedValue({ level: 'high' });
 
     await expect(ensureRiskAssessment(makeProject())).resolves.toEqual({
-      level: 'low',
-    });
-    expect(safety.getRisk).toHaveBeenCalledWith('project-1');
-    expect(safety.assessRisk).not.toHaveBeenCalled();
-  });
-
-  it('assesses once when no risk is stored yet', async () => {
-    const { ensureRiskAssessment } = await vi.importActual<
-      typeof import('@/modules/projects/components/sections/risk')
-    >('@/modules/projects/components/sections/risk');
-    safety.getRisk.mockResolvedValue(null);
-    safety.assessRisk.mockResolvedValue({ level: 'high' });
-    const project = makeProject();
-
-    await expect(ensureRiskAssessment(project)).resolves.toEqual({
       level: 'high',
     });
-    expect(safety.assessRisk).toHaveBeenCalledTimes(1);
-    expect(safety.assessRisk).toHaveBeenCalledWith(project, null, null);
+    expect(safety.ensureCurrentRisk).toHaveBeenCalledTimes(1);
+    expect(safety.ensureCurrentRisk).toHaveBeenCalledWith('project-1');
+    expect(safety.getRisk).not.toHaveBeenCalled();
+    expect(safety.assessRisk).not.toHaveBeenCalled();
   });
 
   it('is what SafetySection uses too', () => {

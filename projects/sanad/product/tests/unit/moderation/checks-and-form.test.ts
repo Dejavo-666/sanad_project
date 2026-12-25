@@ -98,7 +98,7 @@ describe('the checks read the text once, in the author\'s language', () => {
 
   it('sends the post to a person when the project risk cannot be read', async () => {
     const { db } = await setup();
-    vi.spyOn(safety, 'getRisk').mockRejectedValue(new Error('storage unavailable'));
+    vi.spyOn(safety, 'getRiskLevelNow').mockRejectedValue(new Error('storage unavailable'));
     expect(await getProjectRiskLevel(db, 'project-1')).toBe('high');
     expect(await getProjectRiskLevel(db, null)).toBeNull();
   });

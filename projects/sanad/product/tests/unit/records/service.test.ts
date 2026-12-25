@@ -9,6 +9,7 @@ import {
   completeProject,
   completionListeners,
   findSimilar,
+  getRecordSummaryRateLimitKey,
   getRecord,
   hideRecord,
   listDueMaintenanceReminders,
@@ -20,6 +21,10 @@ import {
   startFromRecord,
   updateRecord,
 } from '@/modules/records/service';
+import {
+  RECORD_SUMMARY_RATE_LIMIT,
+  RECORD_SUMMARY_RATE_WINDOW_SECONDS,
+} from '@/modules/records/types';
 import {
   clearScripts,
   registerScript,
@@ -336,6 +341,45 @@ describe('records memory service', () => {
     );
     expect(completed.project.status).toBe('completed');
     expect(completed.record?.summary.finalCheck.allAnswered).toBe(true);
+  });
+
+  it('saves and edits a record over the hourly AI limit, only without the AI wording', async () => {
+    const script = installWashingMachineSummaryScript();
+    const projectId = await seedProject(db, userA, {
+      goal: 'The washing machine will not drain water and leaves a puddle on the floor.',
+      categorySlug: 'appliances',
+    });
+    await addGuide(db, projectId);
+    const windowMs = RECORD_SUMMARY_RATE_WINDOW_SECONDS * 1000;
+    const start = Math.floor(Date.now() / windowMs) * windowMs;
+    for (const windowStart of [start, start + windowMs]) {
+      await db.insert(schema.rateLimits).values({
+        key: getRecordSummaryRateLimitKey(userA),
+        windowStart: new Date(windowStart),
+        count: RECORD_SUMMARY_RATE_LIMIT,
+      });
+    }
+
+    const completed = await completeProject(
+      userA,
+      projectId,
+      { outcome: 'solved', notes: 'Cleaned the blocked drain filter.' },
+      { db },
+    );
+    expect(completed.project.status).toBe('completed');
+    const edited = await updateRecord(
+      userA,
+      projectId,
+      { notes: 'Cleaned the drain filter and the hose.' },
+      { db },
+    );
+    expect(edited.summary.notes).toBe('Cleaned the drain filter and the hose.');
+
+    await runPendingJobsForTests({ db });
+    expect(script.prompts).toEqual([]);
+    const record = await getRecord(userA, projectId, { db });
+    expect(record?.summary.notes).toBe('Cleaned the drain filter and the hose.');
+    expect(record?.summary.sentences.length).toBe(2);
   });
 
   it('finds the same fault in other words and the other language, but not unrelated, hidden, or other users records', async () => {

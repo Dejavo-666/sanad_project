@@ -141,6 +141,17 @@ describe('search suggestions', () => {
     ).toBe(true);
   });
 
+  it('uses the page locale for suggestions when it differs from the profile', async () => {
+    const englishProfile = await seedUser(db, 'en');
+    const suggestions = await suggestSearchForUser(
+      englishProfile,
+      'home appliances',
+      { db, locale: 'ar' },
+    );
+    const category = suggestions.find((item) => item.type === 'category');
+    expect(category?.title).toBe('الأجهزة المنزلية');
+  });
+
   it('keeps a field whose name matches the typed word when more than eight lessons match', async () => {
     // A crowded case built here, so it holds however many real lessons the
     // academy has: ten lessons whose titles start with the typed word sort

@@ -1,5 +1,5 @@
 // Pure moderation types and schemas usable in both browser and server.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type {
   ModerationCaseOutcome,
   ModerationCaseStatus,

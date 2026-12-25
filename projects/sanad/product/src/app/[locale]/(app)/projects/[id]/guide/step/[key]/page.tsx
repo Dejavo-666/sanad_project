@@ -18,7 +18,7 @@ import { StepWorkspace } from '@/modules/guides/components/StepWorkspace';
 import { StepAssistant } from '@/modules/guides/components/slots/StepAssistant';
 import { StepVisuals } from '@/modules/guides/components/slots/StepVisuals';
 import { getProject } from '@/modules/projects/service';
-import { getRisk } from '@/modules/safety/service';
+import { ensureRiskAssessment } from '@/modules/projects/components/sections/risk';
 import { isAppError } from '@/lib/errors';
 import { requirePageUser } from '@/server/auth';
 
@@ -97,14 +97,15 @@ export default async function GuideStepPage({
     notFound();
   }
 
-  const [progress, checklist, facts, risk] = await Promise.all([
+  // First the level, then the boxes: a new assessment writes the boxes again.
+  const risk = await ensureRiskAssessment(project);
+  const [progress, checklist, facts] = await Promise.all([
     getProgress(project.id, { userId: user.id, guideId: guide.id }),
     getChecklist(project.id, { userId: user.id }),
     listFacts(project.id),
-    getRisk(project.id),
   ]);
 
-  const safetyItems = (risk?.requirements ?? []).map((requirement) => ({
+  const safetyItems = risk.requirements.map((requirement) => ({
     itemKey: requirement.itemKey,
     label:
       pageLocale === 'ar'
@@ -127,6 +128,7 @@ export default async function GuideStepPage({
       initialProgress={progress}
       initialChecklist={checklist}
       safetyItems={safetyItems}
+      currentRiskLevel={risk.level}
       readOnly={readOnly}
       untranslatedStep={untranslatedStep}
       visualsSlot={

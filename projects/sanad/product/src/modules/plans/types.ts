@@ -1,5 +1,5 @@
 // Shared pure plan types; safe for client and server code.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 
 export const PLAN_IDS = [
   'free',

@@ -15,8 +15,11 @@ import { closeDb, getDb } from '../../src/db/client';
 import * as schema from '../../src/db/schema';
 import { resetEnvForTests } from '../../src/lib/env';
 import { briefHash } from '../../src/modules/academy/pictures';
+import { copyPreparedData } from './prepared-data';
+import { ownPort } from './own-port';
+import { waitForForm } from './helpers';
 
-const PORT = 3102;
+const PORT = ownPort(3102);
 const ORIGIN = `http://localhost:${PORT}`;
 const SLUG = 'auto-fluid-level-checks';
 const PICTURES_DIR = path.join(process.cwd(), '.e2e-pictures');
@@ -123,8 +126,11 @@ async function writePictureFixtures(): Promise<FixtureSlot[]> {
 
 function startServer(dataDir: string): ChildProcess {
   const nextBin = path.join(process.cwd(), 'node_modules', 'next', 'dist', 'bin', 'next');
-  return spawn(process.execPath, [nextBin, 'start', '-p', String(PORT)], {
-    cwd: process.cwd(),
+  return spawn(
+    process.execPath,
+    [nextBin, 'start', '-H', '127.0.0.1', '-p', String(PORT)],
+    {
+      cwd: process.cwd(),
     env: {
       ...process.env,
       DATA_DIR: dataDir,
@@ -226,6 +232,7 @@ async function seedUser(
 
 async function signIn(page: Page, email: string, password: string): Promise<void> {
   await page.goto('/en/sign-in');
+  await waitForForm(page);
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password);
   await page.locator('button[type="submit"]').click();
@@ -289,6 +296,7 @@ test('an administrator imports pictures from the lesson files', async ({ browser
   let server: ChildProcess | null = null;
   let adminContext: BrowserContext | null = null;
   try {
+    await copyPreparedData(dataDir);
     setTestEnv(dataDir);
     const hashPasswordFn = await getHashPassword();
     await seedUser(hashPasswordFn, adminEmail, 'Pictures Admin', password, 'admin');
@@ -357,6 +365,7 @@ test('a learner sees imported pictures with AI illustration and can tap to zoom'
   let adminContext: BrowserContext | null = null;
   let learnerContext: BrowserContext | null = null;
   try {
+    await copyPreparedData(dataDir);
     setTestEnv(dataDir);
     const hashPasswordFn = await getHashPassword();
     await seedUser(hashPasswordFn, adminEmail, 'Pictures Admin', password, 'admin');

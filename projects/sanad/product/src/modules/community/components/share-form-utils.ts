@@ -1,5 +1,6 @@
 import { formatModerationDate } from '@/modules/moderation/format';
 import type {
+  CommunityMediaView,
   PostSection,
   ShareChoices,
   ShareSnapshot,
@@ -94,6 +95,50 @@ export const FIELD_CHOICES = [
   key: keyof ShareChoices;
   labelKey: string;
 }>;
+
+export function selectedSharePhotos(
+  kind: 'project' | 'video' | 'tip' | 'progress',
+  projectId: string,
+  projectPhotos: Record<string, SharePhotoOption[]>,
+  choices: ShareChoices,
+): CommunityMediaView[] {
+  if (kind !== 'project' || !projectId) return [];
+  const photos = projectPhotos[projectId] ?? [];
+  const media: CommunityMediaView[] = [];
+  if (choices.beforePhotos) {
+    photos
+      .filter((photo) => photo.role === 'before')
+      .forEach((photo, position) =>
+        media.push({
+          id: photo.id,
+          role: 'before',
+          position,
+          url: photo.url,
+          thumbUrl: photo.thumbUrl,
+          mime: photo.mime,
+          width: photo.width,
+          height: photo.height,
+        }),
+      );
+  }
+  if (choices.afterPhotos) {
+    photos
+      .filter((photo) => photo.role === 'after')
+      .forEach((photo, position) =>
+        media.push({
+          id: photo.id,
+          role: 'after',
+          position,
+          url: photo.url,
+          thumbUrl: photo.thumbUrl,
+          mime: photo.mime,
+          width: photo.width,
+          height: photo.height,
+        }),
+      );
+  }
+  return media;
+}
 
 export function previewSections(snapshot: ShareSnapshot | null): PostSection[] {
   if (!snapshot) return [];

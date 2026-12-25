@@ -338,7 +338,12 @@ function toRuleMatch(rule: SafetyRule, matchedTriggers: string[]): RuleMatch {
 
 export function evaluateRules(
   input: string,
-  options: { includeRuleIds?: readonly string[] } = {},
+  options: {
+    /** Rules the AI names for this text. */
+    includeRuleIds?: readonly string[];
+    /** Rules the AI named earlier: they stay, whatever the text says now. */
+    keptRuleIds?: readonly string[];
+  } = {},
 ): SafetyRuleEvaluation {
   const normalized = normalizeSafetyText(input);
   const matches: RuleMatch[] = [];
@@ -393,6 +398,14 @@ export function evaluateRules(
     }
     matches.push(toRuleMatch(rule, []));
     seenRuleIds.add(rule.id);
+  }
+
+  for (const ruleId of options.keptRuleIds ?? []) {
+    const rule = seenRuleIds.has(ruleId) ? null : getSafetyRule(ruleId);
+    if (rule) {
+      matches.push(toRuleMatch(rule, []));
+      seenRuleIds.add(rule.id);
+    }
   }
 
   let level: RiskLevel = 'low';

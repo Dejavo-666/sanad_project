@@ -1,10 +1,12 @@
 // Pure types and schemas usable in both browser and server; intentionally omits 'server-only'.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { IdentificationStatus, LocaleCode } from '@/db/schema';
 
 export const IDENTIFICATION_JOB_TYPE = 'identification.run';
 export const IDENTIFY_READ_PURPOSE = 'identify.read';
 export const IDENTIFY_MATCH_PURPOSE = 'identify.match';
+export const IDENTIFICATION_RATE_LIMIT = 30;
+export const IDENTIFICATION_RATE_WINDOW_SECONDS = 60 * 60;
 
 export const ATTRIBUTE_KEYS = [
   'category',

@@ -28,6 +28,7 @@ import {
 } from '@/server/ai';
 import { enqueueJob, type JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import { getStorage, type Storage } from '@/server/storage';
 import {
   buildConfirmedProduct,
@@ -50,6 +51,8 @@ import {
 } from './prompts';
 import {
   IDENTIFICATION_JOB_TYPE,
+  IDENTIFICATION_RATE_LIMIT,
+  IDENTIFICATION_RATE_WINDOW_SECONDS,
   IDENTIFY_MATCH_PURPOSE,
   IDENTIFY_READ_PURPOSE,
   confirmIdentificationBodySchema,
@@ -761,6 +764,10 @@ function splitInputAndOptions(
   };
 }
 
+export function getIdentificationRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('identification', userId);
+}
+
 export async function startIdentification(
   userId: string,
   projectId: string,
@@ -770,6 +777,12 @@ export async function startIdentification(
   const db = opts.db ?? (await getDb());
   await requireOwnedProjectRow(db, userId, projectId);
   assertAiAvailable(opts);
+  await enforceRateLimit(
+    getIdentificationRateLimitKey(userId),
+    IDENTIFICATION_RATE_LIMIT,
+    IDENTIFICATION_RATE_WINDOW_SECONDS,
+    { db },
+  );
 
   const uploadIds = Array.from(
     new Set(

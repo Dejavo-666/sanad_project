@@ -4,6 +4,7 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -95,6 +96,8 @@ export function Dialog({
   className,
 }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const [contentScrolls, setContentScrolls] = useState(false);
   const openerRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -141,6 +144,23 @@ export function Dialog({
       }
     };
   }, []);
+
+  // Long content without a control of its own must be reachable by keyboard to
+  // be scrolled. Short content is no stop on the Tab key's way.
+  useEffect(() => {
+    const content = contentRef.current;
+    if (!open || !content || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+    const measure = () =>
+      setContentScrolls(content.scrollHeight > content.clientHeight + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(content);
+    for (const child of Array.from(content.children)) {
+      observer.observe(child);
+    }
+    return () => observer.disconnect();
+  }, [open, children]);
 
   const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
     if (closeOnBackdropClick && event.target === dialogRef.current) {
@@ -192,7 +212,15 @@ export function Dialog({
           </IconButton>
         </div>
 
-        <div className="overflow-y-auto px-5 py-4">{children}</div>
+        <div
+          ref={contentRef}
+          {...(contentScrolls
+            ? { tabIndex: 0, role: 'group', 'aria-labelledby': titleId }
+            : {})}
+          className="overflow-y-auto px-5 py-4"
+        >
+          {children}
+        </div>
 
         {footer ? (
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-line bg-page px-5 py-3">

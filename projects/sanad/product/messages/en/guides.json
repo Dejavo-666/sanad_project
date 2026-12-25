@@ -73,6 +73,7 @@
     "descriptionRequired": "Describe the work in more detail before making a guide.",
     "riskAssessmentRequired": "Run the safety check before making a guide.",
     "safetyConfirmationRequired": "Confirm every safety item before making a guide.",
+    "safetyLevelChanged": "The project was changed and its safety level is higher now. Read the safety check, tick every box it asks for, then make the guide again.",
     "generationFailed": "The guide could not be finished at the {stage} stage. You can start it again and it will continue from the finished stages.",
     "notAvailable": "The AI assistant is not available right now, so a guide cannot be generated."
   }

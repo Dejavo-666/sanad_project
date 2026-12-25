@@ -58,6 +58,12 @@ export function SafetyPanel({
   const [checklist, setChecklist] = useState<SafetyChecklistState[]>(
     initialChecklist,
   );
+  // A new assessment (the job changed) comes with its own boxes.
+  const [assessedAt, setAssessedAt] = useState(assessment.assessedAt);
+  if (assessedAt !== assessment.assessedAt) {
+    setAssessedAt(assessment.assessedAt);
+    setChecklist(initialChecklist);
+  }
   const [pendingKey, setPendingKey] = useState<string | null>(null);
   const [saveError, setSaveError] = useState(false);
 

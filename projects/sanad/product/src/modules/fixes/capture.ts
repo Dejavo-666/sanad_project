@@ -32,6 +32,8 @@ import {
   listMeasurements,
 } from '@/modules/identification/service';
 import { scanClaims, maskClaims } from '@/modules/claims/scan';
+import { getRiskLevelNow } from '@/modules/safety/service';
+import { maxRiskLevel } from '@/modules/safety/types';
 import type { MeasurementView } from '@/modules/identification/types';
 import {
   aiStatus,
@@ -1243,6 +1245,11 @@ export async function captureFixFromGuide(
   }
 
   const categorySlug = projectRow.categorySlug ?? null;
+  // Never offered to others below the level its job has by now.
+  const riskLevel = maxRiskLevel(
+    guideRow.riskLevel,
+    (await getRiskLevelNow(projectRow.id, db)) ?? 'low',
+  );
   const lockKey = `fix_library:${categorySlug ?? 'none'}:${modelKey ?? normalizeFixProductType(productType)}`;
   const now = options.now ?? new Date();
   const newId = crypto.randomUUID();
@@ -1298,7 +1305,7 @@ export async function captureFixFromGuide(
           topics,
           locale: guideRow.locale,
           content: content as unknown as Record<string, unknown>,
-          riskLevel: guideRow.riskLevel,
+          riskLevel,
           trust: 'general_ai',
           sourceUserId: projectRow.userId,
           sourceGuideId: guideRow.id,
