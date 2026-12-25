@@ -35,9 +35,9 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | Claude | workflow change | 10 | 0 | 57,501,618 | 54,788,770 | 447,851 | 40.72 | 3% |
 | OpenCode models | building | 106 | 37 | 3,048,327,921 | 3,022,899,968 | 10,263,524 | 39.02 | 3% |
 | Claude | records and merge | 1 | 0 | 18,300,000 | 14,030,000 | 85,500 | 38.68 | 3% |
+| Claude | side request | 3 | 0 | 19,895,652 | 17,170,111 | 162,208 | 22.58 | 2% |
 | OpenCode models | testing | 85 | 21 | 1,090,996,180 | 1,073,523,324 | 6,758,392 | 19.79 | 2% |
 | Claude | following a build | 2 | 0 | 9,263,521 | 8,255,004 | 25,015 | 10.23 | 1% |
-| Claude | side request | 2 | 0 | 6,876,955 | 6,087,387 | 57,583 | 7.78 | 1% |
 | Claude | wake-up | 1 | 0 | 614,182 | 612,235 | 372 | 0.14 | 0% |
 | Gemini | writing | 44 | 44 | 0 | 0 | 0 | 0.00 | 0% |
 | GitHub | checks | 51 | 0 | 0 | 0 | 0 | 0.00 | 0% |
@@ -103,7 +103,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 65-lesson-picture-slots | 9 | 39,151,158 | 328,871 | 0.46 | 11.02 | 138 | 41 | 0 | 0 | 51 | 0 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | _orchestration | 3 | 75,813,359 | 226,037 | 0.00 | 44.96 | 65 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
 | _project-chat | 8 | 78,146,028 | 201,259 | 0.00 | 49.71 | 0 | 0 | 0 | 0 | 0 | 0 | Claude plan |
-| _workflow | 10 | 55,607,000 | 398,936 | 0.00 | 40.13 | 18 | 0 | 0 | 0 | 0 | 0 | Claude plan |
+| _workflow | 11 | 68,625,697 | 503,561 | 0.00 | 54.93 | 18 | 0 | 0 | 0 | 0 | 0 | Claude plan |
 | canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 7.16 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 12.04 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 9.34 | 42 | 0 | 0 | 0 | 0 | 0 | Duet credit |
@@ -634,6 +634,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-23 18:57 UTC (logged) |  |  |  | 15089766 | 73334 |  | Claude plan | 6.84 | Lesson tester repaired and moved to the OpenCode Go plan, sets 35, 37 and 39 tested, 11 text and picture findings fixed, review pack reads every draft; the reviewer helper is included, last turn not (measured; conversation: Find why the lesson tester fails) |
 | _workflow | 0 |  | side request | claude-opus-5-6 | 2026-12-24 18:30 UTC (logged) |  |  |  | 3706957 | 37026 |  | Claude plan | 4.06 | Visitor limits fixed, reviewed and merged; password reset by email built and reviewed, waits for task 28; same limit fix in app-features; last turn not included (measured; conversation: Fix sign-up limit and password reset) |
 | _workflow | 0 |  | side request | claude-opus-5-6 | 2026-12-25 09:32 UTC (logged) |  |  |  | 3169998 | 20557 |  | Claude plan | 3.72 | the AI's suggested field shows its real certainty (pull request 28): fixed, reviewed, checked with task 28 and merged; last turn not included (measured; conversation: Fix the Unsure 1% field label) |
+| _workflow | 0 |  | side request | claude-opus-5-6 | 2026-12-25 11:50 UTC (logged) |  |  |  | 13018697 | 104625 |  | Claude plan | 14.80 | Password reset by email fitted to task 28, reviewed, fully checked and merged; last turn not included (measured; conversation: Fix sign-up limit and password reset) |
 | canada-911-note | 1 |  | Opus helper (Canada note, checks, merge) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~45 |  |  | ~1500000 | ~25000 |  | Duet credit | ~6.50 | Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub) |
 | canada-911-note | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~1 |  |  | ~150000 | ~3000 |  | Duet credit | ~0.66 | approved, 2 wording fixes |
 | codespaces-setup | 1 |  | Opus helper (setup, tests, merge) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~40 |  |  | ~2500000 | ~30000 |  | Duet credit | ~10.60 | Codespaces auto setup merged; real dev container ready in ~70 s; full checks incl. all browser tests passed |
