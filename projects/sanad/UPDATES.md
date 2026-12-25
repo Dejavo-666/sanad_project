@@ -4,6 +4,7 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **25 Dec 2026, 09:33** (Cost log): The cost log now includes the fix of the "Unsure 1%" label. **Why:** Every use of Claude is recorded there. [See the change](https://github.com/Dejavo-666/sanad_project/commit/a64b7069f7d90ea5d4a1e9bbc55508abba4e9e5e)
 - **25 Dec 2026, 05:33** (Notes, Cost log): The handover notes now say that task 28 was approved again after three long files were split, and the cost log has this conversation's use. **Why:** So the next conversation starts from the right place and the costs stay complete. [See the change](https://github.com/Dejavo-666/sanad_project/commit/f3cb423963724a9d2c62286bd8c9ca5240fc6aa1)
 - **25 Dec 2026, 03:31** (Notes, Cost log): The handoff note says that task 28 is approved, what is left for the final review and what the owner should try; the usage of the last two project chats was added to the cost log. **Why:** a fresh conversation must be able to go on from the note alone. [See the change](https://github.com/Dejavo-666/sanad_project/commit/a9b2e08e1a6b99c2fc013ae662d16981d3f417df)
 - **25 Dec 2026, 02:11** (Cost log): The measured Claude usage of two reviews and two fixes of task 28 was added to the cost log. **Why:** the owner wants every Claude use in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/33089aa8ba7faeb6d57b57c401450cd84179b21a)
