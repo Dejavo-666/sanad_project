@@ -1,11 +1,11 @@
 # sanad: status
 
-**51 of 65 tasks approved.** Updated 2026-12-25 06:26.
+**52 of 65 tasks approved.** Updated 2026-12-25 06:26.
 
 ## Now
 
-- **28-hardening**: waiting for review; round 7; Opus fixes used 5 of 3; last change 2026-12-25 05:23
-- **Approved and merged last** (UTC): 45-lessons-construction-1-2 (2026-12-24 08:00), 44-lessons-metalwork-3-4 (2026-12-24 07:05), 40-lessons-agriculture-3-4 (2026-12-23 23:38), 42-lessons-carpentry-3-4 (2026-12-23 21:40), 39-lessons-agriculture-2 (2026-12-23 20:48)
+- Nothing is running or waiting.
+- **Approved and merged last** (UTC): 28-hardening (2026-12-25 06:26), 45-lessons-construction-1-2 (2026-12-24 08:00), 44-lessons-metalwork-3-4 (2026-12-24 07:05), 40-lessons-agriculture-3-4 (2026-12-23 23:38), 42-lessons-carpentry-3-4 (2026-12-23 21:40)
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
 - **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 46-lessons-construction-3-4 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
@@ -46,7 +46,7 @@
 | [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/25-community/round-2/REPORT.md) | [round 2](tasks/25-community/round-2/REVIEW.md) | `29e441a` |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/26-moderation/round-3/REPORT.md) | [round 3](tasks/26-moderation/round-3/REVIEW.md) | `a17479d` |
 | [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/27-studio-plans/round-3/REPORT.md) | [round 3](tasks/27-studio-plans/round-3/REVIEW.md) | `6c10fd0` |
-| [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Waiting for review | opencode (opencode-go/deepseek-v4.1-flash) | 7 | [round 7](tasks/28-hardening/round-7/REPORT.md) | [round 7](tasks/28-hardening/round-7/REVIEW.md) | `f34dbae3` |
+| [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 7 | [round 7](tasks/28-hardening/round-7/REPORT.md) | [round 7](tasks/28-hardening/round-7/REVIEW.md) | `f34dbae3` |
 | [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/29-fix-library/round-2/REPORT.md) | [round 2](tasks/29-fix-library/round-2/REVIEW.md) | `8830b83` |
 | [30-lessons-automotive-1-2](tasks/30-lessons-automotive-1-2/BRIEF.md) Academy lessons: Automotive, level 1 and 2 | **Approved** | agy | 4 | [round 4](tasks/30-lessons-automotive-1-2/round-4/REPORT.md) | [round 4](tasks/30-lessons-automotive-1-2/round-4/REVIEW.md) | `5547b03` |
 | [31-lessons-automotive-3-4](tasks/31-lessons-automotive-3-4/BRIEF.md) Academy lessons: Automotive, level 3 and 4 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | - | [round 1](tasks/31-lessons-automotive-3-4/round-1/REVIEW.md) | `1ab2ab3` |
