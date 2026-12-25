@@ -4,7 +4,7 @@
 
 ## Now
 
-- **28-hardening**: overlaps main; merge fix due; round 5; Opus fixes used 3 of 3; last change 2026-12-25 02:17
+- **28-hardening**: overlaps main; merge fix due; round 5; Opus fixes used 3 of 3; last change 2026-12-25 02:17. **Waiting:** Fix due (Opus 5.5, high effort): the approved work overlaps main. Merge main into the task branch, resolve the conflicts, run the checks, and push the merge commit to cloud/sanad/28-hardening/r5/fix.
 - **Approved and merged last** (UTC): 45-lessons-construction-1-2 (2026-12-24 08:00), 44-lessons-metalwork-3-4 (2026-12-24 07:05), 40-lessons-agriculture-3-4 (2026-12-23 23:38), 42-lessons-carpentry-3-4 (2026-12-23 21:40), 39-lessons-agriculture-2 (2026-12-23 20:48)
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
