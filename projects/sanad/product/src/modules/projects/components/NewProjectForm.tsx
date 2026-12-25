@@ -381,7 +381,8 @@ export function NewProjectForm({
                   category: suggestion.suggestion.categoryName[locale],
                 })}
               </p>
-              <Confidence value={suggestion.suggestion.confidence} />
+              {/* The suggestion is 0 to 1; Confidence takes 0 to 100. */}
+              <Confidence value={suggestion.suggestion.confidence * 100} />
               <p className="text-sm text-muted">
                 {t('new.suggestionTitleLabel', {
                   title: suggestion.suggestion.title,
