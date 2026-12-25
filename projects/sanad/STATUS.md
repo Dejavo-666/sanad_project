@@ -4,7 +4,7 @@
 
 ## Now
 
-- **28-hardening**: waiting for review; round 6; Opus fixes used 4 of 3; last change 2026-12-25 03:23
+- **28-hardening**: approved 2026-12-25 03:27 UTC; the full checks run on it combined with main, then it merges by itself; round 6; Opus fixes used 4 of 3; last change 2026-12-25 03:23
 - **Approved and merged last** (UTC): 45-lessons-construction-1-2 (2026-12-24 08:00), 44-lessons-metalwork-3-4 (2026-12-24 07:05), 40-lessons-agriculture-3-4 (2026-12-23 23:38), 42-lessons-carpentry-3-4 (2026-12-23 21:40), 39-lessons-agriculture-2 (2026-12-23 20:48)
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
