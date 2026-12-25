@@ -1,10 +1,10 @@
 # sanad: status
 
-**51 of 65 tasks approved.** Updated 2026-12-24 22:34.
+**51 of 65 tasks approved.** Updated 2026-12-25 00:17.
 
 ## Now
 
-- **28-hardening**: review asked for changes; round 3; Opus fixes used 1 of 3; last change 2026-12-24 22:33. **Waiting:** Fix due (Opus 5.5, high effort, fix 2 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, th
+- **28-hardening**: review asked for changes; round 3; Opus fixes used 1 of 3; last change 2026-12-24 22:33. **Waiting:** the fix could not be recorded: ERROR: The work changed after it was handed in.
 - **Approved and merged last** (UTC): 45-lessons-construction-1-2 (2026-12-24 08:00), 44-lessons-metalwork-3-4 (2026-12-24 07:05), 40-lessons-agriculture-3-4 (2026-12-23 23:38), 42-lessons-carpentry-3-4 (2026-12-23 21:40), 39-lessons-agriculture-2 (2026-12-23 20:48)
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
