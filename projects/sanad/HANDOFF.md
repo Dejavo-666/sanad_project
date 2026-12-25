@@ -4,29 +4,38 @@ What a fresh conversation needs to go on, and nothing else (limit 8,000 bytes, c
 release`). Replace what changed; move finished things to [HANDOFF-HISTORY.md](HANDOFF-HISTORY.md) (search it, do not read
 it whole). What is running, what is approved and who holds the lock: [STATUS.md](STATUS.md), "Now". Rules: `CLAUDE.md` (full text, to search: `docs/WORKFLOW-RULES.md`).
 
-Last updated: 2026-12-23 14:20 UTC by "Build Sanad hardening and user guides".
+Last updated: 2026-12-25 03:30 UTC by "Build Sanad hardening and user guides".
 
 ## Now
-- **27-studio-plans** is approved and merged (23 Dec, 09:19 UTC). 28-hardening follows (see Next).
+- **28-hardening**, the last app task of the plan, is approved (25 Dec, 03:27 UTC). The merge script checks it combined with
+  main and merges it by itself (about an hour); STATUS.md shows it, the review queue hears of it only when it stops. The
+  browser tests have 40 minutes on GitHub (`run_e2e` in `scripts/wf.sh`); they took 19 on the reviewer's machine.
 - Main's history was cleaned on 23 Dec 2026 (one commit held a personal address). A copy from before that day must not
   be used or pushed: clone afresh. Every commit since 22 Dec 13:58 UTC has a new id.
 
 ## Next
-1. **28-hardening** is under way in "Build Sanad hardening and user guides" (since 23 Dec, 14:12 UTC). Its brief was compared
-   with 27's code (section 14); round 1 was started on GitHub at 14:14 UTC: two builders at once, then a joining builder, one tester, the full
-   checks, one Opus review (the PART-*.md files in its folder give the roles). If a builder stops at a limit, start the task
-   again after the reset: finished parts are kept. Its first split run on GitHub is also the first real one: look at it once.
-   The user guides come from Antigravity as a pull request (the owner has the prompt); 28's review takes them in, and cannot
-   approve without them. `start-sanad.cmd` needs a try on the owner's PC after 28.
+1. No app task is planned after 28. If the owner decides on new ones (the project chat asked about picture-guided home
+   fixes on 24 Dec), they need a plan, briefs and the owner's yes first.
 2. Lessons: the Antigravity agent writes them, at most 2 open pull requests; STATUS.md lists the free sets. Each finished
    set gets its own conversation for the review (REVIEW-HELPERS.md, section 2). Pull requests #17 (35) and #18 (37) were
    made on the old history: review them on the branch `cloud/sanad/<task>/r1/agent` (same files, clean history; listed in
    REWRITTEN-HEADS), never on the pull request's own commits. The script merges them and closes the pull request.
-3. After all tasks: the final review (CLAUDE.md, step 10), with the open points in each task's last REVIEW.md. First for 27: "Show again" on a hidden
-   guide with a newer unpublished version brings the old text back (all three of its reviews list open points).
+3. After all tasks: the final review (CLAUDE.md, step 10), with the open points in each task's last REVIEW.md. First:
+   - 28 (reviews of rounds 3 to 6): the guide job reads the text before it judges it, so a change to dangerous work and back
+     within seconds is missed (short fix written in round 5's review); Better Auth saves visitors' plain addresses
+     (round 6); no **Check again** button after a failed AI check; no link to one's own public page; a real favicon.ico,
+     whose absence makes "journey 1 repair" fail now and then.
+   - 27: "Show again" on a hidden guide with a newer unpublished version brings the old text back.
+4. Two faults in the workflow's own scripts, worth one small conversation when the owner agrees:
+   - Records and Costs still clash over COSTS.csv, COSTS.md and GITHUB-JOBS.csv, and main then misses a round's records
+     (28, round 2; brought over by hand).
+   - The scripts compare short commit ids. Git began to write eight characters instead of seven, and a fix was refused with
+     "The work changed after it was handed in" (28, round 3). Compare full ids (`wf.sh`, three places).
 
 ## Waiting for the owner
 - Which fixes from AUDIT-MERGED-TASKS.md to make (task 13's emergency links are done).
+- After 28 is merged, on the owner's PC: double-click `start-sanad.cmd` in a folder with a space, with and without a key, twice in
+  a row; camera and microphone; backup, change, restore; one manual search with a real key.
 - Task 20's live test needs the owner's API key.
 - False alarms of the safety word list (kettle, fuse box, cistern): leave or fix.
 - Jordan's civil defence number 199: only a site that GitHub cannot open lists it.

@@ -4,6 +4,14 @@ Everything HANDOFF.md no longer needs: what happened, and the owner's decisions 
 Search it (`grep -n "<task or word>"`), do not read it whole. HANDOFF.md holds the present; if the two differ, HANDOFF.md
 and CLAUDE.md win. New entries go right below this line.
 
+- **25 Dec 2026, 03:27 UTC: 28-hardening approved**, the first task built by two builders at once (the owner, 22 Dec 15:32
+  UTC). Started 23 Dec 14:14 UTC. The builders took 5.5 hours. The joining builder ran out of its 150 minutes five times
+  (a full check takes 25 minutes) and finished on 24 Dec at 12:50 UTC; the checks then failed on one unit test and on
+  the 40-minute limit of the browser tests. The first review fixed 26 findings (app 13, around it 9, joining 4, no
+  clashes) and took in Antigravity's guides (pull request 24). Three more reviews and two more fixes followed, because
+  reviewers proved that a job's safety level could fall or was not judged again after a confirmed product or a new
+  description, which was so before this task. Then main was merged in (sign-in limits per visitor). All 3 Opus fixes were used.
+
 - **23 Dec 2026, 09:19 UTC: 27-studio-plans approved and merged** (3 rounds, 2 of 3 Opus fixes). Its review was due from 22
   Dec 22:24 UTC and was missed for six hours: Records and Costs clashed over the cost pages (fixed in `sync_main`) and
   the notices did not reach the conversation. Four of the 7 failing browser tests were an app fault (the answer format
