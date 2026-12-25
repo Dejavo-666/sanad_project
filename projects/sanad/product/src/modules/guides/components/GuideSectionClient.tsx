@@ -15,14 +15,13 @@ import {
   TrustBadge,
 } from '@/components/ui';
 import type { LocaleCode, RiskLevel, TrustLevel } from '@/db/schema';
-import { Link, useRouter } from '@/i18n/navigation';
+import { useRouter } from '@/i18n/navigation';
 import { useJob } from '@/lib/use-job';
 import type { FactView } from '@/modules/claims/types';
 import {
   readLimitError,
   type LimitErrorInfo,
 } from '@/modules/plans/components/LimitNotice';
-import { GuideLanguageLabel } from '@/modules/regions/components/GuideLanguageLabel';
 import { maxRiskLevel } from '@/modules/safety/types';
 import { GuideRiskNotice } from './GuideRiskNotice';
 import { GuideField, GuideLocaleProvider } from './GuideText';
@@ -30,18 +29,9 @@ import {
   GuideSectionAlerts,
   type GuideSectionMissingKey,
 } from './GuideSectionAlerts';
+import { GuideVersionsList, type GuideSectionGuideItem } from './GuideVersionsList';
 
-export type { GuideSectionMissingKey };
-
-export type GuideSectionGuideItem = {
-  id: string;
-  version: number;
-  status: 'draft' | 'ready' | 'failed';
-  riskLevel: RiskLevel;
-  locale?: LocaleCode;
-  createdAt: string;
-  isActive: boolean;
-};
+export type { GuideSectionGuideItem, GuideSectionMissingKey };
 
 export type GuideSectionActiveSummary = {
   id: string;
@@ -357,44 +347,7 @@ export function GuideSectionClient({
         </Card>
       )}
 
-      {guides.length > 0 ? (
-        <details open className="rounded-card border border-line bg-card p-4">
-          <summary className="min-h-11 cursor-pointer text-sm font-semibold text-ink">
-            {t('versionsTitle')}
-          </summary>
-          <ul className="mt-2 flex flex-col gap-1.5" data-testid="guide-versions">
-            {guides.map((guide) => (
-              <li key={guide.id} className="flex flex-wrap items-center gap-2">
-                <Link
-                  href={
-                    guide.isActive
-                      ? `/projects/${projectId}/guide`
-                      : `/projects/${projectId}/guide?guideId=${encodeURIComponent(guide.id)}`
-                  }
-                  prefetch={false}
-                  className="inline-flex min-h-11 items-center rounded-control px-2 text-sm font-medium text-primary hover:bg-primary-soft"
-                  data-testid={`guide-version-link-${guide.version}`}
-                >
-                  {t('versionLabel', { version: guide.version })}
-                  <GuideLanguageLabel locale={guide.locale} />
-                </Link>
-                {guide.isActive ? (
-                  <Badge tone="primary">{t('activeVersion')}</Badge>
-                ) : (
-                  <Badge tone="neutral">{t('oldVersion')}</Badge>
-                )}
-                <span className="text-xs text-muted">
-                  {new Date(guide.createdAt).toLocaleDateString(locale, {
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric',
-                  })}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
+      <GuideVersionsList projectId={projectId} locale={locale} guides={guides} />
 
       <ConfirmDialog
         open={confirmNewOpen}
