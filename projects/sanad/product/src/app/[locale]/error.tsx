@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import { DocumentTitle } from '@/components/ui/document-title';
 import { Link } from '@/i18n/navigation';
 
 type LocaleErrorProps = {
@@ -19,6 +20,7 @@ export default function LocaleError({ error, retry }: LocaleErrorProps) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[1120px] items-center justify-center p-6">
       <section className="w-full max-w-[68ch] rounded-card border border-line bg-card p-6 text-start sm:p-8">
+        <DocumentTitle parts={[t('error.title')]} />
         <h1 className="text-2xl font-semibold text-ink">{t('error.title')}</h1>
         <p className="mt-3 text-base text-muted">{t('error.description')}</p>
         <div className="mt-6 flex flex-wrap gap-3">

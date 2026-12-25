@@ -30,6 +30,7 @@ import { aiStatus, getAi, type Ai } from '@/server/ai';
 import type { JobHandle } from '@/server/jobs';
 import { enqueueJob, registerJob } from '@/server/jobs';
 import { logEvent } from '@/server/log';
+import { enforceRateLimit } from '@/server/rate-limit';
 import { consume } from '@/modules/plans/service';
 import {
   MANUAL_SEARCH_CLEANUP_JOB_TYPE,
@@ -37,6 +38,7 @@ import {
   manualSearchCleanupJobPayloadSchema,
   MANUAL_SEARCH_MAX_QUERIES,
   MANUAL_SEARCH_PURPOSE,
+  MANUAL_SEARCH_RATE_LIMIT,
   MANUAL_SEARCH_RATE_WINDOW_SECONDS,
   MANUAL_SEARCH_REUSE_DAYS,
   MANUAL_SEARCH_TTL_DAYS,
@@ -535,6 +537,13 @@ export async function executeManualSearch(
     });
   }
 
+  await enforceRateLimit(
+    getManualSearchRateLimitKey(userId),
+    MANUAL_SEARCH_RATE_LIMIT,
+    MANUAL_SEARCH_RATE_WINDOW_SECONDS,
+    { db, now },
+  );
+
   const ai = resolveAiForManualSearch(opts, db);
   const answer = await ai.search(
     {
@@ -606,6 +615,13 @@ export async function runManualSearchJob(
       detail: 'no_product_details',
     });
   }
+
+  await enforceRateLimit(
+    getManualSearchRateLimitKey(handle.userId),
+    MANUAL_SEARCH_RATE_LIMIT,
+    MANUAL_SEARCH_RATE_WINDOW_SECONDS,
+    { db, now },
+  );
 
   const ai = resolveAiForManualSearch(opts, db);
   const answer = await ai.search(

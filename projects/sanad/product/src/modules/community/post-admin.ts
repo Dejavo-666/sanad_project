@@ -180,7 +180,7 @@ export async function deletePost(
         postId,
         uploadId,
         code: isAppError(error) ? error.code : 'unknown',
-        message: error instanceof Error ? error.message : String(error),
+        reason: error instanceof Error ? error.name : 'unknown',
       });
     }
   }

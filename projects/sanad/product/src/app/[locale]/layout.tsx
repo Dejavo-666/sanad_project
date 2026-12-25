@@ -27,8 +27,10 @@ import {
   setRequestLocale,
 } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { BrandNameProvider } from '@/components/ui/document-title';
 import { ToastProvider } from '@/components/ui/toast';
 import { getBrandName } from '@/config/brand';
+import { selectClientMessages } from '@/i18n/client-messages';
 import { getLocaleDirection, routing } from '@/i18n/routing';
 import {
   ARABIC_FONT_COOKIE,
@@ -53,10 +55,9 @@ export async function generateMetadata({
   }
 
   const t = await getTranslations({ locale, namespace: 'common' });
-  const brand = getBrandName(locale);
 
   return {
-    title: t('app.title', { brand }),
+    // The title comes from each page (components/ui/document-title.tsx).
     description: t('app.description'),
   };
 }
@@ -72,7 +73,10 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const allMessages = await getMessages();
+  const messages = selectClientMessages(
+    allMessages as Record<string, unknown>,
+  );
   const dir = getLocaleDirection(locale);
   const cookieStore = await cookies();
   const defaultArabicFont = await getDefaultArabicFont();
@@ -85,7 +89,9 @@ export default async function LocaleLayout({
     <html lang={locale} dir={dir} data-ar-font={arabicFont}>
       <body className="min-h-dvh bg-page text-ink antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ToastProvider>{children}</ToastProvider>
+          <BrandNameProvider name={getBrandName(locale)}>
+            <ToastProvider>{children}</ToastProvider>
+          </BrandNameProvider>
         </NextIntlClientProvider>
       </body>
     </html>

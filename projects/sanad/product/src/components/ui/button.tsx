@@ -13,15 +13,15 @@ export type ButtonSize = 'md' | 'lg';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   action:
-    'border-transparent bg-action text-on-solid hover:bg-action-hover disabled:bg-action/50',
+    'border-transparent bg-action text-on-solid hover:bg-action-hover disabled:bg-muted',
   primary:
-    'border-transparent bg-primary text-on-solid hover:bg-primary-hover disabled:bg-primary/50',
+    'border-transparent bg-primary text-on-solid hover:bg-primary-hover disabled:bg-muted',
   secondary:
-    'border-line bg-card text-ink hover:border-primary hover:bg-primary-soft hover:text-primary disabled:opacity-50',
+    'border-line bg-card text-ink hover:border-primary hover:bg-primary-soft hover:text-primary disabled:bg-page disabled:text-muted',
   quiet:
-    'border-transparent bg-transparent text-ink hover:bg-primary-soft hover:text-primary disabled:opacity-50',
+    'border-transparent bg-transparent text-ink hover:bg-primary-soft hover:text-primary disabled:text-muted',
   danger:
-    'border-transparent bg-danger text-on-solid hover:bg-danger-hover disabled:bg-danger/50',
+    'border-transparent bg-danger text-on-solid hover:bg-danger-hover disabled:bg-muted',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -41,7 +41,7 @@ export function getButtonClasses({
   className?: string;
 }): string {
   return cn(
-    'relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-control border font-medium transition-colors duration-150 select-none disabled:cursor-not-allowed',
+    'relative inline-flex max-w-full cursor-pointer items-center justify-center gap-2 rounded-control border font-medium transition-colors duration-150 select-none disabled:cursor-not-allowed',
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     fullWidth && 'w-full',
@@ -84,7 +84,7 @@ export function Button({
     >
       <span
         className={cn(
-          'inline-flex items-center justify-center gap-2',
+          'inline-flex min-w-0 items-center justify-center gap-2',
           loading && 'opacity-0',
         )}
       >

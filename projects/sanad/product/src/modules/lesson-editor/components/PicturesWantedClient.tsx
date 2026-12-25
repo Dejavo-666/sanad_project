@@ -181,7 +181,7 @@ export function PicturesWantedClient({
                                 <Badge tone="neutral">
                                   <Tech>{slotLabel}</Tech>
                                 </Badge>
-                                <span className="text-xs text-muted">
+                                <span className="break-words text-xs text-muted">
                                   <Tech>{item.path}</Tech>
                                 </span>
                               </div>

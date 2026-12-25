@@ -1,6 +1,6 @@
 // Practical tasks (practicals.json) and module-test shapes, task 21. Kept apart from
 // types.ts so each file keeps one job; types.ts must not import this file.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { LocalizedText } from '@/db/schema';
 import {
   localizedTextSchema,

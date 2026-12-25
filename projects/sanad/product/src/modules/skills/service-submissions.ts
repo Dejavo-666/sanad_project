@@ -8,7 +8,7 @@ import {
   uploads,
   userProfiles,
 } from '@/db/schema';
-import { AppError } from '@/lib/errors';
+import { AppError, isAppError } from '@/lib/errors';
 import { logEvent } from '@/server/log';
 import { enqueueJob } from '@/server/jobs';
 import { enforceRateLimit } from '@/server/rate-limit';
@@ -314,7 +314,7 @@ export async function submitPractical(
   } catch (error) {
     logEvent('error', 'skills.precheck_enqueue_failed', {
       submissionId: inserted.id,
-      reason: error instanceof Error ? error.message : String(error),
+      reason: isAppError(error) ? error.code : error instanceof Error ? error.name : 'unknown',
     });
   }
 

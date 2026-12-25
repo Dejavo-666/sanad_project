@@ -9,6 +9,18 @@ export async function register(): Promise<void> {
     return;
   }
 
+  const { getAuthSecret, getEnv } = await import('./lib/env');
+  try {
+    getEnv();
+    // Nobody can sign in without it, so say so now and not at the first visit.
+    getAuthSecret();
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : 'Invalid environment configuration';
+    console.error(message.replace(/\s+/g, ' ').trim());
+    process.exit(1);
+  }
+
   const { startJobsRunner } = await import('./server/jobs-runner');
   startJobsRunner();
 }

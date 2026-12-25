@@ -64,6 +64,25 @@ export function Textarea({
     resize();
   }, [resize, value, defaultValue]);
 
+  // Turning the phone or choosing larger text changes how the lines break.
+  // Without this the box keeps its old height and hides the last lines.
+  useEffect(() => {
+    const el = localRef.current;
+    if (!el || !autoGrow || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+    let lastWidth = 0;
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry?.contentRect.width ?? 0;
+      if (width > 0 && Math.abs(width - lastWidth) > 0.5) {
+        lastWidth = width;
+        resize();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [autoGrow, resize]);
+
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     resize();
     onChange?.(event);

@@ -5,7 +5,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { resetEnvForTests } from '../../src/lib/env';
 import { createSmallJpeg } from '../fixtures/uploads';
-import { signUp } from './helpers';
+import { signUp, waitForForm } from './helpers';
 import {
   SKILLS_ORIGIN,
   applyTestEnv,
@@ -53,6 +53,7 @@ async function signInReviewer(
   password: string,
 ): Promise<void> {
   await page.goto('/en/sign-in');
+  await waitForForm(page);
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password);
   await page.locator('button[type="submit"]').click();

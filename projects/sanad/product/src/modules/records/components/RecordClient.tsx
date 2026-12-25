@@ -907,6 +907,8 @@ export function RecordClient({
                   <img
                     src={photo.thumbUrl ?? photo.url}
                     alt={photo.name}
+                    width={400}
+                    height={400}
                     className="aspect-square w-full rounded-control object-cover"
                     loading="lazy"
                   />

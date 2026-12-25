@@ -171,8 +171,12 @@ export type RiskAssessment = {
   missingInformation: string[];
   ruleIds: string[];
   matchedRuleIds: string[];
+  /** The rules in force because the AI named them, not (only) because of the text. */
+  aiRuleIds?: string[];
   professional: LocalizedText | null;
   assessedAt: string;
+  /** Fingerprint of the job this was judged on; missing in older results. */
+  basis?: string;
 };
 
 export type SafetyProjectInput = {

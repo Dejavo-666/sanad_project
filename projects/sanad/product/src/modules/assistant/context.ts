@@ -47,7 +47,7 @@ import type {
   ConfirmedProduct,
   MeasurementView,
 } from '@/modules/identification/types';
-import { getRisk } from '@/modules/safety/service';
+import { getCurrentRisk } from '@/modules/safety/service';
 import { maxRiskLevel } from '@/modules/safety/types';
 import type { RiskAssessment } from '@/modules/safety/types';
 import { findVerifiedCommunitySolutions } from '@/modules/community/similar-provider';
@@ -497,9 +497,11 @@ export async function loadAssistantContext(
       ? (guide.content.steps.find((entry) => entry.key === stepKey) ?? null)
       : null;
 
+  // The job as it is now, and before the ticked boxes are read: a new
+  // assessment writes the boxes again.
+  const risk = await getCurrentRisk(projectId, { db, ai: opts.ai });
   const [
     product,
-    risk,
     measurements,
     facts,
     progressRows,
@@ -508,7 +510,6 @@ export async function loadAssistantContext(
     conversationRow,
   ] = await Promise.all([
     getConfirmedProduct(userId, projectId, { db }).catch(() => null),
-    getRisk(projectId, { db }).catch(() => null),
     listMeasurements(projectId, { db, locale }).catch(() => []),
     listFacts(projectId, { verified: true, db }).catch(() => []),
     db

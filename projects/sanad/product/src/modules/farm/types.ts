@@ -1,11 +1,13 @@
 // Pure farm planner types and schemas usable in both browser and server;
 // intentionally omits 'server-only'.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { AllowedNumber } from '@/modules/claims/scan';
 
 export const FARM_TRUST = 'calculated' as const;
 export const FARM_DESIGN_SCHEMA_VERSION = 1;
 export const FARM_PLAN_JOB_TYPE = 'farm.plan';
+export const FARM_PLAN_RATE_LIMIT = 30;
+export const FARM_PLAN_RATE_WINDOW_SECONDS = 60 * 60;
 export const FARM_PLAN_PURPOSE = 'farm.plan';
 
 export const PRELIMINARY_NOTICE_EN =

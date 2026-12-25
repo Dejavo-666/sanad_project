@@ -2,7 +2,7 @@ import { hasLocale } from 'next-intl';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
-import { Badge, Notice } from '@/components/ui';
+import { Badge, DocumentTitle, Notice } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
@@ -109,6 +109,7 @@ export default async function CommunityPostPage({ params }: PostPageProps) {
         <VerifyPostPanel postId={post.id} verified={Boolean(post.verified)} />
       ) : null}
 
+      <DocumentTitle parts={[post.title]} />
       <PostContent
         title={post.title}
         snapshot={post.share}

@@ -47,7 +47,7 @@ import {
 } from '@/modules/projects/service';
 import type { ProjectDetailView } from '@/modules/projects/types';
 import { normalizeSafetyText } from '@/modules/safety/rules';
-import { getRisk } from '@/modules/safety/service';
+import { getRiskLevelNow } from '@/modules/safety/service';
 import {
   aiStatus,
   createAi,
@@ -57,6 +57,7 @@ import {
 } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import {
   buildRecordSummarySystemPrompt,
   buildRecordSummaryUserPrompt,
@@ -73,6 +74,8 @@ import {
   RECORD_OUTCOMES,
   RECORDS_HIDDEN_EVENT,
   RECORDS_MAINTENANCE_EVENT,
+  RECORD_SUMMARY_RATE_LIMIT,
+  RECORD_SUMMARY_RATE_WINDOW_SECONDS,
   RECORDS_SEARCH_PURPOSE,
   RECORDS_SUMMARISE_JOB,
   RECORDS_SUMMARISE_PURPOSE,
@@ -1413,9 +1416,8 @@ async function loadSummaryContext(
     guideState.latest ??
     null;
   const guideContent = guide?.content ?? null;
-  const risk = await getRisk(projectId, { db }).catch(() => null);
   const riskLevel: RiskLevel =
-    risk?.level ?? guide?.riskLevel ?? 'low';
+    (await getRiskLevelNow(projectId, { db })) ?? guide?.riskLevel ?? 'low';
 
   const [existingRow] = await db
     .select()
@@ -2057,6 +2059,10 @@ async function saveRecordSummaryRow(input: {
   return { id, createdAt: input.now };
 }
 
+export function getRecordSummaryRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('records-summary', userId);
+}
+
 export async function completeProject(
   userId: string,
   projectId: string,
@@ -2526,6 +2532,7 @@ export async function updateRecord(
     projectRow.id,
     next,
     { ...opts, db },
+    now,
   );
   await saveRecordSummaryRow({
     db,
@@ -2894,14 +2901,37 @@ export async function exportUserRecords(
     .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 }
 
+// The AI for one summary or index call, or null when it is not available or the
+// person is over the limit. A record is always saved; only the AI wording and
+// the meaning index are left out.
+async function resolveRecordAi(
+  db: Db,
+  userId: string,
+  opts: RecordsServiceOptions,
+  now: Date,
+): Promise<Ai | null> {
+  const { ai } = resolveAiClient(opts, db);
+  if (!ai) {
+    return null;
+  }
+  const { allowed } = await rateLimit(
+    getRecordSummaryRateLimitKey(userId),
+    RECORD_SUMMARY_RATE_LIMIT,
+    RECORD_SUMMARY_RATE_WINDOW_SECONDS,
+    { db, now },
+  );
+  return allowed ? ai : null;
+}
+
 async function embedSummaryIfPossible(
   db: Db,
   userId: string,
   projectId: string,
   summary: RecordSummary,
   opts: RecordsServiceOptions,
+  now: Date,
 ): Promise<number[] | null> {
-  const { ai } = resolveAiClient(opts, db);
+  const ai = await resolveRecordAi(db, userId, opts, now);
   if (!ai) {
     return null;
   }
@@ -2983,7 +3013,7 @@ export async function runRecordSummaryJob(
     });
   }
   let aiResult: unknown = null;
-  const { ai } = resolveAiClient(opts, db);
+  const ai = await resolveRecordAi(db, handle.userId, opts, now);
   if (ai) {
     try {
       aiResult = await ai.generate(
@@ -3058,6 +3088,7 @@ export async function runRecordSummaryJob(
     projectRow.id,
     summary,
     opts,
+    now,
   );
   const saved = await saveRecordSummaryRow({
     db,

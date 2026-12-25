@@ -142,9 +142,9 @@ export function DocumentCard({
             ) : null}
           </div>
 
-          <h3 className="mt-2 break-words text-base font-semibold text-ink">
+          <h2 className="mt-2 break-words text-base font-semibold text-ink">
             {document.title}
-          </h3>
+          </h2>
 
           {document.publisher ? (
             <p className="mt-0.5 text-sm text-muted">
@@ -167,7 +167,7 @@ export function DocumentCard({
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
           {document.status === 'ready' ? (
             <DocumentLink
               documentId={document.id}

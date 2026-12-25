@@ -14,6 +14,7 @@ const state = vi.hoisted(() => ({
   guide: null as unknown,
   facts: [] as unknown[],
   project: null as unknown,
+  riskLevel: 'low',
 }));
 
 vi.mock('next-intl', () => ({
@@ -106,6 +107,10 @@ vi.mock('@/modules/claims/facts', () => ({
   listFacts: async () => state.facts,
 }));
 
+vi.mock('@/modules/projects/components/sections/risk', () => ({
+  ensureRiskAssessment: async () => ({ level: state.riskLevel, requirements: [] }),
+}));
+
 import GuidePrintPage from '@/app/[locale]/(app)/projects/[id]/guide/print/page';
 
 function fixtureContent(name = 'plumbing.en.json'): GuideContent {
@@ -190,6 +195,21 @@ describe('senior workspace round 2 print page edge cases', () => {
   beforeEach(() => {
     state.project = makeProject();
     state.facts = [];
+    state.riskLevel = 'low';
+  });
+
+  it('tells the reader to stop when the job became more dangerous than its guide', async () => {
+    state.guide = makeGuide(fixtureContent());
+    expect(await renderPrintPage()).not.toContain('guide-risk-raised');
+    // "Caution" is no reason to stop, only a higher badge.
+    state.riskLevel = 'caution';
+    expect(await renderPrintPage()).not.toContain('guide-risk-raised');
+    state.riskLevel = 'high';
+    expect(await renderPrintPage()).toContain('workspace.riskRaised.high');
+    state.riskLevel = 'professional_only';
+    const html = await renderPrintPage();
+    expect(html).toContain('workspace.riskRaised.professionalOnly');
+    expect(html).toContain('risk.professional_only');
   });
 
   it('resolves fact tokens in the printed step goal instead of showing raw markup', async () => {

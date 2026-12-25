@@ -151,7 +151,12 @@ export function FarmLayout({ layout, locale = 'en' }: FarmLayoutProps) {
 
   return (
     <div className="flex flex-col gap-5" data-testid="farm-layout">
-      <div className="w-full max-w-full overflow-x-auto rounded-card border border-line bg-card">
+      <div
+        className="w-full max-w-full overflow-x-auto rounded-card border border-line bg-card"
+        role="region"
+        aria-label={t('layout.ariaLabel')}
+        tabIndex={0}
+      >
         <svg
           viewBox={`0 0 ${layout.viewBox.width} ${layout.viewBox.height}`}
           className="h-auto w-full min-w-[560px]"

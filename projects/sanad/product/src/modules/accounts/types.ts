@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import countriesData from '../../../content/regions/countries.json' with { type: 'json' };
 import currenciesData from '../../../content/regions/currencies.json' with { type: 'json' };
 import type {
