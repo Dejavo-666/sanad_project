@@ -29,7 +29,7 @@ export function EmptyState({
       >
         {icon}
       </div>
-      <h3 className="mt-4 text-lg font-semibold text-ink">{title}</h3>
+      <h2 className="mt-4 text-lg font-semibold text-ink">{title}</h2>
       <p className="mt-1.5 max-w-[46ch] text-sm text-muted">{text}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>

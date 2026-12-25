@@ -227,13 +227,14 @@ export function VisualsPanel({
         <p className="text-sm text-muted">{t('empty')}</p>
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {visuals.map((visual) => (
+          {visuals.map((visual, index) => (
             <VisualCard
               key={visual.id}
               visual={visual}
               projectId={projectId}
               readOnly={readOnly}
               locale={locale}
+              immediate={index === 0}
               className={visual.kind === 'annotated_photo' ? 'lg:col-span-2' : undefined}
             />
           ))}

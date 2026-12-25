@@ -17,7 +17,9 @@ import { RISK_LEVELS } from '@/lib/trust';
 import { aiStatus, createAi, getAi, type Ai } from '@/server/ai';
 import { buildSharedSystemPrompt } from '@/server/ai/prompts';
 import { logEvent } from '@/server/log';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import { getRegionPack } from '@/modules/regions/packs';
+import { readJobText } from './job-text';
 import {
   SAFETY_RULES,
   emergencyLocalized,
@@ -83,6 +85,18 @@ export type SafetyServiceOptions = {
 };
 
 const RISK_EVENT_TYPE = 'risk_assessed';
+// Safety information is never refused: over this limit the fixed rules answer
+// without the AI, exactly as they do when it is not available. What the AI said
+// earlier about the project stays in force until it answers again.
+export const SAFETY_ASSESS_RATE_LIMIT = 60;
+export const SAFETY_ASSESS_RATE_WINDOW_SECONDS = 60 * 60;
+
+// How often a job that changes while the AI looks at it is judged again.
+const MAX_ASSESS_ATTEMPTS = 3;
+
+export function getSafetyAssessRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('safety-assess', userId);
+}
 
 const aiHazardSchema = z.union([
   z.string().min(1).max(800),
@@ -564,8 +578,10 @@ function storedAssessmentToData(assessment: RiskAssessment): Record<string, unkn
     missingInformation: assessment.missingInformation,
     ruleIds: assessment.ruleIds,
     matchedRuleIds: assessment.matchedRuleIds,
+    aiRuleIds: assessment.aiRuleIds ?? [],
     professional: assessment.professional,
     assessedAt: assessment.assessedAt,
+    ...(assessment.basis ? { basis: assessment.basis } : {}),
   };
 }
 
@@ -659,6 +675,13 @@ function parseStoredAssessment(
 
   const matchedRuleIds = normalizeStringArray(data.matchedRuleIds);
   const ruleIds = normalizeStringArray(data.ruleIds);
+  // Results saved before this field existed do not say which rules the AI named.
+  // Then every rule of an AI answer counts as named, so that none is lost.
+  const aiRuleIds = Array.isArray(data.aiRuleIds)
+    ? normalizeStringArray(data.aiRuleIds)
+    : aiLevel
+      ? matchedRuleIds
+      : [];
   const missingInformation = normalizeStringArray(data.missingInformation);
 
   return {
@@ -674,6 +697,7 @@ function parseStoredAssessment(
     missingInformation,
     ruleIds,
     matchedRuleIds,
+    aiRuleIds,
     professional:
       data.professional === null || data.professional === undefined
         ? null
@@ -682,13 +706,20 @@ function parseStoredAssessment(
       typeof data.assessedAt === 'string'
         ? data.assessedAt
         : new Date().toISOString(),
+    ...(typeof data.basis === 'string' ? { basis: data.basis } : {}),
   };
 }
 
+/**
+ * Writes the boxes that this assessment needs. A box stays ticked only when
+ * the job is still the one it was ticked for (`sameJob`); for a changed job
+ * every box is asked again, also one with the same words.
+ */
 async function syncSafetyChecklist(
   db: Db,
   projectId: string,
   assessment: RiskAssessment,
+  sameJob: boolean,
 ): Promise<void> {
   const existing = await db
     .select({
@@ -729,106 +760,66 @@ async function syncSafetyChecklist(
       guideId: null,
       kind: 'safety' as const,
       itemKey: requirement.itemKey,
-      checked: previousChecked.get(requirement.itemKey) ?? false,
+      checked: sameJob && previousChecked.get(requirement.itemKey) === true,
       createdAt: now,
       updatedAt: now,
     })),
   );
 }
 
-export async function assessRisk(
-  projectInput: SafetyProjectInput | string,
-  productInput?: SafetyProductInput | SafetyServiceOptions | null,
-  extraTextInput?: string | SafetyServiceOptions | null,
-  optionsInput?: SafetyServiceOptions | Db | null,
-): Promise<RiskAssessment> {
-  const args = parseAssessArguments(
-    projectInput,
-    productInput,
-    extraTextInput,
-    optionsInput,
-  );
-  const db = args.opts.db ?? (await getDb());
-  const { project, persisted } = await resolveProjectForRisk(
-    db,
-    args.projectInput,
-  );
+type BuildAssessmentInput = {
+  projectId: string;
+  rawText: string;
+  baseEvaluation: SafetyRuleEvaluation;
+  /** Null when the AI gave no answer: limit, budget, no key or a failed call. */
+  aiResult: AiSafetyAssessResult | null;
+  /** The last saved result, needed only when the AI gave no answer. */
+  earlier: RiskAssessment | null;
+  ownerCountry: string | null;
+  basis: string | undefined;
+};
 
-  const productText = collectProductText(args.productInput, new Set<unknown>());
-  const rawText = [
-    project.title ?? '',
-    project.goal ?? '',
-    productText,
-    args.extraText,
-  ]
-    .filter((part) => part.trim().length > 0)
-    .join('\n');
-
-  const baseEvaluation = evaluateRules(rawText);
-
-  let aiResult: AiSafetyAssessResult | null = null;
-  let aiAvailable = false;
-  let ai: Ai | null = null;
-  if (args.opts.ai) {
-    ai = args.opts.ai;
-    aiAvailable = true;
-  } else {
-    const status = aiStatus();
-    if (status.available) {
-      ai = args.opts.db ? createAi({ db }) : getAi();
-      aiAvailable = true;
-    }
-  }
-
-  if (ai) {
-    try {
-      const result = await ai.generate(
-        {
-          userId: project.userId,
-          purpose: 'safety.assess',
-          projectId: project.id,
-        },
-        {
-          schema: aiSafetyAssessSchema,
-          system: buildSafetyAssessSystemPrompt(),
-          parts: [
-            {
-              kind: 'text',
-              text: buildSafetyAssessUserPrompt({
-                text: rawText,
-                ruleSummary: getRuleCatalogueSummary(),
-              }),
-            },
-          ],
-          tier: 'lite',
-          maxOutputTokens: 900,
-        },
-      );
-      aiResult = result;
-    } catch (error) {
-      aiAvailable = false;
-      logEvent('warn', 'safety.assess_ai_failed', {
-        projectId: project.id,
-        reason: error instanceof Error ? error.name : 'unknown',
-      });
-    }
-  }
-
-  const aiRuleIds = aiResult
+/**
+ * Without a new AI answer, everything the AI said earlier stays in force (its
+ * level, the rules it named, its hazards and open questions): the written rules
+ * may raise the level, but only a new answer from the AI may lower the AI's.
+ */
+function buildAssessment({
+  projectId,
+  rawText,
+  baseEvaluation,
+  aiResult,
+  earlier,
+  ownerCountry,
+  basis,
+}: BuildAssessmentInput): RiskAssessment {
+  const aiAvailable = aiResult !== null;
+  const namedRuleIds = aiResult
     ? normalizeRuleIds(aiResult.ruleIds ?? aiResult.rule_ids)
-    : [];
+    : (earlier?.aiRuleIds ?? []);
   const evaluation: SafetyRuleEvaluation =
-    aiRuleIds.length > 0
-      ? evaluateRules(rawText, { includeRuleIds: aiRuleIds })
+    namedRuleIds.length > 0
+      ? evaluateRules(
+          rawText,
+          aiResult
+            ? { includeRuleIds: namedRuleIds }
+            : { keptRuleIds: namedRuleIds },
+        )
       : baseEvaluation;
+  const aiRuleIds = namedRuleIds.filter((ruleId) =>
+    evaluation.matchedRuleIds.includes(ruleId),
+  );
   const ruleLevel = evaluation.level;
-  const aiLevel = aiResult ? aiResult.level : null;
+  const aiLevel = aiResult ? aiResult.level : (earlier?.aiLevel ?? null);
+  const levelFound = maxRiskLevel(ruleLevel, aiLevel ?? 'low');
   const effectiveLevel: RiskLevel = aiAvailable
-    ? maxRiskLevel(ruleLevel, aiLevel ?? 'low')
-    : maxRiskLevel(ruleLevel, 'caution');
+    ? levelFound
+    : maxRiskLevel(levelFound, 'caution');
 
   const matchHazards = buildHazardsFromMatches(evaluation.matches);
-  const aiHazards = aiResult ? normalizeAiHazards(aiResult) : [];
+  const aiHazards = aiResult
+    ? normalizeAiHazards(aiResult)
+    : (earlier?.hazards ?? []).filter((hazard) => hazard.source === 'ai');
   const hazards = [...matchHazards, ...aiHazards];
   const reasons: RiskReason[] = evaluation.matches.map((match) => ({
     ruleId: match.ruleId,
@@ -837,7 +828,6 @@ export async function assessRisk(
     text: match.why,
   }));
   const matchedRuleIds = evaluation.matchedRuleIds;
-  const ownerCountry = await loadProjectOwnerCountry(db, project.userId);
   const regionPack = getRegionPack(ownerCountry);
   const licensingEntry = regionPack.licensedWork.find((entry) =>
     matchedRuleIds.some((ruleId) => entry.ruleIds.includes(ruleId)),
@@ -878,7 +868,7 @@ export async function assessRisk(
   }
   if (
     !aiAvailable &&
-    riskLevelRank(effectiveLevel) > riskLevelRank(ruleLevel)
+    riskLevelRank(effectiveLevel) > riskLevelRank(levelFound)
   ) {
     reasons.push({
       ruleId: null,
@@ -922,14 +912,16 @@ export async function assessRisk(
     ? normalizeStringArray(
         aiResult.missingInformation ?? aiResult.missing_information,
       )
-    : [];
+    : (earlier?.missingInformation ?? []);
   const ruleIds = Array.from(
-    new Set([...matchedRuleIds, ...aiRuleIds]),
+    new Set([...matchedRuleIds, ...namedRuleIds]),
   );
-  const professional = pickProfessional(evaluation.matches, hazards);
+  const professional =
+    pickProfessional(evaluation.matches, hazards) ??
+    (earlier?.aiLevel ? earlier.professional : null);
 
-  const assessment: RiskAssessment = {
-    projectId: project.id,
+  return {
+    projectId,
     level: effectiveLevel,
     ruleLevel,
     aiLevel,
@@ -941,38 +933,297 @@ export async function assessRisk(
     missingInformation,
     ruleIds,
     matchedRuleIds,
+    aiRuleIds,
     professional,
     assessedAt: new Date().toISOString(),
+    ...(basis ? { basis } : {}),
   };
+}
 
-  if (persisted) {
-    const [latestEvent] = await db
-      .select({ createdAt: projectEvents.createdAt })
-      .from(projectEvents)
-      .where(
-        and(
-          eq(projectEvents.projectId, project.id),
-          eq(projectEvents.type, RISK_EVENT_TYPE),
-        ),
-      )
-      .orderBy(desc(projectEvents.createdAt))
-      .limit(1);
-    const nowMs = Date.now();
-    const eventTime =
-      latestEvent && latestEvent.createdAt.getTime() >= nowMs
-        ? new Date(latestEvent.createdAt.getTime() + 1)
-        : new Date(nowMs);
-    await db.insert(projectEvents).values({
-      id: crypto.randomUUID(),
-      projectId: project.id,
-      type: RISK_EVENT_TYPE,
-      data: storedAssessmentToData(assessment),
-      createdAt: eventTime,
-    });
-    await syncSafetyChecklist(db, project.id, assessment);
+async function saveAssessment(
+  db: Db,
+  assessment: RiskAssessment,
+  earlier: RiskAssessment | null,
+): Promise<void> {
+  const { projectId } = assessment;
+  const [latestEvent] = await db
+    .select({ createdAt: projectEvents.createdAt })
+    .from(projectEvents)
+    .where(
+      and(
+        eq(projectEvents.projectId, projectId),
+        eq(projectEvents.type, RISK_EVENT_TYPE),
+      ),
+    )
+    .orderBy(desc(projectEvents.createdAt))
+    .limit(1);
+  const nowMs = Date.now();
+  const eventTime =
+    latestEvent && latestEvent.createdAt.getTime() >= nowMs
+      ? new Date(latestEvent.createdAt.getTime() + 1)
+      : new Date(nowMs);
+  await db.insert(projectEvents).values({
+    id: crypto.randomUUID(),
+    projectId,
+    type: RISK_EVENT_TYPE,
+    data: storedAssessmentToData(assessment),
+    createdAt: eventTime,
+  });
+  await syncSafetyChecklist(
+    db,
+    projectId,
+    assessment,
+    earlier?.basis !== undefined && earlier.basis === assessment.basis,
+  );
+}
+
+/** One AI answer about this text; null when there is none (key, limit, budget, failure). */
+async function askAiAboutRisk(
+  db: Db,
+  opts: SafetyServiceOptions,
+  project: { id: string; userId: string | null },
+  text: string,
+): Promise<AiSafetyAssessResult | null> {
+  let ai: Ai | null = null;
+  if (opts.ai) {
+    ai = opts.ai;
+  } else if (aiStatus().available) {
+    ai = opts.db ? createAi({ db }) : getAi();
   }
 
+  if (ai && project.userId) {
+    const { allowed } = await rateLimit(
+      getSafetyAssessRateLimitKey(project.userId),
+      SAFETY_ASSESS_RATE_LIMIT,
+      SAFETY_ASSESS_RATE_WINDOW_SECONDS,
+      { db },
+    );
+    if (!allowed) {
+      ai = null;
+      logEvent('info', 'safety.assess_rules_only', {
+        projectId: project.id,
+        reason: 'rate_limited',
+      });
+    }
+  }
+  if (!ai) {
+    return null;
+  }
+  try {
+    return await ai.generate(
+      {
+        userId: project.userId,
+        purpose: 'safety.assess',
+        projectId: project.id,
+      },
+      {
+        schema: aiSafetyAssessSchema,
+        system: buildSafetyAssessSystemPrompt(),
+        parts: [
+          {
+            kind: 'text',
+            text: buildSafetyAssessUserPrompt({
+              text,
+              ruleSummary: getRuleCatalogueSummary(),
+            }),
+          },
+        ],
+        tier: 'lite',
+        maxOutputTokens: 900,
+      },
+    );
+  } catch (error) {
+    logEvent('warn', 'safety.assess_ai_failed', {
+      projectId: project.id,
+      reason: error instanceof Error ? error.name : 'unknown',
+    });
+    return null;
+  }
+}
+
+/**
+ * Judges a job. For a saved project this is always the whole job as it is now
+ * (description, confirmed product, irrigation plan), plus any product or text
+ * passed in. The result is saved only when the job is still the same after the
+ * AI has answered; a changed job is judged again.
+ */
+export async function assessRisk(
+  projectInput: SafetyProjectInput | string,
+  productInput?: SafetyProductInput | SafetyServiceOptions | null,
+  extraTextInput?: string | SafetyServiceOptions | null,
+  optionsInput?: SafetyServiceOptions | Db | null,
+): Promise<RiskAssessment> {
+  const args = parseAssessArguments(
+    projectInput,
+    productInput,
+    extraTextInput,
+    optionsInput,
+  );
+  const db = args.opts.db ?? (await getDb());
+  const { project, persisted } = await resolveProjectForRisk(
+    db,
+    args.projectInput,
+  );
+  const passedIn = [
+    collectProductText(args.productInput, new Set<unknown>()),
+    args.extraText,
+  ];
+  const ownerCountry = await loadProjectOwnerCountry(db, project.userId);
+
+  const judge = async (
+    jobText: string,
+    basis: string | undefined,
+  ): Promise<{
+    build: (earlier: RiskAssessment | null) => RiskAssessment;
+  }> => {
+    const rawText = [jobText, ...passedIn]
+      .filter((part) => part.trim().length > 0)
+      .join('\n');
+    const baseEvaluation = evaluateRules(rawText);
+    const aiResult = await askAiAboutRisk(db, args.opts, project, rawText);
+    return {
+      build: (earlier) =>
+        buildAssessment({
+          projectId: project.id,
+          rawText,
+          baseEvaluation,
+          aiResult,
+          earlier: aiResult ? null : earlier,
+          ownerCountry,
+          basis,
+        }),
+    };
+  };
+
+  if (!persisted) {
+    const { build } = await judge(
+      [project.title ?? '', project.goal ?? '']
+        .filter((part) => part.trim().length > 0)
+        .join('\n'),
+      undefined,
+    );
+    return build(null);
+  }
+
+  for (let attempt = 1; attempt <= MAX_ASSESS_ATTEMPTS; attempt += 1) {
+    const job = await readJobText(db, project.id);
+    if (!job) {
+      throw new AppError('not_found', 404);
+    }
+    const { build } = await judge(job.text, job.basis);
+    // The AI has answered (or not) by now, so no lock is held while waiting for
+    // it. The project row is locked so that an assessment without the AI cannot
+    // overwrite an AI answer that another request saves at the same moment.
+    const saved = await db.transaction(async (transaction) => {
+      const tx = transaction as unknown as Db;
+      await tx
+        .select({ id: projects.id })
+        .from(projects)
+        .where(eq(projects.id, project.id))
+        .for('update');
+      // A late answer about an earlier description, product or plan must not
+      // replace what was judged on the present one.
+      const present = await readJobText(tx, project.id);
+      if (present?.basis !== job.basis) {
+        return null;
+      }
+      const earlier = await getRisk(project.id, tx);
+      const assessment = build(earlier);
+      await saveAssessment(tx, assessment, earlier);
+      return assessment;
+    });
+    if (saved) {
+      return saved;
+    }
+    logEvent('info', 'safety.assess_job_changed', {
+      projectId: project.id,
+      attempt,
+    });
+  }
+  throw new AppError('conflict', 409, {
+    code: 'risk_assessment_required',
+    detail: 'risk_assessment_required',
+  });
+}
+
+const GLOBAL_ASSESSMENTS_KEY = '__sanadSafetyAssessments';
+
+/** Assessments that are running now, shared by pages and routes. */
+function runningAssessments(): Map<string, Promise<RiskAssessment>> {
+  const store = globalThis as unknown as Record<
+    string,
+    Map<string, Promise<RiskAssessment>> | undefined
+  >;
+  return (store[GLOBAL_ASSESSMENTS_KEY] ??= new Map());
+}
+
+/**
+ * The level of the job as it is now: the saved result when it was judged on
+ * the present description, product and irrigation plan, otherwise a new
+ * assessment. Requests for the same change share one assessment. May wait for
+ * the AI, so never call it inside a transaction.
+ */
+export async function ensureCurrentRisk(
+  projectId: string,
+  optionsInput?: SafetyServiceOptions | Db,
+): Promise<RiskAssessment> {
+  const id = normalizeProjectId(projectId);
+  const opts = normalizeServiceOptions(optionsInput);
+  const db = opts.db ?? (await getDb());
+  const job = await readJobText(db, id);
+  if (!job) {
+    throw new AppError('not_found', 404);
+  }
+  const running = runningAssessments();
+  const key = `${id}:${job.basis}`;
+  const other = running.get(key);
+  if (other) {
+    return other;
+  }
+  const assessment = (async () => {
+    const saved = await getRisk(id, db);
+    return saved?.basis === job.basis
+      ? saved
+      : assessRisk(id, null, null, opts);
+  })().finally(() => running.delete(key));
+  running.set(key, assessment);
   return assessment;
+}
+
+/** Like `ensureCurrentRisk`, but null for a project that was never assessed. */
+export async function getCurrentRisk(
+  projectId: string,
+  optionsInput?: SafetyServiceOptions | Db,
+): Promise<RiskAssessment | null> {
+  const opts = normalizeServiceOptions(optionsInput);
+  return (await getRisk(projectId, opts))
+    ? ensureCurrentRisk(projectId, opts)
+    : null;
+}
+
+/**
+ * The level to use now where nobody can wait for the AI. A job that changed
+ * since its assessment gets the higher of the saved level and what the written
+ * rules say about it now, and at least "caution". Null when never assessed.
+ */
+export async function getRiskLevelNow(
+  projectId: string,
+  optionsInput?: { db?: Db } | Db,
+): Promise<RiskLevel | null> {
+  const opts = normalizeServiceOptions(optionsInput);
+  const db = opts.db ?? (await getDb());
+  const saved = await getRisk(projectId, db);
+  if (!saved) {
+    return null;
+  }
+  const job = await readJobText(db, normalizeProjectId(projectId));
+  if (!job || job.basis === saved.basis) {
+    return saved.level;
+  }
+  return maxRiskLevel(
+    maxRiskLevel(saved.level, evaluateRules(job.text).level),
+    'caution',
+  );
 }
 
 function normalizeProjectId(projectId: string): string {
@@ -1039,10 +1290,12 @@ export async function isSafetyConfirmed(
   const opts = normalizeServiceOptions(optionsInput);
   const db = opts.db ?? (await getDb());
   const assessment = await getRisk(projectId, db);
-  if (!assessment) {
+  if (!assessment || assessment.level === 'professional_only') {
     return false;
   }
-  if (assessment.level === 'professional_only') {
+  // Boxes ticked, or a level found, for an earlier job confirm nothing.
+  const job = await readJobText(db, normalizeProjectId(projectId));
+  if (job?.basis !== assessment.basis) {
     return false;
   }
   if (assessment.level !== 'high') {

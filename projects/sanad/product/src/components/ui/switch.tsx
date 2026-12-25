@@ -56,7 +56,7 @@ export function Switch({
       )}
     >
       <span className="flex min-w-0 flex-col gap-0.5">
-        <span className="text-base font-medium leading-snug text-ink">
+        <span className="break-words text-base font-medium leading-snug text-ink">
           {label}
         </span>
         {description ? (

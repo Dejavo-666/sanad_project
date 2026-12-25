@@ -246,8 +246,9 @@ export function BlockEditor({
                   label={`${t('block.stepNumber', { number: itemIndex + 1 })}${otherItem.trim().length === 0 ? ` (${needsOtherLabel})` : ''}`}
                   error={errorText(`.items[${itemIndex}]`)}
                 >
-                  <div className="flex items-start gap-2">
+                  <div className="flex flex-wrap items-start gap-2">
                     <Textarea
+                      className="min-w-[150px] flex-1"
                       value={item}
                       onChange={(event) => {
                         const value = event.target.value;
@@ -260,7 +261,7 @@ export function BlockEditor({
                       rows={2}
                       autoGrow={false}
                     />
-                    <div className="flex shrink-0 items-center gap-1">
+                    <div className="flex max-w-full flex-wrap items-center gap-1">
                       <Button
                         type="button"
                         variant="quiet"
@@ -705,7 +706,7 @@ export function BlockEditor({
                   const otherItem = otherTerms?.items[index];
                   return (
                     <div key={`term-${index}`} className="flex flex-col gap-3 rounded-control border border-line p-3">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-semibold text-ink">
                           {t('block.termNumber', { number: index + 1 })}
                         </p>

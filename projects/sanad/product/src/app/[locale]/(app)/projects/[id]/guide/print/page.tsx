@@ -25,9 +25,12 @@ import {
   GuideLocaleProvider,
   GuideText,
 } from '@/modules/guides/components/GuideText';
+import { GuideRiskNotice } from '@/modules/guides/components/GuideRiskNotice';
 import { PrintButton } from '@/modules/guides/components/PrintButton';
 import type { GuidePreparation } from '@/modules/guides/types';
+import { ensureRiskAssessment } from '@/modules/projects/components/sections/risk';
 import { getProject } from '@/modules/projects/service';
+import { maxRiskLevel } from '@/modules/safety/types';
 import { isAppError } from '@/lib/errors';
 import { requirePageUser } from '@/server/auth';
 
@@ -94,6 +97,7 @@ export default async function GuidePrintPage({
     );
   }
 
+  const risk = await ensureRiskAssessment(project);
   const facts = await listFacts(project.id);
   const content = guide.content;
   const guideQuery = selected.isActive
@@ -138,9 +142,15 @@ export default async function GuidePrintPage({
         <Badge tone="primary">
           {t('versionLabel', { version: guide.version })}
         </Badge>
-        <RiskBadge level={guide.riskLevel} />
+        <RiskBadge level={maxRiskLevel(guide.riskLevel, risk.level)} />
         <TrustBadge level={guide.trust} />
       </div>
+
+      <GuideRiskNotice
+        projectId={project.id}
+        guideLevel={guide.riskLevel}
+        currentLevel={risk.level}
+      />
 
       <Card padding="md" data-testid="print-check-values">
         <p className="text-base font-semibold text-ink">

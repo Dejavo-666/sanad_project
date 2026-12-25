@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button, LinkButton, Notice } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
+import { useRouter } from '@/i18n/navigation';
 import { useJob } from '@/lib/use-job';
 import {
   LimitNotice,
@@ -23,6 +24,8 @@ export function StartFarmGuideButton({
   activeGuide = null,
 }: StartFarmGuideButtonProps) {
   const t = useTranslations('farm');
+  const tGuides = useTranslations('guides');
+  const router = useRouter();
   const [jobId, setJobId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,11 +54,16 @@ export function StartFarmGuideButton({
         return;
       }
       setStarting(false);
-      setError(t('result.guideError'));
+      setError(
+        job.error === 'conflict'
+          ? tGuides('errors.safetyLevelChanged')
+          : t('result.guideError'),
+      );
       setJobId(null);
+      router.refresh();
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [jobId, job.status, job.error, job.result, t]);
+  }, [jobId, job.status, job.error, job.result, router, t, tGuides]);
 
   const startGuide = async () => {
     if (starting || jobId !== null) {
@@ -82,15 +90,25 @@ export function StartFarmGuideButton({
         setStarting(false);
         return;
       }
-      let payload: { jobId?: string; error?: { message?: string } } = {};
+      let payload: { jobId?: string; error?: { message?: string; details?: { code?: string } };
+      } = {};
       try {
         payload = (await response.json()) as typeof payload;
       } catch {
         payload = {};
       }
       if (!response.ok) {
-        setError(payload.error?.message ?? t('result.guideError'));
+        const code = payload.error?.details?.code;
+        setError(
+          code === 'safety_confirmation_required'
+            ? tGuides('errors.safetyConfirmationRequired')
+            : (payload.error?.message ?? t('result.guideError')),
+        );
         setStarting(false);
+        if (code === 'safety_confirmation_required') {
+          // The job was judged again just now: show its level and its boxes.
+          router.refresh();
+        }
         return;
       }
       if (payload.jobId) {

@@ -131,6 +131,8 @@ export function PostCard({ post, locale }: PostCardProps) {
               <img
                 src={cover.thumbUrl ?? cover.url}
                 alt={post.title}
+                width={96}
+                height={96}
                 className="h-full w-full object-cover"
                 loading="lazy"
               />

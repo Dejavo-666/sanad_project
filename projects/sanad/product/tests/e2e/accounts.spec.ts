@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { signUp } from './helpers';
+import { signUp, waitForForm } from './helpers';
 
 const E2E_ORIGIN = 'http://localhost:3100';
 
@@ -31,6 +31,7 @@ test('English sign-up, onboarding, sign-out, sign-in, language preference memory
   await page.goto('/en/sign-up');
   await expectAccessibleAndNoOverflow(page);
 
+  await waitForForm(page);
   await page.locator('input[name="name"]').fill(name);
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password);
@@ -46,6 +47,7 @@ test('English sign-up, onboarding, sign-out, sign-in, language preference memory
     .click();
   await page.locator('button[type="submit"]').click();
   await expect(page).toHaveURL(/\/en\/onboarding$/);
+  await waitForForm(page);
 
   // Step 1: Verify Jordan is listed first and searchable list works
   const firstCountryCode = await page
@@ -96,6 +98,7 @@ test('English sign-up, onboarding, sign-out, sign-in, language preference memory
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page).toHaveURL(/\/en\/sign-in$/);
 
+  await waitForForm(page);
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password);
   await page.locator('button[type="submit"]').click();
@@ -125,6 +128,7 @@ test('English sign-up, onboarding, sign-out, sign-in, language preference memory
 
   await page.goto('/en/sign-in');
   await expectAccessibleAndNoOverflow(page);
+  await waitForForm(page);
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password);
   await page.locator('button[type="submit"]').click();
@@ -164,6 +168,7 @@ test('English sign-up, onboarding, sign-out, sign-in, language preference memory
   await expect(page).toHaveURL(/\/ar\/sign-in$/);
 
   // Deleted account can no longer sign in
+  await waitForForm(page);
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password);
   await page.locator('button[type="submit"]').click();
@@ -186,6 +191,7 @@ test('Arabic sign-up helper, sign-out, sign-in, and password change', async ({
   await expectAccessibleAndNoOverflow(page);
 
   const nextPassword = 'NewWorkshopPassword456!';
+  await waitForForm(page);
   await page.locator('input[name="currentPassword"]').fill(user.password);
   await page.locator('input[name="newPassword"]').fill(nextPassword);
   await page.locator('input[name="confirmPassword"]').fill(nextPassword);
@@ -196,6 +202,7 @@ test('Arabic sign-up helper, sign-out, sign-in, and password change', async ({
   await page.getByRole('button', { name: 'تسجيل الخروج من جميع الأجهزة' }).click();
   await expect(page).toHaveURL(/\/ar\/sign-in$/);
 
+  await waitForForm(page);
   await page.locator('input[name="email"]').fill(user.email);
   await page.locator('input[name="password"]').fill(nextPassword);
   await page.locator('button[type="submit"]').click();

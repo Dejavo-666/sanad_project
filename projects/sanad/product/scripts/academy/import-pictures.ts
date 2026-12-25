@@ -1,8 +1,8 @@
-import fs from 'node:fs';
 import * as nodeModule from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { eq, sql } from 'drizzle-orm';
+import { loadLocalEnv } from '../lib/env';
 
 export type ImportPicturesArgs = { adminEmail: string; limit: number | null };
 
@@ -69,11 +69,6 @@ function installServerOnlyHook(): void {
       return nextResolve(specifier, context);
     },
   });
-}
-
-function loadLocalEnv(): void {
-  const envPath = path.join(process.cwd(), '.env');
-  if (fs.existsSync(envPath)) process.loadEnvFile(envPath);
 }
 
 export async function main(argv: readonly string[] = process.argv.slice(2)): Promise<void> {

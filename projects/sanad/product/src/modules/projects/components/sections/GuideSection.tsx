@@ -172,6 +172,7 @@ export async function GuideSection({ project }: GuideSectionProps) {
               : null
         }
         activeGuide={activeSummary}
+        currentRiskLevel={risk?.level ?? null}
         facts={facts}
         latestFailed={latestFailed}
         guides={state.guides.map((guide) => ({

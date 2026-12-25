@@ -5,8 +5,10 @@ import { expect } from '@playwright/test';
 import { closeDb, getDb } from '../../src/db/client';
 import { resetEnvForTests } from '../../src/lib/env';
 import { applyTestEnv, message } from './skills-helpers';
+import { ownPort } from './own-port';
+import { waitForForm } from './helpers';
 
-export const ADMIN_PORT = 3105;
+export const ADMIN_PORT = ownPort(3105);
 export const ADMIN_ORIGIN = `http://localhost:${ADMIN_PORT}`;
 export const PASSWORD = 'WorkshopPass123!';
 export const ADMIN_EMAIL = 'studio-admin@example.com';
@@ -84,6 +86,7 @@ export async function signIn(
 ): Promise<void> {
   await page.goto(`/${locale}/sign-in`);
   await expect(page).toHaveURL(new RegExp(`/${locale}/sign-in$`));
+  await waitForForm(page);
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(PASSWORD);
   await page.locator('button[type="submit"]').click();

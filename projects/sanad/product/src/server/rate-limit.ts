@@ -146,6 +146,33 @@ export function getAccountDeleteRateLimitKey(userId: string): string {
   return `account:delete:${hashRateLimitSubject(userId)}`;
 }
 
+export function getUserRateLimitKey(scope: string, userId: string): string {
+  const digest = crypto
+    .createHash('sha256')
+    .update(`${scope}:${userId}`, 'utf8')
+    .digest('hex');
+  return `${scope}:${digest}`;
+}
+
+export const REPORT_RATE_LIMIT = 30;
+export const REPORT_RATE_WINDOW_SECONDS = 60 * 60;
+
+export function getReportRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('reports', userId);
+}
+
+export async function enforceReportRateLimit(
+  userId: string,
+  options: RateLimitOptions = {},
+): Promise<void> {
+  await enforceRateLimit(
+    getReportRateLimitKey(userId),
+    REPORT_RATE_LIMIT,
+    REPORT_RATE_WINDOW_SECONDS,
+    options,
+  );
+}
+
 export async function pruneExpiredRateLimits(
   cutoff: Date,
   dbOverride?: Db,

@@ -12,7 +12,7 @@ import {
   type DocumentSourceType,
   type TrustLevel,
 } from '@/db/schema';
-import { AppError } from '@/lib/errors';
+import { AppError, isAppError } from '@/lib/errors';
 import { searchPassages } from '@/modules/documents/service';
 import type { Passage } from '@/modules/documents/types';
 import { aiStatus, createAi, getAi, type Ai } from '@/server/ai';
@@ -851,8 +851,11 @@ export async function extractFacts(
     } catch (error) {
       logEvent('warn', 'facts.search_failed', {
         projectId: projectRef.id,
-        topic,
-        reason: error instanceof Error ? error.message : 'unknown',
+        reason: isAppError(error)
+          ? error.code
+          : error instanceof Error
+            ? error.name
+            : 'unknown',
       });
     }
 
@@ -925,8 +928,11 @@ export async function extractFacts(
     } catch (error) {
       logEvent('warn', 'facts.extract_failed', {
         projectId: projectRef.id,
-        topic,
-        reason: error instanceof Error ? error.message : 'unknown',
+        reason: isAppError(error)
+          ? error.code
+          : error instanceof Error
+            ? error.name
+            : 'unknown',
       });
     }
   }

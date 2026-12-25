@@ -23,6 +23,7 @@ import {
 } from '@/db/schema';
 import { normalizeSearch, toSearchQuery } from '@/db/text';
 import { aiStatus, getAi, type Ai } from '@/server/ai';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import {
   buildQueryTranslateSystemPrompt,
   buildQueryTranslateUserPrompt,
@@ -34,6 +35,14 @@ const VECTOR_CANDIDATE_LIMIT = 40;
 const WORD_CANDIDATE_LIMIT = 40;
 const EXACT_CODE_CANDIDATE_LIMIT = 40;
 const DEFAULT_SEARCH_LIMIT = 12;
+// Guide generation and the assistant search the manuals many times for one
+// request, so the limit is generous, and over it the word search answers alone.
+export const DOCUMENT_SEARCH_RATE_LIMIT = 300;
+export const DOCUMENT_SEARCH_RATE_WINDOW_SECONDS = 60 * 60;
+
+export function getDocumentSearchRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('documents-search', userId);
+}
 
 export type SearchPassagesOptions = {
   db?: Db;
@@ -413,7 +422,18 @@ export async function searchPassages(
   const allowedDocIds = candidateDocs.map((doc) => doc.id);
 
   const canUseAi = Boolean(opts.ai) || aiStatus().available;
-  const ai = canUseAi ? (opts.ai ?? getAi()) : null;
+  let ai = canUseAi ? (opts.ai ?? getAi()) : null;
+  if (ai) {
+    const { allowed } = await rateLimit(
+      getDocumentSearchRateLimitKey(userId),
+      DOCUMENT_SEARCH_RATE_LIMIT,
+      DOCUMENT_SEARCH_RATE_WINDOW_SECONDS,
+      { db },
+    );
+    if (!allowed) {
+      ai = null;
+    }
+  }
 
   const translatedQueries = await translateQueryIfNeeded(
     userId,

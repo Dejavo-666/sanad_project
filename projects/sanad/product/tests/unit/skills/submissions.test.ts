@@ -13,6 +13,11 @@ import {
   runSkillsPrecheckJob,
   submitPractical,
 } from '@/modules/skills/service';
+import { getSkillsPrecheckRateLimitKey } from '@/modules/skills/service-precheck';
+import {
+  SKILLS_PRECHECK_RATE_LIMIT,
+  SKILLS_PRECHECK_RATE_WINDOW_SECONDS,
+} from '@/modules/skills/types';
 import { createAi, clearScripts, setScriptFailure } from '@/server/ai';
 import { LocalStorage } from '@/server/storage';
 import {
@@ -444,6 +449,36 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
     const bodyText = await response.text();
     expect(bodyText).not.toContain('"precheck"');
     expect(bodyText).not.toContain('front-left wheel');
+  });
+
+  it('leaves the pre-check out over the hourly limit, without a failed job', async () => {
+    const images = await createEvidenceImages(db, storage, learner.id, 2);
+    const submission = await submitPractical(
+      learner.id,
+      TASK_ID,
+      { uploadIds: images, notes: LEARNER_TYRE_NOTES, ownWorkConfirmed: true },
+      { db },
+    );
+    const windowMs = SKILLS_PRECHECK_RATE_WINDOW_SECONDS * 1000;
+    const start = Math.floor(Date.now() / windowMs) * windowMs;
+    for (const windowStart of [start, start + windowMs]) {
+      await db.insert(schema.rateLimits).values({
+        key: getSkillsPrecheckRateLimitKey(learner.id),
+        windowStart: new Date(windowStart),
+        count: SKILLS_PRECHECK_RATE_LIMIT,
+      });
+    }
+    await expect(
+      runSkillsPrecheckJob(
+        { submissionId: submission.id },
+        {
+          jobId: crypto.randomUUID(),
+          userId: learner.id,
+          setProgress: async () => undefined,
+        },
+        { db, storage, ai: createAi({ db }) },
+      ),
+    ).resolves.toEqual({ available: false, submissionId: submission.id });
   });
 
   it('lets the reviewer decide when the AI pre-check fails', async () => {

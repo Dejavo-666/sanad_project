@@ -21,6 +21,7 @@ import {
   toUploadDto,
 } from '@/modules/uploads/service';
 import { aiStatus, getAi, type Ai, type AiPart } from '@/server/ai';
+import { getUserRateLimitKey, rateLimit } from '@/server/rate-limit';
 import type { Storage } from '@/server/storage';
 import { buildClassifySystemPrompt, buildClassifyUserPrompt } from './prompts';
 import {
@@ -28,6 +29,8 @@ import {
   MAX_PROJECT_GOAL_CHARS,
   MAX_PROJECT_TITLE_CHARS,
   PROJECTS_PAGE_SIZE,
+  PROJECT_SUGGEST_RATE_LIMIT,
+  PROJECT_SUGGEST_RATE_WINDOW_SECONDS,
   PROJECT_TITLE_FROM_GOAL_CHARS,
   type CreateProjectInput,
   type ListProjectsOptions,
@@ -621,6 +624,10 @@ export async function listEvents(
   }));
 }
 
+export function getProjectSuggestRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('project-suggest', userId);
+}
+
 export async function suggestProjectCategory(
   userId: string,
   input: {
@@ -646,6 +653,17 @@ export async function suggestProjectCategory(
   const categoryRows = await listActiveTopCategories(db);
   if (categoryRows.length === 0) {
     return { suggestion: null, reason: 'category_outside_list' };
+  }
+
+  const { allowed } = await rateLimit(
+    getProjectSuggestRateLimitKey(userId),
+    PROJECT_SUGGEST_RATE_LIMIT,
+    PROJECT_SUGGEST_RATE_WINDOW_SECONDS,
+    { db },
+  );
+  if (!allowed) {
+    // The suggestion is optional: the person can still choose the field.
+    return { suggestion: null, reason: 'ai_unavailable' };
   }
 
   const parts: AiPart[] = [];

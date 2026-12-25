@@ -1,6 +1,6 @@
 // Shared assistant types and schemas usable in both browser and server;
 // intentionally omits 'server-only'.
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { LocaleCode, RiskLevel, TrustLevel } from '@/db/schema';
 import { RISK_LEVELS } from '@/lib/trust';
 import type { ClaimHit } from '@/modules/claims/scan';

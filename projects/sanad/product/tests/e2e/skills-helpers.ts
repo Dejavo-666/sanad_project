@@ -8,8 +8,10 @@ import { eq } from 'drizzle-orm';
 import { closeDb, getDb } from '../../src/db/client';
 import * as schema from '../../src/db/schema';
 import { resetEnvForTests } from '../../src/lib/env';
+import { copyPreparedData } from './prepared-data';
+import { ownPort } from './own-port';
 
-export const SKILLS_PORT = 3102;
+export const SKILLS_PORT = ownPort(3102);
 export const SKILLS_ORIGIN = `http://localhost:${SKILLS_PORT}`;
 export const SKILLS_SECRET =
   'sanad-skills-e2e-test-secret-0123456789abcdef';
@@ -97,19 +99,23 @@ export function startSkillsServer(
     'bin',
     'next',
   );
-  return spawn(process.execPath, [nextBin, 'start', '-p', String(port)], {
-    cwd: process.cwd(),
-    env: {
-      ...process.env,
-      DATA_DIR: dataDir,
-      APP_URL: origin,
-      BETTER_AUTH_SECRET: SKILLS_SECRET,
-      AI_PROVIDER: 'scripted',
-      ALLOW_TEST_AI: '1',
-      RELAX_AUTH_LIMITS: '1',
+  return spawn(
+    process.execPath,
+    [nextBin, 'start', '-H', '127.0.0.1', '-p', String(port)],
+    {
+      cwd: process.cwd(),
+      env: {
+        ...process.env,
+        DATA_DIR: dataDir,
+        APP_URL: origin,
+        BETTER_AUTH_SECRET: SKILLS_SECRET,
+        AI_PROVIDER: 'scripted',
+        ALLOW_TEST_AI: '1',
+        RELAX_AUTH_LIMITS: '1',
+      },
+      stdio: ['ignore', 'pipe', 'pipe'],
     },
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
+  );
 }
 
 export async function waitForSkillsHealth(
@@ -162,6 +168,7 @@ export async function seedSkillsAccounts(
   dataDir: string,
   accounts: readonly SkillsAccountSeed[],
 ): Promise<Record<string, string>> {
+  await copyPreparedData(dataDir);
   applyTestEnv(dataDir);
   const hashPasswordFn = await getHashPassword();
   const db = await getDb();

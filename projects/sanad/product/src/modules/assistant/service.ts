@@ -38,7 +38,7 @@ import { EMERGENCY_DATA } from '@/modules/safety/rules';
 import { createHiddenSpaceReader } from './hidden-spaces';
 import {
   evaluateRules,
-  getRisk,
+  getRiskLevelNow,
   maxRiskLevel,
   normalizeSafetyText,
 } from '@/modules/safety/service';
@@ -63,6 +63,7 @@ import {
 } from '@/server/ai';
 import { ensureUserProfile } from '@/server/auth';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import { logEvent } from '@/server/log';
 import { getStorage, type Storage } from '@/server/storage';
 import {
@@ -2423,6 +2424,10 @@ function emergencyStoredContent(
   };
 }
 
+export function getAssistantMessageRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('assistant-messages', userId);
+}
+
 export async function sendAssistantMessage(
   userId: string,
   projectId: string,
@@ -2474,6 +2479,14 @@ export async function sendAssistantMessage(
   }
 
   const now = opts.now ?? new Date();
+  if (emergencyActionKeys.length === 0) {
+    await enforceRateLimit(
+      getAssistantMessageRateLimitKey(userId),
+      30,
+      60 * 60,
+      { db, now },
+    );
+  }
   const stepKey =
     typeof input.stepKey === 'string' && input.stepKey.trim().length > 0
       ? input.stepKey.trim().slice(0, 200)
@@ -2488,10 +2501,11 @@ export async function sendAssistantMessage(
     project,
     now,
   );
-  const risk = await getRisk(projectId, db);
+  // Without the AI: a message, above all one about an emergency, never waits.
+  const riskLevel = await getRiskLevelNow(projectId, db);
   const exemptFromLimit =
     project.status === 'active' &&
-    (risk?.level === 'high' || risk?.level === 'professional_only');
+    (riskLevel === 'high' || riskLevel === 'professional_only');
 
   return withLock(
     getLockMap(GLOBAL_ASSISTANT_CONVERSATION_LOCKS_KEY),
@@ -2898,6 +2912,15 @@ async function addAssistantChangeToGuideUnlocked(
   const activeGuide = await getActiveGuide(userId, projectId, { db });
   if (!activeGuide) {
     throw new AppError('not_found', 404, { detail: 'guide_not_found' });
+  }
+  // An answer from before the job became work for a professional is not turned
+  // into one more thing to do yourself. The guide keeps the level it was
+  // written at, so its pages go on saying that the job is more dangerous now.
+  if (
+    activeGuide.riskLevel !== 'professional_only' &&
+    (await getRiskLevelNow(projectId, db)) === 'professional_only'
+  ) {
+    throw new AppError('conflict', 409, { detail: 'safety_level_changed' });
   }
 
   let messageRow: typeof messages.$inferSelect | null = null;

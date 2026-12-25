@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 
 /**
  * Pure diagram data shared by lesson files, scripts and the visual renderer.

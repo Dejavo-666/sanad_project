@@ -85,10 +85,12 @@ html[data-ar-font="almarai"] {
 @layer base {
   html {
     font-family: var(--font-sans);
-    font-size: 16px;
+    /* 100% is 16px, or the text size chosen in the browser's own settings. */
+    font-size: 100%;
     line-height: 1.6;
     color: var(--color-ink);
     background-color: var(--color-page);
+    overflow-wrap: break-word;
   }
 
   [lang="ar"] {
@@ -122,6 +124,17 @@ html[data-ar-font="almarai"] {
 @page {
   size: A4;
   margin: 16mm;
+}
+
+/* The page wraps a too long word only when it does not fit (break-word above).
+   Text a person typed (dir="auto"), and other places marked break-words, may hold one very
+   long token such as a link or a serial number. There "anywhere" is needed, so
+   that the token does not widen a flex or grid cell. It is not used for the
+   whole page: it lets a table or a button shrink until ordinary words, Arabic
+   words too, are cut in the middle. */
+[dir='auto'],
+.break-words {
+  overflow-wrap: anywhere;
 }
 
 @media print {

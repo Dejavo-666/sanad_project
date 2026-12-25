@@ -25,7 +25,10 @@ export function formatModerationDate(
     ).format(date);
     return toLatinDigits(formatted);
   } catch (error) {
-    console.error('moderation.date_format_failed', error);
+    console.error(
+      'moderation.date_format_failed',
+      error instanceof Error ? error.name : 'UnknownError',
+    );
     return value;
   }
 }
@@ -46,7 +49,10 @@ export function formatModerationNumber(
       .replace(/\u066b/g, '.')
       .replace(/\u066c/g, ',');
   } catch (error) {
-    console.error('moderation.number_format_failed', error);
+    console.error(
+      'moderation.number_format_failed',
+      error instanceof Error ? error.name : 'UnknownError',
+    );
     return String(value);
   }
 }

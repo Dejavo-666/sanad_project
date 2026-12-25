@@ -14,6 +14,7 @@ const state = vi.hoisted(() => ({
   guide: null as unknown,
   facts: [] as unknown[],
   project: null as unknown,
+  riskLevel: 'low',
 }));
 
 vi.mock('next-intl', () => ({
@@ -137,6 +138,10 @@ vi.mock('@/modules/guides/components/slots/FinishPanel', () => ({
 
 vi.mock('@/modules/guides/components/slots/GuideNotice', () => ({
   GuideNotice: () => null,
+}));
+
+vi.mock('@/modules/projects/components/sections/risk', () => ({
+  ensureRiskAssessment: async () => ({ level: state.riskLevel, requirements: [] }),
 }));
 
 import GuidePage from '@/app/[locale]/(app)/projects/[id]/guide/page';
